@@ -55,6 +55,9 @@ fun HomeScreen(onNavigate: (String) -> Unit, settingsVm: SettingsViewModel) {
     var showWifiDialog by remember { mutableStateOf(false) }
     var showBluetoothDialog by remember { mutableStateOf(false) }
     var showSOSCountdown by remember { mutableStateOf(false) }
+    // Once a helper chose a PIN, adding, moving and replacing tiles needs it too (like the settings tile).
+    var afterTilePin by remember { mutableStateOf<(() -> Unit)?>(null) }
+    val tileEdit: (() -> Unit) -> Unit = { action -> if (uiState.settings.pinIsSet) afterTilePin = action else action() }
 
     HomeScreenContent(
         settings = uiState.settings,
@@ -63,8 +66,8 @@ fun HomeScreen(onNavigate: (String) -> Unit, settingsVm: SettingsViewModel) {
         badgeCounts = badgeCounts,
         pendingMedsCount = uiState.pendingMedsCount,
         onNavigate = onNavigate,
-        onAddApp = { showAppPickerFor = "new" },
-        onAppLongClick = { id -> showTileOptionsFor = id },
+        onAddApp = { tileEdit { showAppPickerFor = "new" } },
+        onAppLongClick = { id -> tileEdit { showTileOptionsFor = id } },
         onSettingsClick = { showPinDialogForSettings = true },
         onWifiClick = { showWifiDialog = true },
         onBluetoothClick = { showBluetoothDialog = true },
@@ -119,6 +122,16 @@ fun HomeScreen(onNavigate: (String) -> Unit, settingsVm: SettingsViewModel) {
         )
     }
     
+    afterTilePin?.let { action ->
+        PinDialog(
+            onDismiss = { afterTilePin = null },
+            onSuccess = {
+                afterTilePin = null
+                action()
+            }
+        )
+    }
+
     if (showPinDialogForSettings) {
         PinDialog(
             onDismiss = { showPinDialogForSettings = false },
