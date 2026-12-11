@@ -15,6 +15,13 @@ import kotlinx.coroutines.withContext
 data class InstalledApp(val name: String, val packageName: String, val icon: Drawable? = null)
 
 object AppLauncher {
+    /** True when this launcher is the phone's Home app (the senior's phone, not a helper's). */
+    fun isDefaultHome(context: Context): Boolean {
+        val intent = Intent(Intent.ACTION_MAIN).apply { addCategory(Intent.CATEGORY_HOME) }
+        val resolveInfo = context.packageManager.resolveActivity(intent, PackageManager.MATCH_DEFAULT_ONLY)
+        return resolveInfo?.activityInfo?.packageName == context.packageName
+    }
+
     fun launchApp(context: Context, packageName: String): Boolean {
         return try {
             val intent = context.packageManager.getLaunchIntentForPackage(packageName)
