@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import android.content.Intent
 import android.net.Uri
+import android.widget.Toast
 import com.seniorenlauncher.data.model.*
 import com.seniorenlauncher.ui.components.ScreenHeader
 import com.seniorenlauncher.util.UpdateManager
@@ -63,7 +64,8 @@ fun SettingsScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBack: 
         onToggleTelegramPhotos = { vm.toggleTelegramPhotos() },
         onToggleAutoAnswerStarred = { vm.toggleAutoAnswerStarred() },
         onToggleTidy = { vm.toggleTidy() },
-        onSetKeepOpenApps = { vm.setKeepOpenApps(it) }
+        onSetKeepOpenApps = { vm.setKeepOpenApps(it) },
+        onSetPin = { vm.setPinCode(it) }
     )
 }
 
@@ -91,7 +93,8 @@ fun SettingsScreenContent(
     onToggleTelegramPhotos: () -> Unit = {},
     onToggleAutoAnswerStarred: () -> Unit = {},
     onToggleTidy: () -> Unit = {},
-    onSetKeepOpenApps: (Set<String>) -> Unit = {}
+    onSetKeepOpenApps: (Set<String>) -> Unit = {},
+    onSetPin: (String) -> Unit = {}
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -100,7 +103,8 @@ fun SettingsScreenContent(
     var showPinScreen by remember { mutableStateOf(false) }
     var enteredPin by remember { mutableStateOf("") }
     var pinMessage by remember { mutableStateOf<String?>(null) }
-    
+    var pinChange by remember { mutableStateOf<PinChange?>(null) }
+
     // Update status
     var isCheckingUpdate by remember { mutableStateOf(false) }
     var updateResult by remember { mutableStateOf<String?>(null) }
@@ -145,6 +149,54 @@ fun SettingsScreenContent(
             },
             onCancel = { 
                 showPinScreen = false
+                enteredPin = ""
+                pinMessage = null
+            }
+        )
+        return
+    }
+
+    val change = pinChange
+    if (change != null) {
+        PinEntryScreen(
+            title = i18n(when (change.step) {
+                PinChange.Step.CURRENT -> R.string.pin_current
+                PinChange.Step.CONFIRM -> R.string.pin_repeat
+                else -> R.string.pin_new
+            }),
+            pin = enteredPin,
+            message = pinMessage ?: if (change.mismatch) i18n(R.string.pin_mismatch) else null,
+            onPinChange = { key ->
+                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                if (key == "⌫") {
+                    if (enteredPin.isNotEmpty()) enteredPin = enteredPin.dropLast(1)
+                } else if (enteredPin.length < 4) {
+                    enteredPin += key
+                    if (enteredPin.length == 4) {
+                        val typed = enteredPin
+                        if (change.step == PinChange.Step.CURRENT) {
+                            scope.launch {
+                                when (val r = onVerifyPin(typed)) {
+                                    SettingsRepository.PinCheck.Ok -> { pinChange = change.currentAccepted(); pinMessage = null }
+                                    SettingsRepository.PinCheck.Wrong -> pinMessage = null
+                                    is SettingsRepository.PinCheck.Locked -> pinMessage = i18n(R.string.pin_locked_wait, r.seconds)
+                                }
+                                enteredPin = ""
+                            }
+                        } else {
+                            val next = change.entered(typed)
+                            if (next.step == PinChange.Step.DONE) {
+                                onSetPin(next.newPin)
+                                Toast.makeText(context, i18n(R.string.rc_pin_changed), Toast.LENGTH_SHORT).show()
+                                pinChange = null
+                            } else pinChange = next
+                            enteredPin = ""
+                        }
+                    }
+                }
+            },
+            onCancel = {
+                pinChange = null
                 enteredPin = ""
                 pinMessage = null
             }
@@ -372,6 +424,13 @@ fun SettingsScreenContent(
 
                 HorizontalDivider(Modifier.padding(vertical = 8.dp), thickness = 0.5.dp)
 
+                SettRow(i18n(R.string.pin_change)) {
+                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    pinChange = PinChange.start(settings.pinIsSet)
+                }
+
+                HorizontalDivider(Modifier.padding(vertical = 8.dp), thickness = 0.5.dp)
+
                 SettToggle(i18n(R.string.restart_setup_on_reboot), settings.restartSetupOnReboot) {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     onToggleRestartSetupOnReboot()
@@ -566,13 +625,19 @@ fun LockedSettingsScreen(onBack: () -> Unit, onUnlockClick: () -> Unit) {
 }
 
 @Composable
-fun PinEntryScreen(pin: String, onPinChange: (String) -> Unit, onCancel: () -> Unit, message: String? = null) {
+fun PinEntryScreen(
+    pin: String,
+    onPinChange: (String) -> Unit,
+    onCancel: () -> Unit,
+    message: String? = null,
+    title: String = i18n(R.string.beheerders_pin)
+) {
     Column(
         Modifier.fillMaxSize().background(Color(0xFF0F172A)).padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Text(i18n(R.string.beheerders_pin), fontSize = 28.sp, fontWeight = FontWeight.Black, color = Color.White)
+        Text(title, fontSize = 28.sp, fontWeight = FontWeight.Black, color = Color.White, textAlign = TextAlign.Center)
         if (message != null) {
             Spacer(Modifier.height(16.dp))
             Text(message, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Color(0xFFEF4444), textAlign = TextAlign.Center)
