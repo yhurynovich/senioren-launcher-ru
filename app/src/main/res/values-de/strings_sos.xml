@@ -20,4 +20,6 @@
     <string name="sos_ask_stop_text">Sie haben aufgelegt, bevor jemand abgenommen hat. Ohne Auswahl wird in %1$d Sekunden weiter angerufen.</string>
     <string name="sos_keep_calling">WEITER ANRUFEN</string>
     <string name="sos_false_alarm_msg">Fehlalarm: Mir geht es gut, keine Hilfe nötig.</string>
+    <string name="set_sos_bar">🆘 SOS-Leiste auf dem Startbildschirm</string>
+    <string name="set_sos_bar_hint">Ausschalten, wenn immer jemand in der Nähe ist. Die SOS-Kachel, die Sturzerkennung und #SOS_NU funktionieren weiter.</string>
 </resources>

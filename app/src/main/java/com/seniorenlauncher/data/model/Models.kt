@@ -41,7 +41,9 @@ data class AppSettings(
     /** After the screen has been off for 10 minutes: launcher back to Home, idle apps closed. */
     val tidyOnScreenOff: Boolean = true,
     /** Apps the helper pinned: tidying never closes them. */
-    val keepOpenApps: Set<String> = emptySet()
+    val keepOpenApps: Set<String> = emptySet(),
+    /** The red SOS bar at the bottom of Home. The SOS tile, fall detection and #SOS_NU work without it. */
+    val sosBarVisible: Boolean = true
 )
 
 @Entity(tableName = "contacts")

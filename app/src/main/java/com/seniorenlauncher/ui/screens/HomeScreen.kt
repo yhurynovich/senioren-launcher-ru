@@ -187,8 +187,8 @@ fun HomeScreenContent(
         modifier = Modifier.fillMaxSize(),
         containerColor = MaterialTheme.colorScheme.background,
         bottomBar = {
-            // Fixed SOS Button at bottom
-            Box(
+            // Fixed SOS Button at bottom (the helper can hide it in Settings)
+            if (settings.sosBarVisible) Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 8.dp)

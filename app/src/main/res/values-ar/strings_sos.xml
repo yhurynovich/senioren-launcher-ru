@@ -20,4 +20,6 @@
     <string name="sos_ask_stop_text">أغلقت الخط قبل أن يرد أحد. إذا لم تختر شيئًا، ستستمر المكالمات بعد %1$d ثانية.</string>
     <string name="sos_keep_calling">استمر في الاتصال</string>
     <string name="sos_false_alarm_msg">إنذار كاذب: أنا بخير، لا حاجة للمساعدة.</string>
+    <string name="set_sos_bar">🆘 شريط SOS في الشاشة الرئيسية</string>
+    <string name="set_sos_bar_hint">أوقفه إذا كان هناك شخص قريب دائمًا. يستمر عمل مربع SOS واكتشاف السقوط و‎#SOS_NU.</string>
 </resources>

@@ -20,4 +20,6 @@
     <string name="sos_ask_stop_text">You hung up before anyone answered. If you don\'t choose, calling continues in %1$d seconds.</string>
     <string name="sos_keep_calling">KEEP CALLING</string>
     <string name="sos_false_alarm_msg">False alarm: I\'m safe, no help needed.</string>
+    <string name="set_sos_bar">🆘 SOS bar on the home screen</string>
+    <string name="set_sos_bar_hint">Turn off when someone is always nearby. The SOS tile, fall detection and #SOS_NU keep working.</string>
 </resources>

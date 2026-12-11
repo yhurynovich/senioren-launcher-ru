@@ -63,7 +63,8 @@ fun SettingsScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBack: 
         onToggleTelegramPhotos = { vm.toggleTelegramPhotos() },
         onToggleAutoAnswerStarred = { vm.toggleAutoAnswerStarred() },
         onToggleTidy = { vm.toggleTidy() },
-        onSetKeepOpenApps = { vm.setKeepOpenApps(it) }
+        onSetKeepOpenApps = { vm.setKeepOpenApps(it) },
+        onToggleSosBar = { vm.toggleSosBar() }
     )
 }
 
@@ -91,7 +92,8 @@ fun SettingsScreenContent(
     onToggleTelegramPhotos: () -> Unit = {},
     onToggleAutoAnswerStarred: () -> Unit = {},
     onToggleTidy: () -> Unit = {},
-    onSetKeepOpenApps: (Set<String>) -> Unit = {}
+    onSetKeepOpenApps: (Set<String>) -> Unit = {},
+    onToggleSosBar: () -> Unit = {}
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -284,8 +286,19 @@ fun SettingsScreenContent(
                 HorizontalDivider(Modifier.padding(vertical = 8.dp), thickness = 0.5.dp)
                 SettRow(i18n(R.string.sos_contacten_instellen)) { 
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                    onNavigate("sos_settings") 
+                    onNavigate("sos_settings")
                 }
+                HorizontalDivider(Modifier.padding(vertical = 8.dp), thickness = 0.5.dp)
+                SettToggle(i18n(R.string.set_sos_bar), settings.sosBarVisible) {
+                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    onToggleSosBar()
+                }
+                Text(
+                    i18n(R.string.set_sos_bar_hint),
+                    fontSize = 14.sp,
+                    lineHeight = 18.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
                 HorizontalDivider(Modifier.padding(vertical = 8.dp), thickness = 0.5.dp)
                 SettToggle(i18n(R.string.anti_scam_filter), settings.scamProtectionEnabled) { 
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
