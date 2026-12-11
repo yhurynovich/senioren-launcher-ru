@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Security: PIN lockout, SMS remote command notice -->
+<!-- Security: PIN lockout, changing the PIN, SMS remote command notice -->
 <resources>
     <string name="pin_locked_wait">Слишком много попыток. Повторите через %1$d сек.</string>
     <string name="remote_cmd_title">Изменено удалённо</string>
     <string name="remote_cmd_text">%1$s изменил(а) настройки телефона по SMS: %2$s</string>
+    <string name="pin_change">🔑 Изменить PIN</string>
+    <string name="pin_current">Текущий PIN</string>
+    <string name="pin_new">Новый PIN</string>
+    <string name="pin_repeat">Повторите новый PIN</string>
+    <string name="pin_mismatch">PIN-коды не совпали. Выберите новый PIN ещё раз.</string>
 </resources>
