@@ -372,6 +372,19 @@ fun SettingsScreenContent(
 
                 HorizontalDivider(Modifier.padding(vertical = 8.dp), thickness = 0.5.dp)
 
+                SettRow(i18n(R.string.open_device_management)) {
+                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    com.seniorenlauncher.util.AppLauncher.openDeviceManagement(context)
+                }
+                Text(
+                    i18n(R.string.open_device_management_hint),
+                    fontSize = 14.sp,
+                    lineHeight = 18.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+
+                HorizontalDivider(Modifier.padding(vertical = 8.dp), thickness = 0.5.dp)
+
                 SettToggle(i18n(R.string.restart_setup_on_reboot), settings.restartSetupOnReboot) {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     onToggleRestartSetupOnReboot()
