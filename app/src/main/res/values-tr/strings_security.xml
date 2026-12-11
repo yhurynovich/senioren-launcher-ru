@@ -4,4 +4,6 @@
     <string name="pin_locked_wait">Çok fazla deneme. %1$d saniye sonra tekrar deneyin.</string>
     <string name="remote_cmd_title">Uzaktan değiştirildi</string>
     <string name="remote_cmd_text">%1$s telefonu SMS ile değiştirdi: %2$s</string>
+    <string name="open_device_management">🛠️ Cihaz yönetimini aç</string>
+    <string name="open_device_management_hint">Bu telefonu yöneten uygulamayı açar (örneğin OwnDroid). Yoksa Android ayarlarını açar.</string>
 </resources>

@@ -15,6 +15,18 @@ import kotlinx.coroutines.withContext
 data class InstalledApp(val name: String, val packageName: String, val icon: Drawable? = null)
 
 object AppLauncher {
+    /** For the helper: the app that manages the phone as device owner (e.g. OwnDroid), otherwise Android's Settings. */
+    fun openDeviceManagement(context: Context) {
+        val dpm = context.getSystemService(android.app.admin.DevicePolicyManager::class.java)
+        val owner = dpm?.activeAdmins?.map { it.packageName }?.firstOrNull { dpm.isDeviceOwnerApp(it) }
+        if (owner != null && launchApp(context, owner)) return
+        try {
+            context.startActivity(Intent(android.provider.Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        } catch (e: Exception) {
+            Log.e("AppLauncher", "Error opening Android settings", e)
+        }
+    }
+
     fun launchApp(context: Context, packageName: String): Boolean {
         return try {
             val intent = context.packageManager.getLaunchIntentForPackage(packageName)

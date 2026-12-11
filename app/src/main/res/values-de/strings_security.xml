@@ -4,4 +4,6 @@
     <string name="pin_locked_wait">Zu viele Versuche. Bitte in %1$d Sekunden erneut versuchen.</string>
     <string name="remote_cmd_title">Aus der Ferne geändert</string>
     <string name="remote_cmd_text">%1$s hat das Telefon per SMS geändert: %2$s</string>
+    <string name="open_device_management">🛠️ Geräteverwaltung öffnen</string>
+    <string name="open_device_management_hint">Öffnet die App, die dieses Telefon verwaltet (zum Beispiel OwnDroid). Gibt es keine, die Android-Einstellungen.</string>
 </resources>

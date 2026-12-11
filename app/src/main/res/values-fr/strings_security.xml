@@ -4,4 +4,6 @@
     <string name="pin_locked_wait">Trop d\'essais. Réessayez dans %1$d secondes.</string>
     <string name="remote_cmd_title">Modifié à distance</string>
     <string name="remote_cmd_text">%1$s a modifié le téléphone par SMS : %2$s</string>
+    <string name="open_device_management">🛠️ Ouvrir la gestion de l\'appareil</string>
+    <string name="open_device_management_hint">Ouvre l\'application qui gère ce téléphone (par exemple OwnDroid). S\'il n\'y en a pas, les réglages Android.</string>
 </resources>
