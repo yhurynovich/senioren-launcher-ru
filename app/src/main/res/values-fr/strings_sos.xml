@@ -20,4 +20,6 @@
     <string name="sos_ask_stop_text">Vous avez raccroché avant qu\'on réponde. Sans choix de votre part, les appels reprennent dans %1$d secondes.</string>
     <string name="sos_keep_calling">CONTINUER D\'APPELER</string>
     <string name="sos_false_alarm_msg">Fausse alerte : je vais bien, pas besoin d\'aide.</string>
+    <string name="set_sos_bar">🆘 Barre SOS sur l\'écran d\'accueil</string>
+    <string name="set_sos_bar_hint">Désactivez-la si quelqu\'un est toujours à proximité. La tuile SOS, la détection de chute et #SOS_NU continuent de fonctionner.</string>
 </resources>

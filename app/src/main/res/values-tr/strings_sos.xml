@@ -20,4 +20,6 @@
     <string name="sos_ask_stop_text">Kimse açmadan kapattınız. Seçim yapmazsanız aramalar %1$d saniye içinde devam eder.</string>
     <string name="sos_keep_calling">ARAMAYA DEVAM ET</string>
     <string name="sos_false_alarm_msg">Yanlış alarm: İyiyim, yardıma gerek yok.</string>
+    <string name="set_sos_bar">🆘 Ana ekranda SOS çubuğu</string>
+    <string name="set_sos_bar_hint">Yakında her zaman biri varsa kapatın. SOS kutucuğu, düşme algılama ve #SOS_NU çalışmaya devam eder.</string>
 </resources>

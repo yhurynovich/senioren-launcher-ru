@@ -184,6 +184,10 @@ class SettingsViewModel : ViewModel() {
         }
     }
 
+    fun toggleSosBar() {
+        viewModelScope.launch { repository.setSosBarVisible(!settings.value.sosBarVisible) }
+    }
+
     fun toggleRestartSetupOnReboot() {
         viewModelScope.launch { repository.setRestartSetupOnReboot(!settings.value.restartSetupOnReboot) }
     }

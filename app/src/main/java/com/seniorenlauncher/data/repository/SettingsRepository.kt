@@ -55,6 +55,7 @@ class SettingsRepository(private val context: Context) {
         val AUTO_ANSWER_STARRED = booleanPreferencesKey("auto_answer_starred")
         val TIDY_SCREEN_OFF = booleanPreferencesKey("tidy_screen_off")
         val KEEP_OPEN_APPS = stringPreferencesKey("keep_open_apps")
+        val SOS_BAR_VISIBLE = booleanPreferencesKey("sos_bar_visible")
     }
 
     val settingsFlow: Flow<AppSettings> = context.dataStore.data.map { prefs ->
@@ -94,7 +95,8 @@ class SettingsRepository(private val context: Context) {
             telegramPhotos = prefs[TELEGRAM_PHOTOS] ?: true,
             autoAnswerStarred = prefs[AUTO_ANSWER_STARRED] ?: false,
             tidyOnScreenOff = prefs[TIDY_SCREEN_OFF] ?: true,
-            keepOpenApps = prefs[KEEP_OPEN_APPS]?.split(",")?.filter { it.isNotEmpty() }?.toSet() ?: emptySet()
+            keepOpenApps = prefs[KEEP_OPEN_APPS]?.split(",")?.filter { it.isNotEmpty() }?.toSet() ?: emptySet(),
+            sosBarVisible = prefs[SOS_BAR_VISIBLE] ?: true
         )
     }
 
@@ -123,7 +125,12 @@ class SettingsRepository(private val context: Context) {
             prefs[AUTO_ANSWER_STARRED] = updated.autoAnswerStarred
             prefs[TIDY_SCREEN_OFF] = updated.tidyOnScreenOff
             prefs[KEEP_OPEN_APPS] = updated.keepOpenApps.joinToString(",")
+            prefs[SOS_BAR_VISIBLE] = updated.sosBarVisible
         }
+    }
+
+    suspend fun setSosBarVisible(visible: Boolean) {
+        context.dataStore.edit { it[SOS_BAR_VISIBLE] = visible }
     }
 
     suspend fun setTelegramPhotos(enabled: Boolean) {

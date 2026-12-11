@@ -20,4 +20,6 @@
     <string name="sos_ask_stop_text">Вы положили трубку, пока никто не ответил. Если ничего не выбрать, звонки продолжатся через %1$d с.</string>
     <string name="sos_keep_calling">ЗВОНИТЬ ДАЛЬШЕ</string>
     <string name="sos_false_alarm_msg">Ложная тревога: со мной всё в порядке, помощь не нужна.</string>
+    <string name="set_sos_bar">🆘 Полоса SOS на главном экране</string>
+    <string name="set_sos_bar_hint">Отключите, если рядом всегда кто-то есть. Плитка SOS, обнаружение падения и #SOS_NU продолжают работать.</string>
 </resources>
