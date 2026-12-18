@@ -96,7 +96,7 @@ fun AlarmTriggerScreen(
     val agendaTitle = activity?.intent?.getStringExtra("agendaTitle") ?: ""
 
     var isNightLampMode by remember { mutableStateOf(false) }
-    var currentTime by remember { mutableStateOf(SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date())) }
+    var currentTime by remember { mutableStateOf(com.seniorenlauncher.util.Clock.digits(Date())) }
     var tts: TextToSpeech? by remember { mutableStateOf(null) }
     var isTtsReady by remember { mutableStateOf(false) }
 
@@ -188,7 +188,7 @@ fun AlarmTriggerScreen(
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) vibrator.vibrate(VibrationEffect.createWaveform(timings, amplitudes, 0))
             else vibrator.vibrate(timings, 0)
         } catch (e: Exception) {}
-        while (true) { currentTime = SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date()); delay(1000) }
+        while (true) { currentTime = com.seniorenlauncher.util.Clock.digits(Date()); delay(1000) }
     }
 
     DisposableEffect(Unit) {
@@ -234,6 +234,8 @@ fun AlarmTriggerScreen(
                 Text(text = label, fontSize = 48.sp, fontWeight = FontWeight.Black, color = Color.White, textAlign = TextAlign.Center, lineHeight = 56.sp)
             } else {
                 Text(text = currentTime, fontSize = 120.sp, fontWeight = FontWeight.Black, color = Color.White)
+                // 12-hour phones: "AM"/"PM" under the digits (next to them it would not fit at 120 sp).
+                com.seniorenlauncher.util.Clock.marker(Date())?.let { Text(text = it, fontSize = 40.sp, fontWeight = FontWeight.Black, color = Color.White) }
                 Text(text = if (isAgendaEvent) agendaTitle else label, fontSize = 32.sp, fontWeight = FontWeight.Medium, color = Color.White.copy(alpha = 0.9f), textAlign = TextAlign.Center)
             }
         }

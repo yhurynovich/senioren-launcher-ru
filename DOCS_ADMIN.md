@@ -44,6 +44,7 @@ To manage the phone remotely, your number must be recognised as an authorised SO
 - **Replacing or removing an app:** in the same dialog, tap **"Replace or remove"** (not available for Settings, Wi-Fi and Bluetooth).
 - **Language:** *Settings* → Language. The app restarts and shows the new language.
 - **Big clock:** tap the time at the top of the home screen to see the time and date in very large type. Tap anywhere to close it.
+- **12- or 24-hour time:** the launcher shows times the way the phone does ("2:05 PM" or "14:05"): on the home screen, alarms, reminders, messages and calls. Change it in the phone's own *Settings* → Date & time → **24-hour format**.
 
 ### 🔑 Settings PIN
 - **The setup wizard asks for a 4-digit PIN** (caregiver steps); it can't be skipped. On phones set up with an older version, `1234` works until a PIN is chosen, and SMS commands that change something are refused until then.

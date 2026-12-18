@@ -40,7 +40,14 @@ fun TimeStepper(
     modifier: Modifier = Modifier,
     fontSize: TextUnit = 48.sp,
     buttonSize: Dp = 64.dp,
-    containerColor: Color = MaterialTheme.colorScheme.secondaryContainer
+    containerColor: Color = MaterialTheme.colorScheme.secondaryContainer,
+    /** How the value is shown: "07" by default; an hour on a 12-hour phone is "7" (see Clock.pickerHour). */
+    text: (Int) -> String = { String.format(Locale.getDefault(), "%02d", it) },
+    /**
+     * A line under the value, e.g. "AM"/"PM" for the hour on a 12-hour phone. Pass "" to the stepper next to it
+     * so both keep the same height and their buttons stay in line. null: no line.
+     */
+    caption: String? = null
 ) {
     val context = LocalContext.current
     val view = LocalView.current
@@ -59,11 +66,21 @@ fun TimeStepper(
         }
 
         Text(
-            text = String.format(Locale.getDefault(), "%02d", value),
+            text = text(value),
             fontSize = fontSize,
             fontWeight = FontWeight.Black,
             modifier = Modifier.padding(vertical = 4.dp)
         )
+        if (caption != null) {
+            Text(
+                caption,
+                fontSize = fontSize * 0.42f,
+                fontWeight = FontWeight.Black,
+                color = MaterialTheme.colorScheme.primary,
+                maxLines = 1,
+                modifier = Modifier.padding(bottom = 4.dp)
+            )
+        }
 
         IconButton(
             onClick = {

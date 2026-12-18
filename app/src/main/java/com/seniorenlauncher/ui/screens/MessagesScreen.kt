@@ -671,4 +671,4 @@ fun DefaultSmsBanner(onSet: () -> Unit) {
     }
 }
 
-fun formatTime(timestamp: Long): String = SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date(timestamp))
+fun formatTime(timestamp: Long): String = com.seniorenlauncher.util.Clock.format(timestamp)

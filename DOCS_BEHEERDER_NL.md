@@ -75,6 +75,7 @@ Telegram zit in de launcher ingebouwd, zodat de senior de Telegram-app niet hoef
 
 ### 🕐 Grote klok
 - Tik op de tijd bovenaan het startscherm om tijd en datum heel groot te zien. Tik ergens om te sluiten.
+- **12- of 24-uurs tijd:** de launcher toont tijden zoals de telefoon zelf ("2:05 PM" of "14:05"): op het startscherm, bij wekkers, herinneringen, berichten en oproepen. Aanpassen in de *Instellingen* van de telefoon zelf → Datum en tijd → **24-uursnotatie**.
 
 ### 🆘 SOS: zorgen dat hulp komt
 Als de senior op SOS drukt (of een val wordt gedetecteerd):

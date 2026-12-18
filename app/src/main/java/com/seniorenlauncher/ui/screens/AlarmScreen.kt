@@ -177,7 +177,7 @@ fun AlarmItem(alarm: AlarmEntry, onToggle: () -> Unit, onDelete: () -> Unit, onE
             ) {
                 Column(Modifier.weight(1f)) {
                     Text(
-                        text = String.format(Locale.getDefault(), "%02d:%02d", alarm.hour, alarm.minute),
+                        text = com.seniorenlauncher.util.Clock.styled(com.seniorenlauncher.util.Clock.dateOf(alarm.hour, alarm.minute), 0.5f),
                         fontSize = 36.sp,
                         fontWeight = FontWeight.ExtraBold,
                         color = if (alarm.enabled) MaterialTheme.colorScheme.onPrimaryContainer 
@@ -318,7 +318,9 @@ fun AlarmEditDialog(initialAlarm: AlarmEntry, isNew: Boolean, onDismiss: () -> U
                         label = i18n(R.string.uren),
                         onValueChange = { hour = it },
                         fontSize = 52.sp,
-                        buttonSize = 64.dp
+                        buttonSize = 64.dp,
+                        text = { com.seniorenlauncher.util.Clock.pickerHour(it) },
+                        caption = com.seniorenlauncher.util.Clock.pickerMarker(hour)
                     )
                     Text(":", fontSize = 48.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 12.dp))
                     TimeStepper(
@@ -327,7 +329,8 @@ fun AlarmEditDialog(initialAlarm: AlarmEntry, isNew: Boolean, onDismiss: () -> U
                         label = i18n(R.string.minuten),
                         onValueChange = { minute = it },
                         fontSize = 52.sp,
-                        buttonSize = 64.dp
+                        buttonSize = 64.dp,
+                        caption = if (com.seniorenlauncher.util.Clock.is24h()) null else ""
                     )
                 }
                 
