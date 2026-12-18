@@ -14,13 +14,22 @@ import com.seniorenlauncher.service.FallDetectionService
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 class SettingsViewModel : ViewModel() {
     private val repository = LauncherApp.instance.settingsRepository
 
-    val settings: StateFlow<AppSettings> = repository.settingsFlow
+    /**
+     * The saved settings, or null until they have been read once. After a cold start that takes a moment,
+     * and the defaults in between say "setup not done": MainActivity waits for this instead of showing them.
+     */
+    val loadedSettings: StateFlow<AppSettings?> = repository.settingsFlow
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
+
+    val settings: StateFlow<AppSettings> = loadedSettings
+        .map { it ?: AppSettings() }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), AppSettings())
 
     fun updateTheme(t: AppTheme) {
