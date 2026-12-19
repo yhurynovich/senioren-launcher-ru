@@ -106,3 +106,101 @@ in the original app). A phone that dies unnoticed can't send an SOS or ring.
 - SMS, or Telegram without a SIM, as for SOS, but without the 🆘 marker: it
   must not sound the caregiver alarm.
 - Make it a setting (on by default?) and maybe a `#ACCU AAN/UIT` command.
+
+## Speech
+
+### Talking clock
+
+Tap the clock on the home screen to hear the time, today's missed calls ("two
+missed calls, the last from Anna twenty minutes ago") and a one-line forecast.
+For someone who sees poorly.
+
+- Tapping the clock now opens the big clock (`BigClockDialog` in
+  `home/HomeComponents.kt`): it could speak when it opens, or have a button.
+- Text-to-speech is already used in `AlarmTriggerScreen`, `WeatherScreen` and
+  `CalendarScreen`, in the app language (`LocaleHelper.ttsTag`). Say the time
+  the phone's way (12/24-hour, `util/Clock.kt`).
+- Missed calls: only `CallLog.Calls.TYPE == MISSED_TYPE` from the last day. The
+  Darkaxt fork first read the newest call-log row, which is often a call the
+  senior made, and announced it as one they had received.
+- Say "no missed calls" out loud too: silence can't be told apart from a tap
+  that did nothing.
+- From the Darkaxt fork, branch `cover-and-voice` (`util/Speaker.kt`,
+  `service/MissedCalls.kt`, `weather/WeatherToday.kt`).
+
+### Voice commands
+
+"Call Anna", "What time is it?": spoken to the phone and understood on the
+phone itself (`SpeechRecognizer.createOnDeviceSpeechRecognizer`, Android 12+),
+so no account and no internet are needed.
+
+Notes from the Darkaxt fork, which did this in Spanish:
+
+- The on-device recogniser gives the words only as partial results, then ends
+  with an empty final result and `ERROR_NO_MATCH`. Keep the last non-empty
+  partial (with `android.speech.extra.UNSTABLE_TEXT`) and act on it: an app that
+  reads only `onResults` never hears anything.
+- It ignores the `EXTRA_SPEECH_INPUT_*` silence lengths (it stopped 0.9 s after
+  the speech began).
+- Needs `RECORD_AUDIO` (already there for Telegram calls) and a `<queries>`
+  entry for `android.speech.RecognitionService`.
+- Don't listen while the phone is speaking its prompt: open the microphone when
+  text-to-speech reports it is done, with a fallback after a few seconds.
+- Show and say every answer, with a colour for each state (listening, acting,
+  failed). Match names against the launcher's contacts with a pure, tested
+  parser.
+- Code on that branch: `voice/VoiceListener.kt`, `voice/VoiceCommand.kt`,
+  `VoiceCommandParserTest.kt`.
+
+## Calls
+
+### WhatsApp video call button
+
+For families who use WhatsApp rather than Telegram: a "Video call" button on a
+contact that starts a WhatsApp video call.
+
+- WhatsApp adds rows to the phone's contacts for each number it knows (mimetype
+  `vnd.android.cursor.item/vnd.com.whatsapp.video.call`, and `...voip.call` for
+  voice). `ACTION_VIEW` on that row, addressed to WhatsApp, places the call.
+- Show the button only when such a row exists, or dimmed with a short reason,
+  so a tap never does nothing.
+- Works like `util/TelegramCalls.kt`, which uses Telegram's contact rows.
+- From the Darkaxt fork (`util/WhatsAppActions.kt` on `cover-and-voice`).
+
+## Languages
+
+### Spanish
+
+The app has Dutch (default), English, Russian, German, French, Turkish and
+Arabic. Two forks of the original app have Spanish: Darkaxt (Spain; its
+`values/strings.xml` is Spanish) and amarocardenasm (Chile). Both translated
+the original app's much smaller set of texts, so their files can't be copied
+in, but they show the wording.
+
+- Add `values-es` for every `strings*.xml` file.
+- Add Spanish to the language list (`LocaleHelper`, Settings, setup wizard).
+- Spanish names for the remote commands in `remote/CommandAliases.kt`, as there
+  are English and French ones (`#DONDE` for `#WAAR`...), and in the command lists.
+- The docs: at least COMMANDS and the caregiver guide.
+- Emergency numbers: `emergencyNumber()` gives 911 in North America and 112
+  elsewhere. Spain is 112; Latin America differs (Chile: 131 ambulance,
+  133 police).
+
+## Nanny (caregiver app)
+
+### Several seniors' phones (profiles)
+
+The Nanny app looks after one phone: `SeniorState` has one `phoneNumber`, one
+`pin`, one `channel` (SMS or Telegram) and the last status (battery, volume,
+location...). A helper who looks after both parents, or two grandparents, has
+to change the number and PIN every time.
+
+- A profile for each senior's phone: a name (and photo), its own number, PIN,
+  channel and last status.
+- A switcher at the top of every screen ("Mum" / "Dad"), with the current one
+  always shown, so a command never goes to the wrong phone.
+- Replies: find the profile by the sender's number (SMS) or Telegram chat and
+  update that one, also when another one is on screen. Notifications (🆘, PIN
+  changed) name the senior.
+- On update, the current settings become the first profile.
+- Maybe an overview of all phones: battery and when each last answered.
