@@ -106,6 +106,8 @@ class SeniorInCallService : InCallService() {
         val handle = call.details.handle?.schemeSpecificPart ?: ""
         Log.d(TAG, "Call added from: $handle")
         activeSince = 0L
+        // "Keep the ring volume": an incoming call must be heard, also when the volume was just turned down.
+        if (call.state == Call.STATE_RINGING) com.seniorenlauncher.util.VolumeGuard.beforeRinging(this)
 
         val scope = CoroutineScope(Dispatchers.IO)
         scope.launch {

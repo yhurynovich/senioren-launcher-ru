@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Keep the ring volume" (util/VolumeGuard.kt): Settings → Calls, and the message shown when it sets the volume back. -->
+<resources>
+    <string name="set_volume_guard">Zil sesi seviyesini koru</string>
+    <string name="set_volume_guard_hint">Telefonda zil sesi kısılırsa ya da telefon sessize veya titreşime alınırsa, başlatıcı sesi geri açar; böylece aramalar duyulur. Önce istediğiniz ses seviyesini ayarlayın: bu seviye korunur.</string>
+    <string name="set_volume_guard_hint_on">%2$d üzerinden %1$d seviyesinde tutuluyor. Sesi açmak mümkün. Seviyeyi değiştirmek için bunu kapatın, sesi tuşlarla ayarlayın ve yeniden açın ya da #VOLUME gönderin. Rahatsız Etmeyin modu değiştirilmez.</string>
+    <string name="volume_guard_kept">Aramaları duymanız için zil sesi açık kalıyor</string>
+</resources>

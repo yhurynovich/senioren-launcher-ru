@@ -43,8 +43,12 @@ import com.seniorenlauncher.data.repository.SettingsRepository
 @Composable
 fun SettingsScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBack: () -> Unit) {
     val settings by vm.settings.collectAsState()
+    val volumeGuard by com.seniorenlauncher.util.VolumeGuard.state.collectAsState()
+    val appContext = LocalContext.current.applicationContext
     SettingsScreenContent(
         settings = settings,
+        volumeGuard = volumeGuard,
+        onToggleVolumeGuard = { com.seniorenlauncher.util.VolumeGuard.setOn(appContext, !volumeGuard.on) },
         onNavigate = onNavigate,
         onBack = onBack,
         onVerifyPin = { vm.checkPin(it) },
@@ -98,7 +102,10 @@ fun SettingsScreenContent(
     onToggleTidy: () -> Unit = {},
     onSetKeepOpenApps: (Set<String>) -> Unit = {},
     onToggleSosBar: () -> Unit = {},
-    onSetPin: suspend (String) -> Unit = {}
+    onSetPin: suspend (String) -> Unit = {},
+    /** "Keep the ring volume" is kept by VolumeGuard, not in AppSettings: its receiver needs it at once. */
+    volumeGuard: com.seniorenlauncher.util.VolumeGuard.State = com.seniorenlauncher.util.VolumeGuard.State(),
+    onToggleVolumeGuard: () -> Unit = {}
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -439,6 +446,18 @@ fun SettingsScreenContent(
                 }
                 Text(
                     i18n(R.string.set_auto_answer_hint),
+                    fontSize = 14.sp,
+                    lineHeight = 18.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                HorizontalDivider(Modifier.padding(vertical = 8.dp), thickness = 0.5.dp)
+                SettToggle(i18n(R.string.set_volume_guard), volumeGuard.on) {
+                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    onToggleVolumeGuard()
+                }
+                Text(
+                    if (volumeGuard.on) i18n(R.string.set_volume_guard_hint_on, volumeGuard.level, volumeGuard.max)
+                    else i18n(R.string.set_volume_guard_hint),
                     fontSize = 14.sp,
                     lineHeight = 18.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant

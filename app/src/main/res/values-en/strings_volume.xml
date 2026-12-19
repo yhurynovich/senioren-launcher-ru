@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Keep the ring volume" (util/VolumeGuard.kt): Settings → Calls, and the message shown when it sets the volume back. -->
+<resources>
+    <string name="set_volume_guard">Keep the ring volume</string>
+    <string name="set_volume_guard_hint">If the ring volume is turned down on the phone, or the phone is put on silent or vibrate, the launcher sets it back so calls are heard. Set the volume you want first: that level is kept.</string>
+    <string name="set_volume_guard_hint_on">Kept at %1$d of %2$d. Turning it up is fine. To change the level, switch this off, set the volume with the buttons and switch it on again, or send #VOLUME. Do not disturb is not changed.</string>
+    <string name="volume_guard_kept">The ring volume stays up, so you hear calls</string>
+</resources>

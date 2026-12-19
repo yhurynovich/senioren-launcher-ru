@@ -11,6 +11,7 @@ class CommandAliasesTest {
         assertEquals("#WAAR", CommandAliases.canonical("#où"))
         assertEquals("#BEL_TERUG", CommandAliases.canonical("#CallBack"))
         assertEquals("#STATUS", CommandAliases.canonical("#état"))
+        assertEquals("#VOLUME_VAST ON", CommandAliases.canonical("#keep_volume ON"))
     }
 
     @Test fun argumentsAreKeptAsTyped() {

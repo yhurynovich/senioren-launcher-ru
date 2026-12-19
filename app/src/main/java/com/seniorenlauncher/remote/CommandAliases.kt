@@ -56,6 +56,7 @@ object CommandAliases {
         "#AGENDA" to listOf("#EVENT", "#RDV", "#RENDEZ_VOUS"),
         "#BERICHT" to listOf("#MESSAGE"),
         "#HELDER" to listOf("#BRIGHTNESS", "#LUMINOSITE"),
+        "#VOLUME_VAST" to listOf("#KEEP_VOLUME", "#GARDER_VOLUME"),
         "#SLOT" to listOf("#LOCK", "#VERROU"),
         "#PIN" to listOf("#NIP"),
     )
