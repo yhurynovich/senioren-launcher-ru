@@ -118,8 +118,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             val settingsVm: SettingsViewModel = viewModel()
             val radioVm: RadioViewModel = viewModel()
-            val settings by settingsVm.settings.collectAsState()
-            
+            // Until the saved settings are read (a moment after a cold start, e.g. when MIUI killed the app),
+            // the defaults say "setup not done" and the default theme: drawing them flashed the setup wizard
+            // before Home. Show only the black window background for that moment.
+            val settings = settingsVm.loadedSettings.collectAsState().value ?: return@setContent
+
             val triggerLabel by alarmTriggered
             val alarmId by currentAlarmId
             val soundUri by alarmSoundUri
