@@ -48,6 +48,8 @@ class LauncherApp : Application() {
 
         // Tidy up when the screen has been off for a while
         com.seniorenlauncher.util.Tidy.init(this)
+        // "Keep the ring volume" (off unless a caregiver switched it on): sets it back when turned down.
+        com.seniorenlauncher.util.VolumeGuard.start(this)
         if (com.seniorenlauncher.util.Miui.isMiui(this)) android.util.Log.i("Miui",
             "autostart=${com.seniorenlauncher.util.Miui.autostartAllowed(this)} popups+lockscreen=${com.seniorenlauncher.util.Miui.popupsAllowed(this)}")
 

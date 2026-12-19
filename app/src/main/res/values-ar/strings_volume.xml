@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Keep the ring volume" (util/VolumeGuard.kt): Settings → Calls, and the message shown when it sets the volume back. -->
+<resources>
+    <string name="set_volume_guard">الحفاظ على مستوى صوت الرنين</string>
+    <string name="set_volume_guard_hint">إذا خُفض صوت الرنين على الهاتف، أو وُضع الهاتف على الصامت أو الاهتزاز، يعيده المشغّل حتى تُسمع المكالمات. اضبط مستوى الصوت المطلوب أولاً: سيُحفظ هذا المستوى.</string>
+    <string name="set_volume_guard_hint_on">يُحفظ عند %1$d من %2$d. يمكن رفع الصوت. لتغيير المستوى، أوقف هذا الخيار واضبط الصوت بالأزرار ثم شغّله من جديد، أو أرسل #VOLUME. لا يتغير وضع عدم الإزعاج.</string>
+    <string name="volume_guard_kept">يبقى صوت الرنين مسموعًا لتسمع المكالمات</string>
+</resources>

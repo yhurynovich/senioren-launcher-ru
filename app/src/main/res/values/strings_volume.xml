@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Keep the ring volume" (util/VolumeGuard.kt): Settings → Calls, and the message shown when it sets the volume back. -->
+<resources>
+    <string name="set_volume_guard">Belvolume vasthouden</string>
+    <string name="set_volume_guard_hint">Als het belvolume op de telefoon lager wordt gezet, of de telefoon op stil of trillen gaat, zet de launcher het terug zodat oproepen te horen zijn. Zet eerst het gewenste volume: dat niveau blijft.</string>
+    <string name="set_volume_guard_hint_on">Vastgehouden op %1$d van %2$d. Harder zetten mag. Ander niveau: zet dit uit, stel het volume in met de knoppen en zet dit weer aan, of stuur #VOLUME. Niet storen wordt niet veranderd.</string>
+    <string name="volume_guard_kept">Het belvolume blijft aan, zodat u oproepen hoort</string>
+</resources>

@@ -114,8 +114,9 @@
     <string name="rc_help_0">Değişiklikler başta PIN\'inizi gerektirir, örn.: #1234 #VEILIG ON. Sorgular (#WAAR, #STATUS...) PIN\'siz çalışır. Yanıtlar telefonun dilinde gelir.</string>
     <string name="rc_help_1">Komutlar 1:\n#WAAR, #STATUS, #STAPPEN, #PING, #ZOEK, #GELUID, #BEL_TERUG, #LAMP [ON/OFF], #KNIPPER, #OPEN [uygulama], #BERICHT [metin], #VEILIG [ON/OFF]</string>
     <string name="rc_help_2">Komutlar 2:\n#WIFI [ON/OFF], #BT [ON/OFF], #STIL [ON/OFF], #LETTER [1-5], #THEMA [1-3], #APP_LIJST, #INFO_PLUS</string>
-    <string name="rc_help_3">Komutlar 3:\n#SLOT [ON/OFF], #PIN [kod], #VOORRAAD [ad] [adet], #CONTACT [ad] [numara], #VOLUME [0-10], #HELDER [1-10]</string>
+    <string name="rc_help_3">Komutlar 3:\n#SLOT [ON/OFF], #PIN [kod], #VOORRAAD [ad] [adet], #CONTACT [ad] [numara], #VOLUME [0-10], #VOLUME_VAST [ON/OFF], #HELDER [1-10]</string>
     <string name="rc_help_4">Komutlar 4:\n#BLOKKEER [numara], #SCHERM_TIJD [1/2/5/MAX], #LAATSTE_OPROEP, #SOS_NU, #SOS_BALK [ON/OFF], #RESTART, #UPGRADE, #AGENDA_VANDAAG, #WEKKERS_LIJST, #VOLUME_MEDIA [0-10], #NETWERK, #RADIO_STOP</string>
     <string name="rc_sos_bar">SOS çubuğu</string>
+    <string name="rc_volume_guard">Zil sesini koru</string>
     <string name="rc_pin_changed_on_phone">🔐 Bu telefonun yardımcı PIN\'i Ayarlar\'da değiştirildi. Nanny uygulamasını mı kullanıyorsunuz? Yeni PIN\'i orada Yardımcı PIN\'i bölümüne girin.</string>
 </resources>

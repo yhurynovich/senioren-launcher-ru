@@ -68,6 +68,7 @@ From version 1.5, every command also works under an English or a French name; th
 | `#AGENDA` | `#EVENT` | `#RDV`, `#RENDEZ-VOUS` |
 | `#BERICHT` | `#MESSAGE` | `#MESSAGE` |
 | `#HELDER` | `#BRIGHTNESS` | `#LUMINOSITÉ` |
+| `#VOLUME_VAST` | `#KEEP_VOLUME` | `#GARDER_VOLUME` |
 | `#SLOT` | `#LOCK` | `#VERROU` |
 | `#PIN` | `#PIN` | `#NIP` |
 
@@ -98,6 +99,7 @@ Restore settings the senior may have changed by accident.
 | **`#BT ON/OFF`** | Enables or disables Bluetooth. Android 13+ does not let apps do this: the reply then says so. | Useful for hearing aid connectivity. |
 | **`#STIL ON/OFF`** | Enables or disables "Do Not Disturb" (Silent Mode). | If the senior doesn't hear calls. |
 | **`#VOLUME [0-10]`**| Sets ringtone volume (scale 0-10). *Example: `#VOLUME 10`* | If the senior repeatedly misses calls. |
+| **`#VOLUME_VAST ON/OFF`**| Keeps the ring volume: turning it down on the phone, or putting the phone on silent or vibrate, is undone after a second. Keeps the level the phone has now (full volume if the ringer is off); `#VOLUME n` changes it. `#STIL ON` and `#VOLUME 0` still silence the phone on purpose. Same as *Settings* → Calls → "Keep the ring volume". | If the senior keeps turning the phone down by accident. |
 | **`#VOLUME_MEDIA [0-10]`**| Sets music/radio volume. *Example: `#VOLUME_MEDIA 5`* | Remote volume adjustment for entertainment. |
 | **`#HELDER [1-10]`** | Sets screen brightness (scale 1-10). *Example: `#HELDER 10`* | If the screen is too dark to read. |
 | **`#SCHERM_TIJD [min]`**| Sets screen timeout (1, 2, 5, or MAX). *Example: `#SCHERM_TIJD 5`* | Keep screen on longer for easier reading. |

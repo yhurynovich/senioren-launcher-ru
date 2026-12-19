@@ -88,7 +88,7 @@ object RemoteCommands {
         "#SPEAKER", "#WIFI", "#BT", "#BLUETOOTH", "#STIL", "#UPDATE_CHECK", "#LETTER", "#THEMA",
         "#VERWIJDER_CONTACT", "#NOTIFICATIES_WEG", "#VEILIG", "#BLOKKEER", "#SCHERM_TIJD", "#SOS_NU", "#SOS_BALK",
         "#RESTART", "#UPGRADE", "#VOLUME_MEDIA", "#RADIO_STOP", "#OPEN", "#WEKKER", "#MEDICIJN", "#VOORRAAD",
-        "#AGENDA", "#BERICHT", "#CONTACT", "#HELDER", "#VOLUME", "#SLOT", "#PIN"
+        "#AGENDA", "#BERICHT", "#CONTACT", "#HELDER", "#VOLUME_VAST", "#VOLUME", "#SLOT", "#PIN"
     )
 
     // #LAMP_AUTO starts with #LAMP but switches the light on for minutes: checked first.
@@ -177,6 +177,7 @@ object RemoteCommands {
                 cmdUpper.startsWith("#RESTART") -> results.add(processRestart(context))
                 cmdUpper.startsWith("#AGENDA_VANDAAG") -> results.add(processAgendaToday(context))
                 cmdUpper.startsWith("#WEKKERS_LIJST") -> results.add(processAlarmsList())
+                cmdUpper.startsWith("#VOLUME_VAST") -> results.add(processVolumeGuard(context, cmdUpper))
                 cmdUpper.startsWith("#VOLUME_MEDIA") -> results.add(processMediaVolume(context, cmd))
                 cmdUpper.startsWith("#NETWERK") -> results.add(processNetworkInfo(context))
                 cmdUpper.startsWith("#RADIO_STOP") -> results.add(processRadioStop(context))
@@ -300,6 +301,9 @@ object RemoteCommands {
         val turnOn = switchOn(command, false)
         return try {
             am.ringerMode = if (turnOn) AudioManager.RINGER_MODE_SILENT else AudioManager.RINGER_MODE_NORMAL
+            // A caregiver silencing the phone on purpose: "Keep the ring volume" waits until #STIL OFF.
+            // (It looks only after the volume settles, so it sees this before it would undo the change.)
+            com.seniorenlauncher.util.VolumeGuard.caregiverSilent(context, turnOn)
             switched(i18n(R.string.rc_silent_mode), turnOn)
         } catch (e: SecurityException) {
             Log.w(TAG, "silent mode refused: no Do Not Disturb access")
@@ -647,7 +651,22 @@ object RemoteCommands {
         val silentEmoji = if(am.ringerMode != AudioManager.RINGER_MODE_NORMAL) "🔕" else "🔊"
 
         val ring = "${am.getStreamVolume(AudioManager.STREAM_RING)}/${am.getStreamMaxVolume(AudioManager.STREAM_RING)}"
-        return "📊 ${i18n(R.string.rc_status)}:\n🔋 ${bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)}%\n$silentEmoji ${i18n(R.string.rc_volume)}: $ring\n🌙 ${i18n(R.string.rc_dnd)}: $dnd"
+        val kept = com.seniorenlauncher.util.VolumeGuard.keptLevel(context)?.let { "\n📌 ${i18n(R.string.rc_volume_guard)}: ${i18n(R.string.rc_on)} ($it)" } ?: ""
+        return "📊 ${i18n(R.string.rc_status)}:\n🔋 ${bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)}%\n$silentEmoji ${i18n(R.string.rc_volume)}: $ring\n🌙 ${i18n(R.string.rc_dnd)}: $dnd$kept"
+    }
+
+    /**
+     * "#VOLUME_VAST ON": the ring volume can't be turned lower on the phone (it is set back), see VolumeGuard.
+     * Keeps the level it has now; #VOLUME n changes it. "#VOLUME_VAST OFF" lets the phone change it again.
+     */
+    private fun processVolumeGuard(context: Context, command: String): String {
+        val on = switchOn(command, true)
+        com.seniorenlauncher.util.VolumeGuard.setOn(context, on)
+        val am = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+        val max = am.getStreamMaxVolume(AudioManager.STREAM_RING)
+        val level = com.seniorenlauncher.util.VolumeGuard.state.value.level
+        // The 🔊 line is what the Nanny reads the volume from.
+        return switched(i18n(R.string.rc_volume_guard), on) + if (on) "\n🔊 ${i18n(R.string.rc_volume)}: $level/$max" else ""
     }
 
     private suspend fun processStepsStatus(): String {
@@ -670,7 +689,11 @@ object RemoteCommands {
         val am = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
         try {
             val input = body.split(" ").getOrNull(1)?.toInt()?.coerceIn(0, 10) ?: 10
-            am.setStreamVolume(AudioManager.STREAM_RING, (input * am.getStreamMaxVolume(AudioManager.STREAM_RING) / 10), 0)
+            // 1-10 is always audible: #VOLUME 1 on a phone with 7 steps is step 1, not 0 (vibrate).
+            val level = (input * am.getStreamMaxVolume(AudioManager.STREAM_RING) / 10).let { if (input > 0) it.coerceAtLeast(1) else 0 }
+            // With "Keep the ring volume" on, this becomes the level kept (0: silent on purpose).
+            com.seniorenlauncher.util.VolumeGuard.caregiverSetVolume(context, level)
+            am.setStreamVolume(AudioManager.STREAM_RING, level, 0)
             return i18n(R.string.rc_volume_level, input)
         } catch (e: Exception) { return i18n(R.string.rc_volume_error) }
     }
