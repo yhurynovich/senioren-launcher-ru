@@ -197,7 +197,7 @@ fun CalendarScreen(onBack: () -> Unit) {
                                     isTomorrow(event.startTime) -> i18n(R.string.morgen)
                                     else -> SimpleDateFormat("EEEE d MMMM", localeNl).format(Date(event.startTime))
                                 }
-                                val timeMsg = if (event.isAllDay) i18n(R.string.de_hele_dag) else i18n(R.string.om) + SimpleDateFormat("HH:mm", localeNl).format(Date(event.startTime))
+                                val timeMsg = if (event.isAllDay) i18n(R.string.de_hele_dag) else i18n(R.string.om) + com.seniorenlauncher.util.Clock.format(Date(event.startTime), localeNl)
                                 val msg = i18n(R.string.txt, dayPrefix, timeMsg, event.title)
                                 tts?.speak(msg, TextToSpeech.QUEUE_FLUSH, null, "EventID")
                             }, onLongClick = { showDeleteConfirm = true })
@@ -350,7 +350,9 @@ fun SeniorFriendlyAddEventDialog(onDismiss: () -> Unit, onSave: (String, Long) -
                             onValueChange = { hour = it }, 
                             fontSize = 64.sp, 
                             buttonSize = 80.dp,
-                            containerColor = MaterialTheme.colorScheme.secondaryContainer
+                            containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                            text = { com.seniorenlauncher.util.Clock.pickerHour(it) },
+                            caption = com.seniorenlauncher.util.Clock.pickerMarker(hour)
                         )
                         Text(":", fontSize = 64.sp, fontWeight = FontWeight.Black)
                         TimeStepper(
@@ -360,7 +362,8 @@ fun SeniorFriendlyAddEventDialog(onDismiss: () -> Unit, onSave: (String, Long) -
                             onValueChange = { minute = it }, 
                             fontSize = 64.sp, 
                             buttonSize = 80.dp,
-                            containerColor = MaterialTheme.colorScheme.secondaryContainer
+                            containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                            caption = if (com.seniorenlauncher.util.Clock.is24h()) null else ""
                         )
                     }
                 }
@@ -448,7 +451,7 @@ fun EventCard(event: CalendarEventInfo, onClick: () -> Unit, onLongClick: () -> 
         border = BorderStroke(1.dp, Color.White.copy(alpha = 0.1f))
     ) {
         Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(text = if (event.isAllDay) i18n(R.string.hele_dag) else SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date(event.startTime)), fontSize = 24.sp, fontWeight = FontWeight.Black, color = if (isPast) Color.Gray else MaterialTheme.colorScheme.primary, modifier = Modifier.width(70.dp))
+            Text(text = if (event.isAllDay) androidx.compose.ui.text.AnnotatedString(i18n(R.string.hele_dag)) else com.seniorenlauncher.util.Clock.styled(Date(event.startTime), 0.5f), fontSize = 24.sp, fontWeight = FontWeight.Black, color = if (isPast) Color.Gray else MaterialTheme.colorScheme.primary, modifier = Modifier.widthIn(min = 70.dp))
             Spacer(Modifier.width(12.dp))
             Box(Modifier.width(2.dp).height(40.dp).background(if (isPast) Color.Gray else MaterialTheme.colorScheme.primary))
             Spacer(Modifier.width(20.dp))
