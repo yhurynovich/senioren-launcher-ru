@@ -52,14 +52,14 @@ object LocaleHelper {
         val country = systemLocale().country
         val northAmerica = country == "US" || country == "CA"
         return when (lang) {
-            "ru" -> "ru-RU"; "de" -> "de-DE"; "tr" -> "tr-TR"; "ar" -> "ar"
+            "ru" -> "ru-RU"; "de" -> "de-DE"; "tr" -> "tr-TR"; "ar" -> "ar"; "it" -> "it-IT"
             "en" -> if (northAmerica) "en-US" else "en-GB"
             "fr" -> if (northAmerica) "fr-CA" else "fr-FR"
             else -> "nl-NL"
         }
     }
 
-    val SUPPORTED = mapOf("nl" to "Nederlands","fr" to "Français","de" to "Deutsch","en" to "English","tr" to "Türkçe","ar" to "العربية","ru" to "Русский")
+    val SUPPORTED = mapOf("it" to "Italiano","nl" to "Nederlands","fr" to "Français","de" to "Deutsch","en" to "English","tr" to "Türkçe","ar" to "العربية","ru" to "Русский")
 
     /** [SUPPORTED] with the phone's own language first, for the language picker. */
     fun supportedPhoneFirst(): List<Pair<String, String>> {

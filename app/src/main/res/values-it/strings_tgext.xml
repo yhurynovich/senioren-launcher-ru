@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_tg_photos">Foto nelle chat Telegram</string>
+    <string name="set_tg_photos_hint">Mostra le foto inviate dai familiari e permette di inviare foto dalla fotocamera o dalla galleria.</string>
+    <string name="set_auto_answer">Rispondi da solo alle chiamate Telegram dei contatti preferiti</string>
+    <string name="set_auto_answer_hint">Dopo 5 secondi, in vivavoce. Aggiungi il contatto ai preferiti (stella) nella Rubrica del telefono.</string>
+    <string name="tgc_missed_title">Chiamata Telegram persa</string>
+    <string name="tgc_missed_text">%1$s ha provato a chiamarti</string>
+    <string name="tgc_call_back">RICHIAMA</string>
+    <string name="tgc_auto_answer">Risposta automatica tra %1$d…</string>
+    <string name="tg_keepalive_channel">Connessione Telegram</string>
+    <string name="tg_keepalive_text">Telegram è collegato: chiamate e messaggi arrivano.</string>
+    <string name="tg_send_photo">Invia foto</string>
+    <string name="tg_photo_caption_none">Foto</string>
+</resources>

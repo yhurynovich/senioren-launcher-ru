@@ -346,9 +346,11 @@ fun SettingsScreenContent(
             // --- GROEP 2: APPS & TAAL ---
             SettingsGroup(title = i18n(R.string.apps_taal), icon = Icons.Default.Language) {
                 Text(i18n(R.string.taal), fontSize = 16.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = 8.dp))
-                val languages = listOf("nl" to "Nederlands", "en" to "English", "fr" to "Français", "de" to "Deutsch", "ru" to "Русский")
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    languages.forEach { (code, name) ->
+                val languages = listOf("it" to "Italiano", "nl" to "Nederlands", "en" to "English", "fr" to "Français", "de" to "Deutsch", "ru" to "Русский")
+                // Two rows of three, so the buttons stay readable on small screens.
+                languages.chunked(3).forEach { rowLanguages ->
+                Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    rowLanguages.forEach { (code, name) ->
                         val selected = settings.language == code
                         Button(
                             onClick = { 
@@ -366,6 +368,7 @@ fun SettingsScreenContent(
                             Text(name, fontSize = 12.sp)
                         }
                     }
+                }
                 }
 
                 Spacer(Modifier.height(16.dp))

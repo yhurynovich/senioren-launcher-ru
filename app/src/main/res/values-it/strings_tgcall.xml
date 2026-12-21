@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tgc_title">Chiamata Telegram</string>
+    <string name="tgc_incoming">Chiamata Telegram in arrivo</string>
+    <string name="tgc_calling">Chiamata in corso…</string>
+    <string name="tgc_ringing">Squilla…</string>
+    <string name="tgc_connecting">Connessione…</string>
+    <string name="tgc_ended">Chiamata terminata</string>
+    <string name="tgc_declined">Chiamata rifiutata</string>
+    <string name="tgc_busy">Occupato</string>
+    <string name="tgc_no_answer">Nessuna risposta</string>
+    <string name="tgc_failed">Chiamata non riuscita</string>
+    <string name="tgc_mic_on">MICROFONO ACCESO</string>
+    <string name="tgc_mic_off">MICROFONO SPENTO</string>
+    <string name="tgc_ongoing">Chiamata Telegram in corso</string>
+    <string name="tgc_channel">Chiamate Telegram</string>
+    <string name="tgc_call">Chiama</string>
+    <string name="tgc_incoming_video">Videochiamata Telegram in arrivo</string>
+    <string name="tgc_camera_on">FOTOCAMERA ACCESA</string>
+    <string name="tgc_camera_off">FOTOCAMERA SPENTA</string>
+    <string name="tgc_switch_camera">CAMBIA FOTOCAMERA</string>
+    <string name="tgc_start_video">ACCENDI FOTOCAMERA</string>
+    <string name="tgc_video">Video</string>
+    <string name="tgc_no_sim_no_tg">Manca la SIM e questo contatto non usa Telegram. Non è possibile chiamare.</string>
+    <string name="tgc_calling_via_tg">Chiamata tramite Telegram…</string>
+</resources>
