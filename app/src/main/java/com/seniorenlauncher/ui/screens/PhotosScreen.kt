@@ -2,7 +2,15 @@ package com.seniorenlauncher.ui.screens
 import com.seniorenlauncher.R
 import com.seniorenlauncher.util.i18n
 
+import android.Manifest
+import android.app.RecoverableSecurityException
 import android.content.ContentUris
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.IntentSenderRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -62,6 +70,72 @@ fun PhotosScreen(onBack: () -> Unit) {
         else allPhotos.filter { it.folderName == selectedFolder }
     }
 
+    // --- Deleting a photo -------------------------------------------------------------------------
+    // The app may only read photos, so a plain delete() was refused ("Cannot delete photo").
+    // Android 11+: the system asks "Allow … to delete this photo?" (createDeleteRequest).
+    // Android 10:  the first delete throws RecoverableSecurityException; the system asks, then we delete again.
+    // Android 8-9: the WRITE_EXTERNAL_STORAGE permission is asked once, then delete() works.
+    var pendingDelete by remember { mutableStateOf<PhotoItem?>(null) }
+
+    fun removeFromList(photo: PhotoItem) {
+        allPhotos = allPhotos.filter { it.id != photo.id }
+        folders = allPhotos.groupBy { it.folderName }.map { (name, photos) ->
+            FolderItem(name, photos.first().uri, photos.size)
+        }.sortedBy { it.name }
+        Toast.makeText(context, i18n(R.string.foto_verwijderd), Toast.LENGTH_SHORT).show()
+        if (allPhotos.none { it.folderName == selectedFolder }) { initialPageIndex = null; selectedFolder = null }
+    }
+
+    fun deleteFailed() = Toast.makeText(context, i18n(R.string.kan_foto_niet_verwijderen), Toast.LENGTH_SHORT).show()
+
+    val systemDeleteLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
+        val photo = pendingDelete
+        pendingDelete = null
+        if (photo == null || result.resultCode != android.app.Activity.RESULT_OK) return@rememberLauncherForActivityResult
+        if (Build.VERSION.SDK_INT == Build.VERSION_CODES.Q) {
+            // Android 10: permission granted for this photo, now really delete it.
+            try { context.contentResolver.delete(photo.uri, null, null) } catch (e: Exception) { deleteFailed(); return@rememberLauncherForActivityResult }
+        }
+        // Android 11+: the system already deleted it.
+        removeFromList(photo)
+    }
+
+    fun deletePlain(photo: PhotoItem) {
+        try {
+            if (context.contentResolver.delete(photo.uri, null, null) > 0) removeFromList(photo) else deleteFailed()
+        } catch (e: Exception) { deleteFailed() }
+    }
+
+    val writePermissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        val photo = pendingDelete
+        pendingDelete = null
+        if (granted && photo != null) deletePlain(photo) else deleteFailed()
+    }
+
+    fun deletePhoto(photo: PhotoItem) {
+        when {
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.R -> try {
+                pendingDelete = photo
+                val request = MediaStore.createDeleteRequest(context.contentResolver, listOf(photo.uri))
+                systemDeleteLauncher.launch(IntentSenderRequest.Builder(request.intentSender).build())
+            } catch (e: Exception) { pendingDelete = null; deleteFailed() }
+
+            Build.VERSION.SDK_INT == Build.VERSION_CODES.Q -> try {
+                if (context.contentResolver.delete(photo.uri, null, null) > 0) removeFromList(photo) else deleteFailed()
+            } catch (e: RecoverableSecurityException) {
+                pendingDelete = photo
+                systemDeleteLauncher.launch(IntentSenderRequest.Builder(e.userAction.actionIntent.intentSender).build())
+            } catch (e: Exception) { deleteFailed() }
+
+            ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED -> {
+                pendingDelete = photo
+                writePermissionLauncher.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+            }
+
+            else -> deletePlain(photo)
+        }
+    }
+
     LaunchedEffect(Unit) {
         val fetched = fetchPhotos(context)
         allPhotos = fetched
@@ -99,16 +173,7 @@ fun PhotosScreen(onBack: () -> Unit) {
                 photos = displayedPhotos,
                 initialIndex = initialPageIndex!!,
                 onClose = { initialPageIndex = null },
-                onDelete = { photoToDelete ->
-                    try {
-                        context.contentResolver.delete(photoToDelete.uri, null, null)
-                        allPhotos = allPhotos.filter { it.id != photoToDelete.id }
-                        Toast.makeText(context, i18n(R.string.foto_verwijderd), Toast.LENGTH_SHORT).show()
-                        if (displayedPhotos.isEmpty()) initialPageIndex = null
-                    } catch (e: Exception) {
-                        Toast.makeText(context, i18n(R.string.kan_foto_niet_verwijderen), Toast.LENGTH_SHORT).show()
-                    }
-                }
+                onDelete = { photoToDelete -> deletePhoto(photoToDelete) }
             )
         } else if (selectedFolder == null) {
             // Folder Grid
