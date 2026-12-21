@@ -679,8 +679,14 @@ fun SettRow(label: String, enabled: Boolean = true, onClick: () -> Unit) {
 
 @Composable
 fun LockedSettingsScreen(onBack: () -> Unit, onUnlockClick: () -> Unit) {
+    // Box + scrolling Column: centred when it fits, scrollable on small screens / large text
+    // (otherwise the bottom buttons fall off the screen and cannot be reached).
+    Box(
+        Modifier.fillMaxSize().background(Color(0xFF0F172A)),
+        contentAlignment = Alignment.Center
+    ) {
     Column(
-        Modifier.fillMaxSize().background(Color(0xFF0F172A)).padding(32.dp),
+        Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
@@ -706,6 +712,7 @@ fun LockedSettingsScreen(onBack: () -> Unit, onUnlockClick: () -> Unit) {
             Text(i18n(R.string.terug_naar_start), fontSize = 20.sp, fontWeight = FontWeight.Black, color = Color.White.copy(alpha = 0.7f))
         }
     }
+    }
 }
 
 @Composable
@@ -717,8 +724,14 @@ fun PinEntryScreen(
     title: String = i18n(R.string.beheerders_pin),
     hint: String? = null
 ) {
+    // Box + scrolling Column: centred when it fits, scrollable on small screens / large text
+    // (otherwise the bottom buttons fall off the screen and cannot be reached).
+    Box(
+        Modifier.fillMaxSize().background(Color(0xFF0F172A)),
+        contentAlignment = Alignment.Center
+    ) {
     Column(
-        Modifier.fillMaxSize().background(Color(0xFF0F172A)).padding(32.dp),
+        Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
@@ -777,6 +790,7 @@ fun PinEntryScreen(
         TextButton(onClick = onCancel) {
             Text(i18n(R.string.annuleren), fontSize = 22.sp, fontWeight = FontWeight.Black, color = Color(0xFFEF4444))
         }
+    }
     }
 }
 
