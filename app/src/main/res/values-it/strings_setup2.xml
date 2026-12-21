@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_bg_title">Funzionamento in background</string>
+    <string name="setup_bg_desc">In Risparmio energetico scegli “Nessuna restrizione”. Così il launcher continua a funzionare a schermo spento: chiamate, SOS e sveglie.</string>
+    <string name="setup_notif_title">Consenti le notifiche</string>
+    <string name="setup_notif_desc">Attiva le notifiche per Senior Launcher. Servono per le chiamate in arrivo, i promemoria dei farmaci e l\'SOS.</string>
+    <string name="adv_app_info">Info app di Senior Launcher</string>
+    <string name="adv_android_settings">Apri le impostazioni di Android</string>
+    <string name="adv_device_owner">Apri %1$s</string>
+    <string name="adv_device_owner_hint">Questa app gestisce il telefono come proprietario del dispositivo.</string>
+    <string name="adv_device_owner_none">Apri l\'app proprietario del dispositivo</string>
+    <string name="adv_device_owner_none_hint">Su questo telefono non è configurata nessuna app proprietario del dispositivo (come OwnDroid).</string>
+    <string name="adv_back">Indietro</string>
+    <string name="setup_same_app_note">Entrambi i pulsanti configurano la stessa app su questo telefono; cambiano solo i passaggi. Per il telefono del familiare c\'è un\'app separata: Senioren Launcher Nanny.</string>
+</resources>
