@@ -1,0 +1,1 @@
+Boutons Accueil et Retour sur les écrans qui en ont besoin. Nouveau : italien, barre SOS masquable, changement du NIP dans les paramètres, volume de sonnerie conservé, heure sur 12 heures. La suppression de photos fonctionne sur toutes les versions d'Android. Le SOS part même sans position, et les rappels reviennent après un redémarrage.
