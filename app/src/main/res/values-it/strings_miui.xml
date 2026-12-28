@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="miui_title">Impostazioni Xiaomi</string>
+    <string name="miui_autostart">Avvio automatico</string>
+    <string name="miui_autostart_desc">Attiva l\'“Avvio automatico” per Senior Launcher. Altrimenti Xiaomi può chiudere il launcher e le chiamate Telegram arrivano solo nell\'app Telegram.</string>
+    <string name="miui_popups">Finestre pop-up e schermata di blocco</string>
+    <string name="miui_popups_desc">In “Altre autorizzazioni” consenti “Mostra finestre pop-up durante l\'esecuzione in background” e “Mostra sulla schermata di blocco”. Servono per mostrare subito la schermata di chiamata e l\'SOS.</string>
+</resources>

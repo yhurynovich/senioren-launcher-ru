@@ -1,0 +1,1 @@
+Home and Back buttons on every screen that needs them. New: Italian, hiding the SOS bar, changing the PIN in Settings, keeping the ring volume, 12-hour time. Deleting photos works on all Android versions. SOS goes out even without a location, and reminders come back after a restart.

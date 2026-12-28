@@ -75,13 +75,21 @@ class NotificationListener : NotificationListenerService() {
             l.cancelAllNotifications()
         }
 
-        fun dismiss(key: String) {
+        fun dismiss(key: String) = dismiss(listOf(key))
+
+        /** Removes these notifications (one row, or a whole app's group on the Messages & Reminders screen). */
+        fun dismiss(keys: Collection<String>) {
             try {
                 val l = instance ?: return
-                l.activeNotifications?.firstOrNull { it.key == key }?.let { markRead(it) }
-                l.cancelNotification(key)
+                val active = l.activeNotifications?.toList().orEmpty()
+                val wanted = keys.toSet()
+                active.filter { it.key in wanted }.forEach { markRead(it) }
+                // A bundle's summary is not listed: remove it with the bundle's last message, or it would
+                // come back on its own as an empty "2 new messages" row.
+                val summaries = NotificationBundles.summariesLeftAlone(wanted, active, { it.key }, { it.groupKey }, { it.isSummary() })
+                (wanted + summaries.map { it.key }).forEach { l.cancelNotification(it) }
             } catch (e: Exception) {
-                Log.e(TAG, "Error dismissing notification: $key", e)
+                Log.e(TAG, "Error dismissing notifications", e)
             }
         }
 
@@ -142,8 +150,11 @@ class NotificationListener : NotificationListenerService() {
 
     private fun updateState() {
         try {
-            val active = try { activeNotifications } catch (e: Exception) { null } ?: emptyArray()
-            
+            val all = try { activeNotifications } catch (e: Exception) { null }?.toList().orEmpty()
+            // A bundle's summary repeats its messages (one email showed twice, counted twice): list the
+            // messages only. Decided on all notifications, before the filter below.
+            val active = NotificationBundles.withoutSummaries(all, { it.groupKey }, { it.isSummary() })
+
             // Loosened filter logic: Include more by default, exclude obvious noise
             val filtered = active.filter { sbn ->
                 if (sbn.isOngoing) return@filter false
@@ -193,3 +204,7 @@ class NotificationListener : NotificationListenerService() {
         }
     }
 }
+
+/** The header Android draws for a bundle of notifications (Gmail's "2 new messages"), not a message. */
+private fun StatusBarNotification.isSummary(): Boolean =
+    (notification.flags and Notification.FLAG_GROUP_SUMMARY) != 0

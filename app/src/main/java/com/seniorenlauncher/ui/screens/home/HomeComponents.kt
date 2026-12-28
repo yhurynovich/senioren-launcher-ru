@@ -36,7 +36,7 @@ import java.util.*
 @Composable
 fun HomeTopBar(notificationCount: Int, onNotificationsClick: () -> Unit) {
     val context = LocalContext.current
-    var currentTime by remember { mutableStateOf(SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date())) }
+    var currentTime by remember { mutableStateOf(Date()) }
     var currentDate by remember { mutableStateOf(SimpleDateFormat("EEEE d MMMM", Locale.getDefault()).format(Date())) }
     
     var batteryLevel by remember { mutableIntStateOf(100) }
@@ -48,7 +48,7 @@ fun HomeTopBar(notificationCount: Int, onNotificationsClick: () -> Unit) {
     LaunchedEffect(Unit) {
         while (true) {
             val now = Date()
-            currentTime = SimpleDateFormat("HH:mm", Locale.getDefault()).format(now)
+            currentTime = now
             currentDate = SimpleDateFormat("EEEE d MMMM", Locale.getDefault()).format(now)
 
             val batteryStatus: Intent? = IntentFilter(Intent.ACTION_BATTERY_CHANGED).let { filter ->
@@ -147,7 +147,8 @@ fun HomeTopBar(notificationCount: Int, onNotificationsClick: () -> Unit) {
 
     val clock: @Composable () -> Unit = {
         Text(
-            currentTime,
+            // "2:05 PM" on a phone set to 12-hour time, with a small "PM" so the digits keep their size.
+            com.seniorenlauncher.util.Clock.styled(currentTime, 0.4f),
             maxLines = 1,
             softWrap = false,
             fontSize = 44.sp,
@@ -258,10 +259,14 @@ fun BigClockDialog(onDismiss: () -> Unit) {
             val dateSize = with(density) { (maxWidth / 12f).toSp() }
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
-                    SimpleDateFormat("HH:mm", locale).format(now),
+                    com.seniorenlauncher.util.Clock.digits(now),
                     fontSize = timeSize, lineHeight = timeSize, maxLines = 1, softWrap = false,
                     fontWeight = FontWeight.W900, color = Color.White, letterSpacing = (-2).sp
                 )
+                // 12-hour phones: "AM"/"PM" on its own line, so the digits can fill the width.
+                com.seniorenlauncher.util.Clock.marker(now)?.let {
+                    Text(it, fontSize = daySize, lineHeight = daySize * 1.15f, fontWeight = FontWeight.Black, color = Color.White)
+                }
                 Spacer(Modifier.height(24.dp))
                 Text(
                     SimpleDateFormat("EEEE", locale).format(now).replaceFirstChar { it.titlecase(locale) },

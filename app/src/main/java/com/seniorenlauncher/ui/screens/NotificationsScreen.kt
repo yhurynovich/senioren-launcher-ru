@@ -219,7 +219,7 @@ fun NotificationGroupCard(
                 
                 // Clear entire group
                 IconButton(onClick = {
-                    group.items.forEach { NotificationListener.dismiss(it.key) }
+                    NotificationListener.dismiss(group.items.map { it.key })
                 }) {
                     Icon(Icons.Default.Close, i18n(R.string.wis_groep), tint = Color.Gray)
                 }

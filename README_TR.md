@@ -78,8 +78,9 @@ SOS kişileri internet olmadan bile, hepsi `#` ile başlayan kısa komutlarla uz
 ---
 
 ## 🌍 Diller
-- **Rusça (varsayılan), Felemenkçe, İngilizce, Fransızca, Almanca, Türkçe ve Arapça**; dil sihirbazın ilk ekranında seçilir (sonra *Ayarlar*'dan değiştirilebilir). Arapça sağdan sola gösterilir.
+- **Rusça (varsayılan), Felemenkçe, İngilizce, Fransızca, Almanca, Türkçe, Arapça ve İtalyanca**; dil sihirbazın ilk ekranında seçilir (sonra *Ayarlar*'dan değiştirilebilir). Arapça sağdan sola gösterilir.
 - Fransızca, Almanca, Türkçe ve Arapça makine destekli çevirilerdir; anadili konuşanların düzeltmeleri memnuniyetle karşılanır, bkz. [CONTRIBUTING_EN.md](CONTRIBUTING_EN.md).
+- İtalyanca çeviri: [studioimmaginario-ship-it](https://github.com/studioimmaginario-ship-it).
 - Hava durumu için yer arama ve sesli okuma seçilen dili izler.
 
 ---
@@ -97,7 +98,7 @@ Başlatıcının kendi sunucusu yoktur ve bize hiçbir veri göndermez. Mesajlar
 ## 🛠️ Teknik ayrıntılar
 - **Jetpack Compose** arayüzü, **Room** veritabanı, 7/24 güvenilirlik için **WorkManager** ve ön plan hizmetleri, MVVM.
 - **Telegram:** TDLib (mesajlar, arama sinyalleşmesi) ve NTgCalls (WebRTC medyası); bkz. [TELEGRAM.md](TELEGRAM.md).
-- **Metinler:** 7 dilde `res/values*/` (kaynakların varsayılanı Felemenkçe); kod, hizmetlerde ve alıcılarda da çalışan `i18n(R.string.key, args)` kullanır.
+- **Metinler:** 8 dilde `res/values*/` (kaynakların varsayılanı Felemenkçe); kod, hizmetlerde ve alıcılarda da çalışan `i18n(R.string.key, args)` kullanır.
 - **Gereksinimler:** `minSdk 26`, `compileSdk 37`, JDK 17; Gradle wrapper dahildir.
 
 ### 🔧 Kaynaktan derleme

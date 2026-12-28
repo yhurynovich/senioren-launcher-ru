@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tile_move_title">Cambia ordine</string>
+    <string name="tile_position">%1$s: posizione %2$d di %3$d</string>
+    <string name="tile_move_earlier">◀ Prima</string>
+    <string name="tile_move_later">Dopo ▶</string>
+    <string name="tile_more">Modifica o rimuovi</string>
+    <string name="tile_done">FATTO</string>
+</resources>

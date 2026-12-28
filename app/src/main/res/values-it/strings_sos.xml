@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sos_not_coming_title">L\'AIUTO NON STA ARRIVANDO</string>
+    <string name="sos_not_coming_notif">L\'allarme SOS non è stato inviato. Nessuno è stato avvisato.</string>
+    <string name="sos_reason_no_contacts">Non ci sono contatti SOS configurati.</string>
+    <string name="sos_reason_no_network">Manca la SIM e Telegram non è raggiungibile.</string>
+    <string name="sos_reason_send_failed">Non è stato possibile inviare gli SMS e i messaggi Telegram.</string>
+    <string name="sos_call_emergency">CHIAMA IL %1$s</string>
+    <string name="sos_emergency_hint">Il numero di emergenza %1$s funziona anche senza SIM.</string>
+    <string name="sos_try_again">RIPROVA</string>
+    <string name="sos_close">CHIUDI</string>
+    <string name="sos_sending">Invio dell\'allarme…</string>
+    <string name="sos_sent_summary">Allarme inviato: %1$d via SMS, %2$d via Telegram.</string>
+    <string name="cg_title">EMERGENZA: %1$s HA BISOGNO DI AIUTO</string>
+    <string name="cg_call_back">RICHIAMA</string>
+    <string name="cg_open_map">APRI LA MAPPA</string>
+    <string name="cg_stop">FERMA L\'ALLARME</string>
+    <string name="sos_contact_tip">Consiglio per i tuoi contatti SOS: su iPhone attivate “Bypass emergenza” per questo numero; su Android aggiungetelo ai preferiti e consentite i contatti preferiti e le chiamate ripetute in Non disturbare. Con questa app sul loro telefono, un SOS suona come un allarme forte.</string>
+    <string name="sos_ask_stop_title">Smettere di chiamare aiuto?</string>
+    <string name="sos_ask_stop_text">Hai riattaccato prima che qualcuno rispondesse. Se non scegli, le chiamate riprendono tra %1$d secondi.</string>
+    <string name="sos_keep_calling">CONTINUA A CHIAMARE</string>
+    <string name="sos_false_alarm_msg">Falso allarme: sto bene, non serve aiuto.</string>
+    <string name="set_sos_bar">🆘 Barra SOS nella schermata Home</string>
+    <string name="set_sos_bar_hint">Disattivala se c\'è sempre qualcuno vicino. Il riquadro SOS resta nella Home; il rilevamento delle cadute e #SOS_NU continuano a funzionare.</string>
+    <string name="set_sos_tile_kept">Il riquadro SOS resta nella Home finché la barra SOS è nascosta.</string>
+    <string name="sos_tap_button">Tocca il pulsante. Poi hai 5 secondi per annullare.</string>
+</resources>

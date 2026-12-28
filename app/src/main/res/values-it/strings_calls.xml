@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_title">Chiamate</string>
+    <string name="calls_telegram_all">Usa Telegram per tutte le chiamate</string>
+    <string name="calls_telegram_international">Usa Telegram per le chiamate internazionali</string>
+    <string name="calls_telegram_hint">Funziona se il contatto usa Telegram e l\'app Telegram è installata su questo telefono. Altrimenti parte una chiamata normale. I numeri di emergenza usano sempre la rete telefonica.</string>
+    <string name="restart_setup_on_reboot">Ripeti la configurazione al riavvio</string>
+    <string name="restart_setup_on_reboot_hint">Per passare il telefono a un nuovo proprietario: la configurazione guidata riparte al prossimo riavvio. Succede una volta sola.</string>
+    <string name="sort_most_used">Più usati</string>
+</resources>

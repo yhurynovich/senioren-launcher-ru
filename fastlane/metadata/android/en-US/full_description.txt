@@ -19,7 +19,7 @@ Senioren Launcher turns an Android phone into a calm, simple home screen for old
 SOS contacts can text short commands in English, French or Dutch: #WHERE for the location, #STATUS for the battery, #FIND to make the phone ring loudly, #CALLBACK and more. Commands that change something need the helper's PIN, and the senior always sees what was changed and by whom. The free Senioren Launcher Nanny app sends the commands with one tap.
 
 <b>Languages</b>
-English, French, Dutch, German, Turkish, Arabic and Russian.
+English, French, Dutch, German, Italian, Turkish, Arabic and Russian.
 
 <b>Privacy</b>
 No accounts, no analytics, no server of our own. Commands go phone to phone by text message, or through your own Telegram account if you choose.

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Senior Launcher</string>
+    <string name="sos_emergency">SOS EMERGENZA</string>
+    <string name="call">Chiama</string>
+    <string name="messages">Messaggi</string>
+    <string name="settings">Impostazioni</string>
+    <string name="flashlight">Torcia</string>
+    <string name="contacts">Contatti</string>
+    <string name="back">Indietro</string>
+    <string name="privacy_title">Privacy e GDPR</string>
+    <string name="privacy_gent_support">Sostenuto per gli anziani di Gand</string>
+    <string name="gdpr_compliant">Conforme al GDPR</string>
+    <string name="privacy_promise_title">La nostra promessa</string>
+    <string name="privacy_promise_desc">Senioren Launcher è progettato partendo dalla privacy. In collaborazione con le iniziative di inclusione digitale di Gand, garantiamo che i tuoi dati restano sul telefono.</string>
+    <string name="privacy_processing_title">Trattamento dei dati</string>
+    <string name="privacy_processing_desc">• Nessun cloud: i tuoi dati restano su questo telefono.\n• Gestione via SMS: solo dai familiari autorizzati.\n• Nessun tracciamento: niente pubblicità né statistiche.</string>
+    <string name="privacy_rights_title">I tuoi diritti</string>
+    <string name="privacy_rights_desc">Hai il pieno controllo. Puoi rimuovere gli amministratori in qualsiasi momento e tutti i dati vengono cancellati quando disinstalli l\'app.</string>
+    <string name="privacy_accept">ACCETTO</string>
+    <string name="privacy_version_label">Versione 1.0.0 - Progetto Senioren Gand</string>
+</resources>

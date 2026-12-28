@@ -41,9 +41,10 @@ To manage the phone remotely, your number must be recognised as an authorised SO
 ## 🏠 2. Arranging the home screen
 - **Layout and text size:** *Settings* (PIN protected) → choose 1x1, 2x3 or 3x4 and the text size. The number of tile rows adapts to the screen, so nothing is cut off. Extra tiles go to pages you can swipe through (page dots under the grid).
 - **Changing the order of the tiles:** long-press a tile, then use **"◀ Earlier"** or **"Later ▶"** as often as you like and tap **DONE**. The dialog shows the position, for example "Calls: place 2 of 8".
-- **Replacing or removing an app:** in the same dialog, tap **"Replace or remove"** (not available for Settings, Wi-Fi and Bluetooth).
+- **Replacing or removing an app:** in the same dialog, tap **"Replace or remove"** (not available for Settings). To bring back a removed Wi-Fi or Bluetooth tile, switch it on in *Settings* → Visible apps.
 - **Language:** *Settings* → Language. The app restarts and shows the new language.
 - **Big clock:** tap the time at the top of the home screen to see the time and date in very large type. Tap anywhere to close it.
+- **12- or 24-hour time:** the launcher shows times the way the phone does ("2:05 PM" or "14:05"): on the home screen, alarms, reminders, messages and calls. Change it in the phone's own *Settings* → Date & time → **24-hour format**.
 
 ### 🔑 Settings PIN
 - **The setup wizard asks for a 4-digit PIN** (caregiver steps); it can't be skipped. On phones set up with an older version, `1234` works until a PIN is chosen, and SMS commands that change something are refused until then.
@@ -69,6 +70,7 @@ The launcher has Telegram built in, so the senior doesn't need to learn the Tele
 - During a call: **Speaker**, **Microphone** (mute), **Turn on camera** and **Hang up**. The screen turns off when the phone is held to the ear.
 - **Video calls:** the other person fills the screen; the senior's own picture is small in a corner and can be dragged anywhere. Buttons: **Camera on/off**, **Switch camera** (front/back), **Speaker**, **Microphone**, **Hang up**. The button panel folds away with the handle above it (or by tapping the video); **Hang up** always stays visible. Video calls start on the speaker.
 - **Incoming Telegram calls** ring with the normal ringtone and open a full-screen **Answer / Decline** screen, also on the lock screen. The launcher keeps Telegram connected in the background (a small silent "Telegram is connected" notification), so calls arrive with the screen off.
+- **Keep the ring volume:** *Settings* → Calls → **"Keep the ring volume"** (off by default). If the ring volume is turned down on the phone (a pocket press, the wrong button), or the phone is put on silent or vibrate, the launcher sets it back after a second and shows a short message, so calls are heard. It keeps the level the phone has when you switch it on: set the volume first. Turning it up is fine. While a call rings or is going on it waits, so a volume button can still silence that one call; when a call comes in, the volume is set right first. Do Not Disturb is not changed. From afar: `#1234 #VOLUME_VAST ON` / `OFF`; `#VOLUME n` changes the level kept, and `#STIL ON` or `#VOLUME 0` still silence the phone on purpose.
 - **Auto-answer for starred contacts:** *Settings* → Calls → **"Auto-answer Telegram calls from starred contacts"** (off by default). When a starred contact (star in the phone's Contacts app) calls over Telegram, the call is answered after 5 seconds on the speaker; the screen counts down. Handy when the senior can't reach the phone. The caller is recognised only by the phone number Telegram reports (or by looking up the starred numbers in Telegram), never by name. A video call is answered with the senior's **camera off**; they can switch it on.
 - **Call history:** Telegram calls appear in the Phone screen's history next to normal calls; a missed Telegram call shows a **"Missed Telegram call"** notification with **CALL BACK**.
 - Telegram calls are real calls for Android: a Bluetooth headset or car kit can answer and hang up, and music pauses.
@@ -100,7 +102,7 @@ When the senior presses SOS (or a fall is detected):
 
 ### 🔔 Notifications and the back button
 - **"Clear all"** in the notifications screen also marks chats in Telegram, WhatsApp and similar apps as read, so they don't come back immediately.
-- The **back arrow** at the top of every screen goes straight to the home screen.
+- The **house** at the top left of every screen goes straight to the home screen. The **back arrow** next to it goes one step back, for example from a chat to the list of conversations; it only appears when there is a step to go back to.
 - **Back button / gesture:** goes one screen back. On the senior's phone (Senioren Launcher is the Home app), Back on the home screen goes to page 1 and then does nothing, so the senior can't leave the launcher by accident. On a helper's phone it closes the app as usual.
 - **Home button:** always returns to the home screen, page 1, also from inside the launcher (except during an SOS or a ringing call).
 - **Setup wizard:** Back goes to the previous step.
@@ -135,7 +137,8 @@ Send an SMS to the senior with one of the following codes. The app reacts immedi
 | **Help** | `#LAMP AAN` / `#LAMP UIT` | Switch the flashlight remotely. |
 | | `#KNIPPER` | Make the flashlight blink 10 times (to find the phone). |
 | | `#ALARM [text]` | Trigger a loud alarm with a message. |
-| **Settings** | `#VOLUME [1-15]` | Adjust the ringtone volume (e.g. `#VOLUME 15`). |
+| **Settings** | `#VOLUME [0-10]` | Adjust the ringtone volume (e.g. `#VOLUME 8`). |
+| | `#VOLUME_VAST AAN` / `#VOLUME_VAST UIT` | Keep the ring volume (see Calls above): turning it down on the phone is undone. |
 | | `#HELDER [1-100]` | Adjust the screen brightness. |
 | | `#WIFI AAN` / `#WIFI UIT` | Manage the internet connection. Android 10 and later does not let apps switch Wi-Fi: the reply then says so. |
 | | `#STIL AAN` / `#STIL UIT` | Switch silent mode (Do Not Disturb). Needs Do Not Disturb access for the launcher, otherwise the reply says it is missing. |

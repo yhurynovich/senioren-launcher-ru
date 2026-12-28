@@ -90,6 +90,7 @@ Vanaf versie 1.5 werkt elk commando ook onder een Engelse of Franse naam; de oor
 | `#AGENDA` | `#EVENT` | `#RDV`, `#RENDEZ-VOUS` |
 | `#BERICHT` | `#MESSAGE` | `#MESSAGE` |
 | `#HELDER` | `#BRIGHTNESS` | `#LUMINOSITÉ` |
+| `#VOLUME_VAST` | `#KEEP_VOLUME` | `#GARDER_VOLUME` |
 | `#SLOT` | `#LOCK` | `#VERROU` |
 | `#PIN` | `#PIN` | `#NIP` |
 
@@ -120,6 +121,7 @@ Herstel instellingen of pas het toestel aan op afstand.
 | **`#BT AAN/UIT`** | Schakelt Bluetooth in of uit (voor gehoorapparaten). Android 13+ laat apps dat niet doen: het antwoord zegt dat dan. |
 | **`#STIL AAN/UIT`** | Schakelt de stille modus (Niet Storen) in of uit. |
 | **`#VOLUME [0-10]`** | Zet het belvolume op een schaal van 0 tot 10. *Voorbeeld: `#VOLUME 8`* |
+| **`#VOLUME_VAST AAN/UIT`** | Houdt het belvolume vast: lager zetten op de telefoon, of de telefoon op stil of trillen zetten, wordt na een seconde teruggedraaid. Houdt het niveau dat de telefoon nu heeft (vol volume als de beltoon uit staat); `#VOLUME n` verandert het. `#STIL AAN` en `#VOLUME 0` zetten de telefoon nog steeds bewust stil. Hetzelfde als *Instellingen* → Bellen → "Belvolume vasthouden". |
 | **`#VOLUME_MEDIA [0-10]`** | Zet het volume voor muziek/radio. *Voorbeeld: `#VOLUME_MEDIA 5`* |
 | **`#HELDER [1-10]`** | Past de schermhelderheid aan. *Voorbeeld: `#HELDER 10`* |
 | **`#SCHERM_TIJD [min]`** | Hoe lang het scherm aan blijft (1, 2, 5 of MAX). *Voorbeeld: `#SCHERM_TIJD 5`* |

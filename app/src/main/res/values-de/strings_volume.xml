@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Keep the ring volume" (util/VolumeGuard.kt): Settings → Calls, and the message shown when it sets the volume back. -->
+<resources>
+    <string name="set_volume_guard">Klingeltonlautstärke halten</string>
+    <string name="set_volume_guard_hint">Wird die Klingeltonlautstärke am Telefon leiser gestellt oder das Telefon auf lautlos oder Vibration gestellt, stellt der Launcher sie zurück, damit Anrufe zu hören sind. Stellen Sie zuerst die gewünschte Lautstärke ein: diese wird gehalten.</string>
+    <string name="set_volume_guard_hint_on">Gehalten auf %1$d von %2$d. Lauter stellen geht. Für eine andere Stufe: dies ausschalten, die Lautstärke mit den Tasten einstellen und wieder einschalten, oder #VOLUME senden. „Bitte nicht stören“ wird nicht geändert.</string>
+    <string name="volume_guard_kept">Die Klingeltonlautstärke bleibt, damit Sie Anrufe hören</string>
+</resources>

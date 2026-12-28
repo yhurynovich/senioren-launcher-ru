@@ -114,8 +114,9 @@
     <string name="rc_help_0">Changes need your PIN in front, e.g.: #1234 #VEILIG ON. Questions (#WAAR, #STATUS...) work without a PIN. Replies come in the phone\'s language.</string>
     <string name="rc_help_1">Codes 1:\n#WAAR, #STATUS, #STAPPEN, #PING, #ZOEK, #GELUID, #BEL_TERUG, #LAMP [ON/OFF], #KNIPPER, #OPEN [app], #BERICHT [text], #VEILIG [ON/OFF]</string>
     <string name="rc_help_2">Codes 2:\n#WIFI [ON/OFF], #BT [ON/OFF], #STIL [ON/OFF], #LETTER [1-5], #THEMA [1-3], #APP_LIJST, #INFO_PLUS</string>
-    <string name="rc_help_3">Codes 3:\n#SLOT [ON/OFF], #PIN [code], #VOORRAAD [name] [count], #CONTACT [name] [number], #VOLUME [0-10], #HELDER [1-10]</string>
+    <string name="rc_help_3">Codes 3:\n#SLOT [ON/OFF], #PIN [code], #VOORRAAD [name] [count], #CONTACT [name] [number], #VOLUME [0-10], #VOLUME_VAST [ON/OFF], #HELDER [1-10]</string>
     <string name="rc_help_4">Codes 4:\n#BLOKKEER [number], #SCHERM_TIJD [1/2/5/MAX], #LAATSTE_OPROEP, #SOS_NU, #SOS_BALK [ON/OFF], #RESTART, #UPGRADE, #AGENDA_VANDAAG, #WEKKERS_LIJST, #VOLUME_MEDIA [0-10], #NETWERK, #RADIO_STOP</string>
     <string name="rc_sos_bar">SOS bar</string>
+    <string name="rc_volume_guard">Keep ring volume</string>
     <string name="rc_pin_changed_on_phone">🔐 The helper PIN of this phone was changed in Settings. Using the Nanny app? Enter the new PIN there under Helper PIN.</string>
 </resources>

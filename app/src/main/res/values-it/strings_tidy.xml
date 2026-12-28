@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tidy_title">Riordino</string>
+    <string name="tidy_toggle">Riordina quando lo schermo è spento</string>
+    <string name="tidy_hint">Dopo 10 minuti a schermo spento, il launcher torna alla schermata Home e le app non più usate vengono chiuse. Restano aperte le app che riproducono audio, fanno da navigatore o sono in chiamata.</string>
+    <string name="tidy_allow">Consenti di chiudere le altre app</string>
+    <string name="tidy_allow_hint">Apre le impostazioni di Accessibilità di Android: scegli “Senior Launcher: riordino” (su Xiaomi in “App scaricate”) e attivalo.</string>
+    <string name="tidy_allowed">La chiusura delle altre app è consentita</string>
+    <string name="tidy_keep">App da tenere aperte (%1$d)</string>
+    <string name="tidy_keep_title">Tieni aperte queste app</string>
+    <string name="tidy_keep_hint">Anche le app più usate restano sempre aperte.</string>
+    <string name="tidy_done">Fatto</string>
+    <string name="tidy_ai_nano">Decide Gemini Nano su questo telefono (niente viene inviato su internet).</string>
+    <string name="tidy_ai_downloading">Gemini Nano si sta scaricando su questo telefono; nel frattempo decidono regole semplici.</string>
+    <string name="tidy_ai_rules">Decidono regole semplici (Gemini Nano non è disponibile su questo telefono).</string>
+    <string name="tidy_chrome">Schede di Chrome: in Chrome tocca ⋮ → Impostazioni → Schede → “Sposta nella sezione inattive” e scegli il tempo più breve.</string>
+    <string name="tidy_a11y_label">Senior Launcher: riordino</string>
+    <string name="tidy_a11y_description">Chiude le app non più usate dopo 10 minuti a schermo spento e torna alla schermata Home. Registra solo quale app è aperta, mai cosa c\'è sullo schermo.</string>
+    <string name="tidy_setup_title">Chiudi le app inutilizzate (facoltativo)</string>
+    <string name="tidy_setup_desc">Scegli “Senior Launcher: riordino” (su Xiaomi in “App scaricate”) e attivalo. Le app lasciate aperte vengono chiuse dopo 10 minuti a schermo spento.</string>
+    <string name="tidy_setup_restricted">Interruttore grigio? Apri Info app di Senior Launcher → ⋮ → “Consenti impostazioni con restrizioni”, poi riprova.</string>
+</resources>

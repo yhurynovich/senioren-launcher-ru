@@ -164,10 +164,7 @@ fun PhoneScreen(onNavigate: (String) -> Unit, onBack: () -> Unit, settingsVm: Se
                     PhoneTab.Recents -> i18n(R.string.recent)
                     PhoneTab.Contacts -> i18n(R.string.contacten)
                 }, 
-                onBack = { 
-                    if (activeTab != PhoneTab.MostUsed) activeTab = PhoneTab.MostUsed
-                    else onBack() 
-                }
+                onBack = onBack
             )
             
             if (!isDefaultDialer) {
@@ -835,7 +832,7 @@ private fun tryGetMyNumber(context: Context): String? {
 fun formatCallTime(timestamp: Long): String {
     val now = Calendar.getInstance()
     val time = Calendar.getInstance().apply { timeInMillis = timestamp }
-    val format = if (now.get(Calendar.DATE) == time.get(Calendar.DATE)) "HH:mm" else "d MMM, HH:mm"
+    val format = if (now.get(Calendar.DATE) == time.get(Calendar.DATE)) com.seniorenlauncher.util.Clock.pattern() else "d MMM, " + com.seniorenlauncher.util.Clock.pattern()
     return SimpleDateFormat(format, Locale.getDefault()).format(Date(timestamp))
 }
 

@@ -4,6 +4,7 @@ import com.seniorenlauncher.util.i18n
 
 import android.app.TimePickerDialog
 import android.net.Uri
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -57,9 +58,12 @@ fun MedicationScreen(onBack: () -> Unit) {
     var showHistory by remember { mutableStateOf(false) }
     
     Column(Modifier.fillMaxSize().background(Color(0xFF0F172A)).padding(horizontal = 20.dp)) {
+        val goBack = { if (showHistory) showHistory = false else onBack() }
+        BackHandler(enabled = showHistory) { goBack() }
         ScreenHeader(
             title = if (showHistory) i18n(R.string.logboek) else i18n(R.string.medicijnen_2), 
-            onBack = { if (showHistory) showHistory = false else onBack() }
+            onBack = goBack,
+            inner = showHistory
         )
         
         // Android 17 Glass Tab Switcher
@@ -322,7 +326,7 @@ fun MedicationInfoCard(med: Medication, onDelete: () -> Unit, onEdit: () -> Unit
                 }
                 Column(Modifier.weight(1f)) {
                     Text(med.name, fontSize = 22.sp, fontWeight = FontWeight.Black, color = MaterialTheme.colorScheme.onSurface)
-                    Text(i18n(R.string.txt_2, med.dose, med.times), fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(i18n(R.string.txt_2, med.dose, com.seniorenlauncher.util.Clock.formatStoredList(med.times)), fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 IconButton(onClick = onDelete) {
                     Icon(Icons.Default.Delete, contentDescription = null, tint = Color.White.copy(alpha = 0.3f))
@@ -388,7 +392,7 @@ fun MedicationHistoryView(logs: List<MedicationLog>, meds: List<Medication>) {
                         Spacer(Modifier.width(20.dp))
                         Column {
                             Text(med?.name ?: i18n(R.string.verwijderd_medicijn), fontWeight = FontWeight.Black, fontSize = 20.sp, color = MaterialTheme.colorScheme.onSurface)
-                            Text(i18n(R.string.om_2, dateStr, log.time), fontSize = 15.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(i18n(R.string.om_2, dateStr, com.seniorenlauncher.util.Clock.formatStored(log.time)), fontSize = 15.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }
@@ -523,7 +527,7 @@ fun MedicationEditDialog(
                         shape = RoundedCornerShape(24.dp)
                     ) {
                         Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Text(time, fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color.White, modifier = Modifier.weight(1f))
+                            Text(com.seniorenlauncher.util.Clock.formatStored(time), fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color.White, modifier = Modifier.weight(1f))
                             IconButton(onClick = { selectedTimes.remove(time) }) { Icon(Icons.Default.Close, null, tint = Color(0xFFEF4444)) }
                         }
                     }
@@ -537,7 +541,7 @@ fun MedicationEditDialog(
                                 selectedTimes.add(timeStr)
                                 selectedTimes.sort()
                             }
-                        }, c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE), true).show()
+                        }, c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE), com.seniorenlauncher.util.Clock.is24h()).show()
                     }, 
                     modifier = Modifier.fillMaxWidth().height(70.dp),
                     shape = RoundedCornerShape(40.dp),

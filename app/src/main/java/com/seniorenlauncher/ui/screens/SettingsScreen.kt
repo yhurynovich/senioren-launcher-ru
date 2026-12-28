@@ -24,6 +24,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -43,8 +44,12 @@ import com.seniorenlauncher.data.repository.SettingsRepository
 @Composable
 fun SettingsScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBack: () -> Unit) {
     val settings by vm.settings.collectAsState()
+    val volumeGuard by com.seniorenlauncher.util.VolumeGuard.state.collectAsState()
+    val appContext = LocalContext.current.applicationContext
     SettingsScreenContent(
         settings = settings,
+        volumeGuard = volumeGuard,
+        onToggleVolumeGuard = { com.seniorenlauncher.util.VolumeGuard.setOn(appContext, !volumeGuard.on) },
         onNavigate = onNavigate,
         onBack = onBack,
         onVerifyPin = { vm.checkPin(it) },
@@ -98,7 +103,10 @@ fun SettingsScreenContent(
     onToggleTidy: () -> Unit = {},
     onSetKeepOpenApps: (Set<String>) -> Unit = {},
     onToggleSosBar: () -> Unit = {},
-    onSetPin: suspend (String) -> Unit = {}
+    onSetPin: suspend (String) -> Unit = {},
+    /** "Keep the ring volume" is kept by VolumeGuard, not in AppSettings: its receiver needs it at once. */
+    volumeGuard: com.seniorenlauncher.util.VolumeGuard.State = com.seniorenlauncher.util.VolumeGuard.State(),
+    onToggleVolumeGuard: () -> Unit = {}
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -339,9 +347,11 @@ fun SettingsScreenContent(
             // --- GROEP 2: APPS & TAAL ---
             SettingsGroup(title = i18n(R.string.apps_taal), icon = Icons.Default.Language) {
                 Text(i18n(R.string.taal), fontSize = 16.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = 8.dp))
-                val languages = listOf("nl" to "Nederlands", "en" to "English", "fr" to "Français", "de" to "Deutsch", "ru" to "Русский")
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    languages.forEach { (code, name) ->
+                val languages = listOf("nl" to "Nederlands", "en" to "English", "fr" to "Français", "de" to "Deutsch", "ru" to "Русский", "it" to "Italiano")
+                // Two rows of three, so the buttons stay readable on small screens.
+                languages.chunked(3).forEach { rowLanguages ->
+                Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    rowLanguages.forEach { (code, name) ->
                         val selected = settings.language == code
                         Button(
                             onClick = { 
@@ -359,6 +369,7 @@ fun SettingsScreenContent(
                             Text(name, fontSize = 12.sp)
                         }
                     }
+                }
                 }
 
                 Spacer(Modifier.height(16.dp))
@@ -439,6 +450,18 @@ fun SettingsScreenContent(
                 }
                 Text(
                     i18n(R.string.set_auto_answer_hint),
+                    fontSize = 14.sp,
+                    lineHeight = 18.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                HorizontalDivider(Modifier.padding(vertical = 8.dp), thickness = 0.5.dp)
+                SettToggle(i18n(R.string.set_volume_guard), volumeGuard.on) {
+                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    onToggleVolumeGuard()
+                }
+                Text(
+                    if (volumeGuard.on) i18n(R.string.set_volume_guard_hint_on, volumeGuard.level, volumeGuard.max)
+                    else i18n(R.string.set_volume_guard_hint),
                     fontSize = 14.sp,
                     lineHeight = 18.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -660,14 +683,20 @@ fun SettRow(label: String, enabled: Boolean = true, onClick: () -> Unit) {
 
 @Composable
 fun LockedSettingsScreen(onBack: () -> Unit, onUnlockClick: () -> Unit) {
+    // Box + scrolling Column: centred when it fits, scrollable on small screens / large text
+    // (otherwise the bottom buttons fall off the screen and cannot be reached).
+    Box(
+        Modifier.fillMaxSize().background(Color(0xFF0F172A)),
+        contentAlignment = Alignment.Center
+    ) {
     Column(
-        Modifier.fillMaxSize().background(Color(0xFF0F172A)).padding(32.dp),
+        Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
         Icon(Icons.Default.Lock, null, modifier = Modifier.size(120.dp), tint = MaterialTheme.colorScheme.primary)
         Spacer(Modifier.height(32.dp))
-        Text(i18n(R.string.instellingen_vergrendeld), fontSize = 32.sp, fontWeight = FontWeight.Black, textAlign = TextAlign.Center, color = Color.White)
+        com.seniorenlauncher.ui.components.FittedTitle(i18n(R.string.instellingen_vergrendeld), textAlign = TextAlign.Center)
         Spacer(Modifier.height(16.dp))
         Text(
             i18n(R.string.dit_menu_is_beveiligd_om), 
@@ -679,13 +708,14 @@ fun LockedSettingsScreen(onBack: () -> Unit, onUnlockClick: () -> Unit) {
         Button(
             onClick = onUnlockClick,
             shape = RoundedCornerShape(40.dp),
-            modifier = Modifier.fillMaxWidth().height(90.dp)
+            modifier = Modifier.fillMaxWidth().heightIn(min = 90.dp)
         ) {
-            Text(i18n(R.string.pincode_invoeren), fontSize = 24.sp, fontWeight = FontWeight.Black)
+            Text(i18n(R.string.pincode_invoeren), fontSize = 24.sp, lineHeight = 30.sp, fontWeight = FontWeight.Black, textAlign = TextAlign.Center)
         }
         TextButton(onClick = onBack, modifier = Modifier.padding(top = 24.dp)) {
-            Text(i18n(R.string.terug_naar_start), fontSize = 20.sp, fontWeight = FontWeight.Black, color = Color.White.copy(alpha = 0.7f))
+            Text(i18n(R.string.terug_naar_start), fontSize = 20.sp, lineHeight = 26.sp, fontWeight = FontWeight.Black, textAlign = TextAlign.Center, color = Color.White.copy(alpha = 0.7f))
         }
+    }
     }
 }
 
@@ -698,12 +728,26 @@ fun PinEntryScreen(
     title: String = i18n(R.string.beheerders_pin),
     hint: String? = null
 ) {
+    // Centred when it fits, scrollable on small screens / large text (otherwise the bottom buttons
+    // fall off the screen and cannot be reached).
+    BoxWithConstraints(
+        Modifier.fillMaxSize().background(Color(0xFF0F172A)),
+        contentAlignment = Alignment.Center
+    ) {
+    // The keys shrink to the space there is: three of 80dp are wider than a small screen with large text.
+    val roomy = maxWidth >= 336.dp
+    val sidePadding = if (roomy) 32.dp else 16.dp
+    val keyGap = if (roomy) 16.dp else 8.dp
+    val keyByWidth = (maxWidth - sidePadding * 2 - keyGap * 2) / 3
+    // 300dp: everything on this screen but the keys.
+    val keyByHeight = ((maxHeight - 300.dp - keyGap * 3) / 4).coerceAtLeast(56.dp)
+    val keySize = minOf(80.dp, keyByWidth, keyByHeight)
     Column(
-        Modifier.fillMaxSize().background(Color(0xFF0F172A)).padding(32.dp),
+        Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = sidePadding, vertical = 32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Text(title, fontSize = 28.sp, fontWeight = FontWeight.Black, color = Color.White, textAlign = TextAlign.Center)
+        com.seniorenlauncher.ui.components.FittedTitle(title, textAlign = TextAlign.Center)
         if (message != null) {
             Spacer(Modifier.height(16.dp))
             Text(message, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Color(0xFFEF4444), textAlign = TextAlign.Center)
@@ -713,7 +757,7 @@ fun PinEntryScreen(
             Text(hint, fontSize = 18.sp, color = Color.White.copy(alpha = 0.7f), textAlign = TextAlign.Center)
         }
         Spacer(Modifier.height(32.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(keyGap)) {
             repeat(4) { i ->
                 Box(
                     Modifier
@@ -726,7 +770,7 @@ fun PinEntryScreen(
             }
         }
         Spacer(Modifier.height(48.dp))
-        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(keyGap)) {
             val keys = listOf(
                 listOf("1", "2", "3"),
                 listOf("4", "5", "6"),
@@ -734,19 +778,19 @@ fun PinEntryScreen(
                 listOf("", "0", "⌫")
             )
             keys.forEach { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(keyGap)) {
                     row.forEach { key ->
                         if (key.isEmpty()) {
-                            Spacer(Modifier.size(80.dp))
+                            Spacer(Modifier.size(keySize))
                         } else {
                             Surface(
                                 onClick = { onPinChange(key) },
                                 shape = CircleShape,
                                 color = Color.White.copy(alpha = 0.1f),
-                                modifier = Modifier.size(80.dp)
+                                modifier = Modifier.size(keySize)
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
-                                    Text(key, fontSize = 32.sp, fontWeight = FontWeight.Black, color = Color.White)
+                                    Text(key, fontSize = with(LocalDensity.current) { (keySize * 0.4f).toSp() }, fontWeight = FontWeight.Black, color = Color.White)
                                 }
                             }
                         }
@@ -758,6 +802,7 @@ fun PinEntryScreen(
         TextButton(onClick = onCancel) {
             Text(i18n(R.string.annuleren), fontSize = 22.sp, fontWeight = FontWeight.Black, color = Color(0xFFEF4444))
         }
+    }
     }
 }
 

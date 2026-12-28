@@ -19,7 +19,7 @@ Senioren Launcher transforme un téléphone Android en un écran d'accueil calme
 Les contacts SOS peuvent envoyer de courtes commandes par texto, en français, en anglais ou en néerlandais : #OÙ pour la position, #ÉTAT pour la pile, #TROUVER pour faire sonner fort le téléphone, #RAPPELER et plus encore. Les commandes qui modifient quelque chose exigent le NIP de l'aidant, et l'aîné voit toujours ce qui a été changé, et par qui. L'application gratuite Senioren Launcher Nanny envoie les commandes d'une seule touche.
 
 <b>Langues</b>
-Français, anglais, néerlandais, allemand, turc, arabe et russe.
+Français, anglais, néerlandais, allemand, italien, turc, arabe et russe.
 
 <b>Confidentialité</b>
 Aucun compte, aucune statistique, aucun serveur à nous. Les commandes vont d'un téléphone à l'autre par texto, ou par votre propre compte Telegram si vous le choisissez.

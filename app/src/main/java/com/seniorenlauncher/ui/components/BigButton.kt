@@ -1,6 +1,5 @@
 package com.seniorenlauncher.ui.components
 
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import android.graphics.drawable.Drawable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -206,61 +205,6 @@ fun BigButton(
                     )
                 }
             }
-        }
-    }
-}
-
-/**
- * "Go to the home screen", provided by AppNavigation. The header's back button uses it so it always
- * leads straight home, however deep the senior is (Android's own back gesture still goes one step back).
- */
-val LocalGoHome = androidx.compose.runtime.staticCompositionLocalOf<(() -> Unit)?> { null }
-
-@Composable
-fun ScreenHeader(title: String, onBack: () -> Unit) {
-    val goHome = LocalGoHome.current
-    // The status bar is hidden; drop the back button just below a camera hole on the left or in the middle.
-    val cutout = rememberTopCutout()
-    val topPad = if (cutout.left > 0.dp || cutout.center > 0.dp) cutout.height else 8.dp
-    Surface(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(bottom = 16.dp, top = topPad),
-        color = Color.Transparent
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 72.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Surface(
-                onClick = { (goHome ?: onBack)() },
-                modifier = Modifier.size(64.dp),
-                shape = RoundedCornerShape(28.dp),
-                color = Color(0xFF1E293B), // Slate 800
-                border = BorderStroke(1.dp, Color.White.copy(alpha = 0.1f))
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    androidx.compose.material3.Icon(
-                        androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = com.seniorenlauncher.util.i18n(com.seniorenlauncher.R.string.terug),
-                        modifier = Modifier.size(44.dp),
-                        tint = Color.White
-                    )
-                }
-            }
-            Spacer(Modifier.width(12.dp))
-            Text(
-                title, 
-                fontSize = 26.sp,
-                fontWeight = FontWeight.Black, 
-                color = Color.White,
-                maxLines = 3,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f),
-                lineHeight = 32.sp
-            )
         }
     }
 }

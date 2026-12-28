@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Keep the ring volume" (util/VolumeGuard.kt): Settings → Calls, and the message shown when it sets the volume back. -->
+<resources>
+    <string name="set_volume_guard">Garder le volume de la sonnerie</string>
+    <string name="set_volume_guard_hint">Si le volume de la sonnerie est baissé sur le téléphone, ou si le téléphone est mis en silencieux ou en vibreur, le lanceur le remet pour que les appels soient entendus. Réglez d\'abord le volume voulu : c\'est ce niveau qui est gardé.</string>
+    <string name="set_volume_guard_hint_on">Gardé au niveau %1$d sur %2$d. Monter le son reste possible. Pour changer de niveau, désactivez ceci, réglez le volume avec les boutons et réactivez, ou envoyez #VOLUME. Le mode Ne pas déranger n\'est pas modifié.</string>
+    <string name="volume_guard_kept">La sonnerie reste audible, pour que vous entendiez les appels</string>
+</resources>

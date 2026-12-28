@@ -78,8 +78,9 @@ SOS contacts can help from a distance, even without internet, with short command
 ---
 
 ## 🌍 Languages
-- **Russian (default), Dutch, English, French, German, Turkish and Arabic**, with the language chosen on the first screen of the setup wizard (changeable later in *Settings*). Arabic is shown right to left.
+- **Russian (default), Dutch, English, French, German, Turkish, Arabic and Italian**, with the language chosen on the first screen of the setup wizard (changeable later in *Settings*). Arabic is shown right to left.
 - French, German, Turkish and Arabic are machine-assisted translations; corrections by native speakers are welcome, see [CONTRIBUTING_EN.md](CONTRIBUTING_EN.md).
+- The Italian translation is by [studioimmaginario-ship-it](https://github.com/studioimmaginario-ship-it).
 - Weather search and spoken text follow the chosen language.
 
 ---
@@ -97,7 +98,7 @@ The launcher has no server of its own and sends no data to us. Messages go direc
 ## 🛠️ Technical details
 - **Jetpack Compose** UI, **Room** database, **WorkManager** and foreground services for 24/7 reliability, MVVM.
 - **Telegram:** TDLib (messages, call signalling) and NTgCalls (WebRTC media); see [TELEGRAM.md](TELEGRAM.md).
-- **Strings:** `res/values*/` (Dutch is the resource default) in 7 locales; code uses `i18n(R.string.key, args)`, which also works in services and receivers.
+- **Strings:** `res/values*/` (Dutch is the resource default) in 8 locales; code uses `i18n(R.string.key, args)`, which also works in services and receivers.
 - **Requirements:** `minSdk 26`, `compileSdk 37`, JDK 17; the Gradle wrapper is included.
 
 ### 🔧 Building from source

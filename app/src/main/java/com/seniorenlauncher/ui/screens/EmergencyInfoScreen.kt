@@ -94,7 +94,7 @@ fun EmergencyInfoScreen(onBack: () -> Unit) {
                         medications.forEach { med ->
                             Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), horizontalArrangement = Arrangement.SpaceBetween) {
                                 Text(med.name, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                                Text("${med.dose} — ${med.times}", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text("${med.dose} — ${com.seniorenlauncher.util.Clock.formatStoredList(med.times)}", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                             if (med != medications.last()) {
                                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f))
