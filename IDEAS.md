@@ -4,17 +4,6 @@ Feature requests and ideas that are not built yet.
 
 ## Home screen
 
-### Allow removing the Wi-Fi and Bluetooth tiles
-
-The Wi-Fi and Bluetooth tiles cannot be removed from the home screen right now.
-They are always shown, together with Settings:
-
-- `HomeViewModel.kt` adds `wifi`, `bluetooth` and `settings` to the home screen whether or not they are in `visibleApps`.
-- `HomeScreen.kt` hides the "more" (remove) option for these three tiles.
-
-Idea: let Wi-Fi and Bluetooth be hidden like any other tile. Settings should stay,
-or there must be another way into settings, so the user is never locked out.
-
 ### Lock the home screen
 
 Add an option to lock the home screen so that no tiles can be added, removed or
@@ -46,7 +35,7 @@ Options:
 - Good: the senior never sees a PIN prompt, there's no lockout risk, and the
   helper can lock or unlock remotely.
 - Cost: Settings needs "add app" and "reorder" (today it only has visibility
-  toggles); also Nanny, 7 locales and the admin docs.
+  toggles); also Nanny, 8 locales and the admin docs.
 
 **B. Edit mode with one PIN.**
 - Long-press asks for the PIN once. Home then enters an edit mode: "+" appears,
@@ -70,6 +59,28 @@ Blocking that needs device-owner or lock-task mode, a much larger step.
 
 Allow placing contacts directly on one of the home screen pages. Tapping a
 contact tile starts a call to that person right away, with no extra screens.
+
+## Small screens
+
+### Compact layouts for small phones
+
+Planned next. On a small phone (reported in discussion #9: Honor A7, 720x1440, Android 8)
+many screens are too big or cut off: titles on three lines, buttons with one letter per
+line, Settings switches that cover their text. Home, the screen headers and the PIN
+screens already adapt.
+
+- Go screen by screen, starting with the ones the senior uses most: Phone (dialer,
+  recents, contacts), Messages, then Settings, Weather, Medication, Calendar, Alarm, Notes.
+- Compact only when space is short: decide from the available width and height
+  (`BoxWithConstraints`), not from the phone model. Large text counts too, since the
+  text-size setting scales the whole layout. Large phones keep their big buttons.
+- Buttons stay at least 56dp, and a label never breaks in the middle of a word.
+- Settings: the text of a row in `weight(1f)`, the switch next to it, never over it.
+- The studioimmaginario-ship-it fork has compact versions to learn from (branches
+  `feature/contacts-screen` and `feature/compact-screens`). They are always compact and
+  depend on that fork's other changes, so take the ideas rather than the commits.
+- Check at 360x720dp with the text size at 18, 24 and 36, and in German and Russian
+  (long words).
 
 ## Notifications
 
@@ -171,8 +182,8 @@ contact that starts a WhatsApp video call.
 
 ### Spanish
 
-The app has Dutch (default), English, Russian, German, French, Turkish and
-Arabic. Two forks of the original app have Spanish: Darkaxt (Spain; its
+The app has Dutch (default), English, Russian, German, French, Turkish,
+Arabic and Italian. Two forks of the original app have Spanish: Darkaxt (Spain; its
 `values/strings.xml` is Spanish) and amarocardenasm (Chile). Both translated
 the original app's much smaller set of texts, so their files can't be copied
 in, but they show the wording.
