@@ -41,7 +41,7 @@ To manage the phone remotely, your number must be recognised as an authorised SO
 ## 🏠 2. Arranging the home screen
 - **Layout and text size:** *Settings* (PIN protected) → choose 1x1, 2x3 or 3x4 and the text size. The number of tile rows adapts to the screen, so nothing is cut off. Extra tiles go to pages you can swipe through (page dots under the grid).
 - **Changing the order of the tiles:** long-press a tile, then use **"◀ Earlier"** or **"Later ▶"** as often as you like and tap **DONE**. The dialog shows the position, for example "Calls: place 2 of 8".
-- **Replacing or removing an app:** in the same dialog, tap **"Replace or remove"** (not available for Settings, Wi-Fi and Bluetooth).
+- **Replacing or removing an app:** in the same dialog, tap **"Replace or remove"** (not available for Settings). To bring back a removed Wi-Fi or Bluetooth tile, switch it on in *Settings* → Visible apps.
 - **Language:** *Settings* → Language. The app restarts and shows the new language.
 - **Big clock:** tap the time at the top of the home screen to see the time and date in very large type. Tap anywhere to close it.
 - **12- or 24-hour time:** the launcher shows times the way the phone does ("2:05 PM" or "14:05"): on the home screen, alarms, reminders, messages and calls. Change it in the phone's own *Settings* → Date & time → **24-hour format**.
@@ -102,7 +102,7 @@ When the senior presses SOS (or a fall is detected):
 
 ### 🔔 Notifications and the back button
 - **"Clear all"** in the notifications screen also marks chats in Telegram, WhatsApp and similar apps as read, so they don't come back immediately.
-- The **back arrow** at the top of every screen goes straight to the home screen.
+- The **house** at the top left of every screen goes straight to the home screen. The **back arrow** next to it goes one step back, for example from a chat to the list of conversations; it only appears when there is a step to go back to.
 - **Back button / gesture:** goes one screen back. On the senior's phone (Senioren Launcher is the Home app), Back on the home screen goes to page 1 and then does nothing, so the senior can't leave the launcher by accident. On a helper's phone it closes the app as usual.
 - **Home button:** always returns to the home screen, page 1, also from inside the launcher (except during an SOS or a ringing call).
 - **Setup wizard:** Back goes to the previous step.

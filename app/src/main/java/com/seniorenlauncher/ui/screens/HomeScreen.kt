@@ -85,9 +85,9 @@ fun HomeScreen(onNavigate: (String) -> Unit, settingsVm: SettingsViewModel) {
                 total = ids.size,
                 onMoveEarlier = { settingsVm.moveApp(tileId, -1, ids) },
                 onMoveLater = { settingsVm.moveApp(tileId, 1, ids) },
-                // vaste tegels (instellingen, wifi, bluetooth) kunnen niet verwijderd worden;
+                // de vaste tegel Instellingen kan niet verwijderd worden;
                 // de SOS-tegel ook niet zolang de SOS-balk verborgen is
-                showMore = tileId != "settings" && tileId != "wifi" && tileId != "bluetooth" &&
+                showMore = tileId != "settings" &&
                     !(tileId == SOS_TILE_ID && !uiState.settings.sosBarVisible),
                 onMore = {
                     showTileOptionsFor = null
