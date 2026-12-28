@@ -7,6 +7,7 @@ import android.app.RecoverableSecurityException
 import android.content.ContentUris
 import android.content.pm.PackageManager
 import android.os.Build
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -88,22 +89,18 @@ fun PhotosScreen(onBack: () -> Unit) {
 
     fun deleteFailed() = Toast.makeText(context, i18n(R.string.kan_foto_niet_verwijderen), Toast.LENGTH_SHORT).show()
 
-    val systemDeleteLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
-        val photo = pendingDelete
-        pendingDelete = null
-        if (photo == null || result.resultCode != android.app.Activity.RESULT_OK) return@rememberLauncherForActivityResult
-        if (Build.VERSION.SDK_INT == Build.VERSION_CODES.Q) {
-            // Android 10: permission granted for this photo, now really delete it.
-            try { context.contentResolver.delete(photo.uri, null, null) } catch (e: Exception) { deleteFailed(); return@rememberLauncherForActivityResult }
-        }
-        // Android 11+: the system already deleted it.
-        removeFromList(photo)
-    }
-
     fun deletePlain(photo: PhotoItem) {
         try {
             if (context.contentResolver.delete(photo.uri, null, null) > 0) removeFromList(photo) else deleteFailed()
         } catch (e: Exception) { deleteFailed() }
+    }
+
+    val systemDeleteLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
+        val photo = pendingDelete
+        pendingDelete = null
+        if (photo == null || result.resultCode != android.app.Activity.RESULT_OK) return@rememberLauncherForActivityResult
+        // Android 10: permission granted for this photo, now really delete it. Android 11+: already deleted.
+        if (Build.VERSION.SDK_INT == Build.VERSION_CODES.Q) deletePlain(photo) else removeFromList(photo)
     }
 
     val writePermissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -152,13 +149,17 @@ fun PhotosScreen(onBack: () -> Unit) {
             else -> i18n(R.string.foto_albums)
         }
         
-        ScreenHeader(title = title, onBack = {
+        // One level up: photo -> folder -> albums. The same for the header's Back and the phone's own Back.
+        val inner = initialPageIndex != null || selectedFolder != null
+        val goBack = {
             when {
                 initialPageIndex != null -> initialPageIndex = null
                 selectedFolder != null -> selectedFolder = null
                 else -> onBack()
             }
-        })
+        }
+        BackHandler(enabled = inner) { goBack() }
+        ScreenHeader(title = title, onBack = goBack, inner = inner)
 
         if (isLoading) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -172,7 +173,6 @@ fun PhotosScreen(onBack: () -> Unit) {
             PhotoPagerView(
                 photos = displayedPhotos,
                 initialIndex = initialPageIndex!!,
-                onClose = { initialPageIndex = null },
                 onDelete = { photoToDelete -> deletePhoto(photoToDelete) }
             )
         } else if (selectedFolder == null) {
@@ -272,7 +272,6 @@ fun FolderCard(folder: FolderItem, onClick: () -> Unit) {
 fun PhotoPagerView(
     photos: List<PhotoItem>,
     initialIndex: Int,
-    onClose: () -> Unit,
     onDelete: (PhotoItem) -> Unit
 ) {
     val pagerState = rememberPagerState(initialPage = initialIndex, pageCount = { photos.size })
@@ -300,9 +299,8 @@ fun PhotoPagerView(
                 .background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.5f), Color.Transparent)))
                 .padding(16.dp)
         ) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                CircleIconButton(Icons.Default.ArrowBack, i18n(R.string.terug)) { onClose() }
-                
+            // Back is in the screen header above.
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     CircleIconButton(Icons.Default.Share, i18n(R.string.delen)) {
                         val shareIntent = Intent(Intent.ACTION_SEND).apply {

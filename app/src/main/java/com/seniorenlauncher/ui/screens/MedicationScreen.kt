@@ -4,6 +4,7 @@ import com.seniorenlauncher.util.i18n
 
 import android.app.TimePickerDialog
 import android.net.Uri
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -57,9 +58,12 @@ fun MedicationScreen(onBack: () -> Unit) {
     var showHistory by remember { mutableStateOf(false) }
     
     Column(Modifier.fillMaxSize().background(Color(0xFF0F172A)).padding(horizontal = 20.dp)) {
+        val goBack = { if (showHistory) showHistory = false else onBack() }
+        BackHandler(enabled = showHistory) { goBack() }
         ScreenHeader(
             title = if (showHistory) i18n(R.string.logboek) else i18n(R.string.medicijnen_2), 
-            onBack = { if (showHistory) showHistory = false else onBack() }
+            onBack = goBack,
+            inner = showHistory
         )
         
         // Android 17 Glass Tab Switcher

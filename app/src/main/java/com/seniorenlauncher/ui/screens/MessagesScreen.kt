@@ -5,6 +5,7 @@ import com.seniorenlauncher.util.i18n
 import android.Manifest
 import android.content.pm.PackageManager
 import android.provider.ContactsContract
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.*
@@ -114,35 +115,27 @@ fun MessagesScreen(
                 .padding(innerPadding)
                 .padding(horizontal = 20.dp)
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                Box(Modifier.weight(1f)) {
-                    ScreenHeader(
-                        title = when (activeView) {
-                            MessageView.Overview -> i18n(R.string.berichten)
-                            MessageView.Chat -> selectedName ?: selectedAddress ?: "Chat"
-                            MessageView.NewMessage -> i18n(R.string.nieuw_2)
-                            MessageView.TelegramSetup -> "Telegram"
-                        },
-                        onBack = backHandler
-                    )
-                }
+            val inner = activeView != MessageView.Overview
+            // The phone's own Back does the same as the header's: chat -> list of conversations.
+            BackHandler(enabled = inner) { backHandler() }
+            ScreenHeader(
+                title = when (activeView) {
+                    MessageView.Overview -> i18n(R.string.berichten)
+                    MessageView.Chat -> selectedName ?: selectedAddress ?: "Chat"
+                    MessageView.NewMessage -> i18n(R.string.nieuw_2)
+                    MessageView.TelegramSetup -> "Telegram"
+                },
+                onBack = backHandler,
+                inner = inner
+            )
 
-                Surface(
-                    color = Color(0xFF1E293B),
-                    shape = RoundedCornerShape(40.dp),
-                    border = BorderStroke(1.dp, Color.White.copy(alpha = 0.1f)),
-                    modifier = Modifier.padding(bottom = 16.dp)
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(4.dp)) {
-                        IconButton(onClick = { if (textZoom > 0.8f) textZoom -= 0.1f }) {
-                            Icon(Icons.Default.Remove, i18n(R.string.kleiner), tint = Color.White)
-                        }
-                        Text("A", fontSize = 16.sp, fontWeight = FontWeight.Black, color = Color.White)
-                        IconButton(onClick = { if (textZoom < 1.8f) textZoom += 0.1f }) {
-                            Icon(Icons.Default.Add, i18n(R.string.groter), tint = Color.White)
-                        }
-                    }
-                }
+            // Text size, on its own row: next to Home and Back it left no room for the name.
+            if (activeView == MessageView.Overview || activeView == MessageView.Chat) {
+                TextZoomControl(
+                    onSmaller = { if (textZoom > 0.8f) textZoom -= 0.1f },
+                    onLarger = { if (textZoom < 1.8f) textZoom += 0.1f },
+                    modifier = Modifier.align(Alignment.End).padding(bottom = 12.dp)
+                )
             }
 
             // Telegram private chat (chat id == user id, > 0): big Call and video buttons on their own row
@@ -215,6 +208,27 @@ fun MessagesScreen(
 }
 
 enum class MessageView { Overview, Chat, NewMessage, TelegramSetup }
+
+/** A- / A+: makes the text of the conversations smaller or larger. */
+@Composable
+private fun TextZoomControl(onSmaller: () -> Unit, onLarger: () -> Unit, modifier: Modifier = Modifier) {
+    Surface(
+        color = Color(0xFF1E293B),
+        shape = RoundedCornerShape(40.dp),
+        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.1f)),
+        modifier = modifier
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = onSmaller, modifier = Modifier.size(56.dp)) {
+                Icon(Icons.Default.Remove, i18n(R.string.kleiner), tint = Color.White)
+            }
+            Text("A", fontSize = 16.sp, fontWeight = FontWeight.Black, color = Color.White)
+            IconButton(onClick = onLarger, modifier = Modifier.size(56.dp)) {
+                Icon(Icons.Default.Add, i18n(R.string.groter), tint = Color.White)
+            }
+        }
+    }
+}
 
 @Composable
 fun ConversationOverview(messagesVm: MessagesViewModel, onConversationClick: (Conversation) -> Unit, onNewMessageClick: () -> Unit, onTelegramSetupClick: () -> Unit, zoom: Float) {

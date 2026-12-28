@@ -1,9 +1,14 @@
 package com.seniorenlauncher.ui
 
 import androidx.compose.runtime.*
+import androidx.navigation.NamedNavArgument
+import androidx.navigation.NavBackStackEntry
+import androidx.navigation.NavGraphBuilder
+import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.*
 import androidx.navigation.navArgument
+import com.seniorenlauncher.ui.components.LocalOpenedFromScreen
 import com.seniorenlauncher.ui.screens.*
 
 @Composable
@@ -48,7 +53,10 @@ fun AppNavigation(
     }
 
     val goHome: () -> Unit = {
-        if (!navController.popBackStack("home", inclusive = false)) navController.navigate("home")
+        // Already there (a second tap while the screen is still closing): nothing to do.
+        if (navController.currentDestination?.route != "home" &&
+            !navController.popBackStack("home", inclusive = false)
+        ) navController.navigate("home")
     }
     // Screen off for a while: back to the home screen (not during SOS or a ringing call).
     LaunchedEffect(navController) {
@@ -72,56 +80,56 @@ fun AppNavigation(
                 settingsVm = settingsVm
             )
         }
-        composable("phone") { 
+        screen(navController, "phone") { back ->
             PhoneScreen(
                 onNavigate = { route -> navController.navigate(route) },
-                onBack = { navController.popBackStack() }
+                onBack = back
             ) 
         }
-        composable("sms") { MessagesScreen(onBack = { navController.popBackStack() }) }
-        composable(
+        screen(navController, "sms") { back -> MessagesScreen(onBack = back) }
+        screen(
+            navController,
             "sms_detail/{address}",
             arguments = listOf(navArgument("address") { type = NavType.StringType })
-        ) { backStackEntry ->
-            val address = backStackEntry.arguments?.getString("address")
-            MessagesScreen(onBack = { navController.popBackStack() }, initialAddress = address)
+        ) { back ->
+            MessagesScreen(onBack = back, initialAddress = arguments?.getString("address"))
         }
         composable("camera") { /* Handled in HomeScreen via AppLauncher */ }
-        composable("photos") { PhotosScreen(onBack = { navController.popBackStack() }) }
-        composable("alarm") { AlarmScreen(onBack = { navController.popBackStack() }) }
-        composable("calendar") { CalendarScreen(onBack = { navController.popBackStack() }) }
-        composable("meds") { MedicationScreen(onBack = { navController.popBackStack() }) }
-        composable("weather") { WeatherScreen(onBack = { navController.popBackStack() }) }
-        composable("flashlight") { FlashlightScreen(onBack = { navController.popBackStack() }) }
-        composable("magnifier") { MagnifierScreen(onBack = { navController.popBackStack() }) }
-        composable("notes") { NotesScreen(onBack = { navController.popBackStack() }) }
-        composable("radio") { 
+        screen(navController, "photos") { back -> PhotosScreen(onBack = back) }
+        screen(navController, "alarm") { back -> AlarmScreen(onBack = back) }
+        screen(navController, "calendar") { back -> CalendarScreen(onBack = back) }
+        screen(navController, "meds") { back -> MedicationScreen(onBack = back) }
+        screen(navController, "weather") { back -> WeatherScreen(onBack = back) }
+        screen(navController, "flashlight") { back -> FlashlightScreen(onBack = back) }
+        screen(navController, "magnifier") { back -> MagnifierScreen(onBack = back) }
+        screen(navController, "notes") { back -> NotesScreen(onBack = back) }
+        screen(navController, "radio") { back ->
             RadioScreen(
-                onBack = { navController.popBackStack() },
+                onBack = back,
                 radioVm = radioVm
             ) 
         }
-        composable("steps") { StepsScreen(onBack = { navController.popBackStack() }) }
-        composable("emergency") { EmergencyInfoScreen(onBack = { navController.popBackStack() }) }
-        composable("sos") { SOSScreen(onBack = { navController.popBackStack() }) }
-        composable("sos_settings") { SosContactSettingsScreen(onBack = { navController.popBackStack() }) }
-        composable("remote_support") { RemoteSupportScreen(onBack = { navController.popBackStack() }) }
-        composable("privacy") { PrivacyScreen(onBack = { navController.popBackStack() }) }
+        screen(navController, "steps") { back -> StepsScreen(onBack = back) }
+        screen(navController, "emergency") { back -> EmergencyInfoScreen(onBack = back) }
+        screen(navController, "sos") { back -> SOSScreen(onBack = back) }
+        screen(navController, "sos_settings") { back -> SosContactSettingsScreen(onBack = back) }
+        screen(navController, "remote_support") { back -> RemoteSupportScreen(onBack = back) }
+        screen(navController, "privacy") { back -> PrivacyScreen(onBack = back) }
         // Settings → Advanced: live status of the system permissions (same rows as setup step 2).
         composable("advanced") {
             SystemPermissionsSetupScreen(onNext = { navController.popBackStack() }, advanced = true)
         }
-        composable("all_apps") { AllAppsScreen(onBack = { navController.popBackStack() }) }
-        composable("settings") { 
+        screen(navController, "all_apps") { back -> AllAppsScreen(onBack = back) }
+        screen(navController, "settings") { back ->
             SettingsScreen(
                 vm = settingsVm, 
                 onNavigate = { route -> navController.navigate(route) },
-                onBack = { navController.popBackStack() }
+                onBack = back
             ) 
         }
-        composable("notifications") { 
+        screen(navController, "notifications") { back ->
             NotificationsScreen(
-                onBack = { navController.popBackStack() },
+                onBack = back,
                 onNavigate = { route -> navController.navigate(route) }
             ) 
         }
@@ -129,5 +137,29 @@ fun AppNavigation(
             IncomingCallScreen(onEnd = { navController.popBackStack() }) 
         }
     }
+    }
+}
+
+/**
+ * A screen with a [com.seniorenlauncher.ui.components.ScreenHeader]. It tells the header whether another
+ * screen than Home opened it (Settings → SOS contacts), so the header offers Back next to Home, and gives
+ * the screen a `back` that only works while it is the current screen: a second tap while it is closing
+ * would otherwise also close the screen below it, and in the end Home itself.
+ */
+private fun NavGraphBuilder.screen(
+    navController: NavHostController,
+    route: String,
+    arguments: List<NamedNavArgument> = emptyList(),
+    content: @Composable NavBackStackEntry.(back: () -> Unit) -> Unit
+) = composable(route, arguments) { entry ->
+    val current by navController.currentBackStackEntryAsState()
+    var openedBy by remember { mutableStateOf<String?>(null) }
+    // Only while this screen is on top: during the back gesture and the closing animation the screen
+    // before the current one is another screen's.
+    if (current?.id == entry.id) openedBy = navController.previousBackStackEntry?.destination?.route
+    CompositionLocalProvider(LocalOpenedFromScreen provides (openedBy != null && openedBy != "home")) {
+        entry.content {
+            if (navController.currentBackStackEntry?.id == entry.id) navController.popBackStack()
+        }
     }
 }

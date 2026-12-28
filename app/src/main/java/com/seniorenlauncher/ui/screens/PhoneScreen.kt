@@ -164,10 +164,7 @@ fun PhoneScreen(onNavigate: (String) -> Unit, onBack: () -> Unit, settingsVm: Se
                     PhoneTab.Recents -> i18n(R.string.recent)
                     PhoneTab.Contacts -> i18n(R.string.contacten)
                 }, 
-                onBack = { 
-                    if (activeTab != PhoneTab.MostUsed) activeTab = PhoneTab.MostUsed
-                    else onBack() 
-                }
+                onBack = onBack
             )
             
             if (!isDefaultDialer) {
