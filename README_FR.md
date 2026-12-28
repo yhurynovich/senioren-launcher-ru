@@ -78,8 +78,9 @@ Les contacts SOS peuvent aider à distance, même sans internet, avec de courtes
 ---
 
 ## 🌍 Langues
-- **Russe (par défaut), néerlandais, anglais, français, allemand, turc et arabe** ; la langue se choisit sur le premier écran de l'assistant (modifiable ensuite dans les *Paramètres*). L'arabe s'affiche de droite à gauche.
+- **Russe (par défaut), néerlandais, anglais, français, allemand, turc, arabe et italien** ; la langue se choisit sur le premier écran de l'assistant (modifiable ensuite dans les *Paramètres*). L'arabe s'affiche de droite à gauche.
 - Le français, l'allemand, le turc et l'arabe sont des traductions assistées par machine ; les corrections de locuteurs natifs sont les bienvenues, voir [CONTRIBUTING_EN.md](CONTRIBUTING_EN.md).
+- La traduction italienne est de [studioimmaginario-ship-it](https://github.com/studioimmaginario-ship-it).
 - La recherche de lieu pour la météo et la voix de lecture suivent la langue choisie.
 
 ---
@@ -97,7 +98,7 @@ Le launcher n'a pas de serveur à lui et ne nous envoie aucune donnée. Les mess
 ## 🛠️ Détails techniques
 - Interface en **Jetpack Compose**, base **Room**, **WorkManager** et services au premier plan pour une fiabilité 24 h/24, MVVM.
 - **Telegram :** TDLib (messages, signalisation des appels) et NTgCalls (médias WebRTC) ; voir [TELEGRAM.md](TELEGRAM.md).
-- **Textes :** `res/values*/` (le néerlandais est la langue par défaut des ressources) en 7 langues ; le code utilise `i18n(R.string.key, args)`, qui marche aussi dans les services et les receivers.
+- **Textes :** `res/values*/` (le néerlandais est la langue par défaut des ressources) en 8 langues ; le code utilise `i18n(R.string.key, args)`, qui marche aussi dans les services et les receivers.
 - **Prérequis :** `minSdk 26`, `compileSdk 37`, JDK 17 ; le wrapper Gradle est inclus.
 
 ### 🔧 Compiler depuis les sources

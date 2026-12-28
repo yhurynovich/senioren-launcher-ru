@@ -59,7 +59,7 @@ object LocaleHelper {
         }
     }
 
-    val SUPPORTED = mapOf("it" to "Italiano","nl" to "Nederlands","fr" to "Français","de" to "Deutsch","en" to "English","tr" to "Türkçe","ar" to "العربية","ru" to "Русский")
+    val SUPPORTED = mapOf("nl" to "Nederlands","fr" to "Français","de" to "Deutsch","en" to "English","tr" to "Türkçe","ar" to "العربية","ru" to "Русский","it" to "Italiano")
 
     /** [SUPPORTED] with the phone's own language first, for the language picker. */
     fun supportedPhoneFirst(): List<Pair<String, String>> {

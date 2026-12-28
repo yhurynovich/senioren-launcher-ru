@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Keep the ring volume" (util/VolumeGuard.kt): Settings → Calls, and the message shown when it sets the volume back. -->
+<resources>
+    <string name="set_volume_guard">Mantieni il volume della suoneria</string>
+    <string name="set_volume_guard_hint">Se il volume della suoneria viene abbassato sul telefono, o se il telefono viene messo in silenzioso o in vibrazione, il launcher lo ripristina, così le chiamate si sentono. Imposta prima il volume che vuoi: viene mantenuto quel livello.</string>
+    <string name="set_volume_guard_hint_on">Mantenuto a %1$d su %2$d. Alzarlo è sempre possibile. Per cambiare livello, disattiva questa opzione, imposta il volume con i tasti e riattivala, oppure invia #VOLUME. La modalità Non disturbare non viene modificata.</string>
+    <string name="volume_guard_kept">La suoneria resta alta, così senti le chiamate</string>
+</resources>

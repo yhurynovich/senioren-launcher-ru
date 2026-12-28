@@ -78,8 +78,9 @@ SOS-contacten kunnen op afstand helpen, ook zonder internet, met korte commando'
 ---
 
 ## 🌍 Talen
-- **Russisch (standaard), Nederlands, Engels, Frans, Duits, Turks en Arabisch**; de taal wordt gekozen op het eerste scherm van de wizard (later te wijzigen in *Instellingen*). Arabisch wordt van rechts naar links getoond.
+- **Russisch (standaard), Nederlands, Engels, Frans, Duits, Turks, Arabisch en Italiaans**; de taal wordt gekozen op het eerste scherm van de wizard (later te wijzigen in *Instellingen*). Arabisch wordt van rechts naar links getoond.
 - Frans, Duits, Turks en Arabisch zijn machinaal ondersteunde vertalingen; verbeteringen door moedertaalsprekers zijn welkom, zie [CONTRIBUTING.md](CONTRIBUTING.md).
+- De Italiaanse vertaling is van [studioimmaginario-ship-it](https://github.com/studioimmaginario-ship-it).
 - Het zoeken van een plaats voor het weer en de voorleesstem volgen de gekozen taal.
 
 ---
@@ -97,7 +98,7 @@ De launcher heeft geen eigen server en stuurt geen gegevens naar ons. Berichten 
 ## 🛠️ Technische details
 - UI in **Jetpack Compose**, **Room**-database, **WorkManager** en foreground services voor 24/7 betrouwbaarheid, MVVM.
 - **Telegram:** TDLib (berichten, signalering van gesprekken) en NTgCalls (WebRTC-media); zie [TELEGRAM.md](TELEGRAM.md).
-- **Teksten:** `res/values*/` (Nederlands is de standaard van de resources) in 7 talen; de code gebruikt `i18n(R.string.key, args)`, dat ook in services en receivers werkt.
+- **Teksten:** `res/values*/` (Nederlands is de standaard van de resources) in 8 talen; de code gebruikt `i18n(R.string.key, args)`, dat ook in services en receivers werkt.
 - **Vereisten:** `minSdk 26`, `compileSdk 37`, JDK 17; de Gradle-wrapper zit erbij.
 
 ### 🔧 Zelf bouwen
