@@ -1,6 +1,8 @@
 package com.seniorenlauncher.util
 
+import com.seniorenlauncher.CloseDatabase
 import org.junit.Assert.assertEquals
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -13,6 +15,8 @@ import javax.xml.parsers.DocumentBuilderFactory
 @RunWith(RobolectricTestRunner::class) // LocaleHelper uses Android's resources
 @Config(sdk = [34])
 class LanguagesTest {
+    @get:Rule(order = 0) val closeDatabase = CloseDatabase()
+
     private val res = File("src/main/res")
     private val placeholder = Regex("%(\\d+\\$)?[ds]")
 

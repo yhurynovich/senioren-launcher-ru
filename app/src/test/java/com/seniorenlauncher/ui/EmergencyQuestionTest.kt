@@ -4,8 +4,7 @@ import android.content.Intent
 import android.telephony.TelephonyManager
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.work.Configuration
-import androidx.work.WorkManager
+import androidx.work.testing.WorkManagerTestInitHelper
 import com.seniorenlauncher.LauncherApp
 import com.seniorenlauncher.R
 import com.seniorenlauncher.ui.screens.DialerContent
@@ -21,8 +20,9 @@ class EmergencyQuestionTest : UiTest() {
     private fun check(country: String, number: String) {
         lang("en")
         noServices()
-        // EmergencyAudio needs it; on a phone it starts by itself.
-        if (!WorkManager.isInitialized()) WorkManager.initialize(LauncherApp.instance, Configuration.Builder().build())
+        // EmergencyAudio needs WorkManager; on a phone it starts by itself. A new one for every test, without
+        // background threads: the previous one would go on with a database that is no longer there.
+        WorkManagerTestInitHelper.initializeTestWorkManager(LauncherApp.instance)
         shadowOf(LauncherApp.instance.getSystemService(TelephonyManager::class.java)).apply {
             setNetworkCountryIso(country)
             setSimCountryIso(country)

@@ -14,6 +14,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.lifecycle.ViewModelProvider
+import com.seniorenlauncher.CloseDatabase
 import com.seniorenlauncher.LauncherApp
 import com.seniorenlauncher.R
 import com.seniorenlauncher.service.RadioService
@@ -45,7 +46,8 @@ import kotlin.coroutines.EmptyCoroutineContext
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34], qualifiers = "w360dp-h720dp-xhdpi")
 abstract class UiTest(context: CoroutineContext = EmptyCoroutineContext) {
-    @get:Rule val rule = createAndroidComposeRule<ComponentActivity>(context)
+    @get:Rule(order = 0) val closeDatabase = CloseDatabase()
+    @get:Rule(order = 1) val rule = createAndroidComposeRule<ComponentActivity>(context)
 
     protected fun lang(code: String) {
         LocaleHelper.save(LauncherApp.instance, code)

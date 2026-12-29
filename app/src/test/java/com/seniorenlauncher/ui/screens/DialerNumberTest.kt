@@ -1,7 +1,9 @@
 package com.seniorenlauncher.ui.screens
 
 import android.app.Application
+import com.seniorenlauncher.CloseDatabase
 import org.junit.Assert.assertEquals
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -11,6 +13,8 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = Application::class) // the app itself is not needed here
 class DialerNumberTest {
+    @get:Rule(order = 0) val closeDatabase = CloseDatabase()
+
     private fun check(iso: String, typed: String, shown: String) =
         assertEquals("$typed in $iso", shown, formatPhoneNumberDisplay(typed, iso))
 
