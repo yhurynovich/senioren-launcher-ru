@@ -215,3 +215,36 @@ to change the number and PIN every time.
   changed) name the senior.
 - On update, the current settings become the first profile.
 - Maybe an overview of all phones: battery and when each last answered.
+
+### Contacts tab: manage the senior's lists from a distance
+
+A tab in Nanny with what is on the senior's phone, to change without visiting:
+
+- Contacts: see, add, change, remove and reorder them, choose who gets the SOS,
+  and set a photo.
+- Alarms: see and remove them (today they can only be added and listed).
+- Blocked numbers: see them and unblock (today a number can only be blocked).
+
+Needs new launcher commands. Today there are `#CONTACT` (add) and
+`#VERWIJDER_CONTACT` (remove), `#BLOKKEER`, `#WEKKER` and `#WEKKERS_LIJST`.
+
+- Lists need a reply that Nanny can read in any language, with an id for each
+  entry: two contacts can share a name or a number.
+- A long list takes several SMS, and the launcher runs at most 20 commands an
+  hour. Photos can't go by SMS at all, so they need Telegram.
+- Removing something, or changing who gets the SOS, should ask first.
+- From the Darkaxt fork of Nanny (branch `cover-and-voice`), which does this
+  through its own server.
+
+### Fall detection settings
+
+Turn fall detection on or off from Nanny, and set how long the senior has to
+say "I'm fine" before the SOS contacts are told.
+
+- The launcher has fall detection (`service/FallDetectionService.kt`, setting
+  `fallDetectionEnabled`), but no remote command for it. It needs one, for
+  example `#VAL ON/OFF` and `#VAL 30` for the seconds.
+- Report in `#STATUS` whether it is on and really running: without its
+  permissions the service stops by itself.
+- Until the phone has reported it, show "unknown" in Nanny, never "off".
+- From the Darkaxt fork of Nanny (`ui/SafetyScreen.kt` on `cover-and-voice`).
