@@ -70,7 +70,7 @@ Telegram zit in de launcher ingebouwd, zodat de senior de Telegram-app niet hoef
 
 **Geen simkaart:** oproepen vanuit het Telefoon-scherm gaan automatisch via Telegram. Heeft het contact geen Telegram, dan meldt de telefoon dat bellen niet lukt. Alarmnummers (112/911) werken ook zonder simkaart.
 
-**Groepschats en foto's:** groepschats staan ook in Berichten. Foto's van familie verschijnen in de chat, en de senior kan een foto sturen met de camera of uit de galerij; zet dit uit in *Instellingen* → **"Foto's in Telegram-chats"**. Spraakberichten en bestanden verschijnen nog als "[Foto of bestand]".
+**Groepschats en foto's:** groepschats staan ook in Berichten. Foto's en video's van familie verschijnen in de chat (tik erop voor het hele scherm; een video speelt dan af), en de senior kan een foto sturen met de camera of uit de galerij; zet dit uit in *Instellingen* → **"Foto's in Telegram-chats"**. Spraakberichten en bestanden verschijnen nog als "[Foto of bestand]".
 
 **Ontkoppelen:** Berichten → Telegram → **"Telegram loskoppelen"**. Dit logt uit en wist de Telegram-gegevens op de telefoon.
 

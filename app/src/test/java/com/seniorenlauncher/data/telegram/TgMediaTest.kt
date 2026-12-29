@@ -25,7 +25,7 @@ class TgMediaTest {
     private fun check(kind: TgMedia.Kind, fileId: Int, json: String) {
         val p = picture(json)!!
         assertEquals(kind, p.kind)
-        assertEquals(fileId, p.file.getInt("id"))
+        assertEquals(fileId, p.file!!.getInt("id"))
     }
 
     @Test fun aPhotoInAboutTheScreensWidth() {
@@ -56,10 +56,24 @@ class TgMediaTest {
         check(TgMedia.Kind.VIDEO, 2, """{"@type":"messageVideoNote","video_note":{"@type":"videoNote",${thumb(2)},"video":${file(1)}}}""")
     }
 
+    @Test fun videosCanBePlayed() {
+        fun video(json: String) = picture(json)!!.video?.getInt("id")
+        assertEquals(1, video("""{"@type":"messageVideo","video":{"@type":"video",${thumb(2)},"video":${file(1)}},$caption}"""))
+        assertEquals(1, video("""{"@type":"messageVideoNote","video_note":{"@type":"videoNote",${thumb(2)},"video":${file(1)}}}"""))
+        fun animation(mime: String) = """{"@type":"messageAnimation","animation":{"@type":"animation","mime_type":"$mime",${thumb(2)},"animation":${file(1)}},$caption}"""
+        assertEquals(1, video(animation("video/mp4")))
+        assertNull("a real GIF file", video(animation("image/gif")))
+        assertEquals("sent as a file", 1, video("""{"@type":"messageDocument",$caption,"document":{"@type":"document","mime_type":"video/mp4","document":${file(1)}}}"""))
+        val noStill = picture("""{"@type":"messageVideo","video":{"@type":"video","video":${file(1)}},$caption}""")!!
+        assertNull(noStill.file)
+        assertEquals(1, noStill.video!!.getInt("id"))
+        assertNull("a photo", video("""{"@type":"messagePhoto","photo":${photo(800)},$caption}"""))
+    }
+
     @Test fun messagesWithoutAPicture() {
         assertNull(TgMedia.pictureOf(null))
         assertNull(picture("""{"@type":"messageVoiceNote"}"""))
-        assertNull(picture("""{"@type":"messageVideo","video":{"@type":"video","video":${file(1)}},$caption}"""))
+        assertNull(picture("""{"@type":"messageVideo","video":{"@type":"video"},$caption}"""))
         assertNull(picture("""{"@type":"messagePhoto",$caption}"""))
     }
 

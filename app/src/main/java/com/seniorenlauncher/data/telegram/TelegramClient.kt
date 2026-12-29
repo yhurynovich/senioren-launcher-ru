@@ -17,11 +17,13 @@ import com.seniorenlauncher.data.model.Conversation
 import com.seniorenlauncher.data.model.SmsMessage
 import com.seniorenlauncher.util.i18n
 import io.github.up9cloud.td.JsonClient
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.update
 import org.json.JSONArray
 import org.json.JSONObject
@@ -53,12 +55,21 @@ private data class TgChat(
     val isGroup: Boolean = false
 )
 
+/** A video from a chat on its way to the phone. */
+sealed interface VideoLoad {
+    data class Loading(val percent: Int) : VideoLoad
+    data class Ready(val path: String) : VideoLoad
+    data object Failed : VideoLoad
+}
+
 /**
  * Thin wrapper around TDLib's JSON interface (libtdjson.so). Text chats only (v1).
  * Telegram conversations use the address "tg-<chatId>" so they can share the SMS UI.
  */
 object TelegramClient {
     private const val TAG = "TelegramClient"
+    /** Half seconds without any download going on (no internet) before a video is given up. */
+    private const val VIDEO_IDLE_POLLS = 40
     const val ADDRESS_PREFIX = "tg-"
 
     fun isTelegramAddress(address: String) = address.startsWith(ADDRESS_PREFIX) && address.drop(ADDRESS_PREFIX.length).toLongOrNull() != null
@@ -442,7 +453,7 @@ object TelegramClient {
 
     private fun pictureOf(m: JSONObject) = if (photosEnabled) TgMedia.pictureOf(m.optJSONObject("content")) else null
 
-    /** What stands below a picture. A video says so, because only a still of it is shown. */
+    /** What stands below a picture. A video says so: in the chat only a still of it is shown. */
     private fun pictureText(p: TgMedia.Picture) =
         if (p.kind == TgMedia.Kind.VIDEO) listOf(i18n(R.string.tg_video), p.caption).filter { it.isNotBlank() }.joinToString("\n") else p.caption
 
@@ -461,13 +472,15 @@ object TelegramClient {
     private fun toSms(m: JSONObject): SmsMessage? {
         val chatId = m.optLong("chat_id")
         val picture = pictureOf(m)
-        val path = picture?.let { TgMedia.localPath(it.file) }
-        if (picture != null && path == null) downloadPicture(m.optLong("id"), picture.file)
+        val still = picture?.file
+        val path = still?.let { TgMedia.localPath(it) }
+        if (still != null && path == null) downloadPicture(m.optLong("id"), still)
         return SmsMessage(
             id = m.optLong("id"), address = addressOf(chatId),
             body = senderPrefix(m) + (if (picture != null) pictureText(picture) else textOf(m)),
             timestamp = m.optLong("date") * 1000, isSent = m.optBoolean("is_outgoing"), isRead = true,
-            imagePath = path, imageLoading = picture != null && path == null
+            imagePath = path, imageLoading = still != null && path == null,
+            videoFileId = picture?.video?.optInt("id")?.takeIf { it != 0 }
         )
     }
 
@@ -480,9 +493,45 @@ object TelegramClient {
                 attempt < 3 -> main.postDelayed({ if (_messages.value.any { it.id == msgId }) downloadPicture(msgId, file, attempt + 1) }, 3000)
                 else -> {
                     Log.w(TAG, "picture not downloaded: ${f.optString("message")}")
-                    updateMessage(msgId) { it.copy(imageLoading = false, body = (it.body + " " + i18n(R.string.tg_media)).trim()) }
+                    // A video can still be played without its preview.
+                    updateMessage(msgId) { it.copy(imageLoading = false, body = if (it.videoFileId != null) it.body else (it.body + " " + i18n(R.string.tg_media)).trim()) }
                 }
             }
+        }
+    }
+
+    /**
+     * Downloads a video to play it, telling how far it is. Stops downloading when nobody waits for it any more;
+     * TDLib keeps the part it has.
+     */
+    fun videoFile(fileId: Int): Flow<VideoLoad> = flow {
+        var done = false
+        try {
+            var file = ask(obj("downloadFile").put("file_id", fileId).put("priority", 32).put("offset", 0).put("limit", 0).put("synchronous", false))
+            var idle = 0
+            while (true) {
+                val local = file?.optJSONObject("local")
+                val path = file?.let { TgMedia.localPath(it) }
+                if (path != null) { done = true; emit(VideoLoad.Ready(path)); return@flow }
+                idle = if (local?.optBoolean("is_downloading_active") == true) 0 else idle + 1
+                if (local == null || idle > VIDEO_IDLE_POLLS) {
+                    Log.w(TAG, "video not downloaded: ${file?.optString("message")}")
+                    emit(VideoLoad.Failed)
+                    return@flow
+                }
+                val size = maxOf(file.optLong("size"), file.optLong("expected_size"), 1L)
+                emit(VideoLoad.Loading((local.optLong("downloaded_size") * 100 / size).toInt().coerceIn(0, 100)))
+                kotlinx.coroutines.delay(500)
+                file = ask(obj("getFile").put("file_id", fileId))
+            }
+        } finally {
+            if (!done) request(obj("cancelDownloadFile").put("file_id", fileId).put("only_if_pending", false))
+        }
+    }
+
+    private suspend fun ask(req: JSONObject): JSONObject? = kotlinx.coroutines.withTimeoutOrNull(10_000) {
+        kotlinx.coroutines.suspendCancellableCoroutine { cont ->
+            request(req) { r -> if (cont.isActive) cont.resumeWith(Result.success(r)) }
         }
     }
 

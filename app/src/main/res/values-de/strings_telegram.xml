@@ -19,6 +19,9 @@
     <string name="tg_logout">Telegram trennen</string>
     <string name="tg_media">[Foto oder Datei]</string>
     <string name="tg_video">🎬 Video</string>
+    <string name="tg_play_video">Video abspielen</string>
+    <string name="tg_video_loading">Video wird geladen… %1$d%%</string>
+    <string name="tg_video_failed">Dieses Video kann nicht abgespielt werden.</string>
     <string name="tg_connecting">Verbinden…</string>
     <string name="tg_error">Etwas ist schiefgelaufen: %1$s</string>
     <string name="tg_open_chat">Telegram öffnen</string>

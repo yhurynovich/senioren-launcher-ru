@@ -19,6 +19,9 @@
     <string name="tg_logout">فصل تيليجرام</string>
     <string name="tg_media">[صورة أو ملف]</string>
     <string name="tg_video">🎬 فيديو</string>
+    <string name="tg_play_video">تشغيل الفيديو</string>
+    <string name="tg_video_loading">جارٍ تحميل الفيديو… %1$d%%</string>
+    <string name="tg_video_failed">لا يمكن تشغيل هذا الفيديو.</string>
     <string name="tg_connecting">جارٍ الاتصال…</string>
     <string name="tg_error">حدث خطأ: %1$s</string>
     <string name="tg_open_chat">فتح تيليجرام</string>

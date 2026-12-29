@@ -19,6 +19,9 @@
     <string name="tg_logout">Desconectar Telegram</string>
     <string name="tg_media">[Foto o archivo]</string>
     <string name="tg_video">🎬 Vídeo</string>
+    <string name="tg_play_video">Reproducir el vídeo</string>
+    <string name="tg_video_loading">Cargando el vídeo… %1$d %%</string>
+    <string name="tg_video_failed">No se puede reproducir este vídeo.</string>
     <string name="tg_connecting">Conectando…</string>
     <string name="tg_error">Algo ha fallado: %1$s</string>
     <string name="tg_open_chat">Abrir Telegram</string>

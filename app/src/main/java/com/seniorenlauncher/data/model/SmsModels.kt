@@ -10,7 +10,9 @@ data class SmsMessage(
     /** Local file of the picture in this Telegram message (downloaded), or null. */
     val imagePath: String? = null,
     /** That picture is still being downloaded. */
-    val imageLoading: Boolean = false
+    val imageLoading: Boolean = false,
+    /** TDLib's file id of the video in this Telegram message (downloaded when it is played), or null. */
+    val videoFileId: Int? = null
 )
 
 data class Conversation(

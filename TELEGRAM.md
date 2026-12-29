@@ -44,8 +44,9 @@ launch so messages and calls arrive in the background.
 `data/telegram/TelegramClient.kt` wraps TDLib's JSON interface. Telegram conversations use the
 address `tg-<chatId>` so they share the SMS UI (`MessagesScreen`). Private and group chats; photos are
 shown and can be sent when *Photos in Telegram chats* is on; a photo can also arrive as a file,
-a sticker, a GIF or a video (`TgMedia`): stickers and image files are shown, GIFs, videos and moving
-stickers as a still picture (they don't play). Other media (voice messages, documents) shows as a
+a sticker, a GIF or a video (`TgMedia`): stickers and image files are shown, moving stickers as a still
+picture. GIFs and videos show a still with a play button; a tap downloads the video (`TelegramClient.videoFile`)
+and plays it full screen (`ui/screens/ChatMedia.kt`, ExoPlayer). Other media (voice messages, documents) shows as a
 placeholder (`tg_media`).
 
 ## Calls

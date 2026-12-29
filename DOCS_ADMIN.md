@@ -80,7 +80,7 @@ The launcher has Telegram built in, so the senior doesn't need to learn the Tele
 
 **No SIM card:** calls from the Phone screen automatically go over Telegram. If the contact is not on Telegram, a message says the call can't be made. Emergency numbers (112/911) still work without a SIM.
 
-**Group chats and photos:** group chats appear in Messages too. Photos from family are shown in the chat, and the senior can send a photo from the camera or gallery; switch this off in *Settings* → **"Photos in Telegram chats"**. Voice messages and files still show as "[Photo or file]".
+**Group chats and photos:** group chats appear in Messages too. Photos and videos from family are shown in the chat (tap one to see it full screen; a video then plays), and the senior can send a photo from the camera or gallery; switch this off in *Settings* → **"Photos in Telegram chats"**. Voice messages and files still show as "[Photo or file]".
 
 **Disconnecting:** Messages → Telegram → **"Disconnect Telegram"**. This signs out and deletes the Telegram data stored on the phone.
 

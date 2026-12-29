@@ -19,6 +19,9 @@
     <string name="tg_logout">Telegram loskoppelen</string>
     <string name="tg_media">[Foto of bestand]</string>
     <string name="tg_video">🎬 Video</string>
+    <string name="tg_play_video">Video afspelen</string>
+    <string name="tg_video_loading">Video laden… %1$d%%</string>
+    <string name="tg_video_failed">Deze video kan niet worden afgespeeld.</string>
     <string name="tg_connecting">Verbinden…</string>
     <string name="tg_error">Er ging iets mis: %1$s</string>
     <string name="tg_open_chat">Telegram openen</string>

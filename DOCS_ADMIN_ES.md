@@ -80,7 +80,7 @@ El launcher lleva Telegram integrado, así que la persona mayor no tiene que apr
 
 **Sin tarjeta SIM:** las llamadas desde la pantalla Teléfono van automáticamente por Telegram. Si el contacto no está en Telegram, un mensaje indica que no se puede llamar. En muchos países, los números de emergencia (112/911) funcionan también sin SIM, pero no en todos: compruebe cómo es en el suyo y no cuente con ello sin saberlo.
 
-**Grupos y fotos:** los chats de grupo también aparecen en Mensajes. Las fotos de la familia se ven en el chat, y la persona mayor puede enviar una foto de la cámara o de la galería; se desactiva en *Ajustes* → **«Fotos en los chats de Telegram»**. Los mensajes de voz y los archivos todavía aparecen como «[Foto o archivo]».
+**Grupos y fotos:** los chats de grupo también aparecen en Mensajes. Las fotos y los vídeos de la familia se ven en el chat (al tocarlos se abren a pantalla completa y el vídeo se reproduce), y la persona mayor puede enviar una foto de la cámara o de la galería; se desactiva en *Ajustes* → **«Fotos en los chats de Telegram»**. Los mensajes de voz y los archivos todavía aparecen como «[Foto o archivo]».
 
 **Desconectar:** Mensajes → Telegram → **«Desconectar Telegram»**. Esto cierra la sesión y borra los datos de Telegram guardados en el teléfono.
 
