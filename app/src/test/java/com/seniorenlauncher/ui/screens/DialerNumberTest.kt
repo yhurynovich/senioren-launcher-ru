@@ -9,7 +9,7 @@ import org.robolectric.annotation.Config
 
 /** The number above the keypad is grouped as people write it in the phone's country, also while typing. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], application = Application::class) // not LauncherApp: it would still be starting when these end
+@Config(sdk = [34], application = Application::class) // the app itself is not needed here
 class DialerNumberTest {
     private fun check(iso: String, typed: String, shown: String) =
         assertEquals("$typed in $iso", shown, formatPhoneNumberDisplay(typed, iso))
