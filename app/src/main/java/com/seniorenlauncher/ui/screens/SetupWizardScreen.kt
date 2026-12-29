@@ -334,6 +334,7 @@ fun FlowSelectionScreen(onFlowSelected: (WizardSetupFlow) -> Unit) {
         modifier = Modifier
             .fillMaxSize()
             .background(Color(0xFF0F172A)) // Slate 900
+            .verticalScroll(rememberScrollState())
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center

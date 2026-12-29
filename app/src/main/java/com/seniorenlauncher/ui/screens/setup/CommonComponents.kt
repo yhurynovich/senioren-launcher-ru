@@ -51,7 +51,6 @@ fun SetupOptionCard(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .height(160.dp)
             .scale(scale)
             .clickable(interactionSource = interactionSource, indication = null) { onClick() },
         shape = RoundedCornerShape(40.dp),
@@ -59,7 +58,7 @@ fun SetupOptionCard(
         border = BorderStroke(2.dp, color.copy(alpha = 0.5f))
     ) {
         Row(
-            modifier = Modifier.padding(24.dp),
+            modifier = Modifier.heightIn(min = 160.dp).padding(24.dp), // grows with the text
             verticalAlignment = Alignment.CenterVertically
         ) {
             Surface(

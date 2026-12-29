@@ -139,7 +139,7 @@ Stuur een SMS naar de senior met een van de volgende codes. De app reageert dire
 | | `#ALARM [tekst]` | Activeer een luid alarm met een boodschap. |
 | **Instellingen** | `#VOLUME [0-10]` | Pas het belvolume aan (bijv. `#VOLUME 8`). |
 | | `#VOLUME_VAST AAN` / `#VOLUME_VAST UIT` | Houd het belvolume vast (zie Bellen hierboven): lager zetten op de telefoon wordt teruggedraaid. |
-| | `#HELDER [1-100]` | Pas de schermhelderheid aan. |
+| | `#HELDER [1-10]` | Pas de schermhelderheid aan. |
 | | `#WIFI AAN` / `#WIFI UIT` | Beheer de internetverbinding. Android 10 en nieuwer laat apps wifi niet schakelen: het antwoord zegt dat dan. |
 | | `#STIL AAN` / `#STIL UIT` | Schakel de stille modus (Niet Storen). Vraagt toegang tot Niet storen voor de launcher, anders meldt het antwoord dat die ontbreekt. |
 | **Beheer** | `#PRIVACY` | Ontvang een overzicht van de privacy-instellingen. |

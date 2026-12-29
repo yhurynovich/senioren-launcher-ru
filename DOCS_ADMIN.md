@@ -145,7 +145,7 @@ Send an SMS to the senior with one of the following codes. The app reacts immedi
 | | `#ALARM [text]` | Trigger a loud alarm with a message. |
 | **Settings** | `#VOLUME [0-10]` | Adjust the ringtone volume (e.g. `#VOLUME 8`). |
 | | `#VOLUME_VAST AAN` / `#VOLUME_VAST UIT` | Keep the ring volume (see Calls above): turning it down on the phone is undone. |
-| | `#HELDER [1-100]` | Adjust the screen brightness. |
+| | `#HELDER [1-10]` | Adjust the screen brightness. |
 | | `#WIFI AAN` / `#WIFI UIT` | Manage the internet connection. Android 10 and later does not let apps switch Wi-Fi: the reply then says so. |
 | | `#STIL AAN` / `#STIL UIT` | Switch silent mode (Do Not Disturb). Needs Do Not Disturb access for the launcher, otherwise the reply says it is missing. |
 | **Management** | `#PRIVACY` | Receive an overview of the privacy settings. |
