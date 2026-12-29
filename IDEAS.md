@@ -115,6 +115,25 @@ file, and load them again.
 - Decide whether contacts, medication and alarms go along: useful, but private.
 - From SeniorPhone.
 
+### Time and date the way the region writes them
+
+Times and dates should look the way people write them where the senior lives:
+"2:05 PM, Tuesday, December 29" in Canada and the US, "14:05, dinsdag 29
+december" in the Netherlands.
+
+- Done already: the clock on the launcher's screens follows the phone's
+  12/24-hour setting, which by default goes by the region (`util/Clock.kt`).
+- Dates always put the day first (`"EEEE d MMMM"` on Home, in the calendar and
+  in the medication log): "TUESDAY 29 DECEMBER" also in the US.
+  `DateFormat.getBestDateTimePattern` gives the right order per language and
+  region.
+- Replies to remote commands (`#WEKKER`, `#AGENDA_VANDAAG`) are always 24-hour,
+  and Nanny asks for "HH:MM" and "DD-MM". Nanny could show and ask for times its
+  own phone's way and still send 24-hour: the commands themselves must not
+  change, and Nanny recognises agenda lines by their "14:00:".
+- The region can differ from the language: English in Canada, Russian in Germany.
+  Offer a choice in Settings only if following the phone is not enough.
+
 ## Small screens
 
 ### Compact layouts for small phones
