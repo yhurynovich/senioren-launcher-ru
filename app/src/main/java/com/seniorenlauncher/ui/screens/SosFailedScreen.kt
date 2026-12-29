@@ -101,12 +101,19 @@ fun SosFailedScreen(reason: SosFailure, onClose: () -> Unit) {
 }
 
 /**
- * The local emergency number: 911 in North America, 112 elsewhere (112 also works on most GSM networks).
+ * The local emergency number: 911 in North America and most of Latin America, 123 in Colombia, 133 (police,
+ * where 112 and 911 also arrive) in Chile, 112 elsewhere (112 also works on most GSM networks).
+ * Bolivia, Cuba, Guatemala, Nicaragua and Peru have no undisputed single number, so they keep 112.
  * Without a network or SIM the region set on the phone decides; the app's own language has no country.
  */
 fun emergencyNumber(context: Context): String {
     val tm = context.getSystemService(TelephonyManager::class.java)
     val iso = listOfNotNull(tm?.networkCountryIso, tm?.simCountryIso, LocaleHelper.systemLocale().country)
         .map { it.uppercase(Locale.ROOT) }.firstOrNull { it.length == 2 }
-    return if (iso in setOf("US", "CA", "MX", "PR")) "911" else "112"
+    return when (iso) {
+        "US", "CA", "MX", "PR", "AR", "CR", "DO", "EC", "HN", "PA", "PY", "SV", "UY", "VE" -> "911"
+        "CO" -> "123"
+        "CL" -> "133"
+        else -> "112"
+    }
 }

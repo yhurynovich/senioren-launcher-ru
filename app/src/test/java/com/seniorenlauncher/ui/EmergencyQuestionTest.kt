@@ -43,6 +43,11 @@ class EmergencyQuestionTest : UiTest() {
     @Test fun canada() = check("ca", "911")
     @Test fun unitedStates() = check("us", "911")
     @Test fun netherlands() = check("nl", "112")
+    @Test fun spain() = check("es", "112")
+    @Test fun argentina() = check("ar", "911")
+    @Test fun colombia() = check("co", "123")
+    @Test fun chile() = check("cl", "133")
+    @Test fun peru() = check("pe", "112")
 
     // No SIM and no network: the region set on the phone.
     @Test @Config(qualifiers = "en-rCA-w360dp-h720dp-xhdpi") fun canadaWithoutSim() = check("", "911")
