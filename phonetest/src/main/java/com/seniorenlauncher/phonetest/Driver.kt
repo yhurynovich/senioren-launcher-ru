@@ -141,7 +141,7 @@ class Driver : Instrumentation() {
                 .put("click", n.isClickable).put("scroll", n.isScrollable).put("edit", n.isEditable)
                 .put("actions", JSONArray(n.actionList.map { it.id }))
                 .put("range", n.rangeInfo?.let { JSONArray(listOf(it.min, it.max, it.current)) })
-                .put("on", n.isChecked).put("enabled", n.isEnabled)
+                .put("switch", n.isCheckable).put("on", n.isChecked).put("enabled", n.isEnabled)
                 .put("box", JSONArray(listOf(b.left, b.top, b.right, b.bottom))))
             found += n
             for (i in 0 until n.childCount) visit(n.getChild(i), window)

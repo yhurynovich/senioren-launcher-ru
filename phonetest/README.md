@@ -33,10 +33,25 @@ ADB's own tools. After testing, uninstall the app and tap *Developer options →
 4. On the phones: Nanny signed in to Telegram with the channel set to Telegram and the helper PIN saved; its account
    is an SOS contact on the launcher; the screen timeout at 10 minutes or more.
 5. Which phones and accounts: `~/.senioren-phonetest/phones.json`, next to the key and never in the repo:
-   `{"senior_serial": "...", "nanny_serial": "...", "caregiver_in_launcher": "...", "senior_in_telegram": "..."}`
+   `{"senior_serial": "...", "nanny_serial": "...", "caregiver_in_launcher": "...", "senior_in_telegram": "...",
+   "launcher_pin": "..."}`
    (serials from `adb devices`; the names as the other side's contact list shows them).
 
 With two phones, `ADB_LIBUSB=1` can help when one of them stays "offline".
+
+## The parts
+
+| Part | What it tests | Leaves behind |
+|---|---|---|
+| `screen_on` | Screen timeout to 30 minutes, through Nanny. Run it first; needs "Modify system settings" for the launcher | the timeout |
+| `commands`, `pin1`, `pin2` | Nanny's buttons without and with the PIN | `pin2`: a medicine and an alarm called TEST |
+| `video`, `chat` | Texts and pictures both ways, playing a video. Needs `phonetest.jpg` and `phonetest.gif` (any test pictures) in `Pictures/phonetest` on the caregiver's phone; `video` makes the third file | test messages in the chat |
+| `calls`, `calls_out`, `calls_video` | Telegram calls in both directions | |
+| `screens`, `more_screens`, `languages` | Every screen, a note, all languages | a note called TEST |
+| `cleanup` | Deletes the TEST entries | |
+| `sos` | **A real alarm** to every SOS contact, then "false alarm". Ask them first. Refuses to run with a SIM card | messages to the SOS contacts |
+
+`launcher_pin` in `phones.json` opens the launcher's Settings: use a PIN made for testing.
 
 ## Rules for new tests
 

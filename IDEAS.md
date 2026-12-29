@@ -115,6 +115,25 @@ file, and load them again.
 - Decide whether contacts, medication and alarms go along: useful, but private.
 - From SeniorPhone.
 
+### Search in the settings
+
+Settings is one long page with nine groups and about 25 rows. A helper who looks
+for one of them has to scroll past all of it, on a phone with very large text.
+
+- A search field at the top of Settings: type a word, and only the rows that
+  match stay, still under their group's title. Clearing it shows everything again.
+- Search the row's name, its group and the explanation under it, without looking
+  at capitals or accents ("telefono" finds "teléfono").
+- Extra search words per setting, in all languages, because people use other
+  words than the label: "font" or "letters" for the text size, "spam" for the
+  anti-scam filter, "ringtone" for the ring volume.
+- Also find what is one step further: SOS contacts, medical info, Advanced
+  settings, changing the PIN.
+- The rows are written straight into `SettingsScreen.kt` now. They first have to
+  become a list with a name, search words and content per setting; then a test can
+  check that every setting can be found in every language.
+- Nothing found: say so, and offer to show all settings.
+
 ### Time and date the way the region writes them
 
 Times and dates should look the way people write them where the senior lives:
