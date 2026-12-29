@@ -40,7 +40,7 @@ fun AppNavigation(
 
     LaunchedEffect(initialIncomingCall) {
         if (initialIncomingCall) {
-            navController.navigate("incoming_call")
+            navController.navigate("incoming_call") { launchSingleTop = true }
             onNavigatedToCall()
         }
     }

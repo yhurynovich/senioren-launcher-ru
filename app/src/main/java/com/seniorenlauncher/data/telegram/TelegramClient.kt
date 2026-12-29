@@ -22,6 +22,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -428,15 +429,22 @@ object TelegramClient {
             .map { Conversation(address = addressOf(it.id), snippet = it.lastText, date = it.lastDate, contactName = it.title, threadId = it.id, isRead = it.unread == 0, unreadCount = it.unread) }
     }
 
+    /** A message in words: for the list of conversations and for notifications. */
     private fun textOf(m: JSONObject): String {
         val c = m.optJSONObject("content") ?: return ""
-        return when (c.optString("@type")) {
-            "messageText" -> c.optJSONObject("text")?.optString("text").orEmpty()
-            "messagePhoto" -> if (photosEnabled) c.optJSONObject("caption")?.optString("text").orEmpty().ifBlank { i18n(R.string.tg_photo_caption_none) }
-                else i18n(R.string.tg_media)
-            else -> i18n(R.string.tg_media)
+        when (c.optString("@type")) {
+            "messageText" -> return c.optJSONObject("text")?.optString("text").orEmpty()
+            "messageAnimatedEmoji" -> return c.optString("emoji") // a single emoji
         }
+        val picture = pictureOf(m) ?: return i18n(R.string.tg_media)
+        return pictureText(picture).ifBlank { picture.emoji }.ifBlank { i18n(R.string.tg_photo_caption_none) }
     }
+
+    private fun pictureOf(m: JSONObject) = if (photosEnabled) TgMedia.pictureOf(m.optJSONObject("content")) else null
+
+    /** What stands below a picture. A video says so, because only a still of it is shown. */
+    private fun pictureText(p: TgMedia.Picture) =
+        if (p.kind == TgMedia.Kind.VIDEO) listOf(i18n(R.string.tg_video), p.caption).filter { it.isNotBlank() }.joinToString("\n") else p.caption
 
     /** "Anna: " before incoming group messages. */
     private fun senderPrefix(m: JSONObject): String {
@@ -452,40 +460,34 @@ object TelegramClient {
 
     private fun toSms(m: JSONObject): SmsMessage? {
         val chatId = m.optLong("chat_id")
-        val content = m.optJSONObject("content")
-        val isPhoto = photosEnabled && content?.optString("@type") == "messagePhoto"
-        val body = if (isPhoto) content?.optJSONObject("caption")?.optString("text").orEmpty() else textOf(m)
+        val picture = pictureOf(m)
+        val path = picture?.let { TgMedia.localPath(it.file) }
+        if (picture != null && path == null) downloadPicture(m.optLong("id"), picture.file)
         return SmsMessage(
-            id = m.optLong("id"), address = addressOf(chatId), body = senderPrefix(m) + body,
+            id = m.optLong("id"), address = addressOf(chatId),
+            body = senderPrefix(m) + (if (picture != null) pictureText(picture) else textOf(m)),
             timestamp = m.optLong("date") * 1000, isSent = m.optBoolean("is_outgoing"), isRead = true,
-            imagePath = if (isPhoto) photoFile(m) else null
+            imagePath = path, imageLoading = picture != null && path == null
         )
     }
 
-    /**
-     * Local path of a message's photo (a size of about screen width), or null while it downloads;
-     * the message list is updated when the download is done.
-     */
-    private fun photoFile(m: JSONObject): String? {
-        val sizes = m.optJSONObject("content")?.optJSONObject("photo")?.optJSONArray("sizes") ?: return null
-        if (sizes.length() == 0) return null
-        var best = sizes.getJSONObject(sizes.length() - 1)
-        for (i in 0 until sizes.length()) {
-            val s = sizes.getJSONObject(i)
-            if (s.optInt("width") in 600..1600) { best = s; break }
-        }
-        val file = best.optJSONObject("photo") ?: return null
-        val local = file.optJSONObject("local")
-        if (local?.optBoolean("is_downloading_completed") == true) return local.optString("path").takeIf { it.isNotBlank() }
-        val msgId = m.optLong("id")
+    /** Gets a message's picture; the open chat is updated when it is there. After three failures the text says there is one. */
+    private fun downloadPicture(msgId: Long, file: JSONObject, attempt: Int = 1) {
         send(obj("downloadFile").put("file_id", file.optInt("id")).put("priority", 16).put("offset", 0).put("limit", 0).put("synchronous", true)) { f ->
-            val path = f.optJSONObject("local")?.takeIf { it.optBoolean("is_downloading_completed") }?.optString("path")
-            if (!path.isNullOrBlank()) {
-                _messages.value = _messages.value.map { if (it.id == msgId) it.copy(imagePath = path) else it }
+            val path = TgMedia.localPath(f)
+            when {
+                path != null -> updateMessage(msgId) { it.copy(imagePath = path, imageLoading = false) }
+                attempt < 3 -> main.postDelayed({ if (_messages.value.any { it.id == msgId }) downloadPicture(msgId, file, attempt + 1) }, 3000)
+                else -> {
+                    Log.w(TAG, "picture not downloaded: ${f.optString("message")}")
+                    updateMessage(msgId) { it.copy(imageLoading = false, body = (it.body + " " + i18n(R.string.tg_media)).trim()) }
+                }
             }
         }
-        return null
     }
+
+    private fun updateMessage(id: Long, change: (SmsMessage) -> SmsMessage) =
+        _messages.update { list -> list.map { if (it.id == id) change(it) else it } }
 
     /** Sends a photo (a local file) to a chat. */
     fun sendPhoto(chatId: Long, path: String) {
@@ -548,7 +550,7 @@ object TelegramClient {
             if (_messages.value.none { it.id == sms.id }) _messages.value = listOf(sms) + _messages.value
             if (!sms.isSent) markViewed(chatId, listOf(sms.id))
         } else if (!sms.isSent) {
-            notifyIncoming(chatId, sms.body)
+            notifyIncoming(chatId, senderPrefix(m) + textOf(m))
         }
     }
 

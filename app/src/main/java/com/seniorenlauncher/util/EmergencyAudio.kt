@@ -24,6 +24,10 @@ object EmergencyAudio {
     private const val WORK = "emergency_audio_restore"
     private val STREAMS = intArrayOf(AudioManager.STREAM_RING, AudioManager.STREAM_VOICE_CALL, AudioManager.STREAM_ALARM, AudioManager.STREAM_NOTIFICATION)
 
+    /** During an emergency, and for 30 minutes after it. */
+    fun isActive(context: Context): Boolean =
+        context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean("active", false)
+
     fun enable(context: Context) {
         val ctx = context.applicationContext
         val am = ctx.getSystemService(AudioManager::class.java) ?: return

@@ -14,6 +14,7 @@ import android.provider.ContactsContract
 import android.telecom.Call
 import android.telecom.CallAudioState
 import android.view.WindowManager
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -49,6 +50,9 @@ fun IncomingCallScreen(onEnd: () -> Unit = {}) {
     val audioState by SeniorInCallService.audioState.collectAsState()
     val context = LocalContext.current
     val activity = context as? Activity
+
+    // Back must not close this screen during a call: the senior would have no way left to hang up.
+    BackHandler(enabled = currentCall != null && callState != Call.STATE_DISCONNECTED) {}
 
     LaunchedEffect(currentCall, callState) {
         // Alleen afsluiten als het gesprek echt beëindigd is

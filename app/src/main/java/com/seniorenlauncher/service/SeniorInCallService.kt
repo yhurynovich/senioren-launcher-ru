@@ -3,12 +3,18 @@ package com.seniorenlauncher.service
 import android.content.Intent
 import android.telecom.Call
 import android.telecom.CallAudioState
+import android.telecom.DisconnectCause
 import android.telecom.InCallService
 import android.util.Log
 import com.seniorenlauncher.LauncherApp
-import com.seniorenlauncher.MainActivity
+import com.seniorenlauncher.util.CallFilter
+import com.seniorenlauncher.util.EmergencyAudio
+import com.seniorenlauncher.util.PhoneMatch
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
@@ -31,14 +37,9 @@ class SeniorInCallService : InCallService() {
         
         private var instance: SeniorInCallService? = null
 
-        /** How a phone call ended: answered or not, talk time, and Telecom's DisconnectCause code (LOCAL = we hung up). */
-        data class CallEnd(val answered: Boolean, val activeMs: Long, val cause: Int, val endedAt: Long)
-
         private val _lastCallEnd = MutableStateFlow<CallEnd?>(null)
         /** Used by SOS to decide whether someone answered and who hung up. */
         val lastCallEnd: StateFlow<CallEnd?> = _lastCallEnd
-
-        @Volatile private var activeSince = 0L
 
         private var forceSpeakerOnNextCall = false
 
@@ -76,84 +77,94 @@ class SeniorInCallService : InCallService() {
         }
     }
 
+    private val calls = CallTracker<Call>()
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+
+    /** Shows the call that matters now; with none left the call screen closes. */
+    private fun publish() {
+        _callState.value = calls.state
+        _currentCall.value = calls.current
+    }
+
+    private fun causeOf(call: Call) = call.details?.disconnectCause?.code ?: DisconnectCause.UNKNOWN
+
+    private fun update(call: Call, state: Int) {
+        calls.update(call, state) { causeOf(call) }?.let { end ->
+            _lastCallEnd.value = end
+            Log.d(TAG, "Call ended: answered=${end.answered} cause=${end.cause}")
+        }
+    }
+
     private val callCallback = object : Call.Callback() {
-        override fun onStateChanged(call: Call?, state: Int) {
+        override fun onStateChanged(call: Call, state: Int) {
             Log.d(TAG, "Call state changed: $state")
-            _callState.value = state
-            if (state == Call.STATE_ACTIVE && activeSince == 0L) activeSince = System.currentTimeMillis()
-            if (state == Call.STATE_DISCONNECTED) {
-                val now = System.currentTimeMillis()
-                val cause = call?.details?.disconnectCause?.code ?: android.telecom.DisconnectCause.UNKNOWN
-                _lastCallEnd.value = CallEnd(activeSince > 0, if (activeSince > 0) now - activeSince else 0, cause, now)
-                Log.d(TAG, "Call ended: answered=${activeSince > 0} cause=$cause")
-                activeSince = 0L
-            }
-            
+            update(call, state)
             if (state == Call.STATE_ACTIVE && forceSpeakerOnNextCall) {
                 Log.d(TAG, "Call active, forcing speaker route")
                 setAudioRoute(CallAudioState.ROUTE_SPEAKER)
-                forceSpeakerOnNextCall = false 
+                forceSpeakerOnNextCall = false
             }
-
-            if (call != null) {
-                _currentCall.value = call
-            }
+            publish()
         }
     }
 
     override fun onCallAdded(call: Call) {
         super.onCallAdded(call)
-        val handle = call.details.handle?.schemeSpecificPart ?: ""
-        Log.d(TAG, "Call added from: $handle")
-        activeSince = 0L
+        val number = call.details?.handle?.schemeSpecificPart.orEmpty()
+        // The filter is for callers only: a number the senior dials always gets its call screen.
+        val incoming = call.state == Call.STATE_RINGING
+        Log.d(TAG, "Call added: ${PhoneMatch.mask(number)} incoming=$incoming")
+        if (!incoming) { show(call); return }
+
         // "Keep the ring volume": an incoming call must be heard, also when the volume was just turned down.
-        if (call.state == Call.STATE_RINGING) com.seniorenlauncher.util.VolumeGuard.beforeRinging(this)
-
-        val scope = CoroutineScope(Dispatchers.IO)
+        com.seniorenlauncher.util.VolumeGuard.beforeRinging(this)
         scope.launch {
-            val db = LauncherApp.instance.database
-            val settings = LauncherApp.instance.settingsRepository.settingsFlow.first()
-            val sosContacts = db.contactDao().getSosContactsSync()
-            val isSos = sosContacts.any { it.phoneNumber.contains(handle) }
-            val blockedNumbers = db.blockedDao().getAllSync()
-            val isBlocked = blockedNumbers.any { it.phoneNumber.contains(handle) }
-
-            // 1. Check Anti-Scam Filter
-            if (settings.scamProtectionEnabled && !isSos) {
-                val contacts = db.contactDao().getAllSync()
-                val isKnown = contacts.any { it.phoneNumber.contains(handle) }
-                if (!isKnown) {
-                    Log.i(TAG, "Blocking unknown call (Scam Protection)")
-                    call.reject(false, null)
-                    return@launch
-                }
+            val verdict = try {
+                withContext(Dispatchers.IO) { check(number) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e(TAG, "Caller check failed, letting the call through", e)
+                CallFilter.Verdict.RING
             }
+            if (verdict == CallFilter.Verdict.RING) { show(call); return@launch }
+            Log.i(TAG, "Rejecting ${PhoneMatch.mask(number)}: $verdict")
+            call.reject(false, null)
+        }
+    }
 
-            // 2. Check Manual Blocklist
-            if (isBlocked) {
-                Log.i(TAG, "Blocking blacklisted number: $handle")
-                call.reject(false, null)
-                return@launch
-            }
+    private suspend fun check(number: String): CallFilter.Verdict {
+        val db = LauncherApp.instance.database
+        val settings = LauncherApp.instance.settingsRepository.settingsFlow.first()
+        val iso = PhoneMatch.countryIso(this)
+        return CallFilter.decide(
+            number = number,
+            filterOn = settings.scamProtectionEnabled,
+            emergency = EmergencyAudio.isActive(this),
+            blocked = db.blockedDao().getAllSync().map { it.phoneNumber },
+            iso = iso,
+            isKnown = { CallFilter.isKnown(this, number, db.contactDao().getAllSync().map { it.phoneNumber }, iso) }
+        )
+    }
 
-            // 3. Normal call flow
-            withContext(Dispatchers.Main) {
-                call.registerCallback(callCallback)
-                instance = this@SeniorInCallService
-                _audioState.value = callAudioState
-                _currentCall.value = call
-                _callState.value = call.state
-                
-                try {
-                    val intent = com.seniorenlauncher.util.NavIntents.main(this@SeniorInCallService).apply {
-                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-                        putExtra("NAVIGATE_TO", "incoming_call")
-                    }
-                    startActivity(intent)
-                } catch (e: Exception) {
-                    Log.e(TAG, "Failed to start call UI", e)
-                }
-            }
+    private fun show(call: Call) {
+        // The caller may have hung up while the number was checked.
+        if (call.state == Call.STATE_DISCONNECTED || !getCalls().contains(call)) {
+            _lastCallEnd.value = CallEnd(false, 0, causeOf(call), System.currentTimeMillis())
+            return
+        }
+        call.registerCallback(callCallback)
+        instance = this
+        _audioState.value = callAudioState
+        calls.add(call, call.state)
+        publish()
+        try {
+            startActivity(com.seniorenlauncher.util.NavIntents.main(this).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                putExtra("NAVIGATE_TO", "incoming_call")
+            })
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to start call UI", e)
         }
     }
 
@@ -161,9 +172,19 @@ class SeniorInCallService : InCallService() {
         super.onCallRemoved(call)
         Log.d(TAG, "Call removed")
         call.unregisterCallback(callCallback)
-        _currentCall.value = null
-        _callState.value = Call.STATE_DISCONNECTED
-        instance = null
+        update(call, Call.STATE_DISCONNECTED) // normally known already from the callback
+        if (!calls.remove(call)) return // rejected by the filter: it was never on screen
+        publish()
+        // The call that was waiting goes on by itself: the senior has no "resume" button.
+        calls.current?.takeIf { it.state == Call.STATE_HOLDING }?.unhold()
+        if (calls.isEmpty) instance = null
+    }
+
+    override fun onDestroy() {
+        scope.cancel()
+        if (!calls.isEmpty) { calls.clear(); publish() }
+        if (instance === this) instance = null
+        super.onDestroy()
     }
 
     override fun onCallAudioStateChanged(audioState: CallAudioState?) {

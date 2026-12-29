@@ -263,11 +263,7 @@
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
-        <receiver android:name=".receiver.BatteryReceiver" android:exported="false">
-            <intent-filter>
-                <action android:name="android.intent.action.BATTERY_LOW" />
-            </intent-filter>
-        </receiver>
+        <receiver android:name=".receiver.BatteryReceiver" android:exported="false" />
         <receiver android:name=".receiver.MedicationAlarmReceiver" android:exported="false" />
         <receiver android:name=".receiver.AlarmReceiver" android:exported="false" />
 

@@ -94,11 +94,17 @@ Als de senior op SOS drukt (of een val wordt gedetecteerd):
 
 **Benodigde toestemmingen** (de wizard vraagt de meeste): toegang tot Niet storen (*Instellingen → Apps → Speciale app-toegang → Toegang tot Niet storen → Senioren Launcher*), toegang tot meldingen, en op **Xiaomi/Redmi/POCO**-telefoons **Autostart** voor de launcher (*Instellingen → Apps → Apps beheren → Senioren Launcher → Autostart*). Zonder Autostart blokkeert MIUI de meldingendienst: dan werken "Alles wissen" en het verbergen van de belmelding van de Telegram-app niet.
 
+### 🔋 Batterij
+Beide staan in *Instellingen* → Veiligheid & noodhulp en zijn standaard aan:
+- **Batterij-SMS (<15%):** zakt de batterij onder 15%, dan krijgt elk SOS-contact één sms ("🔋 14% De batterij is bijna leeg…"), of een Telegram-bericht als de sms niet aankomt. De volgende komt pas nadat de telefoon is opgeladen. Het alarm voor beheerders gaat hier niet van af.
+- **Oplaadherinnering (22:00):** een melding voor de senior om 22:00 als de telefoon niet oplaadt en de batterij onder 80% is.
+
 ### 🔔 Meldingen en de terugknop
 - **"Alles wissen"** in het meldingenscherm markeert chats in Telegram, WhatsApp en vergelijkbare apps ook als gelezen, zodat de meldingen niet meteen terugkomen.
 - Het **huisje** linksboven op elk scherm gaat direct naar het startscherm. De **terugpijl** ernaast gaat één stap terug, bijvoorbeeld van een chat naar de lijst met gesprekken; de pijl staat er alleen als er een stap terug is.
 - **Terugknop / -gebaar:** gaat één scherm terug. Op de telefoon van de senior (Senioren Launcher is de startscherm-app) gaat Terug op het startscherm naar pagina 1 en doet daarna niets, zodat de senior de launcher niet per ongeluk verlaat. Op de telefoon van een helper sluit de app zoals gewoonlijk.
 - **Homeknop:** gaat altijd terug naar het startscherm, pagina 1, ook vanuit de launcher zelf (behalve tijdens een SOS of een binnenkomende oproep).
+- **Tijdens een gesprek** (telefoon of Telegram) doet Terug niets, zodat de knop om op te hangen op het scherm blijft. Komt er een tweede telefonische oproep binnen, dan wacht de eerste en komt die vanzelf terug.
 - **Installatiewizard:** Terug gaat naar de vorige stap.
 
 ### 🧹 Opruimen
@@ -115,7 +121,7 @@ Als de senior op SOS drukt (of een val wordt gedetecteerd):
 De app gebruikt **Privacy by Design**. Dit betekent:
 *   **Privacy Labels:** Op schermen waar gevoelige data wordt gebruikt (zoals Locatie of Contacten), ziet de senior nu expliciet een blauw privacy-icoon met uitleg waarom deze data nodig is.
 *   **Veilige Updates:** bij het starten en één keer per dag kijkt de launcher op GitHub, downloadt een nieuwe versie via HTTPS, controleert dat het dezelfde app met dezelfde handtekening is en installeert die (nooit tijdens een oproep of SOS). De eerste update vraagt één tik op **"Bijwerken"**; daarna installeren updates zich op Android 12 en nieuwer vanzelf. **Xiaomi/Redmi/POCO**-telefoons tonen altijd hun installatiescherm: tik elke keer op **"Bijwerken"** (het scherm opent vanzelf, of tik op de melding). *Onbekende apps installeren* moet toegestaan zijn (stap 2 van de wizard). Zelf controleren: *Instellingen* → **Over & Privacy** toont de versie en de knop **CONTROLEER OP UPDATES**.
-*   **Scambescherming:** De launcher blokkeert automatisch bekende spam-nummers en waarschuwt bij verdachte SMS-berichten.
+*   **Scambescherming:** *Instellingen* → Veiligheid & noodhulp → **Anti-Scam Filter** (staat standaard uit; op afstand `#VEILIG ON`) weigert oproepen van nummers die niet in de contacten staan en van verborgen nummers. Het maakt niet uit hoe een nummer is opgeslagen (`06-12345678` of `+31612345678`). Tot 30 minuten na een SOS of een oproep naar een alarmnummer komt iedereen erdoor, zodat de hulpdienst kan terugbellen. Nummers die met `#BLOKKEER` zijn geblokkeerd, worden altijd geweigerd.
 
 ---
 

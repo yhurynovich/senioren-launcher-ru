@@ -100,11 +100,17 @@ When the senior presses SOS (or a fall is detected):
 
 **Permissions for all of this** (the setup wizard asks for most): Do Not Disturb access (*Settings → Apps → Special app access → Do Not Disturb access → Senioren Launcher*), notification access, and on **Xiaomi/Redmi/POCO** phones **Autostart** for the launcher (*Settings → Apps → Manage apps → Senioren Launcher → Autostart*). Without Autostart, MIUI blocks the notification service: then "Clear all" and hiding the Telegram app's call banner don't work.
 
+### 🔋 Battery
+Both are in *Settings* → Safety & emergency help, and on by default:
+- **Battery SMS (<15%):** when the battery drops below 15%, every SOS contact gets one SMS ("🔋 14% The battery is almost empty…"), or a Telegram message where the SMS doesn't arrive. The next one comes only after the phone was charged. It doesn't sound the caregiver alarm.
+- **Charging reminder (22:00):** a notification for the senior at 22:00 when the phone isn't charging and the battery is below 80%.
+
 ### 🔔 Notifications and the back button
 - **"Clear all"** in the notifications screen also marks chats in Telegram, WhatsApp and similar apps as read, so they don't come back immediately.
 - The **house** at the top left of every screen goes straight to the home screen. The **back arrow** next to it goes one step back, for example from a chat to the list of conversations; it only appears when there is a step to go back to.
 - **Back button / gesture:** goes one screen back. On the senior's phone (Senioren Launcher is the Home app), Back on the home screen goes to page 1 and then does nothing, so the senior can't leave the launcher by accident. On a helper's phone it closes the app as usual.
 - **Home button:** always returns to the home screen, page 1, also from inside the launcher (except during an SOS or a ringing call).
+- **During a call** (phone or Telegram) Back does nothing, so the button to hang up stays on the screen. When a second phone call comes in, the first one waits and comes back by itself.
 - **Setup wizard:** Back goes to the previous step.
 
 ### 🧹 Tidy up
@@ -121,7 +127,7 @@ When the senior presses SOS (or a fall is detected):
 The app uses **Privacy by Design**. This means:
 *   **Privacy Labels:** on screens where sensitive data is used (such as Location or Contacts), the senior now sees a blue privacy icon with an explicit explanation of why the data is needed.
 *   **Secure Updates:** the launcher checks GitHub for a new version when it starts and once a day, downloads it over HTTPS, checks that it is the same app signed with the same key, and installs it (never during a call or an SOS). The first update asks for one tap on **"Update"**; after that, on Android 12 and newer, updates install by themselves. **Xiaomi/Redmi/POCO** phones always show their installer screen: tap **"Update"** each time (the screen opens by itself, or tap the notification). *Install unknown apps* must be allowed (setup step 2). To check by hand: *Settings* → **About & Privacy** shows the version and a **CHECK FOR UPDATES** button.
-*   **Scam Protection:** the launcher automatically blocks known spam numbers and warns about suspicious SMS messages.
+*   **Scam Protection:** *Settings* → Safety & emergency help → **Anti-Scam Filter** (off by default; remotely `#VEILIG ON`) rejects calls from numbers that aren't in the contacts, and from hidden numbers. It doesn't matter how a number was saved (`(202) 555-0143` or `+12025550143`). For 30 minutes after an SOS or a call to an emergency number everyone gets through, so the emergency service can call back. Numbers blocked with `#BLOKKEER` are always rejected.
 
 ---
 

@@ -11,7 +11,6 @@ import android.location.Location
 import android.net.Uri
 import android.os.Build
 import android.os.IBinder
-import android.telephony.SmsManager
 import android.util.Log
 import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationCompat
@@ -20,12 +19,10 @@ import com.google.android.gms.location.Priority
 import com.google.android.gms.tasks.CancellationTokenSource
 import com.seniorenlauncher.LauncherApp
 import com.seniorenlauncher.data.model.QuickContact
-import android.app.Activity
 import android.app.NotificationManager
 import android.app.PendingIntent
-import android.content.BroadcastReceiver
 import android.content.Context
-import android.content.IntentFilter
+import android.telephony.SmsManager
 import android.telephony.TelephonyManager
 import androidx.core.content.ContextCompat
 import com.seniorenlauncher.MainActivity
@@ -327,38 +324,8 @@ class SOSService : Service() {
     }
 
     /** Sends an SMS (in parts if long) and waits for the radio's result. True only if every part was sent. */
-    @Suppress("DEPRECATION")
-    private suspend fun sendSmsConfirmed(number: String, text: String): Boolean {
-        val sms = (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) getSystemService(SmsManager::class.java)
-            else SmsManager.getDefault()) ?: return false
-        val parts = try { sms.divideMessage(text) } catch (e: Exception) { arrayListOf(text) }
-        val action = "com.seniorenlauncher.SOS_SMS_SENT." + System.nanoTime()
-        val done = CompletableDeferred<Boolean>()
-        var remaining = parts.size
-        var allOk = true
-        val receiver = object : BroadcastReceiver() {
-            override fun onReceive(c: Context, i: Intent) {
-                if (resultCode != Activity.RESULT_OK) allOk = false
-                remaining -= 1
-                if (remaining <= 0) done.complete(allOk)
-            }
-        }
-        ContextCompat.registerReceiver(this, receiver, IntentFilter(action), ContextCompat.RECEIVER_NOT_EXPORTED)
-        return try {
-            val sent = ArrayList(parts.indices.map { idx ->
-                PendingIntent.getBroadcast(this, idx, Intent(action).setPackage(packageName),
-                    PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_ONE_SHOT)
-            })
-            if (parts.size == 1) sms.sendTextMessage(number, null, text, sent[0], null)
-            else sms.sendMultipartTextMessage(number, null, parts, sent, null)
-            withTimeoutOrNull(30_000) { done.await() } ?: false
-        } catch (e: Exception) {
-            Log.e(tag, "SMS naar $number mislukt", e)
-            false
-        } finally {
-            try { unregisterReceiver(receiver) } catch (_: Exception) {}
-        }
-    }
+    private suspend fun sendSmsConfirmed(number: String, text: String): Boolean =
+        com.seniorenlauncher.util.SmsSender.sendConfirmed(this, number, text)
 
     /** Nobody was reached: tell the senior clearly, also over the lock screen. */
     private fun reportFailure(reason: SosFailure) {

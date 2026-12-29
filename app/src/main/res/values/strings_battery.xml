@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sent to the SOS contacts after "🔋 14%" -->
+    <string name="bat_low_message">De batterij is bijna leeg. Zorg dat de telefoon wordt opgeladen.</string>
+    <string name="bat_charge_title">🔌 Leg de telefoon aan de lader</string>
+    <string name="bat_charge_text">Batterij: %1$d%%. Zo is hij morgen vol.</string>
+</resources>

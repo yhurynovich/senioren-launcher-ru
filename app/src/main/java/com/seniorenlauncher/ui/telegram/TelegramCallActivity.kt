@@ -8,6 +8,7 @@ import android.os.Bundle
 import android.os.PowerManager
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -232,7 +233,9 @@ private fun statusText(call: TgCall): String {
 }
 
 @Composable
-private fun CallScreen(call: TgCall, autoAnswerIn: Int?, onAnswer: () -> Unit, onToggleCamera: () -> Unit) {
+internal fun CallScreen(call: TgCall, autoAnswerIn: Int?, onAnswer: () -> Unit, onToggleCamera: () -> Unit) {
+    // Back must not close this screen during a call: the senior would have no way left to hang up.
+    BackHandler(enabled = call.phase !is TgCallPhase.Ended) {}
     val inCall = call.phase !is TgCallPhase.Ended && call.phase != TgCallPhase.Incoming
     if (inCall && (call.cameraOn || call.remoteVideo || call.video)) VideoCallScreen(call, onToggleCamera)
     else VoiceCallScreen(call, autoAnswerIn, onAnswer, onToggleCamera)

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sent to the SOS contacts after "🔋 14%" -->
+    <string name="bat_low_message">The battery is almost empty. Please make sure the phone gets charged.</string>
+    <string name="bat_charge_title">🔌 Put the phone on the charger</string>
+    <string name="bat_charge_text">Battery: %1$d%%. Then it is full tomorrow.</string>
+</resources>

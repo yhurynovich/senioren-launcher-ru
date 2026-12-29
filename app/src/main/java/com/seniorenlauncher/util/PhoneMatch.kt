@@ -12,11 +12,11 @@ import java.util.Locale
  */
 object PhoneMatch {
 
-    /** Country for numbers written without "+": the SIM's, else the network's, else the phone's language region. */
+    /** Country for numbers written without "+": the SIM's, else the network's, else the phone's own region. */
     fun countryIso(context: Context): String {
         val tm = context.getSystemService(Context.TELEPHONY_SERVICE) as? TelephonyManager
         val iso = try { listOf(tm?.simCountryIso, tm?.networkCountryIso).firstOrNull { !it.isNullOrBlank() } } catch (_: Exception) { null }
-        return (iso ?: Locale.getDefault().country).uppercase(Locale.ROOT)
+        return (iso ?: LocaleHelper.systemLocale().country).uppercase(Locale.ROOT)
     }
 
     /** "+31612345678" (E.164) when the number can be read, otherwise its digits ("+" kept, "00" read as "+"). */

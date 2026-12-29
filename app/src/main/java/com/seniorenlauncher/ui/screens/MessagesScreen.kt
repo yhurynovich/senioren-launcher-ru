@@ -502,11 +502,18 @@ fun MessageBubble(message: SmsMessage, zoom: Float) {
             modifier = Modifier.widthIn(max = 280.dp)
         ) {
             Column {
-                message.imagePath?.let { path ->
+                if (message.imageLoading) {
+                    Box(Modifier.fillMaxWidth().height(160.dp), contentAlignment = Alignment.Center) {
+                        Icon(Icons.Default.Image, i18n(R.string.tg_photo_caption_none), tint = Color.White.copy(alpha = 0.4f), modifier = Modifier.size(64.dp))
+                    }
+                }
+                var unreadable by remember(message.imagePath) { mutableStateOf(false) }
+                message.imagePath?.takeIf { !unreadable }?.let { path ->
                     var fullScreen by remember { mutableStateOf(false) }
                     coil.compose.AsyncImage(
                         model = java.io.File(path), contentDescription = i18n(R.string.tg_photo_caption_none),
                         contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                        onError = { unreadable = true },
                         modifier = Modifier.fillMaxWidth().heightIn(max = 320.dp).clickable { fullScreen = true }
                     )
                     if (fullScreen) {
@@ -521,9 +528,10 @@ fun MessageBubble(message: SmsMessage, zoom: Float) {
                         }
                     }
                 }
-                if (message.body.isNotBlank()) {
+                val text = if (unreadable) (message.body + " " + i18n(R.string.tg_media)).trim() else message.body
+                if (text.isNotBlank()) {
                     Text(
-                        text = message.body,
+                        text = text,
                         modifier = Modifier.padding(18.dp),
                         fontSize = (20 * zoom).sp,
                         fontWeight = FontWeight.Black,

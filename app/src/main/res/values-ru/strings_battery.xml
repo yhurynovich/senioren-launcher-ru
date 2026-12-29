@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sent to the SOS contacts after "🔋 14%" -->
+    <string name="bat_low_message">Батарея почти разряжена. Позаботьтесь, чтобы телефон поставили на зарядку.</string>
+    <string name="bat_charge_title">🔌 Поставьте телефон на зарядку</string>
+    <string name="bat_charge_text">Батарея: %1$d%%. К утру она зарядится.</string>
+</resources>
