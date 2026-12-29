@@ -1,6 +1,6 @@
 # 📖 Guide for Caregivers & Family
 
-**🌐 Language:** **English** · [Русский](DOCS_ADMIN_RU.md) · [Nederlands](DOCS_BEHEERDER_NL.md)
+**🌐 Language:** **English** · [Русский](DOCS_ADMIN_RU.md) · [Nederlands](DOCS_BEHEERDER_NL.md) · [Español](DOCS_ADMIN_ES.md)
 
 Welcome to the Senioren Launcher. This guide is meant for family members, caregivers and administrators. The launcher is fully prepared for **Android 16 (Baklava)** and complies with strict European privacy legislation (**GDPR**).
 

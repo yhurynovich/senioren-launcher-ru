@@ -117,7 +117,7 @@ object RemoteCommands {
         val parts = body.split(Regex("(?=#)")).filter { it.isNotBlank() && it.contains("#") }.map { it.trim() }
         val pinToken = parts.firstOrNull { PIN_TOKEN.matches(it) }
         val typed = parts.filterNot { PIN_TOKEN.matches(it) }
-        // English and French names ("#WHERE", "#OÙ") become the original keyword before the PIN check,
+        // English, French and Spanish names ("#WHERE", "#OÙ", "#DÓNDE") become the original keyword before the PIN check,
         // so they follow exactly the same rules. [typed] keeps the words the helper used, for messages.
         val commands = typed.map { CommandAliases.canonical(it) }
         val asTyped = commands.zip(typed).toMap()

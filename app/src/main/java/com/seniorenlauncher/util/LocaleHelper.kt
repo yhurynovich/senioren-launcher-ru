@@ -47,6 +47,11 @@ object LocaleHelper {
     fun isChosen(ctx: Context): Boolean =
         ctx.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(CHOSEN, false)
 
+    /** Countries where Spanish is spoken with a Latin American voice ("es-US" is the one most phones have). */
+    private val SPANISH_AMERICA = setOf(
+        "MX", "GT", "SV", "HN", "NI", "CR", "PA", "CU", "DO", "PR", "CO", "VE", "EC", "PE", "BO", "CL", "PY", "AR", "UY"
+    )
+
     /** BCP-47 tag voor TextToSpeech en dergelijke. North American voices on phones set to the US or Canada. */
     fun ttsTag(lang: String): String {
         val country = systemLocale().country
@@ -55,11 +60,12 @@ object LocaleHelper {
             "ru" -> "ru-RU"; "de" -> "de-DE"; "tr" -> "tr-TR"; "ar" -> "ar"; "it" -> "it-IT"
             "en" -> if (northAmerica) "en-US" else "en-GB"
             "fr" -> if (northAmerica) "fr-CA" else "fr-FR"
+            "es" -> if (northAmerica || country in SPANISH_AMERICA) "es-US" else "es-ES"
             else -> "nl-NL"
         }
     }
 
-    val SUPPORTED = mapOf("nl" to "Nederlands","fr" to "Français","de" to "Deutsch","en" to "English","tr" to "Türkçe","ar" to "العربية","ru" to "Русский","it" to "Italiano")
+    val SUPPORTED = mapOf("nl" to "Nederlands","fr" to "Français","de" to "Deutsch","en" to "English","tr" to "Türkçe","ar" to "العربية","ru" to "Русский","it" to "Italiano","es" to "Español")
 
     /** [SUPPORTED] with the phone's own language first, for the language picker. */
     fun supportedPhoneFirst(): List<Pair<String, String>> {

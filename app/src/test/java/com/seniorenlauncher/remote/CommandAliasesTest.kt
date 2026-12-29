@@ -14,6 +14,18 @@ class CommandAliasesTest {
         assertEquals("#VOLUME_VAST ON", CommandAliases.canonical("#keep_volume ON"))
     }
 
+    @Test fun spanishBecomesTheOriginalKeyword() {
+        assertEquals("#WAAR", CommandAliases.canonical("#Dónde"))
+        assertEquals("#BEL_TERUG", CommandAliases.canonical("#llámame"))
+        assertEquals("#LETTER 4", CommandAliases.canonical("#tamaño 4"))
+        assertEquals("#WEKKER 08:30 Pastillas", CommandAliases.canonical("#alarma 08:30 Pastillas"))
+        assertEquals("#WEKKERS_LIJST", CommandAliases.canonical("#alarmas"))
+        assertEquals("#VOLUME 8", CommandAliases.canonical("#volumen 8"))
+        assertEquals("#VOLUME_MEDIA 5", CommandAliases.canonical("#volumen_multimedia 5"))
+        assertEquals("#VOLUME_VAST ON", CommandAliases.canonical("#mantener_volumen ON"))
+        assertEquals("#CONTACT Ana 612345678", CommandAliases.canonical("#contacto Ana 612345678"))
+    }
+
     @Test fun argumentsAreKeptAsTyped() {
         assertEquals("#VEILIG ON", CommandAliases.canonical("#SAFE ON"))
         assertEquals("#BLOKKEER 514 555 0199", CommandAliases.canonical("#bloquer 514 555 0199"))

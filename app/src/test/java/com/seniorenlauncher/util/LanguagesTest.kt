@@ -44,4 +44,15 @@ class LanguagesTest {
         assertEquals("Italiano", LocaleHelper.SUPPORTED["it"])
         assertEquals("it-IT", LocaleHelper.ttsTag("it"))
     }
+
+    @Test @Config(qualifiers = "es-rES") fun spanishInSpain() {
+        assertEquals("Español", LocaleHelper.SUPPORTED["es"])
+        assertEquals("es", LocaleHelper.default())
+        assertEquals("es-ES", LocaleHelper.ttsTag("es"))
+    }
+
+    @Test @Config(qualifiers = "es-rMX") fun spanishInMexico() {
+        assertEquals("es", LocaleHelper.default())
+        assertEquals("es-US", LocaleHelper.ttsTag("es"))
+    }
 }

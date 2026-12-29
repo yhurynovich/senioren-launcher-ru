@@ -1,6 +1,6 @@
 # 📖 Руководство для опекунов и семьи
 
-**🌐 Язык:** [English](DOCS_ADMIN.md) · **Русский** · [Nederlands](DOCS_BEHEERDER_NL.md)
+**🌐 Язык:** [English](DOCS_ADMIN.md) · **Русский** · [Nederlands](DOCS_BEHEERDER_NL.md) · [Español](DOCS_ADMIN_ES.md)
 
 Добро пожаловать в Senioren Launcher. Это руководство предназначено для членов семьи, опекунов и администраторов. Лаунчер полностью готов к **Android 16 (Baklava)** и соответствует строгому европейскому законодательству о защите данных (**GDPR**).
 

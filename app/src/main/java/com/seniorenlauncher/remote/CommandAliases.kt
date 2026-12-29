@@ -3,7 +3,7 @@ package com.seniorenlauncher.remote
 import java.text.Normalizer
 
 /**
- * English and French names for the remote commands. Each command keeps its original (Dutch) keyword, which
+ * English, French and Spanish names for the remote commands. Each command keeps its original (Dutch) keyword, which
  * [RemoteCommands] and the Nanny app use; [canonical] turns "#WHERE" or "#OÙ" into "#WAAR" before anything
  * else looks at the command, so the PIN rules and the handlers stay the same for every language.
  *
@@ -13,52 +13,55 @@ import java.text.Normalizer
  */
 object CommandAliases {
 
-    /** Original keyword -> its English and French names. */
+    /** Original keyword -> its English, French and Spanish names. */
     internal val ALIASES: Map<String, List<String>> = mapOf(
         // Information and finding the phone (no PIN)
-        "#WAAR" to listOf("#WHERE", "#LOCATION", "#OU", "#POSITION"),
-        "#STATUS" to listOf("#ETAT"),
-        "#STAPPEN" to listOf("#STEPS", "#PAS"),
+        "#WAAR" to listOf("#WHERE", "#LOCATION", "#OU", "#POSITION", "#DONDE", "#UBICACION"),
+        "#STATUS" to listOf("#ETAT", "#ESTADO"),
+        "#STAPPEN" to listOf("#STEPS", "#PAS", "#PASOS"),
         "#INFO_PLUS" to listOf("#INFO"),
-        "#NETWERK" to listOf("#NETWORK", "#RESEAU"),
-        "#PRIVACY" to listOf("#CONFIDENTIALITE"),
-        "#LAATSTE_OPROEP" to listOf("#LAST_CALL", "#DERNIER_APPEL"),
-        "#AGENDA_VANDAAG" to listOf("#TODAY", "#AUJOURDHUI"),
-        "#WEKKERS_LIJST" to listOf("#ALARMS", "#REVEILS"),
-        "#APP_LIJST" to listOf("#APPS", "#APPLIS"),
-        "#HULP" to listOf("#AIDE"),
-        "#PING" to listOf("#OK", "#CAVA"),
-        "#BEL_TERUG" to listOf("#CALLBACK", "#CALL_ME", "#RAPPELER", "#RAPPELLE_MOI"),
-        "#LAMP" to listOf("#LIGHT", "#LAMPE"),
-        "#KNIPPER" to listOf("#BLINK", "#CLIGNOTER"),
-        "#ZOEK" to listOf("#FIND", "#RING", "#TROUVER", "#SONNER"),
-        "#GELUID" to listOf("#LOUD", "#FORT"),
+        "#NETWERK" to listOf("#NETWORK", "#RESEAU", "#RED"),
+        "#PRIVACY" to listOf("#CONFIDENTIALITE", "#PRIVACIDAD"),
+        "#LAATSTE_OPROEP" to listOf("#LAST_CALL", "#DERNIER_APPEL", "#ULTIMA_LLAMADA"),
+        "#AGENDA_VANDAAG" to listOf("#TODAY", "#AUJOURDHUI", "#HOY"),
+        "#WEKKERS_LIJST" to listOf("#ALARMS", "#REVEILS", "#ALARMAS"),
+        "#APP_LIJST" to listOf("#APPS", "#APPLIS", "#APLICACIONES"),
+        "#HULP" to listOf("#AIDE", "#AYUDA"),
+        "#PING" to listOf("#OK", "#CAVA", "#TODO_BIEN"),
+        "#BEL_TERUG" to listOf("#CALLBACK", "#CALL_ME", "#RAPPELER", "#RAPPELLE_MOI", "#LLAMAME", "#DEVOLVER_LLAMADA"),
+        "#LAMP" to listOf("#LIGHT", "#LAMPE", "#LINTERNA"),
+        "#KNIPPER" to listOf("#BLINK", "#CLIGNOTER", "#PARPADEAR"),
+        "#ZOEK" to listOf("#FIND", "#RING", "#TROUVER", "#SONNER", "#BUSCAR", "#SONAR"),
+        "#GELUID" to listOf("#LOUD", "#FORT", "#FUERTE"),
         // Changes (need the PIN)
-        "#LAMP_AUTO" to listOf("#LIGHT_AUTO", "#LAMPE_AUTO"),
-        "#SPEAKER" to listOf("#HAUT_PARLEUR"),
-        "#STIL" to listOf("#SILENT", "#SILENCE"),
-        "#UPGRADE" to listOf("#UPDATE", "#MISE_A_JOUR"),
-        "#LETTER" to listOf("#TEXT_SIZE", "#TAILLE"),
-        "#THEMA" to listOf("#THEME"),
-        "#VERWIJDER_CONTACT" to listOf("#DELETE_CONTACT", "#SUPPRIMER_CONTACT"),
-        "#NOTIFICATIES_WEG" to listOf("#CLEAR_NOTIFICATIONS", "#EFFACER_NOTIFICATIONS"),
-        "#VEILIG" to listOf("#SAFE", "#ANTISCAM", "#ANTIFRAUDE"),
-        "#BLOKKEER" to listOf("#BLOCK", "#BLOQUER"),
-        "#SCHERM_TIJD" to listOf("#SCREEN_TIMEOUT", "#DELAI_ECRAN"),
-        "#SOS_NU" to listOf("#SOS_NOW", "#SOS_MAINTENANT"),
-        "#SOS_BALK" to listOf("#SOS_BAR", "#BARRE_SOS"),
-        "#RESTART" to listOf("#REDEMARRER"),
-        "#RADIO_STOP" to listOf("#ARRET_RADIO"),
-        "#OPEN" to listOf("#OUVRIR"),
-        "#WEKKER" to listOf("#ALARM", "#REVEIL"),
-        "#MEDICIJN" to listOf("#MEDICATION", "#MEDS", "#MEDICAMENT"),
-        "#VOORRAAD" to listOf("#STOCK"),
-        "#AGENDA" to listOf("#EVENT", "#RDV", "#RENDEZ_VOUS"),
-        "#BERICHT" to listOf("#MESSAGE"),
-        "#HELDER" to listOf("#BRIGHTNESS", "#LUMINOSITE"),
-        "#VOLUME_VAST" to listOf("#KEEP_VOLUME", "#GARDER_VOLUME"),
-        "#SLOT" to listOf("#LOCK", "#VERROU"),
+        "#LAMP_AUTO" to listOf("#LIGHT_AUTO", "#LAMPE_AUTO", "#LINTERNA_AUTO"),
+        "#SPEAKER" to listOf("#HAUT_PARLEUR", "#ALTAVOZ"),
+        "#STIL" to listOf("#SILENT", "#SILENCE", "#SILENCIO"),
+        "#UPGRADE" to listOf("#UPDATE", "#MISE_A_JOUR", "#ACTUALIZAR"),
+        "#LETTER" to listOf("#TEXT_SIZE", "#TAILLE", "#TAMANO"),
+        "#THEMA" to listOf("#THEME", "#TEMA"),
+        "#VERWIJDER_CONTACT" to listOf("#DELETE_CONTACT", "#SUPPRIMER_CONTACT", "#BORRAR_CONTACTO"),
+        "#NOTIFICATIES_WEG" to listOf("#CLEAR_NOTIFICATIONS", "#EFFACER_NOTIFICATIONS", "#BORRAR_NOTIFICACIONES"),
+        "#VEILIG" to listOf("#SAFE", "#ANTISCAM", "#ANTIFRAUDE", "#SEGURO", "#ANTIESTAFAS"),
+        "#BLOKKEER" to listOf("#BLOCK", "#BLOQUER", "#BLOQUEAR"),
+        "#SCHERM_TIJD" to listOf("#SCREEN_TIMEOUT", "#DELAI_ECRAN", "#TIEMPO_PANTALLA"),
+        "#SOS_NU" to listOf("#SOS_NOW", "#SOS_MAINTENANT", "#SOS_AHORA"),
+        "#SOS_BALK" to listOf("#SOS_BAR", "#BARRE_SOS", "#BARRA_SOS"),
+        "#RESTART" to listOf("#REDEMARRER", "#REINICIAR"),
+        "#RADIO_STOP" to listOf("#ARRET_RADIO", "#PARAR_RADIO"),
+        "#OPEN" to listOf("#OUVRIR", "#ABRIR"),
+        "#WEKKER" to listOf("#ALARM", "#REVEIL", "#ALARMA"),
+        "#MEDICIJN" to listOf("#MEDICATION", "#MEDS", "#MEDICAMENT", "#MEDICAMENTO", "#MEDICINA"),
+        "#VOORRAAD" to listOf("#STOCK", "#EXISTENCIAS"),
+        "#AGENDA" to listOf("#EVENT", "#RDV", "#RENDEZ_VOUS", "#CITA"),
+        "#BERICHT" to listOf("#MESSAGE", "#MENSAJE"),
+        "#HELDER" to listOf("#BRIGHTNESS", "#LUMINOSITE", "#BRILLO"),
+        "#VOLUME_VAST" to listOf("#KEEP_VOLUME", "#GARDER_VOLUME", "#MANTENER_VOLUMEN"),
+        "#SLOT" to listOf("#LOCK", "#VERROU", "#BLOQUEO"),
         "#PIN" to listOf("#NIP"),
+        "#CONTACT" to listOf("#CONTACTO"),
+        "#VOLUME" to listOf("#VOLUMEN"),
+        "#VOLUME_MEDIA" to listOf("#VOLUMEN_MULTIMEDIA"),
     )
 
     private val LOOKUP: Map<String, String> = buildMap {

@@ -1,6 +1,6 @@
 # 📟 Volledig Overzicht SMS-Commando's (v0.8.5)
 
-**🌐 Taal:** [English](COMMANDS.md) · [Русский](COMMANDS_RU.md) · **Nederlands**
+**🌐 Taal:** [English](COMMANDS.md) · [Русский](COMMANDS_RU.md) · **Nederlands** · [Español](COMMANDS_ES.md)
 
 Deze pagina bevat **alle** beschikbare commando's waarmee u de Senioren Launcher op afstand kunt beheren. 
 
@@ -47,7 +47,7 @@ Om de telefoon van de senior op afstand te kunnen beheren, moeten de volgende st
 
 ## 🌐 Engelse en Franse namen
 
-Vanaf versie 1.5 werkt elk commando ook onder een Engelse of Franse naam; de oorspronkelijke namen blijven werken, dus oudere handleidingen en de Nanny-app blijven goed. Accenten en hoofdletters maken niet uit (`#ou` werkt net zo goed als `#OÙ`). Alleen het commandowoord verandert: `ON`/`OFF`, getallen en tekst erna blijven hetzelfde. Voorbeeld: `#1234 #SAFE ON` is hetzelfde als `#1234 #VEILIG ON`.
+Vanaf versie 1.5 werkt elk commando ook onder een Engelse of Franse naam; de oorspronkelijke namen blijven werken, dus oudere handleidingen en de Nanny-app blijven goed. Accenten en hoofdletters maken niet uit (`#ou` werkt net zo goed als `#OÙ`). Alleen het commandowoord verandert: `ON`/`OFF`, getallen en tekst erna blijven hetzelfde. Voorbeeld: `#1234 #SAFE ON` is hetzelfde als `#1234 #VEILIG ON`. Na versie 1.6.0 zijn er ook Spaanse namen: zie [COMMANDS_ES.md](COMMANDS_ES.md).
 
 | Origineel | English | Français |
 |:---|:---|:---|

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tg_connect">Conectar Telegram</string>
+    <string name="tg_intro">Hable con familiares y amigos por Telegram, aquí mismo, junto a sus mensajes.</string>
+    <string name="tg_phone_question">¿Es este su número de teléfono?</string>
+    <string name="tg_phone_hint">Número de teléfono con prefijo del país</string>
+    <string name="tg_send_code">Enviar código</string>
+    <string name="tg_waiting_code">Esperando el código… Llega por mensaje de texto y se rellena solo.</string>
+    <string name="tg_enter_code">Escriba el código</string>
+    <string name="tg_code_in_app">El código se envió a su app de Telegram en otro dispositivo.</string>
+    <string name="tg_confirm">Confirmar</string>
+    <string name="tg_password_title">Contraseña</string>
+    <string name="tg_password_hint">Su contraseña de Telegram (verificación en dos pasos). Si no la sabe, pregunte a su ayudante.</string>
+    <string name="tg_qr_button">Que un ayudante escanee un código</string>
+    <string name="tg_qr_title">Iniciar sesión con un ayudante</string>
+    <string name="tg_qr_hint">Pida a un familiar que abra Telegram en su teléfono: Ajustes → Dispositivos → Vincular dispositivo de escritorio, y que escanee este código.</string>
+    <string name="tg_no_account">Este número todavía no tiene cuenta de Telegram. Primero cree una en la app Telegram.</string>
+    <string name="tg_not_configured">Telegram no está configurado en esta versión de la app.</string>
+    <string name="tg_logout">Desconectar Telegram</string>
+    <string name="tg_media">[Foto o archivo]</string>
+    <string name="tg_video">🎬 Vídeo</string>
+    <string name="tg_connecting">Conectando…</string>
+    <string name="tg_error">Algo ha fallado: %1$s</string>
+    <string name="tg_open_chat">Abrir Telegram</string>
+    <string name="tg_registration">Este número es nuevo en Telegram. Primero cree una cuenta en la app Telegram.</string>
+</resources>

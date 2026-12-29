@@ -1,6 +1,6 @@
 # 📱 Senioren Launcher 🛡️
 
-**🌐** **English** · [Русский](README_RU.md) · [Nederlands](README_NL.md) · [Deutsch](README_DE.md) · [Français](README_FR.md) · [Italiano](README_IT.md) · [Türkçe](README_TR.md) · [العربية](README_AR.md)
+**🌐** **English** · [Русский](README_RU.md) · [Nederlands](README_NL.md) · [Deutsch](README_DE.md) · [Français](README_FR.md) · [Italiano](README_IT.md) · [Español](README_ES.md) · [Türkçe](README_TR.md) · [العربية](README_AR.md)
 
 [![Open Source Love](https://badges.frapsoft.com/os/v1/open-source.svg?v=103)](https://github.com/cma58/senioren-launcher)
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](LICENSE)
@@ -53,7 +53,7 @@ Most smartphones are made for people who grew up with them. This launcher follow
 
 ### 🆘 Emergency and safety
 - **SOS button:** after a countdown, an SMS with the GPS location goes to every SOS contact (by Telegram when there is no SIM or the SMS fails). Then the contacts are called in turn until someone answers. Silent mode and Do Not Disturb are switched off for this.
-- **Help must get through:** if nothing could be sent, a red screen says so clearly and offers a big button for the emergency number (112, or 911 in North America).
+- **Help must get through:** if nothing could be sent, a red screen says so clearly and offers a big button for the emergency number (911 in North America and most of Latin America, 123 in Colombia, 133 in Chile, otherwise 112).
 - **Fall detection** starts the same SOS chain.
 - **Caregiver alarm:** a caregiver whose phone also runs this launcher gets a loud full-screen alarm when an SOS message arrives from a known number.
 
@@ -71,15 +71,15 @@ SOS contacts can help from a distance, even without internet, with short command
 - **Asking:** `#WAAR` (location), `#STATUS` (battery, volume), `#AGENDA_VANDAAG`, `#ZOEK` (the phone rings loudly to be found) and more. These work without a PIN.
 - **Changing:** volume, Wi-Fi, text size, alarms, medication, a full-screen message, `#UPGRADE` (install the newest version) and more. These need the helper's PIN in front: `#1234 #VEILIG ON`.
 - Commands work by **SMS** and as a **Telegram message** from an SOS contact. Only SOS contacts are obeyed, matched on the full phone number.
-- **English and French names** work too: `#WHERE` / `#OÙ` for `#WAAR`, `#FIND` / `#TROUVER` for `#ZOEK`, `#1234 #SAFE ON` for `#1234 #VEILIG ON`, and so on (table in [COMMANDS.md](COMMANDS.md)).
+- **English and French names** work too: `#WHERE` / `#OÙ` for `#WAAR`, `#FIND` / `#TROUVER` for `#ZOEK`, `#1234 #SAFE ON` for `#1234 #VEILIG ON`, and so on (table in [COMMANDS.md](COMMANDS.md)); Spanish names too: `#DÓNDE`, `#BUSCAR` (table in [COMMANDS_ES.md](COMMANDS_ES.md)).
 - Replies come in the **language of the senior's phone**; the commands themselves are the same in every language.
 - The senior always gets a notification when something was changed remotely, and by whom.
 
 ---
 
 ## 🌍 Languages
-- **Russian (default), Dutch, English, French, German, Turkish, Arabic and Italian**, with the language chosen on the first screen of the setup wizard (changeable later in *Settings*). Arabic is shown right to left.
-- French, German, Turkish and Arabic are machine-assisted translations; corrections by native speakers are welcome, see [CONTRIBUTING_EN.md](CONTRIBUTING_EN.md).
+- **Russian (default), Dutch, English, French, German, Turkish, Arabic, Italian and Spanish**, with the language chosen on the first screen of the setup wizard (changeable later in *Settings*). Arabic is shown right to left.
+- French, German, Turkish, Arabic and Spanish are machine-assisted translations; corrections by native speakers are welcome, see [CONTRIBUTING_EN.md](CONTRIBUTING_EN.md).
 - The Italian translation is by [studioimmaginario-ship-it](https://github.com/studioimmaginario-ship-it).
 - Weather search and spoken text follow the chosen language.
 
@@ -98,7 +98,7 @@ The launcher has no server of its own and sends no data to us. Messages go direc
 ## 🛠️ Technical details
 - **Jetpack Compose** UI, **Room** database, **WorkManager** and foreground services for 24/7 reliability, MVVM.
 - **Telegram:** TDLib (messages, call signalling) and NTgCalls (WebRTC media); see [TELEGRAM.md](TELEGRAM.md).
-- **Strings:** `res/values*/` (Dutch is the resource default) in 8 locales; code uses `i18n(R.string.key, args)`, which also works in services and receivers.
+- **Strings:** `res/values*/` (Dutch is the resource default) in 9 locales; code uses `i18n(R.string.key, args)`, which also works in services and receivers.
 - **Requirements:** `minSdk 26`, `compileSdk 37`, JDK 17; the Gradle wrapper is included.
 
 ### 🔧 Building from source
@@ -126,7 +126,7 @@ Telegram needs your own `telegram.properties` (see [TELEGRAM.md](TELEGRAM.md)); 
 ---
 
 ## 📚 More documentation
-The detailed guides exist in English, Russian and Dutch.
+The detailed guides exist in English, Russian and Dutch; the caregiver guide and the commands also in Spanish: [DOCS_ADMIN_ES.md](DOCS_ADMIN_ES.md), [COMMANDS_ES.md](COMMANDS_ES.md).
 
 | Document | English | Русский | Nederlands |
 |:---|:---|:---|:---|
@@ -137,7 +137,7 @@ The detailed guides exist in English, Russian and Dutch.
 | Code of conduct | [CODE_OF_CONDUCT_EN.md](CODE_OF_CONDUCT_EN.md) | [CODE_OF_CONDUCT_RU.md](CODE_OF_CONDUCT_RU.md) | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) |
 
 ## 🙏 Credits
-Senioren Launcher was created by **Amine ([cma58](https://github.com/cma58))**; the original app is [cma58/senioren-launcher](https://github.com/cma58/senioren-launcher). The home screen, SOS and fall detection, medication reminders, weather advice and the first SMS remote commands come from that work. This fork, maintained by [Yury](https://github.com/yhurynovich), adds the seven languages, Telegram messages and calls, PIN-protected remote commands and self-updates. Thank you, Amine!
+Senioren Launcher was created by **Amine ([cma58](https://github.com/cma58))**; the original app is [cma58/senioren-launcher](https://github.com/cma58/senioren-launcher). The home screen, SOS and fall detection, medication reminders, weather advice and the first SMS remote commands come from that work. This fork, maintained by [Yury](https://github.com/yhurynovich), adds the eight languages, Telegram messages and calls, PIN-protected remote commands and self-updates. Thank you, Amine!
 
 ## ❤️ Support
 The Senioren Launcher is and will stay free and open source. Digital inclusion for older people is a right, not a luxury.

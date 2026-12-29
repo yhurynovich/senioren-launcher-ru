@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Security: PIN lockout, changing the PIN, SMS remote command notice -->
+<resources>
+    <string name="pin_locked_wait">Demasiados intentos. Inténtelo de nuevo en %1$d segundos.</string>
+    <string name="remote_cmd_title">Cambiado a distancia</string>
+    <string name="remote_cmd_text">%1$s cambió el teléfono por mensaje de texto: %2$s</string>
+    <string name="pin_change">🔑 Cambiar el PIN</string>
+    <string name="pin_current">PIN actual</string>
+    <string name="pin_new">Nuevo PIN</string>
+    <string name="pin_repeat">Repita el nuevo PIN</string>
+    <string name="pin_mismatch">Los dos PIN no coinciden. Elija de nuevo el nuevo PIN.</string>
+    <string name="pin_weak">Este PIN es demasiado fácil de adivinar. Elija otro.</string>
+    <string name="pin_same">Este es el PIN actual. Elija uno diferente.</string>
+    <string name="pin_factory_hint">Todavía no se ha elegido un PIN: escriba el PIN de fábrica 1234.</string>
+    <string name="pin_changed_nanny">Sus contactos SOS han recibido un mensaje de que el PIN ha cambiado (sin el PIN). ¿Usa la app Senioren Launcher Nanny? Escriba allí también el nuevo PIN, en PIN del ayudante. Hasta entonces se rechazan los comandos de Nanny.</string>
+</resources>

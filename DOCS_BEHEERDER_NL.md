@@ -1,6 +1,6 @@
 # 📖 Handleiding voor Beheerders & Familie
 
-**🌐 Taal:** [English](DOCS_ADMIN.md) · [Русский](DOCS_ADMIN_RU.md) · **Nederlands**
+**🌐 Taal:** [English](DOCS_ADMIN.md) · [Русский](DOCS_ADMIN_RU.md) · **Nederlands** · [Español](DOCS_ADMIN_ES.md)
 
 Welkom bij de Senioren Launcher. Deze handleiding is bedoeld voor familieleden, mantelzorgers en beheerders. De launcher is volledig voorbereid op **Android 16 (Baklava)** en voldoet aan de strenge Europese privacywetgeving (**AVG/GDPR**).
 

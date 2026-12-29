@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tidy_title">Ordenar</string>
+    <string name="tidy_toggle">Ordenar cuando la pantalla está apagada</string>
+    <string name="tidy_hint">Tras 10 minutos con la pantalla apagada, el launcher vuelve a la pantalla de inicio y se cierran las apps que ya no se usan. Las apps que reproducen sonido, navegan o están en una llamada siguen abiertas.</string>
+    <string name="tidy_allow">Permitir cerrar otras apps</string>
+    <string name="tidy_allow_hint">Abre los ajustes de Accesibilidad de Android: elija «Senior Launcher: ordenar» (en Xiaomi, en «Apps descargadas») y actívelo.</string>
+    <string name="tidy_allowed">Se permite cerrar otras apps</string>
+    <string name="tidy_keep">Apps que siguen abiertas (%1$d)</string>
+    <string name="tidy_keep_title">Mantener abiertas estas apps</string>
+    <string name="tidy_keep_hint">Las apps más usadas también se quedan siempre abiertas.</string>
+    <string name="tidy_done">Listo</string>
+    <string name="tidy_ai_nano">Decide Gemini Nano en este teléfono (no se envía nada a Internet).</string>
+    <string name="tidy_ai_downloading">Gemini Nano se está descargando en este teléfono; hasta entonces deciden unas reglas sencillas.</string>
+    <string name="tidy_ai_rules">Deciden unas reglas sencillas (Gemini Nano no está disponible en este teléfono).</string>
+    <string name="tidy_chrome">Pestañas de Chrome: en Chrome, toque ⋮ → Configuración → Pestañas → «Mover a la sección de inactivas» y elija el tiempo más corto.</string>
+    <string name="tidy_a11y_label">Senior Launcher: ordenar</string>
+    <string name="tidy_a11y_description">Cierra las apps que ya no se usan cuando la pantalla lleva 10 minutos apagada y vuelve a la pantalla de inicio. Solo anota qué app está abierta, nunca lo que hay en la pantalla.</string>
+    <string name="tidy_setup_title">Cerrar las apps sin usar (opcional)</string>
+    <string name="tidy_setup_desc">Elija «Senior Launcher: ordenar» (en Xiaomi, en «Apps descargadas») y actívelo. Las apps que quedan abiertas se cierran cuando la pantalla lleva 10 minutos apagada.</string>
+    <string name="tidy_setup_restricted">¿El interruptor está en gris? Abra Información de la app Senior Launcher → ⋮ → «Permitir ajustes restringidos» e inténtelo de nuevo.</string>
+</resources>

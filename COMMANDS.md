@@ -1,6 +1,6 @@
 # 📟 Full Overview of SMS Commands (v0.8.5)
 
-**🌐 Language:** **English** · [Русский](COMMANDS_RU.md) · [Nederlands](COMMANDS_NL.md)
+**🌐 Language:** **English** · [Русский](COMMANDS_RU.md) · [Nederlands](COMMANDS_NL.md) · [Español](COMMANDS_ES.md)
 
 This page contains all available commands to manage the Senior Launcher remotely. Send these codes via a standard SMS from your own phone to the senior's phone.
 
@@ -25,7 +25,7 @@ This page contains all available commands to manage the Senior Launcher remotely
 
 ## 🌐 English and French names
 
-From version 1.5, every command also works under an English or a French name; the original names below keep working too, so older guides and the Nanny app are unaffected. Accents and capitals don't matter (`#ou` works as well as `#OÙ`). Only the command word changes: `ON`/`OFF`, numbers and texts after it are the same. Example: `#1234 #SAFE ON` is the same as `#1234 #VEILIG ON`.
+From version 1.5, every command also works under an English or a French name; the original names below keep working too, so older guides and the Nanny app are unaffected. Accents and capitals don't matter (`#ou` works as well as `#OÙ`). Only the command word changes: `ON`/`OFF`, numbers and texts after it are the same. Example: `#1234 #SAFE ON` is the same as `#1234 #VEILIG ON`. After version 1.6.0 there are Spanish names too: see [COMMANDS_ES.md](COMMANDS_ES.md).
 
 | Original | English | Français |
 |:---|:---|:---|

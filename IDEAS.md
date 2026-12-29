@@ -257,25 +257,6 @@ contact that starts a WhatsApp video call.
 - Works like `util/TelegramCalls.kt`, which uses Telegram's contact rows.
 - From the Darkaxt fork (`util/WhatsAppActions.kt` on `cover-and-voice`).
 
-## Languages
-
-### Spanish
-
-The app has Dutch (default), English, Russian, German, French, Turkish,
-Arabic and Italian. Two forks of the original app have Spanish: Darkaxt (Spain; its
-`values/strings.xml` is Spanish) and amarocardenasm (Chile). Both translated
-the original app's much smaller set of texts, so their files can't be copied
-in, but they show the wording.
-
-- Add `values-es` for every `strings*.xml` file.
-- Add Spanish to the language list (`LocaleHelper`, Settings, setup wizard).
-- Spanish names for the remote commands in `remote/CommandAliases.kt`, as there
-  are English and French ones (`#DONDE` for `#WAAR`...), and in the command lists.
-- The docs: at least COMMANDS and the caregiver guide.
-- Emergency numbers: `emergencyNumber()` gives 911 in North America and 112
-  elsewhere. Spain is 112; Latin America differs (Chile: 131 ambulance,
-  133 police).
-
 ## Nanny (caregiver app)
 
 ### Several seniors' phones (profiles)

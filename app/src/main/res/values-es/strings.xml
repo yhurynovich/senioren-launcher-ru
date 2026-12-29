@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Senior Launcher</string>
+    <string name="sos_emergency">EMERGENCIA SOS</string>
+    <string name="call">Llamar</string>
+    <string name="messages">Mensajes</string>
+    <string name="settings">Ajustes</string>
+    <string name="flashlight">Linterna</string>
+    <string name="contacts">Contactos</string>
+    <string name="back">Atrás</string>
+    <string name="privacy_title">Privacidad y RGPD</string>
+    <string name="privacy_gent_support">Con el apoyo a las personas mayores de Gante</string>
+    <string name="gdpr_compliant">Cumple el RGPD</string>
+    <string name="privacy_promise_title">Nuestra promesa</string>
+    <string name="privacy_promise_desc">Senioren Launcher está diseñado con la privacidad como base. En colaboración con iniciativas de inclusión digital de Gante, garantizamos que sus datos se quedan en el teléfono.</string>
+    <string name="privacy_processing_title">Tratamiento de datos</string>
+    <string name="privacy_processing_desc">• Sin nube: sus datos se quedan en este dispositivo.\n• Gestión por SMS: solo cuidadores autorizados.\n• Sin rastreo: sin anuncios ni estadísticas.</string>
+    <string name="privacy_rights_title">Sus derechos</string>
+    <string name="privacy_rights_desc">Usted tiene el control total. Puede quitar a los administradores directamente y todos los datos se borran al desinstalar la app.</string>
+    <string name="privacy_accept">ACEPTO</string>
+    <string name="privacy_version_label">Versión 1.0.0 - Proyecto Senioren Gante</string>
+</resources>
