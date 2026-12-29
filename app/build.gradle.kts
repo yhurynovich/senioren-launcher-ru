@@ -74,6 +74,15 @@ android {
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
+        // Only for the test phone: records which code runs (phonetest/README.md). Signed like the release, so it
+        // installs over it and keeps the data. It is debuggable: never publish it. Needs -PphoneCoverage.
+        create("coverage") {
+            initWith(getByName("debug"))
+            if (hasSigning) signingConfig = signingConfigs.getByName("release")
+            enableAndroidTestCoverage = true
+        }
+        // -PunitCoverage: the tests on the computer record it too.
+        debug { enableUnitTestCoverage = project.hasProperty("unitCoverage") }
     }
 
     compileOptions {
@@ -89,6 +98,10 @@ android {
         buildConfig = true
     }
 
+    testCoverage { jacocoVersion = "0.8.14" }
+    // Android only adds the recorder to the build type that is tested on a phone: build the "coverage" one with -PphoneCoverage.
+    if (project.hasProperty("phoneCoverage")) testBuildType = "coverage"
+
     // Screen tests (src/test/.../ui/UiTest.kt) run the real screens on the computer with Robolectric.
     testOptions {
         unitTests.isIncludeAndroidResources = true
@@ -96,6 +109,11 @@ android {
             it.maxHeapSize = "2g"
             it.maxParallelForks = minOf(3, Runtime.getRuntime().availableProcessors() / 2).coerceAtLeast(1)
             it.systemProperty("uiShots", layout.buildDirectory.dir("ui-shots").get().asFile.path)
+            // Robolectric loads the app's classes itself; without this JaCoCo skips them.
+            it.extensions.findByType(JacocoTaskExtension::class.java)?.apply {
+                isIncludeNoLocationClasses = true
+                excludes = listOf("jdk.internal.*")
+            }
         }
     }
 }
@@ -135,6 +153,30 @@ val fetchTdlib by tasks.registering {
     }
 }
 tasks.named("preBuild") { dependsOn(fetchTdlib) }
+
+// One report for the tests on the computer and on the phones together (phonetest/README.md, "Coverage").
+if (project.hasProperty("unitCoverage")) {
+    val jacocoTool = configurations.detachedConfiguration(dependencies.create("org.jacoco:org.jacoco.ant:0.8.14"))
+    tasks.register<JacocoReport>("allCoverageReport") {
+        mustRunAfter("testDebugUnitTest")
+        dependsOn("compileDebugKotlin", "compileDebugJavaWithJavac")
+        jacocoClasspath = jacocoTool
+        executionData.from(
+            fileTree(layout.buildDirectory.dir("outputs/unit_test_code_coverage")) { include("**/*.exec") },
+            fileTree(layout.buildDirectory.dir("phone-coverage")) { include("*.ec") },
+        )
+        classDirectories.from(
+            fileTree(layout.buildDirectory.dir("intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes")),
+            fileTree(layout.buildDirectory.dir("intermediates/javac/debug/compileDebugJavaWithJavac/classes")),
+        )
+        sourceDirectories.from("src/main/java")
+        reports {
+            xml.required.set(true)
+            xml.outputLocation.set(layout.buildDirectory.file("reports/coverage/all/report.xml"))
+            html.outputLocation.set(layout.buildDirectory.dir("reports/coverage/all/html"))
+        }
+    }
+}
 
 dependencies {
     testImplementation(libs.junit)

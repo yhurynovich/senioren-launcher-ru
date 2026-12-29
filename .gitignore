@@ -10,6 +10,8 @@
 .DS_Store
 /build
 /app/build
+/phonetest/build
+__pycache__/
 /captures
 .externalNativeBuild
 .cxx
@@ -24,3 +26,7 @@ keystore.properties
 # Telegram API credentials
 telegram.properties
 firebase.properties
+
+# The test app's key lives in the user folder (phonetest/keys.py); this is only a safety net.
+*.pem
+phones.json

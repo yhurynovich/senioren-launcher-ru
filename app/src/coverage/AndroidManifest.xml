@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Only ADB holds DUMP: no other app can ask for this. -->
+        <receiver android:name=".CoverageReceiver" android:exported="true" android:permission="android.permission.DUMP" />
+    </application>
+</manifest>
