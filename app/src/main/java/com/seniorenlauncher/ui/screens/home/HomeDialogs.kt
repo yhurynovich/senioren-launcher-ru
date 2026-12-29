@@ -625,7 +625,7 @@ fun SOSCountdownDialog(
 
     if (!hasPermission) {
         PermissionRequestDialog(
-            title = "SOS Toegang",
+            title = i18n(R.string.sos_toegang),
             description = i18n(R.string.om_hulp_te_kunnen_inschakelen_2),
             onDismiss = onDismiss,
             onGrant = {

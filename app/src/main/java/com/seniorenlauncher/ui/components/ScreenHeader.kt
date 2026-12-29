@@ -136,6 +136,21 @@ fun FittedTitle(title: String, modifier: Modifier = Modifier, textAlign: TextAli
     }
 }
 
+/** One word on one line: smaller when it doesn't fit, never broken in the middle ("Классичес-кая"). */
+@Composable
+fun FittedWord(word: String, maxSize: Float, color: Color, modifier: Modifier = Modifier, weight: FontWeight = FontWeight.SemiBold) {
+    BoxWithConstraints(modifier) {
+        val measurer = rememberTextMeasurer()
+        val base = LocalTextStyle.current.merge(TextStyle(fontWeight = weight))
+        val width = constraints.maxWidth
+        val size = remember(word, width, LocalDensity.current, base) {
+            generateSequence(maxSize) { it - 0.5f }.takeWhile { it > 7f }
+                .firstOrNull { measurer.measure(word, base.copy(fontSize = it.sp), softWrap = false).size.width <= width } ?: 7f
+        }
+        Text(word, fontSize = size.sp, fontWeight = weight, color = color, maxLines = 1, softWrap = false)
+    }
+}
+
 private val TITLE_SIZES = listOf(26f, 24f, 22f, 20f, 18f, 16f, 14f, 12f, 10f, 8f)
 private const val MIN_TITLE = 18f
 private const val LINE_HEIGHT = 1.23f

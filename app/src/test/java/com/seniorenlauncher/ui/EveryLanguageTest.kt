@@ -54,6 +54,14 @@ class EveryLanguageTest : UiTest() {
         shot("settings-languages")
     }
 
+    /** "Классическая" used to break in the middle of the word, also on a phone of normal width. */
+    @Test @Config(qualifiers = "w320dp-h2600dp-xhdpi") fun themeAndLayoutNamesStayOneWord() =
+        inEveryLanguage({ SettingsScreenPreview() }) { code ->
+            for (text in listOf(R.string.klassiek, R.string.contrast, R.string.licht, R.string.groot, R.string.compact, R.string.enorm))
+                assertWordsWhole(rule.onNodeWithText(i18n(text), useUnmergedTree = true).assertExists(code))
+            if (code == "ru") shot("settings-ru")
+        }
+
     @Test @Config(qualifiers = "w320dp-h480dp-xhdpi") fun bothChoicesOfTheSetupCanBeReachedOnASmallPhone() =
         inEveryLanguage({ FlowSelectionScreen {} }) { code ->
             for (text in listOf(R.string.ik_ben_de_mantelzorger, R.string.ik_stel_dit_toestel_technisch, R.string.ik_ben_de_gebruiker, R.string.ik_ga_deze_telefoon_direct))

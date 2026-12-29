@@ -286,18 +286,17 @@ fun SettingsScreenContent(
                                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                                     onUpdateTheme(t) 
                                 }
-                                .padding(12.dp),
+                                .padding(horizontal = 4.dp, vertical = 12.dp), // narrow sides: room for long words ("Классическая")
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
                             Box(Modifier.size(24.dp).background(if (t == AppTheme.LIGHT) Color.Black else Color.White, CircleShape))
-                            Text(
-                                text = when(t){ 
+                            com.seniorenlauncher.ui.components.FittedWord(
+                                when(t){ 
                                     AppTheme.CLASSIC -> i18n(R.string.klassiek)
                                     AppTheme.HIGH_CONTRAST -> i18n(R.string.contrast)
                                     AppTheme.LIGHT -> i18n(R.string.licht) 
                                 },
-                                fontSize = 14.sp,
-                                fontWeight = FontWeight.SemiBold,
+                                maxSize = 14f,
                                 color = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
                             )
                         }
@@ -320,7 +319,7 @@ fun SettingsScreenContent(
                             colors = if (selected) ButtonDefaults.buttonColors() else ButtonDefaults.filledTonalButtonColors(),
                             contentPadding = PaddingValues(4.dp) // longer words ("Compacto") stay whole
                         ) {
-                            Text(label, fontSize = 14.sp)
+                            com.seniorenlauncher.ui.components.FittedWord(label, maxSize = 14f, color = LocalContentColor.current, weight = FontWeight.Medium)
                         }
                     }
                 }

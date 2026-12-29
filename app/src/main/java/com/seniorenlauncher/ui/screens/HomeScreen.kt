@@ -242,19 +242,13 @@ fun HomeScreenContent(
             val centerPad = ((availH - gridH) / 2).coerceAtLeast(0.dp)
             val appsPerPage = rows * cols
             val pageCount = max(1, ceil(totalItemsCount.toDouble() / appsPerPage.toDouble()).toInt())
-            val pagerState = rememberPagerState(pageCount = { pageCount })
+            // Home button: page 1, also when Home comes back from another screen (nothing to restore under a new key).
+            val homePresses by com.seniorenlauncher.util.HomeButton.presses.collectAsState()
+            val pagerState = key(homePresses) { rememberPagerState(pageCount = { pageCount }) }
             val pagerScope = rememberCoroutineScope()
             // Back on page 2 or later goes to page 1 (on page 1 it does nothing: MainActivity keeps the launcher open).
             BackHandler(enabled = pagerState.currentPage > 0) {
                 pagerScope.launch { pagerState.animateScrollToPage(0) }
-            }
-            // Home button: page 1.
-            val homePressed by com.seniorenlauncher.util.HomeButton.firstPage.collectAsState()
-            LaunchedEffect(homePressed) {
-                if (homePressed) {
-                    pagerState.scrollToPage(0)
-                    com.seniorenlauncher.util.HomeButton.firstPageShown()
-                }
             }
 
             Column(Modifier.fillMaxSize()) {
