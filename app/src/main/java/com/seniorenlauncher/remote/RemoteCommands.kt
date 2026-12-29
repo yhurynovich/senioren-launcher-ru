@@ -410,17 +410,18 @@ object RemoteCommands {
         return i18n(R.string.rc_blocked, number)
     }
 
+    /** "#SCHERM_TIJD 2" -> two minutes in milliseconds; at most 30 minutes, which is also "MAX". No number: one minute. */
+    internal fun screenTimeoutMs(command: String): Int {
+        val max = 30
+        val word = command.trim().substringAfter(' ', "").trim()
+        val minutes = if (word.equals("MAX", ignoreCase = true)) max else word.takeWhile { it.isDigit() }.toIntOrNull() ?: 1
+        return minutes.coerceIn(1, max) * 60_000
+    }
+
     private fun processScreenTimeout(context: Context, body: String): String {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !Settings.System.canWrite(context)) return i18n(R.string.rc_no_write_settings)
-        val time = when {
-            body.contains("1") -> 30000
-            body.contains("2") -> 60000
-            body.contains("5") -> 300000
-            body.contains("MAX") -> 1800000
-            else -> 60000
-        }
         return try {
-            Settings.System.putInt(context.contentResolver, Settings.System.SCREEN_OFF_TIMEOUT, time)
+            Settings.System.putInt(context.contentResolver, Settings.System.SCREEN_OFF_TIMEOUT, screenTimeoutMs(body))
             i18n(R.string.rc_screen_timeout_set)
         } catch (e: Exception) { i18n(R.string.rc_screen_timeout_error) }
     }
