@@ -102,7 +102,7 @@ fun NotesScreen(onBack: () -> Unit) {
 
 @Composable
 fun NoteCard(note: Note, onClick: () -> Unit, onDelete: () -> Unit) {
-    val dateStr = SimpleDateFormat("d MMMM " + com.seniorenlauncher.util.Clock.pattern(), Locale.getDefault()).format(Date(note.updatedAt))
+    val dateStr = SimpleDateFormat("d MMMM " + com.seniorenlauncher.util.Clock.pattern(), com.seniorenlauncher.util.Str.language()).format(Date(note.updatedAt))
     
     Card(
         modifier = Modifier.fillMaxWidth().clickable { onClick() },

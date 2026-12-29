@@ -22,6 +22,10 @@
     <string name="tg_play_video">Video afspelen</string>
     <string name="tg_video_loading">Video laden… %1$d%%</string>
     <string name="tg_video_failed">Deze video kan niet worden afgespeeld.</string>
+    <!-- A call, as a line in the chat -->
+    <string name="tg_call_incoming">Inkomend gesprek</string>
+    <string name="tg_call_outgoing">Uitgaand gesprek</string>
+    <string name="tg_call_missed">Gemist gesprek</string>
     <string name="tg_connecting">Verbinden…</string>
     <string name="tg_error">Er ging iets mis: %1$s</string>
     <string name="tg_open_chat">Telegram openen</string>

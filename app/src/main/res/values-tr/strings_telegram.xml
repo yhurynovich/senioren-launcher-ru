@@ -22,6 +22,10 @@
     <string name="tg_play_video">Videoyu oynat</string>
     <string name="tg_video_loading">Video yükleniyor… %%%1$d</string>
     <string name="tg_video_failed">Bu video oynatılamıyor.</string>
+    <!-- A call, as a line in the chat -->
+    <string name="tg_call_incoming">Gelen arama</string>
+    <string name="tg_call_outgoing">Giden arama</string>
+    <string name="tg_call_missed">Cevapsız arama</string>
     <string name="tg_connecting">Bağlanıyor…</string>
     <string name="tg_error">Bir sorun oluştu: %1$s</string>
     <string name="tg_open_chat">Telegram\'ı aç</string>

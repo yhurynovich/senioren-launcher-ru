@@ -22,6 +22,10 @@
     <string name="tg_play_video">Воспроизвести видео</string>
     <string name="tg_video_loading">Загрузка видео… %1$d%%</string>
     <string name="tg_video_failed">Это видео не удаётся воспроизвести.</string>
+    <!-- A call, as a line in the chat -->
+    <string name="tg_call_incoming">Входящий звонок</string>
+    <string name="tg_call_outgoing">Исходящий звонок</string>
+    <string name="tg_call_missed">Пропущенный звонок</string>
     <string name="tg_connecting">Подключение…</string>
     <string name="tg_error">Что-то пошло не так: %1$s</string>
     <string name="tg_open_chat">Открыть Telegram</string>

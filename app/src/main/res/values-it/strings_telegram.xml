@@ -22,6 +22,10 @@
     <string name="tg_play_video">Riproduci il video</string>
     <string name="tg_video_loading">Caricamento del video… %1$d%%</string>
     <string name="tg_video_failed">Impossibile riprodurre questo video.</string>
+    <!-- A call, as a line in the chat -->
+    <string name="tg_call_incoming">Chiamata in arrivo</string>
+    <string name="tg_call_outgoing">Chiamata in uscita</string>
+    <string name="tg_call_missed">Chiamata persa</string>
     <string name="tg_connecting">Connessione…</string>
     <string name="tg_error">Si è verificato un errore: %1$s</string>
     <string name="tg_open_chat">Apri Telegram</string>

@@ -839,7 +839,7 @@ fun formatCallTime(timestamp: Long): String {
     val now = Calendar.getInstance()
     val time = Calendar.getInstance().apply { timeInMillis = timestamp }
     val format = if (now.get(Calendar.DATE) == time.get(Calendar.DATE)) com.seniorenlauncher.util.Clock.pattern() else "d MMM, " + com.seniorenlauncher.util.Clock.pattern()
-    return SimpleDateFormat(format, Locale.getDefault()).format(Date(timestamp))
+    return SimpleDateFormat(format, com.seniorenlauncher.util.Str.language()).format(Date(timestamp))
 }
 
 fun fetchCallLog(context: Context): List<CallLogEntry> {

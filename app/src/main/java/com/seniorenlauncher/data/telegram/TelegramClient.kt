@@ -446,6 +446,7 @@ object TelegramClient {
         when (c.optString("@type")) {
             "messageText" -> return c.optJSONObject("text")?.optString("text").orEmpty()
             "messageAnimatedEmoji" -> return c.optString("emoji") // a single emoji
+            "messageCall" -> return TgCallMessage.text(c, m.optBoolean("is_outgoing"))
         }
         val picture = pictureOf(m) ?: return i18n(R.string.tg_media)
         return pictureText(picture).ifBlank { picture.emoji }.ifBlank { i18n(R.string.tg_photo_caption_none) }
@@ -598,10 +599,14 @@ object TelegramClient {
         if (chatId == openChatId) {
             if (_messages.value.none { it.id == sms.id }) _messages.value = listOf(sms) + _messages.value
             if (!sms.isSent) markViewed(chatId, listOf(sms.id))
-        } else if (!sms.isSent) {
+        } else if (!sms.isSent && !isAnnouncedCall(m)) {
             notifyIncoming(chatId, senderPrefix(m) + textOf(m))
         }
     }
+
+    /** A call that just ended had its own screen, and its own notification when it was missed. An older one came while we were offline. */
+    private fun isAnnouncedCall(m: JSONObject) = m.optJSONObject("content")?.optString("@type") == "messageCall" &&
+        System.currentTimeMillis() / 1000 - m.optLong("date") < 5 * 60
 
     private fun notifyIncoming(chatId: Long, body: String) {
         val ctx = appContext ?: return

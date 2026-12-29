@@ -28,22 +28,22 @@ object Clock {
     fun is24h(): Boolean = DateFormat.is24HourFormat(LauncherApp.instance)
 
     /** "14:05" or "2:05 PM". */
-    fun format(date: Date, locale: Locale = Locale.getDefault()): String = format(date, is24h(), locale)
+    fun format(date: Date, locale: Locale = Str.language()): String = format(date, is24h(), locale)
     fun format(millis: Long): String = format(Date(millis))
     fun format(hour: Int, minute: Int): String = format(dateOf(hour, minute))
 
     /** A stored "HH:mm" ("20:00") as the phone shows times ("8:00 PM"); anything else is returned unchanged. */
-    fun formatStored(hhmm: String): String = formatStored(hhmm, is24h(), Locale.getDefault())
+    fun formatStored(hhmm: String): String = formatStored(hhmm, is24h(), Str.language())
 
     /** Stored medication times "08:00,20:00" -> "8:00 AM, 8:00 PM" (or "08:00, 20:00"). */
-    fun formatStoredList(times: String): String = formatStoredList(times, is24h(), Locale.getDefault())
+    fun formatStoredList(times: String): String = formatStoredList(times, is24h(), Str.language())
 
     /** The pattern to put in a date-and-time pattern: "HH:mm" or "h:mm a". */
     fun pattern(): String = pattern(is24h())
 
     /** [format] with the AM/PM marker at [markerSize] of the digits, so large digits keep their size. */
     fun styled(date: Date, markerSize: Float = 0.45f): AnnotatedString {
-        val locale = Locale.getDefault()
+        val locale = Str.language()
         if (is24h()) return AnnotatedString(format(date, true, locale))
         return buildAnnotatedString {
             append(SimpleDateFormat("h:mm", locale).format(date))
@@ -52,14 +52,14 @@ object Clock {
     }
 
     /** The digits alone ("14:05" or "2:05"), for screens that show the AM/PM marker on its own line. */
-    fun digits(date: Date): String = SimpleDateFormat(if (is24h()) "HH:mm" else "h:mm", Locale.getDefault()).format(date)
+    fun digits(date: Date): String = SimpleDateFormat(if (is24h()) "HH:mm" else "h:mm", Str.language()).format(date)
 
     /** "PM", or null on a phone set to 24-hour time. */
-    fun marker(date: Date): String? = if (is24h()) null else marker(date, Locale.getDefault())
+    fun marker(date: Date): String? = if (is24h()) null else marker(date, Str.language())
 
     /** The hour on a time picker that steps through 0..23: "14", or "2" with [pickerMarker] "PM". */
     fun pickerHour(hour: Int): String = pickerHour(hour, is24h())
-    fun pickerMarker(hour: Int): String? = if (is24h()) null else marker(dateOf(hour, 0), Locale.getDefault())
+    fun pickerMarker(hour: Int): String? = if (is24h()) null else marker(dateOf(hour, 0), Str.language())
 
     // Pure versions, for the unit tests.
 
