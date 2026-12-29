@@ -60,6 +60,61 @@ Blocking that needs device-owner or lock-task mode, a much larger step.
 Allow placing contacts directly on one of the home screen pages. Tapping a
 contact tile starts a call to that person right away, with no extra screens.
 
+### Battery in words
+
+Say how the battery is instead of a small icon only: "Please charge" in red (20%
+or less), "Charging" in blue with a bolt, "Full" in green. Someone who doesn't
+know the icon still knows what to do.
+
+- Today: `BatteryGauge` in `home/HomeComponents.kt`, a coloured icon without text.
+- The header is narrow, and at text size 36 it has two rows: show the words only
+  when there is something to say (low, charging, full).
+- From SeniorPhone (github.com/SeniorPhoneKit, Apache 2.0).
+
+## Touch
+
+### Ignore taps on a screen that just opened
+
+A senior who taps twice, or keeps tapping, hits whatever appears under the
+finger: hanging up a call, or stopping an alarm that has just begun. Ignore taps
+for the first 0.7 s of a new screen.
+
+- Most useful on the alarm, call and fall screens. The Answer and Decline buttons
+  should always take a normal tap.
+- The volume buttons still work at once on an alarm.
+- From SeniorPhone (`Ui.TOUCH_GUARD_MS`).
+
+### Touch settings for trembling hands
+
+For hands that shake or slide: a tap that moves a little is lost, and a brush
+against the screen counts as a tap.
+
+- "Ignore sliding": a finger that slides over a button still presses it.
+- "Shortest press": 0 to 1000 ms, starting at about 100 to 150 ms; anything
+  shorter is ignored.
+- A test field in Settings that shows how long the last press took, so the helper
+  can find the right value together with the senior.
+- Not on the call screen. The number pad and the PIN pad only ignore sliding: they
+  need fast taps.
+- From SeniorPhone.
+
+## Settings
+
+### Save and load the settings as a file
+
+For a new phone, or to set up a second one the same way: save all settings to a
+file, and load them again.
+
+- Android's own file picker (`ACTION_CREATE_DOCUMENT` / `ACTION_OPEN_DOCUMENT`), so
+  no storage permission. JSON with a version number.
+- Ask before replacing the current settings.
+- Never put the PIN in the file. Leave out what belongs to one phone (its own
+  number, the Telegram sign-in).
+- Afterwards, list what could not be restored, such as an app on Home that isn't
+  installed here.
+- Decide whether contacts, medication and alarms go along: useful, but private.
+- From SeniorPhone.
+
 ## Small screens
 
 ### Compact layouts for small phones
@@ -101,22 +156,25 @@ by accident or cleared with `#NOTIFICATIES_WEG`.
 - Android has its own notification history (Settings > Notifications), but
   it is hard to find and off by default.
 
+### Missed calls: "New", and one row per person
+
+The senior should see at a glance who called and hasn't been called back.
+
+- Mark missed calls that haven't been looked at yet as "New".
+- One row per person with the number of calls, not a row for every call, and only
+  the last 30 days.
+- Tapping a row opens the person, with a big Call button. Today a tap in Recents
+  calls at once, so a wrong tap calls someone.
+- Today: `fetchCallLog` and `CallLogItem` in `PhoneScreen.kt`.
+- From SeniorPhone.
+
 ## Safety
 
-### Tell the SOS contacts when the battery is low
+### Switch the battery SMS from a distance
 
-`receiver/BatteryReceiver.kt` is registered for `BATTERY_LOW` but does
-nothing yet (a placeholder: `/* SMS versturen naar SOS-contacten */`, the same
-in the original app). A phone that dies unnoticed can't send an SOS or ring.
-
-- Android 8+ may never deliver `BATTERY_LOW` to a receiver declared in the
-  manifest. Check the level from something that already runs (the Telegram
-  keep-alive or step counter service, or a periodic WorkManager job) instead.
-- Send once per discharge (for example at 15%), and again only after the
-  phone was charged. Say the level and that the phone needs charging.
-- SMS, or Telegram without a SIM, as for SOS, but without the 🆘 marker: it
-  must not sound the caregiver alarm.
-- Make it a setting (on by default?) and maybe a `#ACCU AAN/UIT` command.
+The SOS contacts now get a message when the battery is low (`util/BatteryCare.kt`),
+but only Settings on the phone itself can turn that on or off. A command such as
+`#ACCU ON/OFF`, and a switch for it in Nanny, would save a visit.
 
 ## Speech
 
@@ -164,6 +222,27 @@ Notes from the Darkaxt fork, which did this in Spanish:
   `VoiceCommandParserTest.kt`.
 
 ## Calls
+
+### A "Louder" button during a call
+
+The call screen has only Speaker and Hang up. For someone hard of hearing, a big
+"Louder" button that raises the call volume a step with each tap, and says when it
+is at its loudest.
+
+- `AudioManager.adjustStreamVolume(STREAM_VOICE_CALL, ...)`; also on the Telegram
+  call screen.
+- The buttons must still fit without scrolling on a small phone.
+- From SeniorPhone.
+
+### The number pad suggests the contact
+
+While a number is typed, show whose it is as soon as only one contact fits (from 4
+digits on). A tap fills in the rest.
+
+- Today the pad names only favourites, and only for a complete number
+  (`matchedContact` in `PhoneScreen.kt`).
+- Compare the number with and without the country code (`util/PhoneMatch.kt`).
+- From SeniorPhone.
 
 ### WhatsApp video call button
 
@@ -248,3 +327,14 @@ say "I'm fine" before the SOS contacts are told.
   permissions the service stops by itself.
 - Until the phone has reported it, show "unknown" in Nanny, never "off".
 - From the Darkaxt fork of Nanny (`ui/SafetyScreen.kt` on `cover-and-voice`).
+
+### A dash for media volume and brightness
+
+Nanny's settings screen always starts with media volume "0/10" and brightness
+"5/10" (`SeniorState`: `mediaVolumeLevel = 0`, `brightnessLevel = 5`). The
+senior's phone never reports either, so a caregiver reads made-up values.
+
+- Show "—" until the value is known, as battery and ring volume do.
+- `#STATUS` only has the ring volume. To show real values, the launcher would
+  have to report these two as well, and Nanny read them.
+- The text size slider has the same problem: it always starts at 3.
