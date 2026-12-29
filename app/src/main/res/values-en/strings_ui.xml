@@ -245,7 +245,7 @@
     <string name="toets_een_nummer">ENTER A NUMBER</string>
     <string name="onbekend_2">UNKNOWN</string>
     <string name="noodnummer_bellen">CALL EMERGENCY NUMBER?</string>
-    <string name="weet_u_zeker_dat_u_2">Are you sure you want to call 112?</string>
+    <string name="weet_u_zeker_dat_u_2">Are you sure you want to call %1$s?</string>
     <string name="ja_bel_nu">YES, CALL NOW</string>
     <string name="zoek_op_naam_of_nummer">Search by name or number...</string>
     <string name="nieuw_contact_toevoegen">ADD NEW CONTACT</string>

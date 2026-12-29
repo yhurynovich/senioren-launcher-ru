@@ -12,7 +12,7 @@ object LocaleHelper {
     private val RUSSIAN_FALLBACK = setOf("uk", "be", "kk", "ky", "uz", "tg", "tk", "hy", "az", "ka", "mo")
 
     /** The phone's own locale (not the app's, which [setLocale] changes). */
-    private fun systemLocale(): Locale = Resources.getSystem().configuration.locales[0]
+    fun systemLocale(): Locale = Resources.getSystem().configuration.locales[0]
 
     /**
      * Language used until one is chosen in the setup wizard: the phone's language when the app has it,

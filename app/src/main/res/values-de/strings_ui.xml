@@ -245,7 +245,7 @@
     <string name="toets_een_nummer">NUMMER EINGEBEN</string>
     <string name="onbekend_2">UNBEKANNT</string>
     <string name="noodnummer_bellen">NOTRUF WÄHLEN?</string>
-    <string name="weet_u_zeker_dat_u_2">Möchten Sie wirklich 112 anrufen?</string>
+    <string name="weet_u_zeker_dat_u_2">Möchten Sie wirklich %1$s anrufen?</string>
     <string name="ja_bel_nu">JA, JETZT ANRUFEN</string>
     <string name="zoek_op_naam_of_nummer">Nach Name oder Nummer suchen...</string>
     <string name="nieuw_contact_toevoegen">NEUEN KONTAKT HINZUFÜGEN</string>

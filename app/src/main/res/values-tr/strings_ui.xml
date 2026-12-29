@@ -245,7 +245,7 @@
     <string name="toets_een_nummer">BİR NUMARA GİRİN</string>
     <string name="onbekend_2">BİLİNMİYOR</string>
     <string name="noodnummer_bellen">ACİL NUMARA ARANSIN MI?</string>
-    <string name="weet_u_zeker_dat_u_2">112\'yi aramak istediğinizden emin misiniz?</string>
+    <string name="weet_u_zeker_dat_u_2">%1$s numarasını aramak istediğinizden emin misiniz?</string>
     <string name="ja_bel_nu">EVET, ŞİMDİ ARA</string>
     <string name="zoek_op_naam_of_nummer">Ad veya numaraya göre ara...</string>
     <string name="nieuw_contact_toevoegen">YENİ KİŞİ EKLE</string>

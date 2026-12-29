@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.sp
 import com.seniorenlauncher.R
 import com.seniorenlauncher.service.SOSService
 import com.seniorenlauncher.service.SosFailure
+import com.seniorenlauncher.util.LocaleHelper
 import com.seniorenlauncher.util.i18n
 import java.util.Locale
 
@@ -99,10 +100,13 @@ fun SosFailedScreen(reason: SosFailure, onClose: () -> Unit) {
     }
 }
 
-/** The local emergency number: 911 in North America, 112 elsewhere (112 also works on most GSM networks). */
+/**
+ * The local emergency number: 911 in North America, 112 elsewhere (112 also works on most GSM networks).
+ * Without a network or SIM the region set on the phone decides; the app's own language has no country.
+ */
 fun emergencyNumber(context: Context): String {
     val tm = context.getSystemService(TelephonyManager::class.java)
-    val iso = listOfNotNull(tm?.networkCountryIso, tm?.simCountryIso, Locale.getDefault().country)
+    val iso = listOfNotNull(tm?.networkCountryIso, tm?.simCountryIso, LocaleHelper.systemLocale().country)
         .map { it.uppercase(Locale.ROOT) }.firstOrNull { it.length == 2 }
     return if (iso in setOf("US", "CA", "MX", "PR")) "911" else "112"
 }

@@ -245,7 +245,7 @@
     <string name="toets_een_nummer">TOETS EEN NUMMER</string>
     <string name="onbekend_2">ONBEKEND</string>
     <string name="noodnummer_bellen">NOODNUMMER BELLEN?</string>
-    <string name="weet_u_zeker_dat_u_2">Weet u zeker dat u 112 wilt bellen?</string>
+    <string name="weet_u_zeker_dat_u_2">Weet u zeker dat u %1$s wilt bellen?</string>
     <string name="ja_bel_nu">JA, BEL NU</string>
     <string name="zoek_op_naam_of_nummer">Zoek op naam of nummer...</string>
     <string name="nieuw_contact_toevoegen">NIEUW CONTACT TOEVOEGEN</string>

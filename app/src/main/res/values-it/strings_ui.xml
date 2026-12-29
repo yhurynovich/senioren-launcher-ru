@@ -245,7 +245,7 @@
     <string name="toets_een_nummer">COMPONI UN NUMERO</string>
     <string name="onbekend_2">SCONOSCIUTO</string>
     <string name="noodnummer_bellen">CHIAMARE IL NUMERO DI EMERGENZA?</string>
-    <string name="weet_u_zeker_dat_u_2">Vuoi davvero chiamare il 112?</string>
+    <string name="weet_u_zeker_dat_u_2">Vuoi davvero chiamare il %1$s?</string>
     <string name="ja_bel_nu">SÌ, CHIAMA ORA</string>
     <string name="zoek_op_naam_of_nummer">Cerca per nome o numero...</string>
     <string name="nieuw_contact_toevoegen">AGGIUNGI NUOVO CONTATTO</string>

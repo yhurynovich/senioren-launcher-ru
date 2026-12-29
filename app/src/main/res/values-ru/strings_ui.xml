@@ -245,7 +245,7 @@
     <string name="toets_een_nummer">НАБЕРИТЕ НОМЕР</string>
     <string name="onbekend_2">НЕИЗВЕСТНО</string>
     <string name="noodnummer_bellen">ПОЗВОНИТЬ В ЭКСТРЕННУЮ СЛУЖБУ?</string>
-    <string name="weet_u_zeker_dat_u_2">Вы уверены, что хотите позвонить на 112?</string>
+    <string name="weet_u_zeker_dat_u_2">Вы уверены, что хотите позвонить на %1$s?</string>
     <string name="ja_bel_nu">ДА, ПОЗВОНИТЬ</string>
     <string name="zoek_op_naam_of_nummer">Поиск по имени или номеру...</string>
     <string name="nieuw_contact_toevoegen">ДОБАВИТЬ НОВЫЙ КОНТАКТ</string>

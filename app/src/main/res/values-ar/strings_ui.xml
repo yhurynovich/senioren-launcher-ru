@@ -245,7 +245,7 @@
     <string name="toets_een_nummer">أدخل رقمًا</string>
     <string name="onbekend_2">غير معروف</string>
     <string name="noodnummer_bellen">الاتصال برقم الطوارئ؟</string>
-    <string name="weet_u_zeker_dat_u_2">هل أنت متأكد أنك تريد الاتصال بالرقم 112؟</string>
+    <string name="weet_u_zeker_dat_u_2">هل أنت متأكد أنك تريد الاتصال بالرقم %1$s؟</string>
     <string name="ja_bel_nu">نعم، اتصل الآن</string>
     <string name="zoek_op_naam_of_nummer">ابحث بالاسم أو الرقم...</string>
     <string name="nieuw_contact_toevoegen">إضافة جهة اتصال جديدة</string>

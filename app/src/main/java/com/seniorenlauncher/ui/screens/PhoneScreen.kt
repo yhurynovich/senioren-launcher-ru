@@ -535,7 +535,7 @@ fun DialerContent(
             onDismissRequest = { showEmergencyConfirm = false },
             containerColor = Color(0xFF1E293B),
             title = { Text(i18n(R.string.noodnummer_bellen), color = Color.White, fontWeight = FontWeight.Black) },
-            text = { Text(i18n(R.string.weet_u_zeker_dat_u_2), fontSize = 20.sp, color = Color.White.copy(alpha = 0.8f)) },
+            text = { Text(i18n(R.string.weet_u_zeker_dat_u_2, emergency), fontSize = 20.sp, color = Color.White.copy(alpha = 0.8f)) },
             confirmButton = {
                 Button(
                     onClick = {
