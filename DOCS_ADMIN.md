@@ -1,4 +1,4 @@
-# 📖 Guide for Caregivers & Family (v1.3.0)
+# 📖 Guide for Caregivers & Family
 
 **🌐 Language:** **English** · [Русский](DOCS_ADMIN_RU.md) · [Nederlands](DOCS_BEHEERDER_NL.md)
 

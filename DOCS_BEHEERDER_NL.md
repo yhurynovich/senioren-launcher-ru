@@ -1,4 +1,4 @@
-# 📖 Handleiding voor Beheerders & Familie (v1.3.0)
+# 📖 Handleiding voor Beheerders & Familie
 
 **🌐 Taal:** [English](DOCS_ADMIN.md) · [Русский](DOCS_ADMIN_RU.md) · **Nederlands**
 
