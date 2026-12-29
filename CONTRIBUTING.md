@@ -16,7 +16,7 @@ Open een issue met het Bug Report template.
 4. Push: `git push origin feature/mijn-functie`
 5. Open een Pull Request **naar `dev`** (`main` krijgt alleen releases)
 
-Elke Pull Request wordt automatisch gecontroleerd (GitHub Actions): de release-build moet bouwen en de unit-tests moeten slagen. Draai hetzelfde vóór je pusht: `./gradlew :app:assembleRelease :app:testDebugUnitTest`.
+Elke Pull Request wordt automatisch gecontroleerd (GitHub Actions): de release-build moet bouwen en de unit-tests moeten slagen. Draai hetzelfde vóór je pusht: `./gradlew :app:assembleRelease :app:testDebugUnitTest`. De unit-tests bevatten ook schermtests (`app/src/test/.../ui`): die openen de echte schermen op een gesimuleerde kleine telefoon, zonder toestel, en bewaren schermafbeeldingen in `app/build/ui-shots`. Verander je een scherm, voeg dan een test toe of pas er een aan.
 
 ### De database wijzigen
 De contacten, SOS-contacten, medicijnen en wekkers van de senior staan in een Room-database, en telefoons werken zichzelf bij. Een update mag die nooit kwijtraken, dus de app begint nooit opnieuw met een lege database. Wijzig je een entiteit in `data/model/` (een veld, een tabel, een index), doe dan alle drie in dezelfde wijziging:

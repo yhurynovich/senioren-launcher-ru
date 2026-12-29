@@ -88,6 +88,16 @@ android {
         compose = true
         buildConfig = true
     }
+
+    // Screen tests (src/test/.../ui/UiTest.kt) run the real screens on the computer with Robolectric.
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+        unitTests.all {
+            it.maxHeapSize = "2g"
+            it.maxParallelForks = minOf(3, Runtime.getRuntime().availableProcessors() / 2).coerceAtLeast(1)
+            it.systemProperty("uiShots", layout.buildDirectory.dir("ui-shots").get().asFile.path)
+        }
+    }
 }
 
 kotlin {
@@ -128,6 +138,9 @@ tasks.named("preBuild") { dependsOn(fetchTdlib) }
 
 dependencies {
     testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
