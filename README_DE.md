@@ -1,6 +1,6 @@
 # 📱 Senioren Launcher 🛡️
 
-**🌐** [English](README.md) · [Русский](README_RU.md) · [Nederlands](README_NL.md) · **Deutsch** · [Français](README_FR.md) · [Türkçe](README_TR.md) · [العربية](README_AR.md)
+**🌐** [English](README.md) · [Русский](README_RU.md) · [Nederlands](README_NL.md) · **Deutsch** · [Français](README_FR.md) · [Italiano](README_IT.md) · [Türkçe](README_TR.md) · [العربية](README_AR.md)
 
 [![Open Source Love](https://badges.frapsoft.com/os/v1/open-source.svg?v=103)](https://github.com/cma58/senioren-launcher)
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](LICENSE)
