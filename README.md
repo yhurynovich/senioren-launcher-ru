@@ -1,4 +1,4 @@
-# 📱 Senioren Launcher 🛡️ (v1.5.0)
+# 📱 Senioren Launcher 🛡️
 
 **🌐** **English** · [Русский](README_RU.md) · [Nederlands](README_NL.md) · [Deutsch](README_DE.md) · [Français](README_FR.md) · [Türkçe](README_TR.md) · [العربية](README_AR.md)
 
