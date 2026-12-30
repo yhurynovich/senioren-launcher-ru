@@ -11,6 +11,12 @@
     <string name="pin_mismatch">PIN-коды не совпали. Выберите новый PIN ещё раз.</string>
     <string name="pin_weak">Этот PIN слишком легко угадать. Выберите другой.</string>
     <string name="pin_same">Это текущий PIN. Выберите другой.</string>
-    <string name="pin_factory_hint">PIN ещё не выбран: введите заводской PIN 1234.</string>
+    <string name="pin_choose_own">Заводской PIN 1234 известен всем. Выберите свой, после этого откроются настройки.</string>
     <string name="pin_changed_nanny">Ваши SOS-контакты получили сообщение о смене PIN (сам PIN в нём не указан). Пользуетесь приложением Senioren Launcher Nanny? Введите новый PIN и там, в пункте «PIN помощника». До этого команды из Nanny будут отклоняться.</string>
+    <string name="nanny_links">Зашифрованная связь с Nanny</string>
+    <string name="nanny_links_none">Пока нет. В приложении Nanny: Настройки → Шифровать команды. Команды, набранные вручную, продолжают работать.</string>
+    <string name="nanny_links_hint">Эти приложения Nanny отправляют зашифрованные команды. Код должен совпадать с кодом в приложении Nanny; если нет, удалите связь.</string>
+    <string name="nanny_link_code">Код: %1$s</string>
+    <string name="nanny_link_remove">Удалить связь</string>
+    <string name="nanny_link_remove_text">После этого приложению Nanny на том телефоне нужно подключиться заново. Команды, набранные вручную, продолжают работать.</string>
 </resources>

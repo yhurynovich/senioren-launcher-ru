@@ -49,7 +49,14 @@ picture. GIFs and videos show a still with a play button; a tap downloads the vi
 and plays it full screen (`ui/screens/ChatMedia.kt`, ExoPlayer). Calls show as a line of text (`TgCallMessage`). Other media (voice messages, documents) shows as a
 placeholder (`tg_media`).
 
+Encrypted commands from the Nanny app (`#KEY`, `#ENC`; `remote/PairCrypto.kt`, the same file in both apps, and
+`remote/SecureChannel.kt`) are deleted from the senior's side of the chat like other commands, and so are the launcher's
+encrypted replies.
+
 ## Calls
+An incoming call first passes `TgCallScreening` (Anti-Scam Filter and blocked numbers, as for SIM calls); until then it
+makes no sound and shows nothing.
+
 ```
  Call button (Telegram chat)            TDLib                        NTgCalls (WebRTC)
  TgCallManager.start(userId) ──► createCall(user_id, protocol)

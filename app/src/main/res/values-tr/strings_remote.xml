@@ -121,4 +121,5 @@
     <string name="rc_sos_bar">SOS çubuğu</string>
     <string name="rc_volume_guard">Zil sesini koru</string>
     <string name="rc_pin_changed_on_phone">🔐 Bu telefonun yardımcı PIN\'i Ayarlar\'da değiştirildi. Nanny uygulamasını mı kullanıyorsunuz? Yeni PIN\'i orada Yardımcı PIN\'i bölümüne girin.</string>
+    <string name="rc_delete_contact_usage">❌ #VERWIJDER_CONTACT [ad]</string>
 </resources>

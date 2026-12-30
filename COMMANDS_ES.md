@@ -14,18 +14,30 @@ Esta página contiene todos los comandos para gestionar Senior Launcher a distan
 - **Los comandos que cambian algo necesitan el PIN del ayudante como primera palabra**, por ejemplo `#1234 #VEILIG ON` o `#1234 #STIL ON #VOLUME 8`. Es el PIN elegido en el asistente de configuración (o después con `#1234 #PIN 5678`).
 - **Los comandos que solo piden información o ayudan a encontrar el teléfono funcionan sin PIN:** `#WAAR`, `#STATUS`, `#STAPPEN`, `#INFO_PLUS`, `#NETWERK`, `#PRIVACY`, `#LAATSTE_OPROEP`, `#AGENDA_VANDAAG`, `#WEKKERS_LIJST`, `#APP_LIJST`, `#HULP`, `#PING`, `#BEL_TERUG`, `#LAMP ON/OFF`, `#KNIPPER`, `#ZOEK`, `#GELUID`. Sus respuestas solo van a su propio número.
 - Si nunca se eligió un PIN, los comandos que cambian algo se rechazan hasta que se configure uno en el teléfono.
-- Tras 3 PIN incorrectos, los comandos que necesitan el PIN se rechazan durante una hora. Se aceptan como máximo 20 mensajes de comandos por hora.
-- La persona mayor ve un aviso «Cambiado a distancia» con su nombre y los comandos. En la app Mensajes de la persona mayor, el PIN se sustituye por `#****`.
+- Tras 3 PIN incorrectos, los comandos que necesitan el PIN se rechazan durante una hora. De un mismo número se aceptan como máximo 20 mensajes de comandos por hora. SMS y Telegram se cuentan por separado, así que los SMS falsificados no pueden bloquearle en Telegram.
+- La persona mayor ve un aviso «Cambiado a distancia» con su nombre y los comandos. En la app Mensajes de la persona mayor, el PIN, y también el PIN nuevo de `#PIN`, se sustituye por `****`.
 - **También por Telegram:** envíe los mismos comandos como mensaje de Telegram a la persona mayor (un chat privado, no un grupo). El número de su cuenta de Telegram debe ser el de un contacto SOS; Telegram lo garantiza, así que no se puede falsificar como el remitente de un SMS. Las reglas del PIN son las mismas; la respuesta llega al chat y su mensaje con el comando se borra del lado de la persona mayor (puede contener el PIN). Los comandos que llegan con más de 10 minutos de retraso no se ejecutan. `#BEL_TERUG` por Telegram le devuelve la llamada por Telegram.
 - `ON`/`OFF` y `AAN`/`UIT` funcionan igual.
 - Las respuestas llegan en el idioma configurado en el teléfono de la persona mayor.
 - **Senioren Launcher Nanny** (la app para cuidadores) hace todo esto por usted: escriba el PIN una vez en sus *Ajustes* y la app lo añade a los comandos que lo necesitan.
 
+### Órdenes cifradas (app Nanny)
+
+Un SMS se puede leer por el camino y su remitente se puede falsificar. Por eso la app Nanny puede cifrar las órdenes y las respuestas:
+
+1. En la app Nanny: *Ajustes* → **Cifrar las órdenes** → *Cifrar*. El número de la persona mayor y el PIN deben estar rellenados. Los teléfonos intercambian cuatro mensajes cortos, dos en cada sentido; mantenga la app abierta mientras tanto.
+2. Para estar seguro de que no hay nadie en medio, compare el **código**: aparece allí y en el teléfono de la persona mayor, en *Ajustes* → Sistema y gestión → *Conexiones cifradas con la Nanny*.
+
+- Funciona por SMS y Telegram. El PIN sigue siendo necesario y se comprueba; va dentro del mensaje cifrado.
+- **Los comandos escritos a mano siguen funcionando** como se explica en esta página. No van cifrados.
+- Las órdenes cifradas tienen su propio límite (60 por hora), así que los SMS falsificados no pueden bloquearlas.
+- ¿Un cuidador ha perdido su teléfono? Elimine su conexión en el teléfono de la persona mayor (en el mismo sitio) y cambie el PIN.
+
 ---
 
 ## 🌐 Nombres en español
 
-Cada comando funciona también con un nombre en español (a partir de la versión posterior a la 1.6.0), y los nombres originales de abajo siguen funcionando. Los acentos y las mayúsculas no importan (`#donde` funciona igual que `#DÓNDE`). Solo cambia la palabra del comando: `ON`/`OFF`, los números y los textos que siguen son los mismos. Ejemplo: `#1234 #SEGURO ON` es lo mismo que `#1234 #VEILIG ON`. Los nombres en inglés y francés están en [COMMANDS.md](COMMANDS.md).
+Cada comando funciona también con un nombre en español (a partir de la versión 1.7.0), y los nombres originales de abajo siguen funcionando. Los acentos y las mayúsculas no importan (`#donde` funciona igual que `#DÓNDE`). Solo cambia la palabra del comando: `ON`/`OFF`, los números y los textos que siguen son los mismos. Ejemplo: `#1234 #SEGURO ON` es lo mismo que `#1234 #VEILIG ON`. Los nombres en inglés y francés están en [COMMANDS.md](COMMANDS.md).
 
 | Original | Español |
 |:---|:---|

@@ -377,7 +377,7 @@ object TgCallManager {
                     _current.value = TgCall(id = id, userId = userId, name = TelegramClient.displayName(userId), outgoing = false,
                         video = call.optBoolean("is_video"), phase = TgCallPhase.Incoming)
                     lookUpUser(userId)
-                    ctx()?.let { onIncoming(it) }
+                    ctx()?.let { screen(it, id) }
                 }
             }
             "callStateExchangingKeys" -> {
@@ -551,6 +551,7 @@ object TgCallManager {
     /** Puts the finished call in the phone's call log; a missed incoming call also gets a notification. */
     private fun logCall(c: TgCall, reason: TgCallEnd) {
         val context = ctx() ?: return
+        val unchecked = c.id != 0 && c.id == screening
         val active = c.phase as? TgCallPhase.Active
         val duration = active?.let { (System.currentTimeMillis() - it.sinceMs) / 1000 } ?: 0
         val answered = active != null || c.phase == TgCallPhase.Connecting
@@ -562,8 +563,30 @@ object TgCallManager {
         }
         Thread {
             TgCallLog.add(context, c, type, duration)
-            if (type == android.provider.CallLog.Calls.MISSED_TYPE) TgCallLog.notifyMissed(context, c)
+            if (type == android.provider.CallLog.Calls.MISSED_TYPE && !unchecked) TgCallLog.notifyMissed(context, c)
         }.start()
+    }
+
+    /** The call that is still being checked: a stranger who hangs up meanwhile leaves no "missed call, call back" notice. */
+    @Volatile private var screening = 0
+
+    /** The Anti-Scam Filter and blocked numbers first: until then the call makes no sound and shows nothing. */
+    private fun screen(context: Context, callId: Int) {
+        screening = callId
+        autoScope.launch {
+            val verdict = try {
+                TgCallScreening.check(context, _current.value?.userId ?: return@launch)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e(TAG, "caller check failed, letting the call through", e)
+                com.seniorenlauncher.util.CallFilter.Verdict.RING
+            }
+            if (!stillRinging(callId)) return@launch
+            if (verdict == com.seniorenlauncher.util.CallFilter.Verdict.RING) { screening = 0; onIncoming(context); return@launch }
+            Log.i(TAG, "call rejected: $verdict")
+            hangUp()
+        }
     }
 
     private fun onIncoming(context: Context) {

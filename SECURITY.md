@@ -29,8 +29,9 @@ only from there.
 - **Updates:** making the launcher install something that isn't our release.
 - **The settings lock:** getting past the PIN.
 
-Known limits, no need to report: the sender of an SMS can be faked, which is why commands that change something need the
-PIN; and questions such as `#STATUS` and `#WAAR` work without it (the answer goes to the SOS contact, not to the
+Known limits, no need to report: a command typed by hand in an SMS is not encrypted, and the sender of an SMS can be
+faked, which is why commands that change something need the PIN (the Nanny app can encrypt its commands); while the two
+apps connect, someone who can hold back and replace SMS could sit in between, which the code on both phones shows; and questions such as `#STATUS` and `#WAAR` work without it (the answer goes to the SOS contact, not to the
 faker). Anyone holding the unlocked phone can use what is on it.
 
 ## Testing safely

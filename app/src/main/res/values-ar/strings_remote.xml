@@ -121,4 +121,5 @@
     <string name="rc_sos_bar">شريط SOS</string>
     <string name="rc_volume_guard">الحفاظ على صوت الرنين</string>
     <string name="rc_pin_changed_on_phone">🔐 تم تغيير رمز PIN للمساعد على هذا الهاتف من الإعدادات. هل تستخدم تطبيق Nanny؟ أدخل رمز PIN الجديد هناك في «رمز PIN للمساعد».</string>
+    <string name="rc_delete_contact_usage">❌ #VERWIJDER_CONTACT [الاسم]</string>
 </resources>

@@ -36,12 +36,24 @@ Om de telefoon van de senior op afstand te kunnen beheren, moeten de volgende st
 - **Commando's die iets wijzigen beginnen met de PIN van de beheerder**, bijvoorbeeld `#1234 #VEILIG AAN` of `#1234 #STIL AAN #VOLUME 8`. Dat is de PIN uit de installatiewizard (of later gewijzigd met `#1234 #PIN 5678`).
 - **Commando's die alleen informatie opvragen of helpen de telefoon te vinden werken zonder PIN:** `#WAAR`, `#STATUS`, `#STAPPEN`, `#INFO_PLUS`, `#NETWERK`, `#PRIVACY`, `#LAATSTE_OPROEP`, `#AGENDA_VANDAAG`, `#WEKKERS_LIJST`, `#APP_LIJST`, `#HULP`, `#PING`, `#BEL_TERUG`, `#LAMP AAN/UIT`, `#KNIPPER`, `#ZOEK`, `#GELUID`. Het antwoord gaat altijd alleen naar uw eigen nummer.
 - Is er nog nooit een PIN gekozen, dan worden commando's die iets wijzigen geweigerd tot er op de telefoon een PIN is ingesteld.
-- Na 3 verkeerde PIN's worden commando's met PIN een uur lang geweigerd. Er worden maximaal 20 commando-sms'jes per uur aangenomen.
-- De senior ziet een melding "Op afstand gewijzigd" met uw naam en de commando's. In de Berichten-app van de senior wordt de PIN vervangen door `#****`.
+- Na 3 verkeerde PIN's worden commando's met PIN een uur lang geweigerd. Van één nummer worden maximaal 20 commandoberichten per uur aangenomen. Sms en Telegram worden apart geteld, dus vervalste sms'jes kunnen u niet buitensluiten op Telegram.
+- De senior ziet een melding "Op afstand gewijzigd" met uw naam en de commando's. In de Berichten-app van de senior wordt de PIN, en ook een nieuwe PIN uit `#PIN`, vervangen door `****`.
 - **Ook via Telegram:** stuur dezelfde commando's als Telegram-bericht naar de senior (een privéchat, geen groep). Het nummer van uw Telegram-account moet het nummer van een SOS-contact zijn; Telegram staat daarvoor in, dus het kan niet vervalst worden zoals een sms-afzender. Dezelfde PIN-regels; het antwoord komt in de chat, en uw commandobericht wordt aan de kant van de senior verwijderd (het kan de PIN bevatten). Commando's die meer dan 10 minuten te laat binnenkomen worden niet uitgevoerd. `#BEL_TERUG` via Telegram belt u terug via Telegram.
 - `AAN`/`UIT` en `ON`/`OFF` werken allebei.
 - Antwoorden komen in de taal die op de telefoon van de senior is ingesteld; de commando's zelf zijn in elke taal hetzelfde.
 - **Senioren Launcher Nanny** (de app voor de mantelzorger) doet dit allemaal voor u: vul de PIN één keer in bij *Instellingen*, dan zet de app hem voor elk commando.
+
+### Versleutelde opdrachten (Nanny-app)
+
+Een sms kan onderweg gelezen worden en de afzender kan vervalst zijn. De Nanny-app kan opdrachten en antwoorden daarom versleutelen:
+
+1. In de Nanny-app: *Instellingen* → **Opdrachten versleutelen** → *Versleutelen*. Het nummer van de senior en de PIN moeten ingevuld zijn. De telefoons wisselen vier korte berichten uit, twee per kant; houd de app zolang open.
+2. Vergelijk voor de zekerheid de **code**: die staat daar en op de telefoon van de senior bij *Instellingen* → Systeem & beheer → *Versleutelde verbindingen met de Nanny*.
+
+- Het werkt via sms en Telegram. De PIN blijft nodig en wordt gecontroleerd; hij zit in het versleutelde bericht.
+- **Zelf getypte commando's blijven werken** zoals op deze pagina staat. Die zijn niet versleuteld.
+- Versleutelde opdrachten hebben een eigen limiet (60 per uur), dus vervalste sms'jes kunnen ze niet blokkeren.
+- Is een mantelzorger zijn telefoon kwijt? Verwijder dan de verbinding op de telefoon van de senior (zelfde plek) en verander de PIN.
 
 ---
 

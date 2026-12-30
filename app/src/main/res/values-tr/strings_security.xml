@@ -11,6 +11,12 @@
     <string name="pin_mismatch">İki PIN aynı değildi. Yeni PIN\'i tekrar seçin.</string>
     <string name="pin_weak">Bu PIN tahmin edilmesi çok kolay. Başka bir tane seçin.</string>
     <string name="pin_same">Bu, mevcut PIN. Farklı bir tane seçin.</string>
-    <string name="pin_factory_hint">Henüz PIN seçilmedi: fabrika PIN\'i 1234\'ü girin.</string>
+    <string name="pin_choose_own">Fabrika PIN\'i 1234\'ü herkes bilir. Kendi PIN\'inizi seçin; ayarlar ondan sonra açılır.</string>
     <string name="pin_changed_nanny">SOS kişileriniz PIN\'in değiştiğine dair bir mesaj aldı (PIN\'in kendisi olmadan). Senioren Launcher Nanny uygulamasını mı kullanıyorsunuz? Yeni PIN\'i orada da Yardımcı PIN\'i bölümüne girin. O zamana kadar Nanny\'nin komutları reddedilir.</string>
+    <string name="nanny_links">Nanny ile şifreli bağlantılar</string>
+    <string name="nanny_links_none">Henüz yok. Nanny uygulamasında: Ayarlar → Komutları şifrele. Elle yazılan komutlar çalışmaya devam eder.</string>
+    <string name="nanny_links_hint">Bu Nanny uygulamaları şifreli komut gönderir. Kod, Nanny uygulamasındakiyle aynı olmalı; değilse bağlantıyı kaldırın.</string>
+    <string name="nanny_link_code">Kod: %1$s</string>
+    <string name="nanny_link_remove">Bağlantıyı kaldır</string>
+    <string name="nanny_link_remove_text">O telefondaki Nanny uygulamasının sonra yeniden bağlanması gerekir. Elle yazılan komutlar çalışmaya devam eder.</string>
 </resources>

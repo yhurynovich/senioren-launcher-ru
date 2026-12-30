@@ -44,6 +44,7 @@ import com.seniorenlauncher.data.repository.SettingsRepository
 @Composable
 fun SettingsScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBack: () -> Unit) {
     val settings by vm.settings.collectAsState()
+    val loaded by vm.loadedSettings.collectAsState()
     val volumeGuard by com.seniorenlauncher.util.VolumeGuard.state.collectAsState()
     val appContext = LocalContext.current.applicationContext
     SettingsScreenContent(
@@ -73,7 +74,8 @@ fun SettingsScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBack: 
         onToggleTidy = { vm.toggleTidy() },
         onSetKeepOpenApps = { vm.setKeepOpenApps(it) },
         onToggleSosBar = { vm.toggleSosBar() },
-        onSetPin = { vm.savePinCode(it) }
+        onSetPin = { vm.savePinCode(it) },
+        loaded = loaded != null
     )
 }
 
@@ -106,7 +108,9 @@ fun SettingsScreenContent(
     onSetPin: suspend (String) -> Unit = {},
     /** "Keep the ring volume" is kept by VolumeGuard, not in AppSettings: its receiver needs it at once. */
     volumeGuard: com.seniorenlauncher.util.VolumeGuard.State = com.seniorenlauncher.util.VolumeGuard.State(),
-    onToggleVolumeGuard: () -> Unit = {}
+    onToggleVolumeGuard: () -> Unit = {},
+    /** False for the moment before the settings are read from storage: whether there is a PIN isn't known yet. */
+    loaded: Boolean = true
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -196,12 +200,15 @@ fun SettingsScreenContent(
         return
     }
 
-    val change = pinChange
+    // The factory PIN is no secret: whoever gets in with it, here or from Home, first chooses their own.
+    val firstPin = loaded && !settings.pinIsSet && !pinChangedDone
+    val change = pinChange ?: if (firstPin) PinChange.start().currentAccepted(SettingsRepository.DEFAULT_PIN) else null
     if (change != null) {
         val cancelChange = {
             pinChange = null
             enteredPin = ""
             pinMessage = null
+            if (firstPin) onBack()
         }
         // Back goes one step back: from "repeat" to "new PIN", otherwise out of the PIN change.
         BackHandler {
@@ -223,7 +230,7 @@ fun SettingsScreenContent(
                 PinChange.Problem.SAME_AS_CURRENT -> i18n(R.string.pin_same)
                 null -> null
             },
-            hint = if (change.step == PinChange.Step.CURRENT && !settings.pinIsSet) i18n(R.string.pin_factory_hint) else null,
+            hint = if (firstPin) i18n(R.string.pin_choose_own) else null,
             onPinChange = { key ->
                 pinKey(key) { typed ->
                     if (change.step == PinChange.Step.CURRENT) {
@@ -232,10 +239,10 @@ fun SettingsScreenContent(
                         val next = change.entered(typed)
                         enteredPin = ""
                         if (next.step == PinChange.Step.DONE) {
-                            pinChange = null
                             scope.launch {
                                 onSetPin(next.newPin)
                                 pinChangedDone = true
+                                pinChange = null
                             }
                         } else pinChange = next
                     }
@@ -517,6 +524,10 @@ fun SettingsScreenContent(
 
                 HorizontalDivider(Modifier.padding(vertical = 8.dp), thickness = 0.5.dp)
 
+                ConnectedNannies()
+
+                HorizontalDivider(Modifier.padding(vertical = 8.dp), thickness = 0.5.dp)
+
                 SettToggle(i18n(R.string.restart_setup_on_reboot), settings.restartSetupOnReboot) {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     onToggleRestartSetupOnReboot()
@@ -652,6 +663,43 @@ fun SettingsGroup(title: String, icon: ImageVector, content: @Composable ColumnS
             Spacer(Modifier.height(20.dp))
             content()
         }
+    }
+}
+
+/** The caregivers' Nanny apps that send encrypted commands, with the code to compare and a button to end it. */
+@Composable
+private fun ConnectedNannies() {
+    val context = LocalContext.current
+    var connections by remember { mutableStateOf(com.seniorenlauncher.remote.SecureChannel.connections(context)) }
+    var asking by remember { mutableStateOf<String?>(null) }
+    Text(i18n(R.string.nanny_links), fontSize = 18.sp, fontWeight = FontWeight.Black, color = Color.White, modifier = Modifier.padding(top = 8.dp))
+    Text(
+        i18n(if (connections.isEmpty()) R.string.nanny_links_none else R.string.nanny_links_hint),
+        fontSize = 14.sp, lineHeight = 18.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(vertical = 4.dp)
+    )
+    connections.forEach { c ->
+        Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+            Text("🔒 " + c.number, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Text(i18n(R.string.nanny_link_code, c.code), fontSize = 16.sp, lineHeight = 22.sp)
+            OutlinedButton(onClick = { asking = c.id }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp).heightIn(min = 56.dp)) {
+                Text(i18n(R.string.nanny_link_remove), fontSize = 16.sp, fontWeight = FontWeight.Bold)
+            }
+        }
+    }
+    asking?.let { id ->
+        AlertDialog(
+            onDismissRequest = { asking = null },
+            title = { Text(i18n(R.string.nanny_link_remove), fontWeight = FontWeight.Black) },
+            text = { Text(i18n(R.string.nanny_link_remove_text), fontSize = 18.sp) },
+            confirmButton = {
+                Button(onClick = {
+                    com.seniorenlauncher.remote.SecureChannel.remove(context, id)
+                    connections = com.seniorenlauncher.remote.SecureChannel.connections(context)
+                    asking = null
+                }) { Text(i18n(R.string.nanny_link_remove), fontWeight = FontWeight.Bold) }
+            },
+            dismissButton = { TextButton(onClick = { asking = null }) { Text(i18n(R.string.annuleren)) } }
+        )
     }
 }
 
@@ -832,7 +880,7 @@ fun Switch(
 fun SettingsScreenPreview() {
     SeniorenLauncherTheme {
         SettingsScreenContent(
-            settings = AppSettings(),
+            settings = AppSettings(pinIsSet = true),
             onNavigate = {},
             onBack = {},
             onVerifyPin = { SettingsRepository.PinCheck.Ok },

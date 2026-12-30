@@ -14,12 +14,24 @@ This page contains all available commands to manage the Senior Launcher remotely
 - **Commands that change something need the helper's PIN as the first word**, for example `#1234 #VEILIG ON` or `#1234 #STIL ON #VOLUME 8`. The PIN is the one chosen in the setup wizard (or later with `#1234 #PIN 5678`).
 - **Commands that only ask for information or help find the phone work without the PIN:** `#WAAR`, `#STATUS`, `#STAPPEN`, `#INFO_PLUS`, `#NETWERK`, `#PRIVACY`, `#LAATSTE_OPROEP`, `#AGENDA_VANDAAG`, `#WEKKERS_LIJST`, `#APP_LIJST`, `#HULP`, `#PING`, `#BEL_TERUG`, `#LAMP ON/OFF`, `#KNIPPER`, `#ZOEK`, `#GELUID`. Their replies only ever go to your own number.
 - If no PIN was ever chosen, commands that change something are refused until one is set on the phone.
-- After 3 wrong PINs, commands that need the PIN are refused for an hour. At most 20 command messages an hour are accepted.
-- The senior sees a notification "Changed remotely" naming you and the commands. The PIN is replaced by `#****` in the senior's Messages app.
+- After 3 wrong PINs, commands that need the PIN are refused for an hour. At most 20 command messages an hour are accepted from one number. SMS and Telegram are counted separately, so faked SMS can't lock you out of Telegram.
+- The senior sees a notification "Changed remotely" naming you and the commands. The PIN, and a new PIN sent with `#PIN`, is replaced by `****` in the senior's Messages app.
 - **Also over Telegram:** send the same commands as a Telegram message to the senior (a private chat, not a group). Your Telegram account's number must be an SOS contact's number; Telegram vouches for it, so it can't be faked like an SMS sender. Same PIN rules; the reply comes back in the chat, and your command message is removed from the senior's side of the chat (it may contain the PIN). Commands that arrive more than 10 minutes late are not run. `#BEL_TERUG` over Telegram calls you back over Telegram.
 - `ON`/`OFF` and `AAN`/`UIT` both work.
 - Replies come in the language set on the senior's phone; the commands themselves stay the same in every language.
 - **Senioren Launcher Nanny** (the caregiver app) does all of this for you: enter the PIN once in its *Settings*, and it adds it to every command.
+
+### Encrypted commands (Nanny app)
+
+An SMS can be read on its way, and its sender can be faked. The Nanny app can therefore encrypt its commands and the answers:
+
+1. In the Nanny app: *Settings* → **Encrypt commands** → *Encrypt*. The senior's number and the PIN must be filled in. The two phones exchange four short messages, two each way; keep the app open meanwhile.
+2. To be sure nobody is in between, compare the **code**: it is shown there and on the senior's phone under *Settings* → System & management → *Encrypted connections with the Nanny*.
+
+- It works over SMS and Telegram. The PIN is still needed and still checked; it is inside the encrypted message.
+- **Commands typed by hand keep working** as described on this page. They are not encrypted.
+- Encrypted commands have their own limit (60 an hour), so faked SMS can't block them.
+- Someone may have the lost phone of a caregiver: remove its connection on the senior's phone (same place) and change the PIN.
 
 ---
 

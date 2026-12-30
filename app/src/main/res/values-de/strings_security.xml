@@ -11,6 +11,12 @@
     <string name="pin_mismatch">Die beiden PINs waren nicht gleich. Wählen Sie die neue PIN noch einmal.</string>
     <string name="pin_weak">Diese PIN ist zu leicht zu erraten. Wählen Sie eine andere.</string>
     <string name="pin_same">Das ist die aktuelle PIN. Wählen Sie eine andere.</string>
-    <string name="pin_factory_hint">Es wurde noch keine PIN gewählt: Geben Sie die Werks-PIN 1234 ein.</string>
+    <string name="pin_choose_own">Jeder kennt die Werks-PIN 1234. Wählen Sie eine eigene; danach öffnen sich die Einstellungen.</string>
     <string name="pin_changed_nanny">Ihre SOS-Kontakte haben eine Nachricht erhalten, dass die PIN geändert wurde (ohne die PIN selbst). Nutzen Sie die App Senioren Launcher Nanny? Geben Sie die neue PIN auch dort unter Helfer-PIN ein. Bis dahin werden die Befehle der Nanny abgelehnt.</string>
+    <string name="nanny_links">Verschlüsselte Verbindungen mit der Nanny</string>
+    <string name="nanny_links_none">Noch keine. In der Nanny-App: Einstellungen → Befehle verschlüsseln. Selbst getippte Befehle funktionieren weiter.</string>
+    <string name="nanny_links_hint">Diese Nanny-Apps senden verschlüsselte Befehle. Der Code muss derselbe sein wie in der Nanny-App; wenn nicht, entfernen Sie die Verbindung.</string>
+    <string name="nanny_link_code">Code: %1$s</string>
+    <string name="nanny_link_remove">Verbindung entfernen</string>
+    <string name="nanny_link_remove_text">Die Nanny-App auf dem anderen Telefon muss sich danach neu verbinden. Selbst getippte Befehle funktionieren weiter.</string>
 </resources>

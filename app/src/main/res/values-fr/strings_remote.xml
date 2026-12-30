@@ -121,4 +121,5 @@
     <string name="rc_sos_bar">Barre SOS</string>
     <string name="rc_volume_guard">Garder le volume de la sonnerie</string>
     <string name="rc_pin_changed_on_phone">🔐 Le PIN de l\'aidant de ce téléphone a été modifié dans les paramètres. Vous utilisez l\'appli Nanny ? Saisissez-y le nouveau PIN, sous PIN de l\'aidant.</string>
+    <string name="rc_delete_contact_usage">❌ #SUPPRIMER_CONTACT [nom]</string>
 </resources>

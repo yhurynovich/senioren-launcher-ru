@@ -121,4 +121,5 @@
     <string name="rc_sos_bar">Barra SOS</string>
     <string name="rc_pin_changed_on_phone">🔐 Il PIN assistente di questo telefono è stato cambiato nelle Impostazioni. Usi l\'app Nanny? Inserisci lì il nuovo PIN, in PIN assistente.</string>
     <string name="rc_volume_guard">Mantieni volume suoneria</string>
+    <string name="rc_delete_contact_usage">❌ #VERWIJDER_CONTACT [nome]</string>
 </resources>

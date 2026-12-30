@@ -20,17 +20,18 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Settings (behind the factory PIN, 1234) and a page opened from it. */
+/** Settings (behind the PIN) and a page opened from it. */
 @OptIn(ExperimentalCoroutinesApi::class)
 class SettingsNavigationTest : UiTest(StandardTestDispatcher()) {
     private fun inSettings() = rule.onAllNodesWithText(i18n(R.string.beheer_instellingen)).fetchSemanticsNodes().isNotEmpty()
 
     private fun openSettings() {
+        kotlinx.coroutines.runBlocking { com.seniorenlauncher.LauncherApp.instance.settingsRepository.setPinCode("4826") }
         ViewModelProvider(rule.activity)[SettingsViewModel::class.java].updateVisibleApps(emptySet()) // one page of tiles
         rule.waitUntil(15_000) { rule.onAllNodesWithText("SETTINGS").fetchSemanticsNodes().isNotEmpty() }
         rule.onNodeWithText("SETTINGS").tap()
         rule.waitForIdle()
-        for (key in listOf("1", "2", "3", "4", "OK")) rule.onNodeWithText(key).performScrollTo().performClick() // at once: the PIN pad never waits
+        for (key in listOf("4", "8", "2", "6", "OK")) rule.onNodeWithText(key).performScrollTo().performClick() // at once: the PIN pad never waits
         rule.waitUntil(15_000) { inSettings() }
         rule.waitForIdle()
     }

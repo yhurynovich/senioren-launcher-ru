@@ -11,6 +11,12 @@
     <string name="pin_mismatch">The two PINs were not the same. Choose the new PIN again.</string>
     <string name="pin_weak">This PIN is too easy to guess. Choose another one.</string>
     <string name="pin_same">This is the current PIN. Choose a different one.</string>
-    <string name="pin_factory_hint">No PIN has been chosen yet: enter the factory PIN 1234.</string>
+    <string name="pin_choose_own">Everyone knows the factory PIN 1234. Choose your own; the settings open after that.</string>
     <string name="pin_changed_nanny">Your SOS contacts got a message that the PIN was changed (without the PIN itself). Using the Senioren Launcher Nanny app? Enter the new PIN there too, under Helper PIN. Until then the Nanny\'s commands are refused.</string>
+    <string name="nanny_links">Encrypted connections with the Nanny</string>
+    <string name="nanny_links_none">None yet. In the Nanny app: Settings → Encrypt commands. Commands typed by hand keep working.</string>
+    <string name="nanny_links_hint">These Nanny apps send encrypted commands. The code must be the same as in the Nanny app; if it isn\'t, remove the connection.</string>
+    <string name="nanny_link_code">Code: %1$s</string>
+    <string name="nanny_link_remove">Remove connection</string>
+    <string name="nanny_link_remove_text">The Nanny app on that phone then has to connect again. Commands typed by hand keep working.</string>
 </resources>

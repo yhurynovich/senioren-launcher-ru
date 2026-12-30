@@ -11,6 +11,12 @@
     <string name="pin_mismatch">Los dos PIN no coinciden. Elija de nuevo el nuevo PIN.</string>
     <string name="pin_weak">Este PIN es demasiado fácil de adivinar. Elija otro.</string>
     <string name="pin_same">Este es el PIN actual. Elija uno diferente.</string>
-    <string name="pin_factory_hint">Todavía no se ha elegido un PIN: escriba el PIN de fábrica 1234.</string>
+    <string name="pin_choose_own">Todo el mundo conoce el PIN de fábrica 1234. Elija el suyo; después se abren los ajustes.</string>
     <string name="pin_changed_nanny">Sus contactos SOS han recibido un mensaje de que el PIN ha cambiado (sin el PIN). ¿Usa la app Senioren Launcher Nanny? Escriba allí también el nuevo PIN, en PIN del ayudante. Hasta entonces se rechazan los comandos de Nanny.</string>
+    <string name="nanny_links">Conexiones cifradas con la Nanny</string>
+    <string name="nanny_links_none">Todavía ninguna. En la app Nanny: Ajustes → Cifrar las órdenes. Las órdenes escritas a mano siguen funcionando.</string>
+    <string name="nanny_links_hint">Estas apps Nanny envían órdenes cifradas. El código debe ser el mismo que en la app Nanny; si no lo es, elimine la conexión.</string>
+    <string name="nanny_link_code">Código: %1$s</string>
+    <string name="nanny_link_remove">Eliminar conexión</string>
+    <string name="nanny_link_remove_text">La app Nanny de ese teléfono tendrá que conectarse de nuevo. Las órdenes escritas a mano siguen funcionando.</string>
 </resources>

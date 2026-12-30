@@ -6,7 +6,10 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
 import com.seniorenlauncher.R
 import com.seniorenlauncher.ui.screens.LockedSettingsScreen
+import com.seniorenlauncher.data.model.AppSettings
+import com.seniorenlauncher.data.repository.SettingsRepository
 import com.seniorenlauncher.ui.screens.PinEntryScreen
+import com.seniorenlauncher.ui.screens.SettingsScreenContent
 import com.seniorenlauncher.ui.theme.SeniorenLauncherTheme
 import com.seniorenlauncher.util.i18n
 import org.junit.Assert.assertEquals
@@ -49,6 +52,35 @@ class PinScreensTest : UiTest() {
         lang("ru")
         show(36, "pin_36") { PinEntryScreen("12", {}, {}, message = "x") }
         assertKeysWhole()
+    }
+
+    /** Everyone knows the factory PIN: with it you can only choose your own. */
+    @Test fun theFactoryPinIsReplacedFirst() {
+        lang("en")
+        var chosen: String? = null
+        var unlocked = 0
+        val settings = androidx.compose.runtime.mutableStateOf(AppSettings(settingsLocked = true, pinIsSet = false))
+        var left = 0
+        show(18, "pin_factory") {
+            SettingsScreenContent(settings = settings.value, onNavigate = {}, onBack = { left++ }, onVerifyPin = { if (it == "1234") SettingsRepository.PinCheck.Ok else SettingsRepository.PinCheck.Wrong },
+                onUnlockSettings = { unlocked++; settings.value = settings.value.copy(settingsLocked = false) }, onUpdateTheme = {}, onUpdateLayout = {}, onUpdateFontSize = {}, onToggleNightMode = {}, onUpdateLanguage = {},
+                onToggleAppVisibility = {}, onToggleScamProtection = {}, onToggleFallDetection = {}, onToggleBatteryAlert = {}, onToggleChargingReminder = {},
+                onLockSettings = {}, onSetPin = { chosen = it; settings.value = settings.value.copy(pinIsSet = true) })
+        }
+        fun type(pin: String) { aMoment(); pin.forEach { rule.onNodeWithText(it.toString()).performScrollTo().tap() }; rule.waitForIdle() }
+        rule.onNodeWithText(i18n(R.string.pincode_invoeren)).performScrollTo().tap()
+        type("1234")
+        rule.onNodeWithText(i18n(R.string.pin_new)).assertExists()
+        rule.onNodeWithText(i18n(R.string.pin_choose_own)).assertExists()
+        rule.onNodeWithText(i18n(R.string.annuleren)).performScrollTo().tap()
+        assertEquals("cancelled: out of Settings", 1, left)
+        type("0000")
+        rule.onNodeWithText(i18n(R.string.pin_weak)).assertExists()
+        type("7391"); assertEquals(null, chosen); type("7391")
+        assertEquals("7391" to 1, chosen to unlocked)
+        rule.onNodeWithText(i18n(R.string.pin_choose_own)).assertDoesNotExist()
+        rule.onNodeWithText(i18n(R.string.begrepen)).tap()
+        rule.onNodeWithText(i18n(R.string.beheer_instellingen)).assertExists()
     }
 
     @Test fun lockedSettings() {

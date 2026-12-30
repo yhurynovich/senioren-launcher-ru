@@ -290,6 +290,14 @@ object TelegramClient {
         }
     }
 
+    /** Who is calling (see [TgCallScreening]); null when Telegram doesn't say. */
+    internal suspend fun caller(userId: Long): TgCallScreening.Caller? = kotlinx.coroutines.suspendCancellableCoroutine { cont ->
+        send(obj("getUser").put("user_id", userId)) { u ->
+            val caller = if (u.optString("@type") == "user") TgCallScreening.Caller(userId, u.optString("phone_number"), u.optBoolean("is_contact")) else null
+            if (cont.isActive) cont.resumeWith(Result.success(caller))
+        }
+    }
+
     /** findChatByPhone as a suspend function. */
     suspend fun chatForPhone(phone: String): Long? = kotlinx.coroutines.suspendCancellableCoroutine { cont ->
         findChatByPhone(phone) { id -> if (cont.isActive) cont.resumeWith(Result.success(id)) }
@@ -352,6 +360,8 @@ object TelegramClient {
                 val m = o.getJSONObject("message")
                 val old = o.optLong("old_message_id")
                 pendingSends.remove(old)?.invoke(true)
+                // An encrypted reply is of no use to the senior: gone from this side of the chat once it is sent.
+                if (isSecretReply(m)) send(obj("deleteMessages").put("chat_id", m.optLong("chat_id")).put("message_ids", JSONArray().put(m.optLong("id"))).put("revoke", false))
                 if (m.optLong("chat_id") == openChatId) {
                     val sms = toSms(m)
                     _messages.value = _messages.value.filter { it.id != old && it.id != m.optLong("id") }.let { l ->
@@ -444,7 +454,7 @@ object TelegramClient {
     private fun textOf(m: JSONObject): String {
         val c = m.optJSONObject("content") ?: return ""
         when (c.optString("@type")) {
-            "messageText" -> return c.optJSONObject("text")?.optString("text").orEmpty()
+            "messageText" -> return if (isSecretReply(m)) "🔒" else c.optJSONObject("text")?.optString("text").orEmpty()
             "messageAnimatedEmoji" -> return c.optString("emoji") // a single emoji
             "messageCall" -> return TgCallMessage.text(c, m.optBoolean("is_outgoing"))
         }
@@ -470,7 +480,11 @@ object TelegramClient {
         return name?.takeIf { it.isNotBlank() }?.let { "$it: " } ?: ""
     }
 
+    private fun isSecretReply(m: JSONObject): Boolean = m.optBoolean("is_outgoing") &&
+        com.seniorenlauncher.remote.RemoteCommands.isSecretReply(m.optJSONObject("content")?.optJSONObject("text")?.optString("text").orEmpty())
+
     private fun toSms(m: JSONObject): SmsMessage? {
+        if (isSecretReply(m)) return null
         val chatId = m.optLong("chat_id")
         val picture = pictureOf(m)
         val still = picture?.file
@@ -574,6 +588,7 @@ object TelegramClient {
         val ctx = appContext ?: return false
         if (System.currentTimeMillis() / 1000 - m.optLong("date") > 10 * 60) {
             Log.i(TAG, "old command message: not run")
+            if (com.seniorenlauncher.remote.PairCrypto.isMine(text)) return true // unreadable for the senior
             content.optJSONObject("text")?.put("text", com.seniorenlauncher.remote.RemoteCommands.redactPin(text))
             return false
         }
