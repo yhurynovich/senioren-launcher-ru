@@ -27,6 +27,8 @@
     <string name="rc_upgrade_done">⬆️ ✅ Aktualisiert auf %1$s (vorher %2$s)</string>
     <string name="rc_privacy">Datenschutz</string>
     <string name="rc_calls">Anrufe</string>
+    <string name="rc_no_sim">keine SIM-Karte</string>
+    <string name="rc_only_telegram">nur über Telegram</string>
     <string name="rc_yes_ok">OK</string>
     <string name="rc_no">NEIN</string>
     <string name="rc_font_size">✅ Schriftgröße Stufe %1$d</string>

@@ -362,12 +362,22 @@ object RemoteCommands {
         return null
     }
 
+    /** What works, not only what is allowed: with the permission but without a SIM card, SMS and calls don't. */
     private fun processPrivacyStatus(context: Context): String {
         val gps = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
         val sms = ContextCompat.checkSelfPermission(context, Manifest.permission.RECEIVE_SMS) == PackageManager.PERMISSION_GRANTED
         val call = ContextCompat.checkSelfPermission(context, Manifest.permission.CALL_PHONE) == PackageManager.PERMISSION_GRANTED
         fun ok(b: Boolean) = i18n(if (b) R.string.rc_yes_ok else R.string.rc_no)
-        return "🛡️ ${i18n(R.string.rc_privacy)}:\n📍 GPS: ${ok(gps)}\n📩 SMS: ${ok(sms)}\n📞 ${i18n(R.string.rc_calls)}: ${ok(call)}"
+        val sim = com.seniorenlauncher.util.SimUtil.hasUsableSim(context)
+        val telegram = com.seniorenlauncher.data.telegram.TelegramClient.auth.value == com.seniorenlauncher.data.telegram.TgAuth.Ready
+        val smsWorks = if (sms && !sim) i18n(R.string.rc_no_sim) else ok(sms)
+        val callsWork = when {
+            sim -> ok(call)
+            telegram -> i18n(R.string.rc_only_telegram)
+            else -> i18n(R.string.rc_no_sim)
+        }
+        // Nanny shows the lines that start with 📍, 📩 or 📞: another emoji would hide the line, and those after it.
+        return "🛡️ ${i18n(R.string.rc_privacy)}:\n📍 GPS: ${ok(gps)}\n📩 SMS: $smsWorks\n📩 Telegram: ${ok(telegram)}\n📞 ${i18n(R.string.rc_calls)}: $callsWork"
     }
 
     private suspend fun processFontSize(body: String): String {
@@ -564,7 +574,9 @@ object RemoteCommands {
         val batt = bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)
         val stat = StatFs(context.filesDir.absolutePath)
         val freeMB = (stat.availableBlocksLong * stat.blockSizeLong) / (1024 * 1024)
-        return "ℹ️ ${i18n(R.string.rc_info)}:\n🔋 $batt%\n💾 ${i18n(R.string.rc_mb_free, freeMB.toInt())}\n📱 Android ${Build.VERSION.RELEASE}"
+        // Nanny shows the lines that start with 🔋, 💾 or 📱: another emoji would hide the line, and those after it.
+        return "ℹ️ ${i18n(R.string.rc_info)}:\n🔋 $batt%\n💾 ${i18n(R.string.rc_mb_free, freeMB.toInt())}\n📱 Android ${Build.VERSION.RELEASE}" +
+            "\n📱 ${i18n(R.string.app_name)} ${com.seniorenlauncher.BuildConfig.VERSION_NAME}"
     }
 
     private fun processSystemCommand(context: Context, command: String): String {

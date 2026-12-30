@@ -142,8 +142,8 @@ Para saber cómo está el teléfono.
 | Comando | Qué responde |
 |:---|:---|
 | **`#STATUS`** | Batería en %, volumen actual y modo silencioso. |
-| **`#INFO_PLUS`** | Espacio libre y versión de Android (p. ej. Android 16). |
-| **`#PRIVACY`** | Estado de los permisos importantes (GPS, SMS, llamadas). |
+| **`#INFO_PLUS`** | Batería, espacio libre, versión de Android (p. ej. Android 16) y versión instalada del launcher (p. ej. Senioren Launcher 1.6.0). |
+| **`#PRIVACY`** | Qué funciona en el teléfono: ubicación, SMS, Telegram y llamadas. Avisa si falta un permiso o no hay tarjeta SIM. |
 | **`#LAATSTE_OPROEP`** | Detalles de la última llamada entrante o perdida. |
 | **`#AGENDA_VANDAAG`** | Lista de todas las citas de hoy. |
 | **`#WEKKERS_LIJST`** | Todas las alarmas activas y las horas de los medicamentos. |

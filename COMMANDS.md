@@ -141,8 +141,8 @@ Get insight into the device's state.
 | Command | Response Content |
 |:---|:---|
 | **`#STATUS`** | Battery %, current volume, and silent mode status. |
-| **`#INFO_PLUS`** | Free storage space and Android version (e.g., Android 16). |
-| **`#PRIVACY`** | Status of critical permissions (GPS, SMS, Calling). |
+| **`#INFO_PLUS`** | Battery %, free storage space, Android version (e.g., Android 16) and the installed launcher version (e.g., Senioren Launcher 1.6.0). |
+| **`#PRIVACY`** | What works on the phone: location, SMS, Telegram and calls. Says so when a permission is missing or there is no SIM card. |
 | **`#LAATSTE_OPROEP`**| Details about the last incoming or missed call. |
 | **`#AGENDA_VANDAAG`**| List of all appointments for today. |
 | **`#WEKKERS_LIJST`** | Overview of all active alarms and medication times. |

@@ -163,8 +163,8 @@ Krijg informatie over de status van de telefoon.
 | Commando | Wat krijgt u terug? |
 |:---|:---|
 | **`#STATUS`** | Batterijpercentage, huidig volume en of de telefoon op stil staat. |
-| **`#INFO_PLUS`** | Vrije opslagruimte en de Android-versie. |
-| **`#PRIVACY`** | Status van alle kritieke permissies (GPS, SMS, Locatie). |
+| **`#INFO_PLUS`** | Batterij, vrije opslagruimte, de Android-versie en de geïnstalleerde versie van de launcher (bijv. Senioren Launcher 1.6.0). |
+| **`#PRIVACY`** | Wat er op de telefoon werkt: locatie, sms, Telegram en bellen. Meldt het als een toestemming ontbreekt of er geen simkaart is. |
 | **`#LAATSTE_OPROEP`**| Wie heeft als laatste gebeld en was dit inkomend of gemist? |
 | **`#AGENDA_VANDAAG`** | Een lijst met alle afspraken van vandaag. |
 | **`#WEKKERS_LIJST`** | Overzicht van alle actieve wekkers en medicijn-tijden. |

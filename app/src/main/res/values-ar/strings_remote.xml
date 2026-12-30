@@ -27,6 +27,8 @@
     <string name="rc_upgrade_done">⬆️ ✅ تم التحديث إلى %1$s (كان %2$s)</string>
     <string name="rc_privacy">الخصوصية</string>
     <string name="rc_calls">المكالمات</string>
+    <string name="rc_no_sim">لا توجد شريحة SIM</string>
+    <string name="rc_only_telegram">عبر تيليجرام فقط</string>
     <string name="rc_yes_ok">OK</string>
     <string name="rc_no">لا</string>
     <string name="rc_font_size">✅ حجم الخط: المستوى %1$d</string>

@@ -27,6 +27,8 @@
     <string name="rc_upgrade_done">⬆️ ✅ Bijgewerkt naar %1$s (was %2$s)</string>
     <string name="rc_privacy">Privacy</string>
     <string name="rc_calls">Bellen</string>
+    <string name="rc_no_sim">geen simkaart</string>
+    <string name="rc_only_telegram">alleen via Telegram</string>
     <string name="rc_yes_ok">OK</string>
     <string name="rc_no">NEE</string>
     <string name="rc_font_size">✅ Lettergrootte niveau %1$d</string>

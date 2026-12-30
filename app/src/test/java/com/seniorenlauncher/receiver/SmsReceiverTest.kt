@@ -19,6 +19,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.Robolectric
 import java.io.ByteArrayOutputStream
 
@@ -69,6 +70,34 @@ class SmsReceiverTest : ReceiverTest() {
         assertTrue(sent.single().second.startsWith("Sionro Remote:"))
         assertTrue(sent.single().second.contains("🔋"))
         assertTrue("not shown to the senior as a message", notifications().none { it.extras.getCharSequence(Notification.EXTRA_TEXT)?.contains("#STATUS") == true })
+    }
+
+    /** Nanny shows the info lines only as long as they start with one of these three emoji. */
+    @Test fun infoTellsWhichLauncherIsInstalled() {
+        sosContact(family)
+        receive(family, "#INFO_PLUS") { sent.isNotEmpty() }
+        val lines = sent.single().second.lines().dropWhile { !it.startsWith("ℹ️") }.drop(1)
+        assertTrue("$lines", lines.all { it.startsWith("🔋") || it.startsWith("💾") || it.startsWith("📱") })
+        assertTrue("$lines", lines.last().endsWith(" " + com.seniorenlauncher.BuildConfig.VERSION_NAME))
+    }
+
+    /** The permission alone is not enough: "SMS: OK" on a phone without a SIM card is wrong. */
+    @Test fun thePrivacyReportTellsWhatReallyWorks() {
+        sosContact(family)
+        shadowOf(app).grantPermissions(android.Manifest.permission.RECEIVE_SMS, android.Manifest.permission.CALL_PHONE)
+        fun report(): List<String> {
+            sent.clear()
+            receive(family, "#PRIVACY") { sent.isNotEmpty() }
+            return sent.single().second.lines().dropWhile { !it.startsWith("🛡️") }.drop(1)
+        }
+        val withSim = report()
+        assertTrue("$withSim", "📩 SMS: OK" in withSim && "📞 Calls: OK" in withSim)
+        assertTrue("not signed in: $withSim", "📩 Telegram: NO" in withSim)
+        assertTrue("$withSim", withSim.all { it.startsWith("📍") || it.startsWith("📩") || it.startsWith("📞") })
+
+        shadowOf(app.getSystemService(android.telephony.TelephonyManager::class.java)).setSimState(android.telephony.TelephonyManager.SIM_STATE_ABSENT)
+        val without = report()
+        assertTrue("$without", "📩 SMS: no SIM card" in without && "📞 Calls: no SIM card" in without)
     }
 
     @Test fun aCommandFromAStrangerGetsNoAnswer() {
