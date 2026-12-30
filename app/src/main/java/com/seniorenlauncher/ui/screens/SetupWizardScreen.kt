@@ -1,9 +1,7 @@
 package com.seniorenlauncher.ui.screens
 import com.seniorenlauncher.util.i18n
 
-import android.content.Context
 import android.os.Build
-import android.provider.ContactsContract
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
@@ -38,8 +36,6 @@ import androidx.compose.ui.window.Dialog
 import com.seniorenlauncher.LauncherApp
 import com.seniorenlauncher.data.model.*
 import com.seniorenlauncher.ui.screens.setup.*
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import com.seniorenlauncher.ui.components.tapGuard
 import com.seniorenlauncher.R
 
@@ -405,41 +401,17 @@ fun FlowSelectionScreen(onFlowSelected: (WizardSetupFlow) -> Unit) {
 
 @Composable
 fun ContactPickerDialog(onDismiss: () -> Unit, onContactSelected: (String, String) -> Unit) {
-    val context = LocalContext.current
-    var contacts by remember { mutableStateOf(emptyList<Pair<String, String>>()) }
+    val phone = com.seniorenlauncher.ui.components.rememberPhoneContacts()
     var searchQuery by remember { mutableStateOf("") }
-    var isLoading by remember { mutableStateOf(true) }
-    
-    LaunchedEffect(Unit) {
-        withContext(Dispatchers.IO) {
-            val list = mutableListOf<Pair<String, String>>()
-            val cursor = context.contentResolver.query(
-                ContactsContract.CommonDataKinds.Phone.CONTENT_URI,
-                arrayOf(ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME, ContactsContract.CommonDataKinds.Phone.NUMBER),
-                null, null, ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME + " ASC"
-            )
-            cursor?.use {
-                val nameIdx = it.getColumnIndex(ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME)
-                val numIdx = it.getColumnIndex(ContactsContract.CommonDataKinds.Phone.NUMBER)
-                while (it.moveToNext()) {
-                    val name = it.getString(nameIdx)
-                    val num = it.getString(numIdx)
-                    if (name != null && num != null) list.add(name to num)
-                }
-            }
-            contacts = list.distinctBy { it.second.replace(" ", "") }
-            isLoading = false
-        }
+
+    val filteredContacts = remember(searchQuery, phone.list) {
+        phone.list.orEmpty().filter { it.first.contains(searchQuery.trim(), ignoreCase = true) || it.second.contains(searchQuery.trim()) }
     }
 
-    val filteredContacts = remember(searchQuery, contacts) {
-        if (searchQuery.isBlank()) contacts
-        else contacts.filter { it.first.contains(searchQuery, ignoreCase = true) || it.second.contains(searchQuery) }
-    }
-
-    Dialog(onDismissRequest = onDismiss) {
+    // Its own width: at Android's default one, a text field in a dialog can keep laying itself out.
+    Dialog(onDismissRequest = onDismiss, properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
         Card(
-            Modifier.fillMaxWidth().fillMaxHeight(0.9f),
+            Modifier.padding(horizontal = 16.dp).fillMaxWidth().fillMaxHeight(0.9f),
             shape = RoundedCornerShape(40.dp),
             border = BorderStroke(1.dp, Color.White.copy(alpha = 0.1f)),
             colors = CardDefaults.cardColors(containerColor = Color(0xFF1E293B))
@@ -469,10 +441,8 @@ fun ContactPickerDialog(onDismiss: () -> Unit, onContactSelected: (String, Strin
 
                 Spacer(Modifier.height(20.dp))
 
-                if (isLoading) {
-                    Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                        CircularProgressIndicator(color = Color(0xFF3B82F6))
-                    }
+                if (phone.list == null || !phone.allowed) {
+                    com.seniorenlauncher.ui.components.PhoneContactsMissing(phone, Modifier.weight(1f))
                 } else {
                     LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         items(filteredContacts) { contact ->

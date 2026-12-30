@@ -316,19 +316,19 @@ fun SosSetupScreen(onNext: () -> Unit, settingsVm: SettingsViewModel) {
 
         Spacer(Modifier.height(16.dp))
         
-        if (selectedContacts.size < 4) {
-            Button(
-                onClick = { showContactPicker = true },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(70.dp),
-                shape = RoundedCornerShape(20.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondaryContainer, contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
-            ) {
-                Icon(Icons.Default.ContactPhone, null, modifier = Modifier.size(32.dp))
-                Spacer(Modifier.width(16.dp))
-                Text(i18n(R.string.kies_uit_contacten), fontSize = 18.sp, fontWeight = FontWeight.Bold)
-            }
+        Button(
+            onClick = { showContactPicker = true },
+            // With four it stays where it was: when it disappeared, it looked as if something was broken.
+            enabled = selectedContacts.size < 4,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(70.dp),
+            shape = RoundedCornerShape(20.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondaryContainer, contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
+        ) {
+            Icon(Icons.Default.ContactPhone, null, modifier = Modifier.size(32.dp))
+            Spacer(Modifier.width(16.dp))
+            Text(i18n(R.string.kies_uit_contacten), fontSize = 18.sp, fontWeight = FontWeight.Bold)
         }
         
         Spacer(Modifier.height(16.dp))

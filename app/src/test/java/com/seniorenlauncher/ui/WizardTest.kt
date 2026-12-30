@@ -243,6 +243,83 @@ class WizardTest : UiTest() {
         waitFor(R.string.hoofdcontacten_instellen)
     }
 
+    /** The phone's own contacts. */
+    class PhoneBook : android.content.ContentProvider() {
+        override fun onCreate() = true
+        override fun query(u: android.net.Uri, p: Array<String>?, s: String?, a: Array<String>?, o: String?): android.database.Cursor =
+            android.database.MatrixCursor(p).apply { listOf("Anna", "Bert", "Carla", "Dirk", "Eva").forEachIndexed { i, name -> addRow(arrayOf(name, "061234567$i")) } }
+        override fun getType(uri: android.net.Uri): String? = null
+        override fun insert(uri: android.net.Uri, values: android.content.ContentValues?) = null
+        override fun delete(u: android.net.Uri, s: String?, a: Array<String>?) = 0
+        override fun update(u: android.net.Uri, v: android.content.ContentValues?, s: String?, a: Array<String>?) = 0
+    }
+
+    /** By finger, as on a phone. Otherwise the search field takes the focus at once and never comes to rest here. */
+    private fun byFinger() = androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().setInTouchMode(true)
+
+    private fun textIs(text: String) = rule.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
+
+    private fun openContacts(whenever: String) {
+        press(R.string.kies_uit_contacten)
+        try { rule.waitUntil(5_000) { shows(R.string.kies_een_contact) && textIs("Anna") } }
+        catch (e: androidx.compose.ui.test.ComposeTimeoutException) {
+            shot("wizard-contacts-stuck")
+            throw AssertionError("contacts $whenever: open ${shows(R.string.kies_een_contact)}, filled ${textIs("Anna")}", e)
+        }
+    }
+
+    private fun choose(name: String) {
+        // By searching: the last ones are below the edge of the list.
+        rule.onNode(hasSetTextAction() and androidx.compose.ui.test.hasAnyAncestor(androidx.compose.ui.test.isDialog())).performTextInput(name.take(2))
+        rule.onNodeWithText(name).tap()
+        closed()
+    }
+
+    private fun closed() = rule.waitUntil("contacts closed", 5_000) { !shows(R.string.kies_een_contact) }
+
+    @Test fun theContactsOpenAgainAndAgain() {
+        byFinger()
+        org.robolectric.Robolectric.setupContentProvider(PhoneBook::class.java, android.provider.ContactsContract.AUTHORITY)
+        toContacts()
+        openContacts("the first time")
+        press(R.string.annuleren); closed()
+        openContacts("after Cancel")
+        rule.runOnUiThread { org.robolectric.shadows.ShadowDialog.getLatestDialog().let { (it as androidx.activity.ComponentDialog).onBackPressedDispatcher.onBackPressed() } }
+        closed()
+        openContacts("after the phone's Back")
+        choose("Bert")
+        openContacts("after choosing one")
+        press(R.string.annuleren); closed()
+        rule.activityRule.scenario.moveToState(androidx.lifecycle.Lifecycle.State.STARTED)
+        rule.activityRule.scenario.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED)
+        openContacts("after the launcher was away")
+        choose("Carla")
+        openContacts("with two chosen")
+        choose("Dirk")
+        openContacts("with three chosen")
+        choose("Eva")
+        shot("wizard-contacts-four")
+        rule.onNodeWithText(i18n(R.string.kies_uit_contacten)).assertIsDisplayed().assertIsNotEnabled()
+        rule.onAllNodes(androidx.compose.ui.test.hasContentDescription(i18n(R.string.verwijderen))).onFirst().tap()
+        openContacts("with room again")
+    }
+
+    @Test fun withoutThePermissionTheContactsAskForIt() {
+        byFinger()
+        org.robolectric.Robolectric.setupContentProvider(PhoneBook::class.java, android.provider.ContactsContract.AUTHORITY)
+        toContacts()
+        shadowOf(app).denyPermissions(Manifest.permission.READ_CONTACTS)
+        press(R.string.kies_uit_contacten)
+        waitFor(R.string.toestemming_geven)
+        assertFalse(textIs("Anna"))
+        // Given on Android's own page.
+        shadowOf(app).grantPermissions(Manifest.permission.READ_CONTACTS)
+        rule.activityRule.scenario.moveToState(androidx.lifecycle.Lifecycle.State.STARTED)
+        rule.activityRule.scenario.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED)
+        rule.waitUntil("the contacts appear", 5_000) { textIs("Anna") }
+        assertFalse(shows(R.string.toestemming_geven))
+    }
+
     private fun sosContacts() = runBlocking { app.database.contactDao().getSosContactsSync() }.map { it.name }
 
     @Test fun aContactThatWasTypedButNotAddedIsNotLost() {
