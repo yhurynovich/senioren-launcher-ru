@@ -130,7 +130,9 @@ fun PermissionsSetupScreen(onNext: () -> Unit, isSenior: Boolean = false) {
         list
     }
 
-    var currentStep by remember { mutableIntStateOf(0) }
+    var currentStep by androidx.compose.runtime.saveable.rememberSaveable { mutableIntStateOf(0) }
+    // Back: the permission before this one; on the first one the wizard's own Back takes over.
+    androidx.activity.compose.BackHandler(enabled = currentStep > 0) { currentStep-- }
     val currentCategory = categories.getOrNull(currentStep) ?: return onNext()
 
     var isGranted by remember(currentStep) {
@@ -330,7 +332,7 @@ fun PermissionsSetupScreen(onNext: () -> Unit, isSenior: Boolean = false) {
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                if (currentStep < categories.size - 1) i18n(R.string.volgende_stap) else i18n(R.string.start_de_app), 
+                                i18n(R.string.volgende_stap), // also after the last permission: the setup goes on
                                 fontSize = 24.sp, 
                                 fontWeight = FontWeight.Black
                             )

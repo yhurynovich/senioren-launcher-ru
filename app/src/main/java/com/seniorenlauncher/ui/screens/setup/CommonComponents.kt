@@ -16,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -96,7 +97,8 @@ fun DefaultAppRow(title: String, description: String, isGranted: Boolean, icon: 
             .clickable(enabled = !isGranted, interactionSource = interactionSource, indication = null) { onClick() },
         shape = RoundedCornerShape(40.dp),
         colors = CardDefaults.cardColors(
-            containerColor = if (isGranted) Color(0xFF064E3B).copy(alpha = 0.3f) else Color(0xFF7F1D1D).copy(alpha = 0.3f)
+            // Dark in every theme, because the text on it is white.
+            containerColor = (if (isGranted) Color(0xFF064E3B) else Color(0xFF7F1D1D)).copy(alpha = 0.3f).compositeOver(Color(0xFF0F172A))
         ),
         border = BorderStroke(2.dp, if (isGranted) Color(0xFF10B981).copy(alpha = 0.5f) else Color(0xFFEF4444).copy(alpha = 0.5f))
     ) {

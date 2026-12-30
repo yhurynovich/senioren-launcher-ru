@@ -22,6 +22,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.activity.compose.BackHandler
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -39,7 +40,6 @@ import com.seniorenlauncher.data.model.*
 import com.seniorenlauncher.ui.screens.setup.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import androidx.compose.ui.res.stringResource
 import com.seniorenlauncher.R
 
 /** Height the wizard screens were designed for; shorter screens get everything scaled down to fit. */
@@ -58,14 +58,15 @@ fun SetupWizardScreen(
  * - keeps clear of the navigation bar, camera cutout and keyboard (the app draws edge-to-edge, and
  *   without this the bottom button sat under the 3-button navigation bar);
  * - scales all sizes (dp and sp) with the available height, so small screens, a large "Display size"
- *   or a large system font don't push the button off screen. Never scales up.
+ *   or a large system font don't push the button off screen. Never scales up;
+ * - in the colours of the theme: with the Light theme (setting up again) the text was dark on dark blue.
  */
 @Composable
 private fun WizardFrame(content: @Composable () -> Unit) {
     BoxWithConstraints(
         Modifier
             .fillMaxSize()
-            .background(Color(0xFF0F172A))
+            .background(MaterialTheme.colorScheme.background)
             .windowInsetsPadding(WindowInsets.safeDrawing)
     ) {
         val d = androidx.compose.ui.platform.LocalDensity.current
@@ -74,7 +75,8 @@ private fun WizardFrame(content: @Composable () -> Unit) {
         val needed = WIZARD_DESIGN_HEIGHT_DP * (0.6f + 0.4f * font)
         val scale = (maxHeight.value / needed).coerceIn(0.6f, 1f)
         CompositionLocalProvider(
-            androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(d.density * scale, font)
+            androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(d.density * scale, font),
+            LocalContentColor provides MaterialTheme.colorScheme.onBackground
         ) {
             Box(Modifier.fillMaxSize()) { content() }
         }
@@ -103,12 +105,14 @@ private fun SetupWizardContent(
 ) {
     val settings by settingsVm.settings.collectAsState()
     
-    var flow by remember { mutableStateOf(WizardSetupFlow.NONE) }
-    var caregiverStep by remember { mutableIntStateOf(1) }
-    var seniorStep by remember { mutableIntStateOf(1) }
+    // Saveable: Android may stop the app while the helper is in Android's own settings (Xiaomi does so readily);
+    // the wizard then goes on where it was.
+    var flow by rememberSaveable { mutableStateOf(WizardSetupFlow.NONE) }
+    var caregiverStep by rememberSaveable { mutableIntStateOf(1) }
+    var seniorStep by rememberSaveable { mutableIntStateOf(1) }
     // True when the user chose "I am the user" without a caregiver first: then the permission
     // and default-app steps must be part of the senior flow, because nobody else has done them.
-    var seniorDirect by remember { mutableStateOf(false) }
+    var seniorDirect by rememberSaveable { mutableStateOf(false) }
 
     val ctx = LocalContext.current
     if (!settings.privacyAccepted && !com.seniorenlauncher.util.LocaleHelper.isChosen(ctx)) {
@@ -249,7 +253,7 @@ fun PrivacyConsentScreen(onAccepted: () -> Unit) {
         Spacer(Modifier.height(32.dp))
         
         Text(
-            text = stringResource(R.string.privacy_title).uppercase(),
+            text = i18n(R.string.privacy_title).uppercase(),
             fontSize = 32.sp,
             fontWeight = FontWeight.Black,
             textAlign = TextAlign.Center,
@@ -268,24 +272,24 @@ fun PrivacyConsentScreen(onAccepted: () -> Unit) {
             Column(Modifier.padding(24.dp)) {
                 PrivacyPoint(
                     icon = Icons.Default.Lock,
-                    title = stringResource(R.string.privacy_promise_title),
-                    description = stringResource(R.string.privacy_promise_desc)
+                    title = i18n(R.string.privacy_promise_title),
+                    description = i18n(R.string.privacy_promise_desc)
                 )
                 
                 Spacer(Modifier.height(20.dp))
                 
                 PrivacyPoint(
                     icon = Icons.Default.Gavel,
-                    title = stringResource(R.string.privacy_processing_title),
-                    description = stringResource(R.string.privacy_processing_desc)
+                    title = i18n(R.string.privacy_processing_title),
+                    description = i18n(R.string.privacy_processing_desc)
                 )
                 
                 Spacer(Modifier.height(20.dp))
                 
                 PrivacyPoint(
                     icon = Icons.Default.Info,
-                    title = stringResource(R.string.privacy_rights_title),
-                    description = stringResource(R.string.privacy_rights_desc)
+                    title = i18n(R.string.privacy_rights_title),
+                    description = i18n(R.string.privacy_rights_desc)
                 )
             }
         }
@@ -321,7 +325,7 @@ fun PrivacyConsentScreen(onAccepted: () -> Unit) {
             shape = RoundedCornerShape(40.dp),
             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF3B82F6))
         ) {
-            Text(stringResource(R.string.privacy_accept).uppercase(), fontSize = 24.sp, fontWeight = FontWeight.Black)
+            Text(i18n(R.string.privacy_accept).uppercase(), fontSize = 24.sp, fontWeight = FontWeight.Black)
         }
         
         Spacer(Modifier.height(16.dp))
