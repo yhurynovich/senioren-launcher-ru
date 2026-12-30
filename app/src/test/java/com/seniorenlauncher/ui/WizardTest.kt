@@ -86,19 +86,9 @@ class WizardTest : UiTest() {
         FullScreenIntentShadow.allowed = false
     }
 
-    /** Nothing set up yet: the settings file outlives a test. */
-    private fun fresh() {
-        noServices()
-        runBlocking {
-            val r = app.settingsRepository
-            r.setPrivacyAccepted(false); r.setHasCompletedSetup(false); r.setSettingsLocked(false)
-            r.setVisibleApps(com.seniorenlauncher.data.model.AppSettings().visibleApps); r.setFontSize(18); r.setTheme(AppTheme.CLASSIC)
-        }
-    }
-
     private fun wizard(code: String = "en", accepted: Boolean = true, restore: StateRestorationTester? = null) {
         lang(code)
-        fresh()
+        freshSettings()
         settings = ViewModelProvider(rule.activity)[SettingsViewModel::class.java]
         if (accepted) settings.acceptPrivacy()
         val content: @androidx.compose.runtime.Composable () -> Unit = {
@@ -427,7 +417,7 @@ class WizardTest : UiTest() {
     // ---- the very first screens
 
     @Test @Config(qualifiers = "w320dp-h480dp-xhdpi") fun languageAndPrivacyComeFirst() {
-        fresh()
+        freshSettings()
         settings = ViewModelProvider(rule.activity)[SettingsViewModel::class.java]
         rule.setContent { SeniorenLauncherTheme { SetupWizardScreen(onFinished = { finished = true }, settingsVm = settings) } }
         rule.waitForIdle()

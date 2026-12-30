@@ -80,10 +80,24 @@ abstract class UiTest(context: CoroutineContext = EmptyCoroutineContext) {
         shadowOf(app).declareComponentUnbindable(ComponentName(app, "androidx.room.MultiInstanceInvalidationService"))
     }
 
+    /**
+     * The settings as on a new phone. Their file outlives a test, so without this a test could find Home empty
+     * because of the one before it; which one that is differs per computer.
+     */
+    protected fun freshSettings() {
+        noServices()
+        kotlinx.coroutines.runBlocking {
+            val r = LauncherApp.instance.settingsRepository
+            val new = com.seniorenlauncher.data.model.AppSettings()
+            r.updateSettings { new.copy(language = it.language) }
+            r.setAppMappings(emptyMap())
+        }
+    }
+
     /** The whole launcher, from Home; with [sms] it opens on the chat with that number. */
     protected fun launcher(sms: String? = null) {
         lang("en")
-        noServices()
+        freshSettings()
         val models = ViewModelProvider(rule.activity)
         val settings = models[SettingsViewModel::class.java]
         val radio = models[RadioViewModel::class.java]

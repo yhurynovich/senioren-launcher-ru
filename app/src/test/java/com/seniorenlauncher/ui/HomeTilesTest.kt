@@ -15,7 +15,7 @@ import org.robolectric.Shadows.shadowOf
 class HomeTilesTest : UiTest() {
     @Test fun wifiAndBluetoothFollowTheirSwitches() {
         lang("en")
-        noServices()
+        freshSettings()
         val models = ViewModelProvider(rule.activity)
         val settings = models[SettingsViewModel::class.java]
         val home = models[HomeViewModel::class.java]
