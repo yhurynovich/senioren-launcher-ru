@@ -441,8 +441,6 @@
     <string name="blijf_binnen_gevaarlijk_glad_of">🔴 Bleiben Sie drinnen! Gefährliche Glätte oder Sturm.</string>
     <string name="let_op_kans_op_regen_2">🟠 Vorsicht: Regen oder starker Wind möglich.</string>
     <string name="heerlijk_weer_om_naar_buiten">🟢 Herrliches Wetter, um nach draußen zu gehen!</string>
-    <string name="sos_toegang">SOS-Zugriff</string>
-    <string name="om_hulp_te_kunnen_inschakelen">Um nach einem Sturz Hilfe rufen zu können, benötigen wir die Berechtigung für Standort, Anrufe und SMS.</string>
     <string name="val_gedetecteerd">STURZ ERKANNT!</string>
     <string name="bent_u_gevallen_we_gaan">Sind Sie gestürzt? Wir rufen Hilfe in:</string>
     <string name="stop_annuleer">STOPP / ABBRECHEN</string>
@@ -472,7 +470,6 @@
     <string name="terug_2">ZURÜCK</string>
     <string name="toestaan_2">ERLAUBEN</string>
     <string name="handmatig_instellen">MANUELL EINRICHTEN</string>
-    <string name="om_hulp_te_kunnen_inschakelen_2">Um Hilfe rufen zu können, benötigen wir die Berechtigung für Standort, Anrufe und SMS.</string>
     <string name="sos_alarm_wordt_verstuurd_over">SOS-ALARM WIRD GESENDET IN:</string>
     <string name="bluetooth">BLUETOOTH</string>
     <string name="bluetooth_staat_aan">BLUETOOTH IST AN</string>

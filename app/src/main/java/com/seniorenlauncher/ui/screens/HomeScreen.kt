@@ -216,6 +216,8 @@ fun HomeScreenContent(
                 onNotificationsClick = { onNavigate("notifications") }
             )
 
+            SosPermissionCard()
+
             // Status Card: Alleen nog voor Medicijnen
             if (pendingMedsCount > 0) {
                 HomeStatusCard(

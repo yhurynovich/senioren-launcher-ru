@@ -24,31 +24,14 @@ object PermissionUtils {
         }
     }
 
-    fun hasSosPermissions(context: Context): Boolean {
-        val basePermissions = mutableListOf(
+    /**
+     * What an SOS could use on this phone but may not. SMS and phone calls only count with a SIM card: without
+     * one the alarm goes over Telegram, which needs no permission.
+     */
+    fun missingForSos(context: Context, hasSim: Boolean = SimUtil.hasUsableSim(context)): List<String> =
+        listOfNotNull(
             Manifest.permission.ACCESS_FINE_LOCATION,
-            Manifest.permission.CALL_PHONE,
-            Manifest.permission.SEND_SMS
-        )
-        
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            basePermissions.add(Manifest.permission.FOREGROUND_SERVICE_LOCATION)
-        }
-        
-        return basePermissions.all { 
-            ContextCompat.checkSelfPermission(context, it) == PackageManager.PERMISSION_GRANTED 
-        }
-    }
-
-    fun getRequiredSosPermissions(): List<String> {
-        val perms = mutableListOf(
-            Manifest.permission.ACCESS_FINE_LOCATION,
-            Manifest.permission.CALL_PHONE,
-            Manifest.permission.SEND_SMS
-        )
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            perms.add(Manifest.permission.FOREGROUND_SERVICE_LOCATION)
-        }
-        return perms
-    }
+            Manifest.permission.SEND_SMS.takeIf { hasSim },
+            Manifest.permission.CALL_PHONE.takeIf { hasSim }
+        ).filter { ContextCompat.checkSelfPermission(context, it) != PackageManager.PERMISSION_GRANTED }
 }

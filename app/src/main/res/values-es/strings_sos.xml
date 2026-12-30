@@ -24,4 +24,10 @@
     <string name="set_sos_bar_hint">Desactívela si siempre hay alguien cerca. El botón SOS sigue en la pantalla de inicio; la detección de caídas y #SOS_NU siguen funcionando.</string>
     <string name="set_sos_tile_kept">El botón SOS sigue en la pantalla de inicio mientras la barra SOS está oculta.</string>
     <string name="sos_tap_button">Toque el botón. Después tiene 5 segundos para cancelar.</string>
+    <!-- On Home while a permission for the SOS is missing -->
+    <string name="sos_perm_title">SOS no funciona del todo</string>
+    <string name="sos_perm_text">No permitido: %1$s. Toque para solucionarlo.</string>
+    <string name="sos_perm_location">ubicación</string>
+    <string name="sos_perm_sms">SMS</string>
+    <string name="sos_perm_call">llamadas</string>
 </resources>

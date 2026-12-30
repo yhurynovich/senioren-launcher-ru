@@ -24,4 +24,10 @@
     <string name="set_sos_bar_hint">Désactivez-la si quelqu\'un est toujours à proximité. La tuile SOS reste alors sur l\'écran d\'accueil ; la détection de chute et #SOS_NU continuent de fonctionner.</string>
     <string name="set_sos_tile_kept">La tuile SOS reste sur l\'écran d\'accueil tant que la barre SOS est masquée.</string>
     <string name="sos_tap_button">Appuyez sur le bouton. Vous aurez ensuite 5 secondes pour annuler.</string>
+    <!-- On Home while a permission for the SOS is missing -->
+    <string name="sos_perm_title">SOS ne fonctionne pas entièrement</string>
+    <string name="sos_perm_text">Non autorisé (%1$s). Touchez pour corriger.</string>
+    <string name="sos_perm_location">position</string>
+    <string name="sos_perm_sms">SMS</string>
+    <string name="sos_perm_call">appels</string>
 </resources>

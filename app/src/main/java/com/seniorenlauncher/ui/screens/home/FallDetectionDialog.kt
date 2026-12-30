@@ -31,32 +31,13 @@ import kotlinx.coroutines.delay
 import androidx.compose.ui.tooling.preview.Preview
 import com.seniorenlauncher.ui.theme.SeniorenLauncherTheme
 
+/** After a fall: the alarm goes out by itself after 30 seconds, whatever is allowed. Nobody may be able to tap. */
 @Composable
 fun FallDetectionDialog(
     onConfirm: () -> Unit,
     onCancel: () -> Unit
 ) {
-    val context = LocalContext.current
     var timeLeft by remember { mutableIntStateOf(30) }
-    var hasPermission by remember { mutableStateOf(PermissionUtils.hasSosPermissions(context)) }
-
-    val permissionLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.RequestMultiplePermissions()
-    ) { results ->
-        hasPermission = results.values.all { it }
-    }
-
-    if (!hasPermission) {
-        PermissionRequestDialog(
-            title = i18n(R.string.sos_toegang),
-            description = i18n(R.string.om_hulp_te_kunnen_inschakelen),
-            onDismiss = onCancel,
-            onGrant = {
-                permissionLauncher.launch(PermissionUtils.getRequiredSosPermissions().toTypedArray())
-            }
-        )
-        return
-    }
 
     LaunchedEffect(Unit) {
         while (timeLeft > 0) {

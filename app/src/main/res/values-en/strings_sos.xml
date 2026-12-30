@@ -24,4 +24,10 @@
     <string name="set_sos_bar_hint">Turn off when someone is always nearby. The SOS tile then stays on the home screen; fall detection and #SOS_NU keep working.</string>
     <string name="set_sos_tile_kept">The SOS tile stays on the home screen while the SOS bar is hidden.</string>
     <string name="sos_tap_button">Tap the button. You then have 5 seconds to cancel.</string>
+    <!-- On Home while a permission for the SOS is missing -->
+    <string name="sos_perm_title">SOS doesn\'t work fully</string>
+    <string name="sos_perm_text">Not allowed: %1$s. Tap to fix this.</string>
+    <string name="sos_perm_location">location</string>
+    <string name="sos_perm_sms">SMS</string>
+    <string name="sos_perm_call">calling</string>
 </resources>

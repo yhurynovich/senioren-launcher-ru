@@ -441,8 +441,6 @@
     <string name="blijf_binnen_gevaarlijk_glad_of">🔴 İçeride kalın! Tehlikeli buzlanma veya fırtına.</string>
     <string name="let_op_kans_op_regen_2">🟠 Dikkat: Yağmur veya şiddetli rüzgar olabilir.</string>
     <string name="heerlijk_weer_om_naar_buiten">🟢 Dışarı çıkmak için harika hava!</string>
-    <string name="sos_toegang">SOS erişimi</string>
-    <string name="om_hulp_te_kunnen_inschakelen">Düşme sonrası yardım çağırabilmek için konum, arama ve SMS izni gerekir.</string>
     <string name="val_gedetecteerd">DÜŞME ALGILANDI!</string>
     <string name="bent_u_gevallen_we_gaan">Düştünüz mü? Şu süre içinde yardım çağıracağız:</string>
     <string name="stop_annuleer">DUR / İPTAL</string>
@@ -472,7 +470,6 @@
     <string name="terug_2">GERİ</string>
     <string name="toestaan_2">İZİN VER</string>
     <string name="handmatig_instellen">ELLE AYARLA</string>
-    <string name="om_hulp_te_kunnen_inschakelen_2">Yardım çağırabilmek için konum, arama ve SMS izni gerekir.</string>
     <string name="sos_alarm_wordt_verstuurd_over">SOS ALARMI ŞU SÜRE SONRA GÖNDERİLECEK:</string>
     <string name="bluetooth">BLUETOOTH</string>
     <string name="bluetooth_staat_aan">BLUETOOTH AÇIK</string>

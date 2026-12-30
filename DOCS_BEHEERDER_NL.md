@@ -86,6 +86,7 @@ Als de senior op SOS drukt (of een val wordt gedetecteerd):
 2. **Bellen:** de telefoon belt de SOS-contacten om de beurt, op de luidspreker, tot iemand ongeveer 25 seconden met de senior praat (hooguit 3 rondes). Zonder simkaart zijn dat Telegram-oproepen. **"Ik ben veilig"** stopt het bellen.
 3. **Stille modus telt niet:** tijdens een noodgeval zet de telefoon stille modus en Niet storen uit en het volume van beltoon, gesprek en wekker op maximaal, zodat het terugbellen gehoord wordt. De oude instellingen komen terug na **"Ik ben veilig"** of na 30 minuten. Dat gebeurt ook als de senior een alarmnummer belt.
 4. **Komt er niets door** (geen simkaart, geen internet, geen SOS-contacten…), dan zegt een rood scherm **"HULP KOMT NIET"**, met de reden en een grote knop om **112/911** te bellen, wat ook zonder simkaart werkt.
+5. **Ontbrekende toestemmingen houden het alarm nooit tegen.** SOS en valdetectie gaan altijd af en gebruiken wat is toegestaan: zonder toestemming voor sms of bellen gaan het bericht en de oproepen via Telegram, zonder locatietoestemming is er geen kaartlink. Zolang er iets ontbreekt, staat op het beginscherm een gele kaart **"SOS werkt niet volledig"**; tik erop om het toe te staan.
 
 **Voor de SOS-contacten (beheerders): zorg dat de senior doorkomt als uw telefoon op stil staat.**
 - **iPhone:** Contacten → de senior → Wijzig → Beltoon → zet **Noodgevallen omzeilen** aan (ook bij Berichttoon).

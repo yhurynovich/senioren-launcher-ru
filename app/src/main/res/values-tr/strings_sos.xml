@@ -24,4 +24,10 @@
     <string name="set_sos_bar_hint">Yakında her zaman biri varsa kapatın. SOS kutucuğu o zaman ana ekranda kalır; düşme algılama ve #SOS_NU çalışmaya devam eder.</string>
     <string name="set_sos_tile_kept">SOS çubuğu gizliyken SOS kutucuğu ana ekranda kalır.</string>
     <string name="sos_tap_button">Düğmeye dokunun. Ardından iptal etmek için 5 saniyeniz olur.</string>
+    <!-- On Home while a permission for the SOS is missing -->
+    <string name="sos_perm_title">SOS tam çalışmıyor</string>
+    <string name="sos_perm_text">İzin verilmeyen: %1$s. Düzeltmek için dokunun.</string>
+    <string name="sos_perm_location">konum</string>
+    <string name="sos_perm_sms">SMS</string>
+    <string name="sos_perm_call">arama</string>
 </resources>

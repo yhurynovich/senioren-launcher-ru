@@ -151,6 +151,22 @@ fun FittedWord(word: String, maxSize: Float, color: Color, modifier: Modifier = 
     }
 }
 
+/** Text over several lines, a little smaller when its longest word would otherwise be broken. */
+@Composable
+fun WholeWordsText(text: String, maxSize: Float, color: Color, modifier: Modifier = Modifier, weight: FontWeight = FontWeight.Normal) {
+    BoxWithConstraints(modifier) {
+        val measurer = rememberTextMeasurer()
+        val base = LocalTextStyle.current.merge(TextStyle(fontWeight = weight))
+        val width = constraints.maxWidth
+        val size = remember(text, width, LocalDensity.current, base) {
+            val words = text.split(' ')
+            generateSequence(maxSize) { it - 0.5f }.takeWhile { it > 7f }
+                .firstOrNull { s -> words.all { measurer.measure(it, base.copy(fontSize = s.sp), softWrap = false).size.width <= width } } ?: 7f
+        }
+        Text(text, fontSize = size.sp, lineHeight = (size * LINE_HEIGHT).sp, fontWeight = weight, color = color)
+    }
+}
+
 private val TITLE_SIZES = listOf(26f, 24f, 22f, 20f, 18f, 16f, 14f, 12f, 10f, 8f)
 private const val MIN_TITLE = 18f
 private const val LINE_HEIGHT = 1.23f

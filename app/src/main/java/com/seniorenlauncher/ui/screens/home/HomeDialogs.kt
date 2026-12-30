@@ -608,33 +608,17 @@ fun PermissionRequestDialog(
     }
 }
 
+/**
+ * The countdown before an SOS. It never waits for a permission: [SOSService] uses whatever is allowed, and says so
+ * when nothing gets through. Missing permissions are asked for on Home, at a calm moment ([SosPermissionCard]).
+ */
 @Composable
 fun SOSCountdownDialog(
     onDismiss: () -> Unit,
     onConfirm: () -> Unit
 ) {
-    val context = LocalContext.current
     var secondsLeft by remember { mutableIntStateOf(5) }
-    var hasPermission by remember { mutableStateOf(PermissionUtils.hasSosPermissions(context)) }
 
-    val permissionLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.RequestMultiplePermissions()
-    ) { results ->
-        hasPermission = results.values.all { it }
-    }
-
-    if (!hasPermission) {
-        PermissionRequestDialog(
-            title = i18n(R.string.sos_toegang),
-            description = i18n(R.string.om_hulp_te_kunnen_inschakelen_2),
-            onDismiss = onDismiss,
-            onGrant = {
-                permissionLauncher.launch(PermissionUtils.getRequiredSosPermissions().toTypedArray())
-            }
-        )
-        return
-    }
-    
     LaunchedEffect(Unit) {
         val toneG = ToneGenerator(AudioManager.STREAM_ALARM, 100)
         while (secondsLeft > 0) {

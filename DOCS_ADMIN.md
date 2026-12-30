@@ -92,6 +92,7 @@ When the senior presses SOS (or a fall is detected):
 2. **Calls:** the phone calls the SOS contacts one after another, on the speaker, until someone talks with the senior for about 25 seconds (at most 3 rounds). Without a SIM card these are Telegram calls. Tapping **"I'm safe"** stops it.
 3. **Silent mode is ignored:** during an emergency the phone switches off silent mode and Do Not Disturb and sets ring, call and alarm volume to maximum, so the call-back is heard. The old settings come back after **"I'm safe"** or after 30 minutes. This also happens when the senior dials an emergency number.
 4. **If nothing got through** (no SIM, no internet, no SOS contacts…), a red screen says **"HELP IS NOT COMING"** with the reason and a big button to call **112/911**, which works even without a SIM card.
+5. **Missing permissions never hold up the alarm.** SOS and fall detection always go off and use what is allowed: without the SMS or call permission the message and the calls go over Telegram, without the location permission there is no map link. While something is missing, Home shows an amber card **"SOS doesn't work fully"**; tap it to allow it.
 
 **For the SOS contacts (caregivers): make sure the senior gets through when your phone is on silent.**
 - **iPhone:** Contacts → the senior → Edit → Ringtone → turn on **Emergency Bypass** (do the same for Text Tone).

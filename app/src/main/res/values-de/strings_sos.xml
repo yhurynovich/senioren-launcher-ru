@@ -24,4 +24,10 @@
     <string name="set_sos_bar_hint">Ausschalten, wenn immer jemand in der Nähe ist. Die SOS-Kachel bleibt dann auf dem Startbildschirm; die Sturzerkennung und #SOS_NU funktionieren weiter.</string>
     <string name="set_sos_tile_kept">Die SOS-Kachel bleibt auf dem Startbildschirm, solange die SOS-Leiste ausgeblendet ist.</string>
     <string name="sos_tap_button">Tippen Sie auf die Taste. Danach haben Sie 5 Sekunden Zeit zum Abbrechen.</string>
+    <!-- On Home while a permission for the SOS is missing -->
+    <string name="sos_perm_title">SOS funktioniert nicht vollständig</string>
+    <string name="sos_perm_text">Nicht erlaubt: %1$s. Tippen, um das zu beheben.</string>
+    <string name="sos_perm_location">Standort</string>
+    <string name="sos_perm_sms">SMS</string>
+    <string name="sos_perm_call">Anrufe</string>
 </resources>
