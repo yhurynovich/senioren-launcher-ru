@@ -44,7 +44,8 @@ With two phones, `ADB_LIBUSB=1` can help when one of them stays "offline".
 | Part | What it tests | Leaves behind |
 |---|---|---|
 | `screen_on` | Screen timeout to 30 minutes, through Nanny. Run it first; needs "Modify system settings" for the launcher | the timeout |
-| `commands`, `pin1`, `pin2` | Nanny's buttons without and with the PIN | `pin2`: a medicine and an alarm called TEST |
+| `commands`, `questions`, `pin1`, `pin2` | Nanny's buttons without and with the PIN | `pin2`: a medicine and an alarm called TEST |
+| `ring` | An alarm and a medicine for two minutes ahead really go off, loudly, and the alarm is set for the next day | an alarm and a medicine called TEST |
 | `video`, `chat` | Texts and pictures both ways, playing a video. Needs `phonetest.jpg` and `phonetest.gif` (any test pictures) in `Pictures/phonetest` on the caregiver's phone; `video` makes the third file | test messages in the chat |
 | `calls`, `calls_out`, `calls_video` | Telegram calls in both directions | |
 | `screens`, `more_screens`, `languages` | Every screen, a note, all languages | a note called TEST |

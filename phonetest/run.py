@@ -68,8 +68,8 @@ def senior_chat():
     """The chat with the caregiver on the launcher, where the replies to commands arrive."""
     if not (senior.app() == LAUNCHER and senior.find(CHAT) and senior.find(T["typ_een_bericht"], whole=False)):
         senior.go(HOME)
-        senior.press(T["berichten"])
-        senior.press(CHAT)
+        senior.press(T["berichten"], pkg=LAUNCHER)
+        senior.press(CHAT, pkg=LAUNCHER)  # not a notification of the official Telegram app with the same name
         senior.wait(T["typ_een_bericht"], whole=False)
 
 
@@ -146,6 +146,10 @@ def commands():
     check("lamp on", lambda: command("nav_dashboard", N["on"], T["rc_flashlight"]))
     check("lamp off", lambda: command("nav_dashboard", N["off"], T["rc_flashlight"]))
 
+
+
+def questions():
+    """The rest of the buttons without a PIN: seven messages."""
     check("are you OK?", lambda: command("nav_safety", N["ask_ok"], T["rc_check_started"], screen=T["rc_ping_title"]))
     check("privacy", lambda: command("nav_safety", N["privacy_status"], T["rc_privacy"], done=nanny_shows(N["privacy_report"])))
     check("info", lambda: command("nav_safety", N["info_plus"], T["rc_info"], done=nanny_shows(N["system_info"])))
@@ -161,11 +165,21 @@ def screen_on():
                                                  done=lambda: expect("timeout", setting("screen_off_timeout"), "1800000")))
 
 
+def may_change_settings():
+    """Whether the launcher has "Modify system settings" on the senior's phone."""
+    return ": allow" in senior.shell(f"appops get {LAUNCHER} WRITE_SETTINGS")
+
+
 def pin1():
     minutes = N["minutes_short"].replace("%1$s", "1")
-    check("screen timeout: 1 minute", lambda: command("nav_settings", minutes, T["rc_screen_timeout_set"],
-                                                      done=lambda: expect("timeout", setting("screen_off_timeout"), "60000")))
-    screen_on()
+    if may_change_settings():
+        check("screen timeout: 1 minute", lambda: command("nav_settings", minutes, T["rc_screen_timeout_set"],
+                                                          done=lambda: expect("timeout", setting("screen_off_timeout"), "60000")))
+        screen_on()
+    else:  # only the phone's owner can allow it; then at least the caregiver must hear why nothing changed
+        before = setting("screen_off_timeout")
+        check("screen timeout: not allowed, and Nanny hears it", lambda: command(
+            "nav_settings", minutes, T["rc_no_write_settings"], done=lambda: expect("timeout", setting("screen_off_timeout"), before)))
 
     def message():
         type_in(N["screen_message_hint"], "TEST hello from the test")
@@ -181,14 +195,23 @@ SENIOR_NAME = PRIVATE["senior_in_telegram"]  # the senior's account, as the care
 MEDIA = "/sdcard/Pictures/phonetest"
 
 
+def close_busy():
+    """After a refused call Telegram keeps showing "Line busy", also over the chat."""
+    if nanny.app() == TELEGRAM and nanny.find("Line busy", pkg=TELEGRAM):
+        nanny.go(BACK)
+        time.sleep(1)
+
+
 def telegram_chat():
     """Opens the chat with the senior by phone number, so the list with other chats never shows."""
+    close_busy()
     if nanny.app() == TELEGRAM and nanny.find(SENIOR_NAME) and nanny.find("Attach media"):
         return
     nanny_tab("nav_dashboard")
     number = next(n["text"] for n in nanny.nodes() if re.match(r"\+\d", n["text"]))
     nanny.shell(f'am start -a android.intent.action.VIEW -d "tg://resolve?phone={re.sub(r"[^0-9]", "", number)}" -p {TELEGRAM}')
     nanny.wait(SENIOR_NAME, pkg=TELEGRAM)
+    close_busy()
     nanny.wait("Attach media", pkg=TELEGRAM)
 
 
@@ -725,7 +748,67 @@ def sos():
         stop_calling()
 
 
-PARTS = {"sos": sos, "cleanup": cleanup, "calls": calls, "pin2": pin2, "screens": screens, "more_screens": more_screens, "languages": languages, "calls_out": calls_out, "calls_video": calls_video, "video": record_video, "chat": chat, "screen_on": screen_on, "pin1": pin1, "commands": commands}
+def next_alarm(action):
+    """When Android will send [action] next ("12-30 07:30"), from the phone's own list of alarms."""
+    found = []
+    for block in re.split(r"(?=\n\s+(?:RTC_WAKEUP|RTC|ELAPSED\w*) #\d+: Alarm\{)", senior.shell("dumpsys alarm")):
+        m = re.search(r"origWhen (\d{13}) .* " + re.escape(LAUNCHER) + r"\}", block)
+        if m and f":{LAUNCHER}.{action}" in block:  # Android lists them by the intent's action, not by receiver
+            found.append(time.strftime("%m-%d %H:%M", time.localtime(int(m[1]) / 1000)))
+    return sorted(found)
+
+
+def ring():
+    """An alarm and a medicine for two minutes ahead, set by Nanny: both go off, and the alarm is set for tomorrow."""
+    at = time.localtime(time.time() + 150)
+    clock = time.strftime("%H:%M", at)
+
+    def alarm():
+        type_in(N["alarm_time"], clock)
+        type_in(N["alarm_label"], "TEST alarm")
+        nanny.press_far(N["set_alarm"], pkg=CAREGIVER)
+    check(f"alarm for {clock}", lambda: command("nav_care", alarm, T["rc_alarm_set"].split("%")[0]))
+
+    def rings():
+        senior.go(HOME)
+        senior.wait("TEST alarm", whole=False, seconds=200)
+        senior.picture("alarm-rings")
+        senior.press(T["uitzetten"])
+        wait_until(lambda: not senior.find(T["uitzetten"]), "the alarm screen stayed")
+        time.sleep(1)
+        return "next: " + (", ".join(next_alarm("ALARM_ACTION")) or "none")
+    check("the alarm rings and can be switched off", rings)
+
+    def tomorrow():
+        days = time.strftime("%m-%d", time.localtime(time.time() + 86400))
+        times = next_alarm("ALARM_ACTION")
+        if f"{days} {clock}" not in times:
+            raise AssertionError(f"not set for tomorrow {clock}: {times}")
+    check("it is set for tomorrow", tomorrow)
+
+    at = time.localtime(time.time() + 150)
+    pill = time.strftime("%H:%M", at)
+
+    def medicine():
+        type_in(N["medication_name"], "TEST")
+        type_in(N["time_example"], pill)
+        nanny.press_far(N["remind"], pkg=CAREGIVER)
+    check(f"medicine for {pill}", lambda: command("nav_care", medicine, T["rc_med_added"]))
+
+    def taken():
+        senior.go(HOME)
+        senior.wait(T["nu_ingenomen"], seconds=200)
+        senior.picture("medicine-reminder")
+        senior.press(T["nu_ingenomen"])
+        wait_until(lambda: not senior.find(T["nu_ingenomen"]), "the reminder stayed")
+        time.sleep(1.5)
+        open_tile(T["medicijnen_2"])
+        senior.wait("29", whole=False, seconds=5)  # one of the 30 pills is gone
+        senior.picture("medicine-taken")
+    check("the medicine reminder, taken", taken)
+
+
+PARTS = {"ring": ring, "questions": questions, "sos": sos, "cleanup": cleanup, "calls": calls, "pin2": pin2, "screens": screens, "more_screens": more_screens, "languages": languages, "calls_out": calls_out, "calls_video": calls_video, "video": record_video, "chat": chat, "screen_on": screen_on, "pin1": pin1, "commands": commands}
 
 
 def coverage_file():
