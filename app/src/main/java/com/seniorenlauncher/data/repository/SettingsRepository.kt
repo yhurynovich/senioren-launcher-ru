@@ -275,7 +275,9 @@ class SettingsRepository(private val context: Context) {
         val until = context.dataStore.data.first()[PIN_LOCKED_UNTIL] ?: 0L
         if (until > now) return PinCheck.Locked(((until - now + 999) / 1000).toInt())
         if (pinMatches(pin)) {
-            context.dataStore.edit { it.remove(PIN_FAILS); it.remove(PIN_LOCKED_UNTIL) }
+            // Writing takes time, and Settings opens only after it: not when there is nothing to forget.
+            val prefs = context.dataStore.data.first()
+            if (PIN_FAILS in prefs || PIN_LOCKED_UNTIL in prefs) context.dataStore.edit { it.remove(PIN_FAILS); it.remove(PIN_LOCKED_UNTIL) }
             return PinCheck.Ok
         }
         var wait = 0

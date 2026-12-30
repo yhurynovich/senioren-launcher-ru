@@ -257,6 +257,11 @@ fun SettingsScreenContent(
         )
     }
 
+    // The whole page at once froze the phone for a third of a second after the PIN: the first group now, the rest
+    // one per frame. Saveable: back from SOS contacts everything is there, and so is the place on the page.
+    var groups by androidx.compose.runtime.saveable.rememberSaveable { mutableIntStateOf(1) }
+    LaunchedEffect(Unit) { while (groups < 9) { withFrameNanos { }; groups++ } }
+
     Column(Modifier.fillMaxSize().background(Color(0xFF0F172A)).padding(horizontal = 16.dp, vertical = 8.dp)) {
         ScreenHeader(title = i18n(R.string.beheer_instellingen), onBack = onBack)
         
@@ -345,7 +350,7 @@ fun SettingsScreenContent(
             }
 
             // --- GROEP 2: APPS & TAAL ---
-            SettingsGroup(title = i18n(R.string.apps_taal), icon = Icons.Default.Language) {
+            if (groups > 1) SettingsGroup(title = i18n(R.string.apps_taal), icon = Icons.Default.Language) {
                 Text(i18n(R.string.taal), fontSize = 16.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = 8.dp))
                 // The same languages as in the setup, in rows of three so the buttons stay readable on small screens.
                 com.seniorenlauncher.util.LocaleHelper.SUPPORTED.toList().chunked(3).forEach { rowLanguages ->
@@ -386,7 +391,7 @@ fun SettingsScreenContent(
             }
 
             // --- GROEP 3: VEILIGHEID & NOODHULP ---
-            SettingsGroup(title = i18n(R.string.veiligheid_noodhulp), icon = Icons.Default.Security) {
+            if (groups > 2) SettingsGroup(title = i18n(R.string.veiligheid_noodhulp), icon = Icons.Default.Security) {
                 SettRow(i18n(R.string.medische_noodinfo_bewerken)) { 
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     onNavigate("emergency") 
@@ -427,7 +432,7 @@ fun SettingsScreenContent(
             }
 
             // --- GROEP 3b: BELLEN ---
-            SettingsGroup(title = i18n(R.string.calls_title), icon = Icons.Default.Call) {
+            if (groups > 3) SettingsGroup(title = i18n(R.string.calls_title), icon = Icons.Default.Call) {
                 // Xiaomi: only the permissions that are still off (they stop Telegram calls reaching the launcher).
                 MiuiPermissionRows(rememberMiuiState(), isSenior = false, onlyMissing = true)
                 SettToggle(i18n(R.string.calls_telegram_all), settings.telegramCallsAll) {
@@ -469,7 +474,7 @@ fun SettingsScreenContent(
             }
 
             // --- GROEP 3c: TELEGRAM ---
-            SettingsGroup(title = "Telegram", icon = Icons.Default.Image) {
+            if (groups > 4) SettingsGroup(title = "Telegram", icon = Icons.Default.Image) {
                 SettToggle(i18n(R.string.set_tg_photos), settings.telegramPhotos) {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     onToggleTelegramPhotos()
@@ -483,14 +488,14 @@ fun SettingsScreenContent(
             }
 
             // --- GROEP 3d: OPRUIMEN (close idle apps when the screen is off) ---
-            TidySettingsGroup(
+            if (groups > 5) TidySettingsGroup(
                 settings = settings,
                 onToggleTidy = { haptic.performHapticFeedback(HapticFeedbackType.LongPress); onToggleTidy() },
                 onSetKeepOpenApps = onSetKeepOpenApps
             )
 
             // --- GROEP 4: SYSTEEM & BEHEER ---
-            SettingsGroup(title = i18n(R.string.systeem_beheer), icon = Icons.Default.Build) {
+            if (groups > 6) SettingsGroup(title = i18n(R.string.systeem_beheer), icon = Icons.Default.Build) {
                 SettRow(i18n(R.string.hulp_op_afstand_web)) { 
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     onNavigate("remote_support") 
@@ -541,7 +546,7 @@ fun SettingsScreenContent(
             }
 
             // --- GROEP 5: OVER & PRIVACY ---
-            SettingsGroup(title = i18n(R.string.over_privacy), icon = Icons.Default.Info) {
+            if (groups > 7) SettingsGroup(title = i18n(R.string.over_privacy), icon = Icons.Default.Info) {
                 Text(
                     i18n(R.string.app_name) + " " + com.seniorenlauncher.BuildConfig.VERSION_NAME,
                     fontSize = 20.sp,
@@ -601,7 +606,7 @@ fun SettingsScreenContent(
             }
 
             // --- GROEP 6: WAARDERING & TOEKOMST ---
-            SettingsGroup(title = i18n(R.string.waardering), icon = Icons.Default.Favorite) {
+            if (groups > 8) SettingsGroup(title = i18n(R.string.waardering), icon = Icons.Default.Favorite) {
                 Text(
                     i18n(R.string.dit_is_een_open_source),
                     fontSize = 16.sp,

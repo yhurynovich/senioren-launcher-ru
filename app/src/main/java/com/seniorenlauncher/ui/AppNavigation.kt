@@ -1,5 +1,8 @@
 package com.seniorenlauncher.ui
 
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.runtime.*
 import androidx.navigation.NamedNavArgument
 import androidx.navigation.NavBackStackEntry
@@ -10,6 +13,9 @@ import androidx.navigation.compose.*
 import androidx.navigation.navArgument
 import com.seniorenlauncher.ui.components.LocalOpenedFromScreen
 import com.seniorenlauncher.ui.screens.*
+
+/** Navigation's own fade takes 700 ms: every screen seemed slow to open. */
+private const val SCREEN_FADE_MS = 150
 
 @Composable
 fun AppNavigation(
@@ -73,7 +79,12 @@ fun AppNavigation(
         }
     }
     androidx.compose.runtime.CompositionLocalProvider(com.seniorenlauncher.ui.components.LocalGoHome provides goHome) {
-    NavHost(navController = navController, startDestination = "home") {
+    NavHost(
+        navController = navController,
+        startDestination = "home",
+        enterTransition = { fadeIn(tween(SCREEN_FADE_MS)) },
+        exitTransition = { fadeOut(tween(SCREEN_FADE_MS)) },
+    ) {
         composable("home") {
             HomeScreen(
                 onNavigate = { route -> navController.navigate(route) },
