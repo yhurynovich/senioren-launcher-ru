@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
 import com.seniorenlauncher.R
 import com.seniorenlauncher.data.model.SmsMessage
 import com.seniorenlauncher.data.telegram.VideoLoad
@@ -64,14 +63,14 @@ class ChatPictureTest : UiTest() {
         rule.setContent { SeniorenLauncherTheme { ChatMedia(video, {}) { asked += it; load } } }
         rule.waitForIdle()
         assertEquals("not before the tap", emptyList<Int>(), asked)
-        rule.onNodeWithContentDescription(i18n(R.string.tg_play_video), useUnmergedTree = true).performClick()
+        rule.onNodeWithContentDescription(i18n(R.string.tg_play_video), useUnmergedTree = true).tap()
         rule.onNodeWithText(i18n(R.string.tg_video_loading, 0)).assertExists()
         assertEquals(listOf(7), asked)
         load.value = VideoLoad.Loading(40)
         rule.onNodeWithText(i18n(R.string.tg_video_loading, 40)).assertExists()
         load.value = VideoLoad.Failed
         rule.onNodeWithText(i18n(R.string.tg_video_failed)).assertExists()
-        rule.onNodeWithText(i18n(R.string.sluiten)).performClick()
+        rule.onNodeWithText(i18n(R.string.sluiten)).tap()
         rule.onNodeWithText(i18n(R.string.tg_video_failed)).assertDoesNotExist()
     }
 

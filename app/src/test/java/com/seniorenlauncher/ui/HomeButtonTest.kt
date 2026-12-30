@@ -4,7 +4,6 @@ import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
 import com.seniorenlauncher.util.HomeButton
@@ -49,7 +48,7 @@ class HomeButtonTest : UiTest() {
     @Test fun fromAScreenOpenedOnAnotherPage() {
         launcherWithTiles()
         swipeTo("REMOTE HELP")
-        rule.onNodeWithText("REMOTE HELP").performClick()
+        rule.onNodeWithText("REMOTE HELP").tap()
         rule.waitForIdle()
         homeButton().assertExists()
         pressHome()

@@ -40,6 +40,7 @@ import com.seniorenlauncher.data.model.*
 import com.seniorenlauncher.ui.screens.setup.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import com.seniorenlauncher.ui.components.tapGuard
 import com.seniorenlauncher.R
 
 /** Height the wizard screens were designed for; shorter screens get everything scaled down to fit. */
@@ -126,7 +127,8 @@ private fun SetupWizardContent(
     }
 
     if (!settings.privacyAccepted) {
-        PrivacyConsentScreen(onAccepted = { settingsVm.acceptPrivacy() })
+        // Right after the choice of a language: that tap must not agree to anything.
+        Box(Modifier.fillMaxSize().tapGuard()) { PrivacyConsentScreen(onAccepted = { settingsVm.acceptPrivacy() }) }
         return
     }
 
@@ -146,54 +148,57 @@ private fun SetupWizardContent(
         }
     }
 
-    when (flow) {
-        WizardSetupFlow.NONE -> {
-            FlowSelectionScreen(onFlowSelected = {
-                seniorDirect = (it == WizardSetupFlow.SENIOR)
-                seniorStep = 1
-                flow = it
-            })
-        }
-        WizardSetupFlow.CAREGIVER -> {
-            when (caregiverStep) {
-                1 -> PermissionsSetupScreen(onNext = { caregiverStep = 2 }, isSenior = false)
-                2 -> SystemPermissionsSetupScreen(onNext = { caregiverStep = 3 }, isSenior = false)
-                3 -> TidySetupScreen(onNext = { caregiverStep = 4 }, settingsVm = settingsVm)
-                4 -> DefaultAppsSetupScreen(onNext = { caregiverStep = 5 }, isSenior = false)
-                5 -> SosSetupScreen(onNext = { caregiverStep = 6 }, settingsVm = settingsVm)
-                6 -> FallDetectionSetupScreen(onNext = { caregiverStep = 7 }, settingsVm = settingsVm)
-                7 -> SecuritySetupScreen(onNext = { caregiverStep = 8 }, settingsVm = settingsVm)
-                CAREGIVER_LAST_STEP -> HandoverScreen(onNext = {
-                    flow = WizardSetupFlow.SENIOR
+    // Pressing Next twice must not skip a step unseen.
+    Box(Modifier.fillMaxSize().tapGuard(key = Triple(flow, caregiverStep, seniorStep))) {
+        when (flow) {
+            WizardSetupFlow.NONE -> {
+                FlowSelectionScreen(onFlowSelected = {
+                    seniorDirect = (it == WizardSetupFlow.SENIOR)
                     seniorStep = 1
+                    flow = it
                 })
-                else -> {}
             }
-        }
-        WizardSetupFlow.SENIOR -> {
-            val contactDao = remember { LauncherApp.instance.database.contactDao() }
-            val sosCount by contactDao.getSosContacts().collectAsState(initial = emptyList())
-
-            when (seniorStep) {
-                1 -> SeniorWelcomeStep(onNext = { seniorStep = if (seniorDirect) 2 else 5 })
-                2 -> PermissionsSetupScreen(onNext = { seniorStep = 3 }, isSenior = true)
-                3 -> DefaultAppsSetupScreen(onNext = { seniorStep = 5 }, isSenior = true)
-                5 -> SeniorReadingStep(onNext = { seniorStep = 6 }, settingsVm = settingsVm)
-                6 -> SeniorColorsStep(onNext = { seniorStep = 7 }, settingsVm = settingsVm)
-                7 -> {
-                    if (sosCount.isNotEmpty()) {
-                        LaunchedEffect(Unit) {
-                            settingsVm.completeSetup()
-                            onFinished()
-                        }
-                    } else {
-                        SeniorEmergencyStep(onNext = { 
-                            settingsVm.completeSetup()
-                            onFinished()
-                        })
-                    }
+            WizardSetupFlow.CAREGIVER -> {
+                when (caregiverStep) {
+                    1 -> PermissionsSetupScreen(onNext = { caregiverStep = 2 }, isSenior = false)
+                    2 -> SystemPermissionsSetupScreen(onNext = { caregiverStep = 3 }, isSenior = false)
+                    3 -> TidySetupScreen(onNext = { caregiverStep = 4 }, settingsVm = settingsVm)
+                    4 -> DefaultAppsSetupScreen(onNext = { caregiverStep = 5 }, isSenior = false)
+                    5 -> SosSetupScreen(onNext = { caregiverStep = 6 }, settingsVm = settingsVm)
+                    6 -> FallDetectionSetupScreen(onNext = { caregiverStep = 7 }, settingsVm = settingsVm)
+                    7 -> SecuritySetupScreen(onNext = { caregiverStep = 8 }, settingsVm = settingsVm)
+                    CAREGIVER_LAST_STEP -> HandoverScreen(onNext = {
+                        flow = WizardSetupFlow.SENIOR
+                        seniorStep = 1
+                    })
+                    else -> {}
                 }
-                else -> {}
+            }
+            WizardSetupFlow.SENIOR -> {
+                val contactDao = remember { LauncherApp.instance.database.contactDao() }
+                val sosCount by contactDao.getSosContacts().collectAsState(initial = emptyList())
+
+                when (seniorStep) {
+                    1 -> SeniorWelcomeStep(onNext = { seniorStep = if (seniorDirect) 2 else 5 })
+                    2 -> PermissionsSetupScreen(onNext = { seniorStep = 3 }, isSenior = true)
+                    3 -> DefaultAppsSetupScreen(onNext = { seniorStep = 5 }, isSenior = true)
+                    5 -> SeniorReadingStep(onNext = { seniorStep = 6 }, settingsVm = settingsVm)
+                    6 -> SeniorColorsStep(onNext = { seniorStep = 7 }, settingsVm = settingsVm)
+                    7 -> {
+                        if (sosCount.isNotEmpty()) {
+                            LaunchedEffect(Unit) {
+                                settingsVm.completeSetup()
+                                onFinished()
+                            }
+                        } else {
+                            SeniorEmergencyStep(onNext = { 
+                                settingsVm.completeSetup()
+                                onFinished()
+                            })
+                        }
+                    }
+                    else -> {}
+                }
             }
         }
     }

@@ -51,6 +51,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.text.SimpleDateFormat
+import com.seniorenlauncher.ui.components.tapGuard
 import java.util.*
 
 @Composable
@@ -106,7 +107,8 @@ fun MessagesScreen(
     }
 
     Scaffold(
-        modifier = Modifier.fillMaxSize(),
+        // A chat has Call at the top, where the list has its first conversations.
+        modifier = Modifier.tapGuard(key = activeView).fillMaxSize(),
         containerColor = Color(0xFF0F172A)
     ) { innerPadding ->
         Column(

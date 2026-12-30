@@ -101,6 +101,9 @@ When the senior presses SOS (or a fall is detected):
 
 **Permissions for all of this** (the setup wizard asks for most): Do Not Disturb access (*Settings → Apps → Special app access → Do Not Disturb access → Senioren Launcher*), notification access, and on **Xiaomi/Redmi/POCO** phones **Autostart** for the launcher (*Settings → Apps → Manage apps → Senioren Launcher → Autostart*). Without Autostart, MIUI blocks the notification service: then "Clear all" and hiding the Telegram app's call banner don't work.
 
+### 👆 Double taps
+A screen that has just opened ignores taps for 0.7 seconds, so a second tap doesn't hang up a call, stop an alarm or press a tile by accident. If a button doesn't react, tap it again. SOS on Home, Answer and Decline always work at once.
+
 ### 💊 Medicines and alarms
 - **Medicine reminder:** full screen, with sound. The senior taps "taken" or "remind me in 15 minutes".
 - **Not taken:** the SOS contacts get a message after 5 minutes when the reminder on the screen gets no answer, or after an hour when it was only shown as a notification. By SMS, or over Telegram without a SIM card. It is also in the medicine's history.

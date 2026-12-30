@@ -64,6 +64,7 @@ import com.seniorenlauncher.util.i18n
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import org.webrtc.RendererCommon
+import com.seniorenlauncher.ui.components.tapGuard
 import org.webrtc.SurfaceViewRenderer
 
 /**
@@ -246,6 +247,8 @@ private fun VoiceCallScreen(call: TgCall, autoAnswerIn: Int?, onAnswer: () -> Un
     val status = statusText(call)
     Column(
         Modifier
+            // Answer and Decline work at once; Hang up not yet, so that tapping Answer twice doesn't end the call.
+            .tapGuard(enabled = call.phase != TgCallPhase.Incoming)
             .fillMaxSize()
             .background(Color(0xFF0F172A))
             .verticalScroll(rememberScrollState())
@@ -303,6 +306,7 @@ private fun VideoCallScreen(call: TgCall, onToggleCamera: () -> Unit) {
     var panelOpen by rememberSaveable { mutableStateOf(true) }
     BoxWithConstraints(
         Modifier
+            .tapGuard()
             .fillMaxSize()
             .background(Color.Black)
             .pointerInput(Unit) { detectTapGestures { panelOpen = !panelOpen } }

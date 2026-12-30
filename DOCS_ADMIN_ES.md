@@ -101,6 +101,9 @@ Cuando la persona mayor pulsa SOS (o se detecta una caída):
 
 **Permisos para todo esto** (el asistente de configuración pide la mayoría): acceso a No molestar (*Ajustes → Apps → Acceso especial → Acceso a No molestar → Senioren Launcher*), acceso a las notificaciones y, en los teléfonos **Xiaomi/Redmi/POCO**, **Inicio automático** para el launcher (*Ajustes → Apps → Administrar apps → Senioren Launcher → Inicio automático*). Sin Inicio automático, MIUI bloquea el servicio de notificaciones: entonces no funcionan «Borrar todo» ni ocultar el aviso de llamada de la app Telegram.
 
+### 👆 Toques dobles
+Una pantalla recién abierta ignora los toques durante 0,7 segundos, para que un segundo toque no cuelgue una llamada, apague una alarma ni abra un icono por accidente. Si un botón no reacciona, tóquelo otra vez. SOS en la pantalla de inicio, Contestar y Rechazar funcionan siempre al instante.
+
 ### 💊 Medicamentos y alarmas
 - **Recordatorio de medicamento:** a pantalla completa y con sonido. La persona mayor toca «tomado» o «recordar en 15 minutos».
 - **No tomado:** los contactos SOS reciben un mensaje a los 5 minutos si nadie responde al recordatorio en pantalla, o al cabo de una hora si solo fue una notificación. Por SMS, o por Telegram sin tarjeta SIM. También queda en el historial del medicamento.

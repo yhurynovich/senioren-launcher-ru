@@ -3,7 +3,6 @@ package com.seniorenlauncher.ui
 import android.content.Intent
 import android.telephony.TelephonyManager
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
 import androidx.work.testing.WorkManagerTestInitHelper
 import com.seniorenlauncher.LauncherApp
 import com.seniorenlauncher.R
@@ -29,12 +28,12 @@ class EmergencyQuestionTest : UiTest() {
         }
         rule.setContent { SeniorenLauncherTheme { DialerContent("", null, emptyList(), emptyList(), {}, {}, {}) } }
         rule.waitForIdle()
-        rule.onNodeWithText(number).performClick()
+        rule.onNodeWithText(number).tap()
         rule.waitForIdle()
         rule.onNodeWithText("Are you sure you want to call $number?").assertExists()
 
         // Without the permission to call, the app opens Android's dialler with the number.
-        rule.onNodeWithText(i18n(R.string.ja_bel_nu)).performClick()
+        rule.onNodeWithText(i18n(R.string.ja_bel_nu)).tap()
         rule.waitForIdle()
         val call = generateSequence { shadowOf(rule.activity).nextStartedActivity }.first { it.action == Intent.ACTION_DIAL }
         assertEquals("tel:$number", call.dataString)

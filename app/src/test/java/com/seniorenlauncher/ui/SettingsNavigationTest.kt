@@ -28,9 +28,9 @@ class SettingsNavigationTest : UiTest(StandardTestDispatcher()) {
     private fun openSettings() {
         ViewModelProvider(rule.activity)[SettingsViewModel::class.java].updateVisibleApps(emptySet()) // one page of tiles
         rule.waitUntil(15_000) { rule.onAllNodesWithText("SETTINGS").fetchSemanticsNodes().isNotEmpty() }
-        rule.onNodeWithText("SETTINGS").performClick()
+        rule.onNodeWithText("SETTINGS").tap()
         rule.waitForIdle()
-        for (key in listOf("1", "2", "3", "4", "OK")) rule.onNodeWithText(key).performScrollTo().performClick()
+        for (key in listOf("1", "2", "3", "4", "OK")) rule.onNodeWithText(key).performScrollTo().performClick() // at once: the PIN pad never waits
         rule.waitUntil(15_000) { inSettings() }
         rule.waitForIdle()
     }

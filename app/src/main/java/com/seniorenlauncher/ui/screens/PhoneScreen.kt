@@ -75,6 +75,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.text.SimpleDateFormat
+import com.seniorenlauncher.ui.components.tapGuard
 import java.util.*
 
 data class DeviceContact(val name: String, val number: String, val photoUri: String? = null, val isMe: Boolean = false)
@@ -533,6 +534,7 @@ fun DialerContent(
     if (showEmergencyConfirm) {
         AlertDialog(
             onDismissRequest = { showEmergencyConfirm = false },
+            modifier = Modifier.tapGuard(),
             containerColor = Color(0xFF1E293B),
             title = { Text(i18n(R.string.noodnummer_bellen), color = Color.White, fontWeight = FontWeight.Black) },
             text = { Text(i18n(R.string.weet_u_zeker_dat_u_2, emergency), fontSize = 20.sp, color = Color.White.copy(alpha = 0.8f)) },

@@ -9,7 +9,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
 import com.seniorenlauncher.ui.components.LocalGoHome
 import com.seniorenlauncher.ui.components.ScreenHeader
@@ -48,9 +47,9 @@ class ScreenHeaderTest : UiTest() {
         rule.setContent {
             CompositionLocalProvider(LocalGoHome provides { home++ }) { ScreenHeader("Chat", { back++ }, inner = true) }
         }
-        homeButton().performClick()
+        homeButton().tap()
         assertEquals(1 to 0, home to back)
-        backButtons().onFirst().performClick()
+        backButtons().onFirst().tap()
         assertEquals(1 to 1, home to back)
     }
 }

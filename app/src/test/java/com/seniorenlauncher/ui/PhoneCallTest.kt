@@ -3,7 +3,6 @@ package com.seniorenlauncher.ui
 import android.telecom.Call
 import android.telephony.TelephonyManager
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
 import androidx.lifecycle.ViewModelProvider
 import com.seniorenlauncher.LauncherApp
 import com.seniorenlauncher.R
@@ -112,7 +111,7 @@ class PhoneCallTest : UiTest() {
         telecom.change("anna", Call.STATE_ACTIVE)
         assertFalse(closed)
 
-        rule.onNodeWithText(i18n(R.string.ophangen)).performClick()
+        rule.onNodeWithText(i18n(R.string.ophangen)).tap()
         assertTrue("Hang up is for Anna", "disconnectCall anna" in telecom.asked)
         telecom.end("anna")
         rule.waitForIdle()

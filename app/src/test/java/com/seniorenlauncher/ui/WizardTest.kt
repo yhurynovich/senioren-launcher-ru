@@ -18,7 +18,6 @@ import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
@@ -111,7 +110,7 @@ class WizardTest : UiTest() {
         val button = rule.onAllNodesWithText(i18n(id, *args), ignoreCase = true).onFirst()
         try { button.performScrollTo() } catch (_: AssertionError) { } // not in a list: always visible
         button.assertIsDisplayed()
-        button.performClick()
+        button.tap()
         rule.waitForIdle()
     }
 
@@ -191,7 +190,7 @@ class WizardTest : UiTest() {
         val plus = rule.onAllNodes(androidx.compose.ui.test.hasClickAction()).fetchSemanticsNodes()
             .filter { n -> n.config.getOrNull(SemanticsProperties.EditableText) == null && n.config.getOrNull(SemanticsProperties.Text).isNullOrEmpty() }
             .minBy { it.boundsInRoot.top }
-        rule.onNode(SemanticsMatcher("plus") { it.id == plus.id }).performClick()
+        rule.onNode(SemanticsMatcher("plus") { it.id == plus.id }).tap()
         rule.waitForIdle()
     }
 
@@ -302,7 +301,7 @@ class WizardTest : UiTest() {
     @Test fun switchingRemoteHelpOffTakesItsTileAway() {
         toPin()
         rule.onNodeWithText(i18n(R.string.hulp_op_afstand)).assertExists()
-        rule.onAllNodes(androidx.compose.ui.test.isToggleable()).onFirst().performScrollTo().performClick()
+        rule.onAllNodes(androidx.compose.ui.test.isToggleable()).onFirst().performScrollTo().tap()
         enterPin("4826")
         waitFor(R.string.de_techniek_is_klaar)
         fun tile() = "remote_support" in runBlocking { app.settingsRepository.settingsFlow.first() }.visibleApps

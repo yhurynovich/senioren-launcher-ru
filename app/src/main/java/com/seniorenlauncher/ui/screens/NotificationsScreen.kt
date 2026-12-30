@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.app.NotificationManagerCompat
 import com.seniorenlauncher.service.NotificationListener
+import com.seniorenlauncher.ui.components.tapGuard
 import com.seniorenlauncher.ui.components.ScreenHeader
 
 data class SingleNotification(
@@ -122,6 +123,7 @@ fun NotificationsScreen(onBack: () -> Unit, onNavigate: (String) -> Unit) {
     if (showClearConfirm) {
         AlertDialog(
             onDismissRequest = { showClearConfirm = false },
+            modifier = Modifier.tapGuard(),
             title = { Text(i18n(R.string.alle_meldingen_wissen), fontSize = 22.sp, fontWeight = FontWeight.Bold) },
             text = { Text(i18n(R.string.weet_u_zeker_dat_u), fontSize = 18.sp) },
             confirmButton = {

@@ -73,17 +73,6 @@ know the icon still knows what to do.
 
 ## Touch
 
-### Ignore taps on a screen that just opened
-
-A senior who taps twice, or keeps tapping, hits whatever appears under the
-finger: hanging up a call, or stopping an alarm that has just begun. Ignore taps
-for the first 0.7 s of a new screen.
-
-- Most useful on the alarm, call and fall screens. The Answer and Decline buttons
-  should always take a normal tap.
-- The volume buttons still work at once on an alarm.
-- From SeniorPhone (`Ui.TOUCH_GUARD_MS`).
-
 ### Touch settings for trembling hands
 
 For hands that shake or slide: a tap that moves a little is lost, and a brush

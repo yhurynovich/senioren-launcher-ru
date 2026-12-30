@@ -31,6 +31,7 @@ import android.telecom.Call
 import android.util.Log
 import android.content.pm.PackageManager
 import androidx.core.content.ContextCompat
+import com.seniorenlauncher.ui.components.tapGuard
 import com.seniorenlauncher.service.StepCounterService
 
 class MainActivity : ComponentActivity() {
@@ -154,18 +155,27 @@ class MainActivity : ComponentActivity() {
                 // sit under the camera hole (see rememberTopCutout); the setup wizard and the full-screen
                 // alarm/fall screens keep a plain band clear of the cutout.
                 val clearCutoutBand = isFallDetected || triggerLabel != null || !settings.hasCompletedSetup
+                val sosStatus by com.seniorenlauncher.service.SOSService.status.collectAsState()
+                val sosFailed = sosStatus as? com.seniorenlauncher.service.SosStatus.Failed
+                val caregiverAlert by com.seniorenlauncher.util.CaregiverAlarm.alert.collectAsState()
+                val cgAlert = caregiverAlert
+                val askStop = sosStatus as? com.seniorenlauncher.service.SosStatus.AskStop
+                // These screens come up by themselves, right under a finger that was tapping something else. The
+                // launcher's own screens and the setup wizard guard themselves.
+                val popUp = when {
+                    askStop != null -> "ask_stop"
+                    cgAlert != null -> "caregiver"
+                    sosFailed != null -> "sos_failed"
+                    triggerLabel != null -> "alarm $alarmId $triggerLabel"
+                    else -> null
+                }
                 Surface(
                     Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) { Box(
-                    if (clearCutoutBand) Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Top))
-                    else Modifier.fillMaxSize()
+                    (if (clearCutoutBand) Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Top))
+                    else Modifier.fillMaxSize()).tapGuard(key = popUp, enabled = popUp != null)
                 ) {
-                    val sosStatus by com.seniorenlauncher.service.SOSService.status.collectAsState()
-                    val sosFailed = sosStatus as? com.seniorenlauncher.service.SosStatus.Failed
-                    val caregiverAlert by com.seniorenlauncher.util.CaregiverAlarm.alert.collectAsState()
-                    val cgAlert = caregiverAlert
-                    val askStop = sosStatus as? com.seniorenlauncher.service.SosStatus.AskStop
                     // Over the lock screen only while an alarm, SOS or call screen is up; afterwards the
                     // phone's lock applies again (the launcher itself must not be usable on a locked phone).
                     val overLockScreen = askStop != null || cgAlert != null || sosFailed != null || isFallDetected ||

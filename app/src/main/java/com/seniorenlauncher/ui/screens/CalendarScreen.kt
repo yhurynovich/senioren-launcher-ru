@@ -63,6 +63,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.text.SimpleDateFormat
+import com.seniorenlauncher.ui.components.tapGuard
 import java.util.*
 
 data class CalendarEventInfo(
@@ -205,6 +206,7 @@ fun CalendarScreen(onBack: () -> Unit) {
                             if (showDeleteConfirm) {
                                 AlertDialog(
                                     onDismissRequest = { showDeleteConfirm = false },
+                                    modifier = Modifier.tapGuard(),
                                     title = { Text(i18n(R.string.verwijderen_2)) },
                                     text = { Text(i18n(R.string.wilt_u_verwijderen, event.title)) },
                                     confirmButton = {

@@ -29,7 +29,6 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
 import androidx.core.app.ActivityOptionsCompat
 import androidx.core.content.PermissionChecker
 import com.seniorenlauncher.LauncherApp
@@ -102,19 +101,19 @@ class PhotosTest : UiTest() {
     }
 
     private fun openFirstPhoto() {
-        rule.onNodeWithText("CAMERA").performClick()
+        rule.onNodeWithText("CAMERA").tap()
         rule.waitForIdle()
         rule.onAllNodes(hasClickAction())
             .filter(!hasContentDescription(i18n(R.string.terug)) and !hasContentDescription(i18n(R.string.terug_naar_start)))
-            .onFirst().performClick()
+            .onFirst().tap()
         rule.waitForIdle()
         rule.onNodeWithText("1 / 2").assertExists()
     }
 
     private fun deletePhoto() {
-        rule.onNodeWithContentDescription(i18n(R.string.verwijderen)).performClick()
+        rule.onNodeWithContentDescription(i18n(R.string.verwijderen)).tap()
         rule.waitForIdle()
-        rule.onNodeWithText(i18n(R.string.ja_verwijder)).performClick()
+        rule.onNodeWithText(i18n(R.string.ja_verwijder)).tap()
         rule.waitForIdle()
     }
 
@@ -124,7 +123,7 @@ class PhotosTest : UiTest() {
         openFirstPhoto()
         shot("photo")
         assertEquals("one Back on the photo", 1, backCount())
-        backButtons().onFirst().performClick()
+        backButtons().onFirst().tap()
         rule.waitForIdle()
         rule.onNodeWithText("Camera").assertExists()
         assertEquals(1, backCount())

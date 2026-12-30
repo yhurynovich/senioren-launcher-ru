@@ -3,7 +3,6 @@ package com.seniorenlauncher.ui
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import com.seniorenlauncher.R
 import com.seniorenlauncher.ui.screens.LockedSettingsScreen
@@ -42,7 +41,7 @@ class PinScreensTest : UiTest() {
         var cancelled = 0
         show(24, "pin_24") { PinEntryScreen("12", {}, { cancelled++ }) }
         assertKeysWhole()
-        rule.onNodeWithText(i18n(R.string.annuleren)).performScrollTo().assertIsDisplayed().performClick()
+        rule.onNodeWithText(i18n(R.string.annuleren)).performScrollTo().assertIsDisplayed().tap()
         assertEquals(1, cancelled)
     }
 
@@ -56,7 +55,7 @@ class PinScreensTest : UiTest() {
         lang("ru")
         var unlock = 0
         show(24, "locked_24") { LockedSettingsScreen({}, { unlock++ }) }
-        rule.onNodeWithText(i18n(R.string.pincode_invoeren)).performScrollTo().assertIsDisplayed().performClick()
+        rule.onNodeWithText(i18n(R.string.pincode_invoeren)).performScrollTo().assertIsDisplayed().tap()
         assertEquals(1, unlock)
         rule.onNodeWithText(i18n(R.string.terug_naar_start)).performScrollTo().assertIsDisplayed()
     }

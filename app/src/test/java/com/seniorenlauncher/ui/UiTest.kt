@@ -12,12 +12,14 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.lifecycle.ViewModelProvider
 import com.seniorenlauncher.CloseDatabase
 import com.seniorenlauncher.LauncherApp
 import com.seniorenlauncher.R
 import com.seniorenlauncher.service.RadioService
+import com.seniorenlauncher.ui.components.TAP_GUARD_MS
 import com.seniorenlauncher.ui.screens.RadioViewModel
 import com.seniorenlauncher.ui.screens.SettingsViewModel
 import com.seniorenlauncher.ui.theme.SeniorenLauncherTheme
@@ -62,6 +64,14 @@ abstract class UiTest(context: CoroutineContext = EmptyCoroutineContext) {
         val dir = File(System.getProperty("uiShots") ?: return).apply { mkdirs() }
         File(dir, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
+
+    /** Taps like a person: a screen that just opened ignores taps for a moment (see TapGuard). */
+    protected fun SemanticsNodeInteraction.tap() {
+        aMoment()
+        performClick()
+    }
+
+    protected fun aMoment() = rule.mainClock.advanceTimeBy(TAP_GUARD_MS)
 
     protected fun homeButton() = rule.onNodeWithContentDescription(i18n(R.string.terug_naar_start))
     protected fun backButtons() = rule.onAllNodesWithContentDescription(i18n(R.string.terug))

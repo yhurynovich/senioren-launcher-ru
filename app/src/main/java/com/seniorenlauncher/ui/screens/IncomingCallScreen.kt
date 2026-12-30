@@ -36,6 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.seniorenlauncher.ui.components.tapGuard
 import com.seniorenlauncher.service.SeniorInCallService
 
 /**
@@ -178,6 +179,8 @@ fun IncomingCallScreen(onEnd: () -> Unit = {}) {
 
     Column(
         modifier = Modifier
+            // Answer and Decline work at once; Hang up not yet, so that tapping Answer twice doesn't end the call.
+            .tapGuard(enabled = !isRinging)
             .fillMaxSize()
             .background(Color(0xFF1A202C))
             .verticalScroll(rememberScrollState())

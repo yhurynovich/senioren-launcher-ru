@@ -188,6 +188,8 @@ fun HomeScreenContent(
     // Totaal aantal items inclusief de i18n(R.string.toevoegen) knop
     val totalItemsCount = allVisibleApps.size + 1
 
+    // Everything on Home but SOS: that must work at once, always.
+    val tapGuard = rememberTapGuard()
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         containerColor = MaterialTheme.colorScheme.background,
@@ -211,15 +213,17 @@ fun HomeScreenContent(
                 .padding(innerPadding)
         ) {
             // Top Bar: Clock, Battery & Notifications
-            HomeTopBar(
-                notificationCount = activeNotificationsCount,
-                onNotificationsClick = { onNavigate("notifications") }
-            )
+            Box(Modifier.tapGuard(tapGuard)) {
+                HomeTopBar(
+                    notificationCount = activeNotificationsCount,
+                    onNotificationsClick = { onNavigate("notifications") }
+                )
+            }
 
             SosPermissionCard()
 
             // Status Card: Alleen nog voor Medicijnen
-            if (pendingMedsCount > 0) {
+            if (pendingMedsCount > 0) Box(Modifier.tapGuard(tapGuard)) {
                 HomeStatusCard(
                     pendingMedsCount = pendingMedsCount,
                     onMedsClick = { onNavigate("meds") }
@@ -287,6 +291,7 @@ fun HomeScreenContent(
                             } else 0,
                             weatherText = app.weatherOverlay,
                             heightOverride = tileH,
+                            modifier = if (app.id == SOS_TILE_ID) Modifier else Modifier.tapGuard(tapGuard),
                             onClick = {
                                 when {
                                     app.id == "camera" -> AppLauncher.openSystemCamera(context)
@@ -321,6 +326,7 @@ fun HomeScreenContent(
                             color = Color(0xFF718096),
                             small = settings.layout == LayoutType.GRID_3x4,
                             heightOverride = tileH,
+                            modifier = Modifier.tapGuard(tapGuard),
                             onClick = onAddApp
                         )
                     }

@@ -95,6 +95,9 @@ Als de senior op SOS drukt (of een val wordt gedetecteerd):
 
 **Benodigde toestemmingen** (de wizard vraagt de meeste): toegang tot Niet storen (*Instellingen → Apps → Speciale app-toegang → Toegang tot Niet storen → Senioren Launcher*), toegang tot meldingen, en op **Xiaomi/Redmi/POCO**-telefoons **Autostart** voor de launcher (*Instellingen → Apps → Apps beheren → Senioren Launcher → Autostart*). Zonder Autostart blokkeert MIUI de meldingendienst: dan werken "Alles wissen" en het verbergen van de belmelding van de Telegram-app niet.
 
+### 👆 Dubbel tikken
+Een scherm dat net is geopend, negeert tikken gedurende 0,7 seconde. Zo hangt een tweede tik niet per ongeluk een gesprek op, zet hij geen wekker uit en opent hij geen tegel. Reageert een knop niet, tik dan nog een keer. SOS op het startscherm, Opnemen en Weigeren werken altijd meteen.
+
 ### 💊 Medicijnen en wekkers
 - **Medicijnherinnering:** op het hele scherm, met geluid. De senior tikt op "ingenomen" of "herinner over 15 minuten".
 - **Niet ingenomen:** de SOS-contacten krijgen een bericht na 5 minuten als er op de herinnering op het scherm geen antwoord komt, of na een uur als het alleen een melding was. Per sms, of via Telegram zonder simkaart. Het staat ook in de geschiedenis van het medicijn.
