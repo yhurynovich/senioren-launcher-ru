@@ -7,10 +7,13 @@ import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import android.os.Build
+import android.util.Log
 import androidx.core.app.NotificationCompat
 import com.seniorenlauncher.LauncherApp
-import com.seniorenlauncher.MainActivity
+import com.seniorenlauncher.util.AlarmScheduler
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 class AlarmReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
@@ -22,6 +25,8 @@ class AlarmReceiver : BroadcastReceiver() {
         val isMorningRoutine = intent.getBooleanExtra("ALARM_MORNING_ROUTINE", false)
 
         if (alarmId == -1L) return
+
+        setNext(context, alarmId)
 
         val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         
@@ -69,6 +74,29 @@ class AlarmReceiver : BroadcastReceiver() {
         } catch (e: Exception) {
             // Dit kan falen in de achtergrond op nieuwe Android versies, 
             // de FullScreenIntent neemt het dan over.
+        }
+    }
+
+    /**
+     * Android forgets an alarm once it went off: set it for the next of its days. An alarm without days rings
+     * once and is then off.
+     */
+    private fun setNext(context: Context, alarmId: Long) {
+        val pending: PendingResult? = goAsync()
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                val dao = LauncherApp.instance.database.alarmDao()
+                val alarm = dao.getAllSync().find { it.id == alarmId }
+                when {
+                    alarm == null || !alarm.enabled -> Unit
+                    alarm.daysOfWeek.isBlank() -> dao.update(alarm.copy(enabled = false))
+                    else -> AlarmScheduler.scheduleAlarm(context.applicationContext, alarm)
+                }
+            } catch (e: Exception) {
+                Log.e("AlarmReceiver", "alarm $alarmId not set again", e)
+            } finally {
+                pending?.finish()
+            }
         }
     }
 }

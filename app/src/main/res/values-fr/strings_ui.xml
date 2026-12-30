@@ -22,7 +22,7 @@
     <string name="met_ochtendritueel">Avec rituel du matin</string>
     <string name="verwijderen">Supprimer</string>
     <string name="elke_dag">Tous les jours</string>
-    <string name="nooit">Jamais</string>
+    <string name="alarm_once">Une seule fois</string>
     <string name="zo">Dim</string>
     <string name="ma">Lun</string>
     <string name="di">Mar</string>

@@ -22,7 +22,7 @@
     <string name="met_ochtendritueel">Mit Morgenritual</string>
     <string name="verwijderen">Löschen</string>
     <string name="elke_dag">Jeden Tag</string>
-    <string name="nooit">Nie</string>
+    <string name="alarm_once">Einmalig</string>
     <string name="zo">So</string>
     <string name="ma">Mo</string>
     <string name="di">Di</string>

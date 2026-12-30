@@ -101,6 +101,11 @@ Cuando la persona mayor pulsa SOS (o se detecta una caída):
 
 **Permisos para todo esto** (el asistente de configuración pide la mayoría): acceso a No molestar (*Ajustes → Apps → Acceso especial → Acceso a No molestar → Senioren Launcher*), acceso a las notificaciones y, en los teléfonos **Xiaomi/Redmi/POCO**, **Inicio automático** para el launcher (*Ajustes → Apps → Administrar apps → Senioren Launcher → Inicio automático*). Sin Inicio automático, MIUI bloquea el servicio de notificaciones: entonces no funcionan «Borrar todo» ni ocultar el aviso de llamada de la app Telegram.
 
+### 💊 Medicamentos y alarmas
+- **Recordatorio de medicamento:** a pantalla completa y con sonido. La persona mayor toca «tomado» o «recordar en 15 minutos».
+- **No tomado:** los contactos SOS reciben un mensaje a los 5 minutos si nadie responde al recordatorio en pantalla, o al cabo de una hora si solo fue una notificación. Por SMS, o por Telegram sin tarjeta SIM. También queda en el historial del medicamento.
+- **Alarma:** suena cada día elegido. Sin ningún día suena una sola vez y luego se desactiva («Una vez»).
+
 ### 🔋 Batería
 Las dos opciones están en *Ajustes* → Seguridad y emergencias, y están activadas de forma predeterminada:
 - **SMS de batería (<15%):** cuando la batería baja del 15 %, cada contacto SOS recibe un SMS («🔋 14% La batería está casi agotada…»), o un mensaje de Telegram si el SMS no llega. El siguiente solo se envía después de cargar el teléfono. No hace sonar la alarma para quien cuida.

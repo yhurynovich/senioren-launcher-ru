@@ -22,7 +22,7 @@
     <string name="met_ochtendritueel">مع روتين الصباح</string>
     <string name="verwijderen">حذف</string>
     <string name="elke_dag">كل يوم</string>
-    <string name="nooit">أبدًا</string>
+    <string name="alarm_once">مرة واحدة</string>
     <string name="zo">الأحد</string>
     <string name="ma">الاثنين</string>
     <string name="di">الثلاثاء</string>

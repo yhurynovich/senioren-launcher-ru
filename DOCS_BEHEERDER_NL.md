@@ -95,6 +95,11 @@ Als de senior op SOS drukt (of een val wordt gedetecteerd):
 
 **Benodigde toestemmingen** (de wizard vraagt de meeste): toegang tot Niet storen (*Instellingen → Apps → Speciale app-toegang → Toegang tot Niet storen → Senioren Launcher*), toegang tot meldingen, en op **Xiaomi/Redmi/POCO**-telefoons **Autostart** voor de launcher (*Instellingen → Apps → Apps beheren → Senioren Launcher → Autostart*). Zonder Autostart blokkeert MIUI de meldingendienst: dan werken "Alles wissen" en het verbergen van de belmelding van de Telegram-app niet.
 
+### 💊 Medicijnen en wekkers
+- **Medicijnherinnering:** op het hele scherm, met geluid. De senior tikt op "ingenomen" of "herinner over 15 minuten".
+- **Niet ingenomen:** de SOS-contacten krijgen een bericht na 5 minuten als er op de herinnering op het scherm geen antwoord komt, of na een uur als het alleen een melding was. Per sms, of via Telegram zonder simkaart. Het staat ook in de geschiedenis van het medicijn.
+- **Wekker:** gaat af op elke gekozen dag. Zonder dag gaat hij één keer af en zet hij zichzelf uit ("Eenmalig").
+
 ### 🔋 Batterij
 Beide staan in *Instellingen* → Veiligheid & noodhulp en zijn standaard aan:
 - **Batterij-SMS (<15%):** zakt de batterij onder 15%, dan krijgt elk SOS-contact één sms ("🔋 14% De batterij is bijna leeg…"), of een Telegram-bericht als de sms niet aankomt. De volgende komt pas nadat de telefoon is opgeladen. Het alarm voor beheerders gaat hier niet van af.

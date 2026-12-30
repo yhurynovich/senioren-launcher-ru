@@ -22,7 +22,7 @@
     <string name="met_ochtendritueel">С утренним ритуалом</string>
     <string name="verwijderen">Удалить</string>
     <string name="elke_dag">Каждый день</string>
-    <string name="nooit">Никогда</string>
+    <string name="alarm_once">Один раз</string>
     <string name="zo">Вс</string>
     <string name="ma">Пн</string>
     <string name="di">Вт</string>

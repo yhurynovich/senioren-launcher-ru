@@ -39,7 +39,7 @@ object MedicationAlarmScheduler {
                     set(Calendar.SECOND, 0)
                     set(Calendar.MILLISECOND, 0)
                     
-                    if (before(Calendar.getInstance())) {
+                    if (!after(Calendar.getInstance())) {
                         add(Calendar.DATE, 1)
                     }
                 }

@@ -219,7 +219,7 @@ fun AlarmItem(alarm: AlarmEntry, onToggle: () -> Unit, onDelete: () -> Unit, onE
 fun getDaysDisplay(daysString: String): String {
     val days = daysString.split(",").filter { it.isNotBlank() }.map { it.toInt() }
     if (days.size == 7) return i18n(R.string.elke_dag)
-    if (days.isEmpty()) return i18n(R.string.nooit)
+    if (days.isEmpty()) return i18n(R.string.alarm_once)
     
     val dayNames = listOf(i18n(R.string.zo), i18n(R.string.ma), i18n(R.string.di), i18n(R.string.wo), i18n(R.string.do_day), i18n(R.string.vr), i18n(R.string.za))
     return days.sorted().joinToString(", ") { dayNames[it - 1] }

@@ -1,6 +1,5 @@
 package com.seniorenlauncher.util
 
-import android.Manifest
 import android.app.AlarmManager
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -8,7 +7,6 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.content.pm.PackageManager
 import android.os.BatteryManager
 import android.os.Build
 import android.util.Log
@@ -16,7 +14,6 @@ import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import com.seniorenlauncher.LauncherApp
 import com.seniorenlauncher.R
-import com.seniorenlauncher.data.telegram.TelegramClient
 import com.seniorenlauncher.receiver.BatteryReceiver
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -113,20 +110,8 @@ object BatteryCare {
      * caregiver alarm. It starts with "🔋 14%", which the Nanny app reads as the battery level.
      */
     private suspend fun tellContacts(ctx: Context, level: Int): Boolean {
-        val contacts = LauncherApp.instance.database.contactDao().getSosContactsSync()
-        if (contacts.isEmpty()) return false
-        val text = "🔋 $level% " + i18n(R.string.bat_low_message)
-        val canSms = SimUtil.hasUsableSim(ctx) &&
-            ContextCompat.checkSelfPermission(ctx, Manifest.permission.SEND_SMS) == PackageManager.PERMISSION_GRANTED
-        val missed = contacts.filterNot { canSms && SmsSender.sendConfirmed(ctx, it.phoneNumber, text) }
-        var told = contacts.size - missed.size
-        if (missed.isNotEmpty() && TelegramClient.awaitReady(ctx)) {
-            for (c in missed) {
-                val chat = TelegramClient.chatForPhone(c.phoneNumber) ?: continue
-                if (TelegramClient.sendTextConfirmed(chat, text)) told++
-            }
-        }
-        Log.i(TAG, "battery $level%: told $told of ${contacts.size} SOS contacts")
+        val told = ContactNotice.send(ctx, "🔋 $level% " + i18n(R.string.bat_low_message))
+        Log.i(TAG, "battery $level%: told $told SOS contacts")
         return told > 0
     }
 

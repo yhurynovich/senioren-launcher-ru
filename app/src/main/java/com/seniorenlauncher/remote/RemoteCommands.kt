@@ -823,9 +823,10 @@ object RemoteCommands {
                 @Suppress("DEPRECATION")
                 SmsManager.getDefault()
             }
-            val parts = smsManager.divideMessage(message)
+            // Some phones refuse to split a message: better in one piece than no answer (as SmsSender does for the SOS).
+            val parts = try { smsManager.divideMessage(message) } catch (e: Exception) { arrayListOf(message) }
             if (parts.size > 1) smsManager.sendMultipartTextMessage(address, null, parts, null, null)
             else smsManager.sendTextMessage(address, null, message, null, null)
-        } catch (e: Exception) { Log.e(TAG, "SMS reply failed") }
+        } catch (e: Exception) { Log.e(TAG, "SMS reply failed", e) }
     }
 }
