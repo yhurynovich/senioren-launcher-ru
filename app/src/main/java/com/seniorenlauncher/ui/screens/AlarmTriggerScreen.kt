@@ -18,7 +18,6 @@ import android.os.VibrationEffect
 import android.os.Vibrator
 import android.provider.Settings
 import android.speech.tts.TextToSpeech
-import android.telephony.SmsManager
 import android.util.Log
 import android.view.WindowManager
 import android.widget.Toast
@@ -73,7 +72,6 @@ fun AlarmTriggerScreen(
     val activity = context as? Activity
     val vibrator = context.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
     val powerManager = context.getSystemService(Context.POWER_SERVICE) as PowerManager
-    val scope = rememberCoroutineScope()
     
     var canDrawOverlays by remember { mutableStateOf(Settings.canDrawOverlays(context)) }
     
@@ -89,6 +87,8 @@ fun AlarmTriggerScreen(
     }
 
     val isMedication = label.startsWith("Medicijn:")
+    // "Medicijn:" only marks what it is; shown and read aloud is the name, in every language.
+    val shown = label.removePrefix("Medicijn:").trim()
     val isFindPhone = label.equals("TELEFOON ZOEKEN", ignoreCase = true)
     val isRemoteMessage = isForcedRemote || activity?.intent?.getStringExtra("agendaTitle") == "BERICHT VAN BEHEERDER"
     val medPhotoUri = activity?.intent?.getStringExtra("MED_PHOTO")
@@ -159,7 +159,7 @@ fun AlarmTriggerScreen(
             } else {
                 val msg = when {
                     isRemoteMessage -> i18n(R.string.bericht_van_familie, label)
-                    isMedication -> i18n(R.string.tijd_voor_uw_medicijnen, label)
+                    isMedication -> i18n(R.string.tijd_voor_uw_medicijnen, shown)
                     isAgendaEvent -> i18n(R.string.herinnering, label)
                     else -> i18n(R.string.goedemorgen_het_is_tijd_voor, label)
                 }
@@ -176,7 +176,8 @@ fun AlarmTriggerScreen(
 
     LaunchedEffect(Unit) {
         delay(5 * 60 * 1000L) 
-        if (isMedication) handleMedicationMissed(appContext, alarmId)
+        // Not in this screen's own scope: it closes now, and the message must still go out.
+        if (isMedication) CoroutineScope(Dispatchers.IO).launch { handleMedicationMissed(appContext, alarmId) }
         onDismiss()
     }
 
@@ -227,7 +228,7 @@ fun AlarmTriggerScreen(
             if (isMedication && medPhotoUri != null) {
                 AsyncImage(model = medPhotoUri, contentDescription = null, modifier = Modifier.size(240.dp).clip(RoundedCornerShape(32.dp)).background(Color.White.copy(alpha = 0.1f)), contentScale = ContentScale.Crop)
                 Spacer(Modifier.height(24.dp))
-                Text(text = label, fontSize = 40.sp, fontWeight = FontWeight.Bold, color = Color.White, textAlign = TextAlign.Center)
+                Text(text = shown, fontSize = 40.sp, fontWeight = FontWeight.Bold, color = Color.White, textAlign = TextAlign.Center)
             } else if (isRemoteMessage) {
                 Icon(Icons.Default.Check, contentDescription = null, tint = Color.White, modifier = Modifier.size(100.dp))
                 Spacer(Modifier.height(20.dp))
@@ -236,7 +237,7 @@ fun AlarmTriggerScreen(
                 Text(text = currentTime, fontSize = 120.sp, fontWeight = FontWeight.Black, color = Color.White)
                 // 12-hour phones: "AM"/"PM" under the digits (next to them it would not fit at 120 sp).
                 com.seniorenlauncher.util.Clock.marker(Date())?.let { Text(text = it, fontSize = 40.sp, fontWeight = FontWeight.Black, color = Color.White) }
-                Text(text = if (isAgendaEvent) agendaTitle else label, fontSize = 32.sp, fontWeight = FontWeight.Medium, color = Color.White.copy(alpha = 0.9f), textAlign = TextAlign.Center)
+                Text(text = if (isAgendaEvent) agendaTitle else shown, fontSize = 32.sp, fontWeight = FontWeight.Medium, color = Color.White.copy(alpha = 0.9f), textAlign = TextAlign.Center)
             }
         }
 
@@ -252,7 +253,8 @@ fun AlarmTriggerScreen(
             }
             Button(onClick = { 
                 if (isMedication) {
-                    scope.launch(Dispatchers.IO) { handleMedicationTakenLogic(alarmId) }
+                    // Not in this screen's own scope: it closes now, and "taken" must still be written down.
+                    CoroutineScope(Dispatchers.IO).launch { handleMedicationTakenLogic(alarmId) }
                 } else if (!isAgendaEvent && !isFindPhone && !isRemoteMessage) {
                     val currentHour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
                     if (currentHour in 5..10) onNavigateToWeather()
@@ -282,12 +284,7 @@ private suspend fun handleMedicationMissed(appContext: Context, medId: Long) {
         if (med != null && med.isPending) {
             dao.insertLog(com.seniorenlauncher.data.model.MedicationLog(medicationId = med.id, date = System.currentTimeMillis(), time = SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date()), status = "MISSED"))
             dao.update(med.copy(isPending = false))
-            val sosContacts = LauncherApp.instance.database.contactDao().getSosContactsSync()
-            if (sosContacts.isNotEmpty()) {
-                val message = i18n(R.string.sionro_uw_familielid_heeft_het, med.name)
-                val smsManager = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) appContext.getSystemService(SmsManager::class.java) else SmsManager.getDefault()
-                sosContacts.forEach { contact -> try { smsManager?.sendTextMessage(contact.phoneNumber, null, message, null, null) } catch (e: Exception) { Log.e("AlarmTrigger", "SMS FOUT") } }
-            }
+            com.seniorenlauncher.util.ContactNotice.send(appContext, i18n(R.string.sionro_uw_familielid_heeft_het, med.name))
         }
     }
 }
@@ -295,7 +292,7 @@ private suspend fun handleMedicationMissed(appContext: Context, medId: Long) {
 private fun handleSnooze(context: Context, label: String, alarmId: Long, onDismiss: () -> Unit) {
     val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
     val snoozeTime = System.currentTimeMillis() + (15 * 60 * 1000L)
-    val intent = Intent(context, AlarmReceiver::class.java).apply { putExtra("ALARM_ID", alarmId); putExtra("ALARM_LABEL", "$label (Sluimer)"); action = "com.seniorenlauncher.ALARM_SNOOZE_$alarmId" }
+    val intent = Intent(context, AlarmReceiver::class.java).apply { putExtra("ALARM_ID", alarmId); putExtra("ALARM_LABEL", label); action = "com.seniorenlauncher.ALARM_SNOOZE_$alarmId" }
     val pi = PendingIntent.getBroadcast(context, (alarmId + 9999).toInt(), intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
     try { alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, snoozeTime, pi); Toast.makeText(context, i18n(R.string.tot_over_15_minuten), Toast.LENGTH_LONG).show() } catch (e: Exception) {}
     onDismiss()

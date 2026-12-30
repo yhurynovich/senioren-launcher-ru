@@ -7,6 +7,7 @@ import android.app.role.RoleManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.content.res.Resources
 import android.net.Uri
 import android.os.Build
 import android.os.VibrationEffect
@@ -15,8 +16,11 @@ import android.os.VibratorManager
 import android.provider.CallLog
 import android.provider.ContactsContract
 import android.telecom.TelecomManager
+import android.telephony.PhoneNumberFormattingTextWatcher
 import android.telephony.SubscriptionManager
 import android.telephony.TelephonyManager
+import android.text.Selection
+import android.text.SpannableStringBuilder
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.*
@@ -55,6 +59,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -64,11 +69,13 @@ import coil.compose.AsyncImage
 import com.seniorenlauncher.LauncherApp
 import com.seniorenlauncher.data.model.QuickContact
 import com.seniorenlauncher.ui.components.ScreenHeader
+import com.seniorenlauncher.util.PhoneMatch
 import androidx.compose.runtime.saveable.rememberSaveable
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.text.SimpleDateFormat
+import com.seniorenlauncher.ui.components.tapGuard
 import java.util.*
 
 data class DeviceContact(val name: String, val number: String, val photoUri: String? = null, val isMe: Boolean = false)
@@ -350,6 +357,8 @@ fun DialerContent(
     val scrollState = rememberScrollState()
     // The local emergency number (911 in North America, 112 elsewhere).
     val emergency = remember { emergencyNumber(context) }
+    // The app's own language has no country, so without a SIM or network take the phone's region.
+    val country = remember { PhoneMatch.countryIso(context).ifBlank { Resources.getSystem().configuration.locales[0].country } }
 
     // Size the keys from the space we really have, so the call row always fits on screen
     // (the whole UI scales with the text-size setting). Keys never grow past 85dp.
@@ -383,13 +392,14 @@ fun DialerContent(
                 // Same width as the delete button on the right, so the number stays centred.
                 Spacer(Modifier.width(48.dp))
                 BoxWithConstraints(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                    val shown = formatPhoneNumberDisplay(phoneNumber)
+                    val shown = remember(phoneNumber, country) { formatPhoneNumberDisplay(phoneNumber, country) }
                     // Bold digits are about 0.62 em wide: pick the largest size that fits on one line.
                     val density = androidx.compose.ui.platform.LocalDensity.current
                     val fit = with(density) { (maxWidth / (shown.length.coerceAtLeast(1) * 0.62f)).toSp() }
                     val size = if (fit.value < 42f) fit else 42.sp
                     Text(
                         text = shown,
+                        style = LocalTextStyle.current.copy(textDirection = TextDirection.Ltr), // also in Arabic
                         fontSize = size,
                         fontWeight = FontWeight.Black,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -524,9 +534,10 @@ fun DialerContent(
     if (showEmergencyConfirm) {
         AlertDialog(
             onDismissRequest = { showEmergencyConfirm = false },
+            modifier = Modifier.tapGuard(),
             containerColor = Color(0xFF1E293B),
             title = { Text(i18n(R.string.noodnummer_bellen), color = Color.White, fontWeight = FontWeight.Black) },
-            text = { Text(i18n(R.string.weet_u_zeker_dat_u_2), fontSize = 20.sp, color = Color.White.copy(alpha = 0.8f)) },
+            text = { Text(i18n(R.string.weet_u_zeker_dat_u_2, emergency), fontSize = 20.sp, color = Color.White.copy(alpha = 0.8f)) },
             confirmButton = {
                 Button(
                     onClick = {
@@ -795,15 +806,12 @@ fun ContactListItem(contact: DeviceContact, isFavorite: Boolean, onToggleFavorit
     }
 }
 
-fun formatPhoneNumberDisplay(number: String): String {
-    val clean = number.replace(Regex("[^0-9+]"), "")
-    if (clean.length < 3) return clean
-    return buildString {
-        clean.forEachIndexed { index, c ->
-            append(c)
-            if (index == 1 || index == 3 || index == 5 || index == 7) append(" ")
-        }
-    }.trim()
+/** The number while it is being typed, grouped as in [iso] (the phone's country): "(202) 555-0143" in North America. */
+fun formatPhoneNumberDisplay(number: String, iso: String): String {
+    val text = SpannableStringBuilder(number.replace(Regex("[^0-9+]"), ""))
+    Selection.setSelection(text, text.length)
+    PhoneNumberFormattingTextWatcher(iso).afterTextChanged(text)
+    return text.toString()
 }
 
 fun normalizeNumber(number: String): String = number.replace(Regex("[^0-9]"), "")
@@ -833,7 +841,7 @@ fun formatCallTime(timestamp: Long): String {
     val now = Calendar.getInstance()
     val time = Calendar.getInstance().apply { timeInMillis = timestamp }
     val format = if (now.get(Calendar.DATE) == time.get(Calendar.DATE)) com.seniorenlauncher.util.Clock.pattern() else "d MMM, " + com.seniorenlauncher.util.Clock.pattern()
-    return SimpleDateFormat(format, Locale.getDefault()).format(Date(timestamp))
+    return SimpleDateFormat(format, com.seniorenlauncher.util.Str.language()).format(Date(timestamp))
 }
 
 fun fetchCallLog(context: Context): List<CallLogEntry> {
@@ -911,7 +919,8 @@ fun makeDirectCall(context: Context, number: String, allowTelegram: Boolean = tr
 private fun placePhoneCall(context: Context, number: String) {
     // Emergency call: the call-back must ring even if the phone was on silent.
     val digits = number.filter { it.isDigit() }
-    if (digits in setOf("112", "911", "999", "000", "110", "101", "102", "103", "15", "17", "18", "155", "190", "193", "197", "08", "100") ||
+    if (digits in setOf("112", "911", "999", "000", "110", "101", "102", "103", "15", "17", "18", "155", "190", "193", "197", "08", "100", // then Colombia, Chile, Argentina, Spain
+            "123", "131", "132", "133", "107", "061", "091") ||
         digits == emergencyNumber(context)
     ) com.seniorenlauncher.util.EmergencyAudio.enable(context)
     val uri = Uri.parse("tel:${Uri.encode(number)}")

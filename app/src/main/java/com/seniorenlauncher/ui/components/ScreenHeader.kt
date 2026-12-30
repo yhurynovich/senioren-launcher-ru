@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -33,6 +34,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.seniorenlauncher.R
@@ -57,9 +59,12 @@ private val MIN_TITLE_WIDTH = 120.dp
  * another place than Home: inside a sub-level of the screen ([inner]: a chat, a photo folder) or when another
  * screen opened this one ([LocalOpenedFromScreen]). A screen with sub-levels also needs a
  * `BackHandler(enabled = inner)` with the same action, so the phone's own Back does the same.
+ *
+ * [extra] ([extraWidth] wide) stands at the end of the row of buttons; the title then goes below them when it has
+ * too little room left. With very large text, where it doesn't fit there either, it gets a row of its own.
  */
 @Composable
-fun ScreenHeader(title: String, onBack: () -> Unit, inner: Boolean = false) {
+fun ScreenHeader(title: String, onBack: () -> Unit, inner: Boolean = false, extraWidth: Dp = 0.dp, extra: (@Composable () -> Unit)? = null) {
     val goHome = LocalGoHome.current ?: onBack
     val showBack = inner || LocalOpenedFromScreen.current
     // The status bar is hidden; drop the buttons just below a camera hole on the left or in the middle.
@@ -68,7 +73,11 @@ fun ScreenHeader(title: String, onBack: () -> Unit, inner: Boolean = false) {
 
     BoxWithConstraints(Modifier.fillMaxWidth().padding(bottom = 16.dp, top = topPad)) {
         val buttonsWidth = if (showBack) BUTTON * 2 + GAP else BUTTON
-        val titleBelow = maxWidth - buttonsWidth - GAP < MIN_TITLE_WIDTH
+        val extraInRow = extra != null && maxWidth - buttonsWidth - GAP >= extraWidth
+        val extraTakes = if (extraInRow) extraWidth + GAP else 0.dp
+        val titleRoom = maxWidth - buttonsWidth - extraTakes - GAP
+        // Next to [extra] a short name ("Dad") stays in the row all the same.
+        val titleBelow = titleRoom < MIN_TITLE_WIDTH && !(extraInRow && fitsReadably(title, titleRoom))
 
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(
@@ -79,10 +88,24 @@ fun ScreenHeader(title: String, onBack: () -> Unit, inner: Boolean = false) {
                 HeaderButton(Icons.Default.Home, i18n(R.string.terug_naar_start), goHome)
                 if (showBack) HeaderButton(Icons.AutoMirrored.Filled.ArrowBack, i18n(R.string.terug), onBack)
                 if (!titleBelow) FittedTitle(title, Modifier.weight(1f))
+                else if (extraInRow) Spacer(Modifier.weight(1f))
+                if (extraInRow) extra?.invoke()
             }
             if (titleBelow) FittedTitle(title, Modifier.fillMaxWidth())
+            if (!extraInRow && extra != null) Box(Modifier.align(Alignment.End)) { extra() }
         }
     }
+}
+
+/** On two lines at most, without breaking a word, in letters no smaller than [MIN_TITLE]. */
+@Composable
+private fun fitsReadably(title: String, room: Dp): Boolean {
+    val measurer = rememberTextMeasurer()
+    val style = LocalTextStyle.current.merge(TextStyle(fontWeight = FontWeight.Black, fontSize = MIN_TITLE.sp))
+    val width = with(LocalDensity.current) { room.roundToPx() }
+    if (width <= 0) return false
+    return title.split(' ').all { measurer.measure(it, style).size.width <= width } &&
+        measurer.measure(title, style, constraints = Constraints(maxWidth = width)).lineCount <= 2
 }
 
 @Composable
@@ -133,6 +156,37 @@ fun FittedTitle(title: String, modifier: Modifier = Modifier, textAlign: TextAli
             overflow = TextOverflow.Ellipsis,
             modifier = if (textAlign == TextAlign.Start) Modifier else Modifier.fillMaxWidth()
         )
+    }
+}
+
+/** One word on one line: smaller when it doesn't fit, never broken in the middle ("Классичес-кая"). */
+@Composable
+fun FittedWord(word: String, maxSize: Float, color: Color, modifier: Modifier = Modifier, weight: FontWeight = FontWeight.SemiBold) {
+    BoxWithConstraints(modifier) {
+        val measurer = rememberTextMeasurer()
+        val base = LocalTextStyle.current.merge(TextStyle(fontWeight = weight))
+        val width = constraints.maxWidth
+        val size = remember(word, width, LocalDensity.current, base) {
+            generateSequence(maxSize) { it - 0.5f }.takeWhile { it > 7f }
+                .firstOrNull { measurer.measure(word, base.copy(fontSize = it.sp), softWrap = false).size.width <= width } ?: 7f
+        }
+        Text(word, fontSize = size.sp, fontWeight = weight, color = color, maxLines = 1, softWrap = false)
+    }
+}
+
+/** Text over several lines, a little smaller when its longest word would otherwise be broken. */
+@Composable
+fun WholeWordsText(text: String, maxSize: Float, color: Color, modifier: Modifier = Modifier, weight: FontWeight = FontWeight.Normal) {
+    BoxWithConstraints(modifier) {
+        val measurer = rememberTextMeasurer()
+        val base = LocalTextStyle.current.merge(TextStyle(fontWeight = weight))
+        val width = constraints.maxWidth
+        val size = remember(text, width, LocalDensity.current, base) {
+            val words = text.split(' ')
+            generateSequence(maxSize) { it - 0.5f }.takeWhile { it > 7f }
+                .firstOrNull { s -> words.all { measurer.measure(it, base.copy(fontSize = s.sp), softWrap = false).size.width <= width } } ?: 7f
+        }
+        Text(text, fontSize = size.sp, lineHeight = (size * LINE_HEIGHT).sp, fontWeight = weight, color = color)
     }
 }
 

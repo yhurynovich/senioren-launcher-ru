@@ -37,7 +37,9 @@ import androidx.compose.ui.unit.sp
 import com.seniorenlauncher.LauncherApp
 import com.seniorenlauncher.data.model.EmergencyInfo
 import com.seniorenlauncher.data.model.QuickContact
+import com.seniorenlauncher.ui.screens.PinChange
 import com.seniorenlauncher.ui.screens.SettingsViewModel
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 @Composable
@@ -205,6 +207,12 @@ fun SosSetupScreen(onNext: () -> Unit, settingsVm: SettingsViewModel) {
     val contactDao = remember { LauncherApp.instance.database.contactDao() }
     
     val selectedContacts = remember { mutableStateListOf<Pair<String, String>>() }
+    // The ones that are there already: after Back, or when the setup is done again.
+    var saved by remember { mutableStateOf(emptyList<QuickContact>()) }
+    LaunchedEffect(Unit) {
+        saved = contactDao.getSosContactsSync()
+        saved.forEach { c -> if (selectedContacts.none { it.second == c.phoneNumber }) selectedContacts.add(c.name to c.phoneNumber) }
+    }
     var showContactPicker by remember { mutableStateOf(false) }
     var manualName by remember { mutableStateOf("") }
     var manualPhone by remember { mutableStateOf("") }
@@ -267,7 +275,7 @@ fun SosSetupScreen(onNext: () -> Unit, settingsVm: SettingsViewModel) {
                 shape = RoundedCornerShape(12.dp),
                 enabled = manualName.isNotBlank() && manualPhone.isNotBlank() && selectedContacts.size < 4
             ) {
-                Icon(Icons.Default.Add, null)
+                Icon(Icons.Default.Add, i18n(R.string.toevoegen))
             }
         }
 
@@ -297,7 +305,7 @@ fun SosSetupScreen(onNext: () -> Unit, settingsVm: SettingsViewModel) {
                                 Text(contact.second, fontSize = 14.sp, color = Color.Gray)
                             }
                             IconButton(onClick = { selectedContacts.remove(contact) }) {
-                                Icon(Icons.Default.Delete, null, tint = Color.Red)
+                                Icon(Icons.Default.Delete, i18n(R.string.verwijderen), tint = Color.Red)
                             }
                         }
                         HorizontalDivider(color = Color.LightGray.copy(alpha = 0.3f))
@@ -308,30 +316,36 @@ fun SosSetupScreen(onNext: () -> Unit, settingsVm: SettingsViewModel) {
 
         Spacer(Modifier.height(16.dp))
         
-        if (selectedContacts.size < 4) {
-            Button(
-                onClick = { showContactPicker = true },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(70.dp),
-                shape = RoundedCornerShape(20.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondaryContainer, contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
-            ) {
-                Icon(Icons.Default.ContactPhone, null, modifier = Modifier.size(32.dp))
-                Spacer(Modifier.width(16.dp))
-                Text(i18n(R.string.kies_uit_contacten), fontSize = 18.sp, fontWeight = FontWeight.Bold)
-            }
+        Button(
+            onClick = { showContactPicker = true },
+            // With four it stays where it was: when it disappeared, it looked as if something was broken.
+            enabled = selectedContacts.size < 4,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(70.dp),
+            shape = RoundedCornerShape(20.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondaryContainer, contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
+        ) {
+            Icon(Icons.Default.ContactPhone, null, modifier = Modifier.size(32.dp))
+            Spacer(Modifier.width(16.dp))
+            Text(i18n(R.string.kies_uit_contacten), fontSize = 18.sp, fontWeight = FontWeight.Bold)
         }
         
         Spacer(Modifier.height(16.dp))
         
         Button(
             onClick = {
+                // Typed, but "+" not tapped: meant to be added all the same.
+                if (manualName.isNotBlank() && manualPhone.isNotBlank() && selectedContacts.size < 4) selectedContacts.add(manualName to manualPhone)
+                val contacts = selectedContacts.toList()
                 scope.launch {
-                    selectedContacts.forEachIndexed { index, contact ->
-                        if (index == 0) {
-                            emergencyDao.save(EmergencyInfo(iceContactName = contact.first, iceContactPhone = contact.second))
-                        }
+                    saved.filter { s -> contacts.none { it.second == s.phoneNumber } }.forEach { contactDao.delete(it) }
+                    contacts.firstOrNull()?.let { first ->
+                        // Only the contact: blood type, allergies and the rest may have been filled in before.
+                        val info = emergencyDao.get().first() ?: EmergencyInfo()
+                        if (info.iceContactPhone.isBlank()) emergencyDao.save(info.copy(iceContactName = first.first, iceContactPhone = first.second))
+                    }
+                    contacts.filter { c -> saved.none { it.phoneNumber == c.second } }.forEach { contact ->
                         contactDao.insert(QuickContact(
                             name = contact.first, 
                             phoneNumber = contact.second, 
@@ -447,7 +461,13 @@ fun FallDetectionSetupScreen(onNext: () -> Unit, settingsVm: SettingsViewModel) 
 @Composable
 fun SecuritySetupScreen(onNext: () -> Unit, settingsVm: SettingsViewModel) {
     var pin by remember { mutableStateOf("") }
-    var remoteSupportEnabled by remember { mutableStateOf(true) }
+    var repeat by remember { mutableStateOf("") }
+    val settings by settingsVm.settings.collectAsState()
+    val scope = rememberCoroutineScope()
+    // On Home there is a "Remote help" tile; switched off here, it goes away.
+    var remoteSupportEnabled by remember { mutableStateOf("remote_support" in settings.visibleApps) }
+    val weak = pin.length == 4 && PinChange.isWeak(pin)
+    val different = repeat.length == 4 && repeat != pin
 
     Column(
         modifier = Modifier
@@ -485,7 +505,26 @@ fun SecuritySetupScreen(onNext: () -> Unit, settingsVm: SettingsViewModel) {
                     placeholder = { Text(i18n(R.string.bijv_1234)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     visualTransformation = PasswordVisualTransformation(),
+                    isError = weak,
+                    singleLine = true,
                     shape = RoundedCornerShape(12.dp)
+                )
+                Spacer(Modifier.height(12.dp))
+                // Twice, because the digits can't be seen: a typing mistake would lock the helper out.
+                OutlinedTextField(
+                    value = repeat,
+                    onValueChange = { if (it.length <= 4 && it.all { char -> char.isDigit() }) repeat = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    placeholder = { Text(i18n(R.string.pin_repeat)) },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    visualTransformation = PasswordVisualTransformation(),
+                    isError = different,
+                    singleLine = true,
+                    shape = RoundedCornerShape(12.dp)
+                )
+                if (weak || different) Text(
+                    i18n(if (weak) R.string.pin_weak else R.string.pin_mismatch),
+                    modifier = Modifier.padding(top = 8.dp), fontSize = 16.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.error
                 )
             }
         }
@@ -518,11 +557,12 @@ fun SecuritySetupScreen(onNext: () -> Unit, settingsVm: SettingsViewModel) {
         // that change the phone stay refused.
         Button(
             onClick = {
-                settingsVm.setPinCode(pin)
-                settingsVm.lockSettings()
-                onNext()
+                if (remoteSupportEnabled != ("remote_support" in settings.visibleApps)) settingsVm.toggleAppVisibility("remote_support")
+                // Set up again: the caregivers' Nanny app must know that the PIN is another one now.
+                if (settings.pinIsSet) scope.launch { settingsVm.savePinCode(pin); settingsVm.lockSettings(); onNext() }
+                else { settingsVm.setPinCode(pin); settingsVm.lockSettings(); onNext() }
             },
-            enabled = pin.length == 4,
+            enabled = pin.length == 4 && repeat == pin && !weak,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(70.dp),
@@ -573,7 +613,7 @@ fun HandoverScreen(onNext: () -> Unit) {
             shape = RoundedCornerShape(20.dp),
             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF10B981))
         ) {
-            Text(i18n(R.string.start_visuele_instellingen), fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            Text(i18n(R.string.start_visuele_instellingen), fontSize = 20.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
         }
     }
 }

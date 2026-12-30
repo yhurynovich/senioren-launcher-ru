@@ -40,6 +40,7 @@ import com.seniorenlauncher.data.model.BlockedNumber
 import com.seniorenlauncher.data.model.Medication
 import com.seniorenlauncher.data.model.QuickContact
 import com.seniorenlauncher.service.RadioService
+import com.seniorenlauncher.ui.screens.PinChange
 import com.seniorenlauncher.service.SOSService
 import com.seniorenlauncher.service.SeniorInCallService
 import com.seniorenlauncher.util.AlarmScheduler
@@ -65,16 +66,24 @@ import com.seniorenlauncher.util.i18n
  */
 object RemoteCommands {
     private const val TAG = "RemoteCommands"
+    /** Every reply starts with this: the Nanny app knows them by it. */
+    private const val REPLY_START = "Sionro Remote:"
 
     /** A message that is meant as a command: every command starts with "#" (the old LAUN_ names are now #ZOEK / #GELUID). */
     fun looksLikeCommand(text: String): Boolean = text.trim().startsWith("#")
 
+    /** A reply only the Nanny app can read. */
+    fun isSecretReply(text: String): Boolean = text.startsWith(REPLY_START) && PairCrypto.isMine(text.removePrefix(REPLY_START))
+
     /** The PIN in a command message, made unreadable for storage ("#1234 #VEILIG AAN" -> "#**** #VEILIG AAN"). */
-    fun redactPin(text: String): String = text.replace(PIN_TOKEN_ANYWHERE, "#****")
+    fun redactPin(text: String): String = text.replace(PIN_TOKEN_ANYWHERE, "#****").replace(NEW_PIN, "$1****")
 
     /** "#1234": the helper's PIN at the start of a command message. */
     private val PIN_TOKEN = Regex("^#\\d{4,8}$")
     internal val PIN_TOKEN_ANYWHERE = Regex("#\\d{4,8}(?=\\s|$|#)")
+
+    /** The new PIN in "#1234 #PIN 5678" (or #NIP), however it is written. */
+    private val NEW_PIN = Regex("(#\\s*(?:PIN|NIP)\\W*)\\d+", RegexOption.IGNORE_CASE)
 
     /** Commands that only read information or help find the phone: no PIN needed (replies go to the SOS contact's own number). */
     private val NO_PIN = listOf(
@@ -108,8 +117,49 @@ object RemoteCommands {
             Log.w(TAG, "command from ${source.describe()}: not an SOS contact, ignored")
             return false
         }
+        if (PairCrypto.isSealed(body)) {
+            when (val message = SecureChannel.open(context, body)) {
+                is SecureChannel.Result.Text -> run(context, message.text, source.sealed(message.id), contact)
+                // The Nanny then tells the caregiver to connect again. It never goes back to plain text by itself.
+                SecureChannel.Result.Unknown -> if (RemoteCommandGuard.allowMessage(context, source)) reply(context, source, "$REPLY_START\n${PairCrypto.UNKNOWN}")
+                SecureChannel.Result.Refused -> Unit
+            }
+            return true
+        }
+        PairCrypto.keyPayload(body)?.let { payload ->
+            if (RemoteCommandGuard.allowMessage(context, source)) connect(context, payload, source, contact)
+            return true
+        }
+        run(context, body, source, contact)
+        return true
+    }
+
+    /** A Nanny app that wants to encrypt what it sends: it asks for this phone's key, then shows that it knows the PIN. */
+    private suspend fun connect(context: Context, payload: ByteArray, source: CommandSource, contact: QuickContact) {
+        if (payload.isEmpty()) {
+            reply(context, source, "$REPLY_START\n${PairCrypto.keyMessage(SecureChannel.publicKey(context))}")
+            return
+        }
+        val repo = LauncherApp.instance.settingsRepository
+        val request = SecureChannel.request(context, payload)
+        val problem = when {
+            !repo.isPinSet() -> i18n(R.string.rc_pin_not_set)
+            RemoteCommandGuard.isLockedOut(context, source) -> i18n(R.string.rc_pin_locked)
+            request == null -> PairCrypto.UNKNOWN
+            !repo.pinMatches(request.pin) -> { RemoteCommandGuard.wrongPin(context, source); i18n(R.string.rc_pin_wrong) }
+            else -> {
+                RemoteCommandGuard.goodPin(context, source)
+                if (SecureChannel.connect(context, request, contact.phoneNumber)) null else PairCrypto.UNKNOWN
+            }
+        }
+        if (problem != null) reply(context, source, "$REPLY_START\n$problem")
+        else reply(context, source.sealed(request!!.id), PairCrypto.CONFIRMED)
+    }
+
+    /** Runs the commands in [body] and replies. */
+    private suspend fun run(context: Context, body: String, source: CommandSource, contact: QuickContact) {
         Log.i(TAG, "command from ${source.describe()}")
-        if (!RemoteCommandGuard.allowMessage(context)) return true
+        if (!RemoteCommandGuard.allowMessage(context, source)) return
 
         val results = mutableListOf<String>()
         
@@ -117,7 +167,7 @@ object RemoteCommands {
         val parts = body.split(Regex("(?=#)")).filter { it.isNotBlank() && it.contains("#") }.map { it.trim() }
         val pinToken = parts.firstOrNull { PIN_TOKEN.matches(it) }
         val typed = parts.filterNot { PIN_TOKEN.matches(it) }
-        // English and French names ("#WHERE", "#OÙ") become the original keyword before the PIN check,
+        // English, French and Spanish names ("#WHERE", "#OÙ", "#DÓNDE") become the original keyword before the PIN check,
         // so they follow exactly the same rules. [typed] keeps the words the helper used, for messages.
         val commands = typed.map { CommandAliases.canonical(it) }
         val asTyped = commands.zip(typed).toMap()
@@ -129,10 +179,10 @@ object RemoteCommands {
             val repo = LauncherApp.instance.settingsRepository
             val problem = when {
                 !repo.isPinSet() -> i18n(R.string.rc_pin_not_set)
-                RemoteCommandGuard.isLockedOut(context) -> i18n(R.string.rc_pin_locked)
+                RemoteCommandGuard.isLockedOut(context, source) -> i18n(R.string.rc_pin_locked)
                 pinToken == null -> i18n(R.string.rc_pin_needed, (asTyped[protectedCmds.first()] ?: protectedCmds.first()).substringBefore(' '))
-                repo.pinMatches(pinToken.drop(1)) -> { RemoteCommandGuard.goodPin(context); pinOk = true; null }
-                else -> { RemoteCommandGuard.wrongPin(context); i18n(R.string.rc_pin_wrong) }
+                repo.pinMatches(pinToken.drop(1)) -> { RemoteCommandGuard.goodPin(context, source); pinOk = true; null }
+                else -> { RemoteCommandGuard.wrongPin(context, source); i18n(R.string.rc_pin_wrong) }
             }
             if (problem != null) {
                 Log.w(TAG, "PIN command refused: $problem")
@@ -216,9 +266,8 @@ object RemoteCommands {
         if (changed.isNotEmpty()) notifyRemoteChange(context, contact.name.ifBlank { contact.phoneNumber }, changed)
 
         if (results.isNotEmpty()) {
-            reply(context, source, "Sionro Remote:\n" + results.joinToString("\n"))
+            reply(context, source, "$REPLY_START\n" + results.joinToString("\n"))
         }
-        return true
     }
 
     /** The senior always sees that the phone was changed from a distance, and by whom. */
@@ -362,12 +411,22 @@ object RemoteCommands {
         return null
     }
 
+    /** What works, not only what is allowed: with the permission but without a SIM card, SMS and calls don't. */
     private fun processPrivacyStatus(context: Context): String {
         val gps = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
         val sms = ContextCompat.checkSelfPermission(context, Manifest.permission.RECEIVE_SMS) == PackageManager.PERMISSION_GRANTED
         val call = ContextCompat.checkSelfPermission(context, Manifest.permission.CALL_PHONE) == PackageManager.PERMISSION_GRANTED
         fun ok(b: Boolean) = i18n(if (b) R.string.rc_yes_ok else R.string.rc_no)
-        return "🛡️ ${i18n(R.string.rc_privacy)}:\n📍 GPS: ${ok(gps)}\n📩 SMS: ${ok(sms)}\n📞 ${i18n(R.string.rc_calls)}: ${ok(call)}"
+        val sim = com.seniorenlauncher.util.SimUtil.hasUsableSim(context)
+        val telegram = com.seniorenlauncher.data.telegram.TelegramClient.auth.value == com.seniorenlauncher.data.telegram.TgAuth.Ready
+        val smsWorks = if (sms && !sim) i18n(R.string.rc_no_sim) else ok(sms)
+        val callsWork = when {
+            sim -> ok(call)
+            telegram -> i18n(R.string.rc_only_telegram)
+            else -> i18n(R.string.rc_no_sim)
+        }
+        // Nanny shows the lines that start with 📍, 📩 or 📞: another emoji would hide the line, and those after it.
+        return "🛡️ ${i18n(R.string.rc_privacy)}:\n📍 GPS: ${ok(gps)}\n📩 SMS: $smsWorks\n📩 Telegram: ${ok(telegram)}\n📞 ${i18n(R.string.rc_calls)}: $callsWork"
     }
 
     private suspend fun processFontSize(body: String): String {
@@ -410,17 +469,18 @@ object RemoteCommands {
         return i18n(R.string.rc_blocked, number)
     }
 
+    /** "#SCHERM_TIJD 2" -> two minutes in milliseconds; at most 30 minutes, which is also "MAX". No number: one minute. */
+    internal fun screenTimeoutMs(command: String): Int {
+        val max = 30
+        val word = command.trim().substringAfter(' ', "").trim()
+        val minutes = if (word.equals("MAX", ignoreCase = true)) max else word.takeWhile { it.isDigit() }.toIntOrNull() ?: 1
+        return minutes.coerceIn(1, max) * 60_000
+    }
+
     private fun processScreenTimeout(context: Context, body: String): String {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !Settings.System.canWrite(context)) return i18n(R.string.rc_no_write_settings)
-        val time = when {
-            body.contains("1") -> 30000
-            body.contains("2") -> 60000
-            body.contains("5") -> 300000
-            body.contains("MAX") -> 1800000
-            else -> 60000
-        }
         return try {
-            Settings.System.putInt(context.contentResolver, Settings.System.SCREEN_OFF_TIMEOUT, time)
+            Settings.System.putInt(context.contentResolver, Settings.System.SCREEN_OFF_TIMEOUT, screenTimeoutMs(body))
             i18n(R.string.rc_screen_timeout_set)
         } catch (e: Exception) { i18n(R.string.rc_screen_timeout_error) }
     }
@@ -542,12 +602,14 @@ object RemoteCommands {
 
     private suspend fun processDeleteContact(body: String): String {
         val name = body.substringAfter("VERWIJDER_CONTACT").trim()
+        // Without a name every contact "contains" it: the first one was deleted.
+        if (name.isEmpty()) return i18n(R.string.rc_delete_contact_usage)
         val dao = LauncherApp.instance.database.contactDao()
         val all = dao.getAllSync()
         val contact = all.find { it.name.contains(name, ignoreCase = true) }
         return if (contact != null) {
             dao.delete(contact)
-            i18n(R.string.rc_contact_deleted, name)
+            i18n(R.string.rc_contact_deleted, contact.name)
         } else i18n(R.string.rc_contact_not_found)
     }
 
@@ -563,7 +625,9 @@ object RemoteCommands {
         val batt = bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)
         val stat = StatFs(context.filesDir.absolutePath)
         val freeMB = (stat.availableBlocksLong * stat.blockSizeLong) / (1024 * 1024)
-        return "ℹ️ ${i18n(R.string.rc_info)}:\n🔋 $batt%\n💾 ${i18n(R.string.rc_mb_free, freeMB.toInt())}\n📱 Android ${Build.VERSION.RELEASE}"
+        // Nanny shows the lines that start with 🔋, 💾 or 📱: another emoji would hide the line, and those after it.
+        return "ℹ️ ${i18n(R.string.rc_info)}:\n🔋 $batt%\n💾 ${i18n(R.string.rc_mb_free, freeMB.toInt())}\n📱 Android ${Build.VERSION.RELEASE}" +
+            "\n📱 ${i18n(R.string.app_name)} ${com.seniorenlauncher.BuildConfig.VERSION_NAME}"
     }
 
     private fun processSystemCommand(context: Context, command: String): String {
@@ -725,6 +789,8 @@ object RemoteCommands {
     private suspend fun processChangePin(body: String): String {
         val newPin = body.substringAfter("#PIN").trim()
         if (!Regex("\\d{4}").matches(newPin)) return i18n(R.string.rc_pin_format)
+        // The same rule as on the phone itself.
+        if (PinChange.isWeak(newPin)) return "🔒 ❌ " + i18n(R.string.pin_weak)
         LauncherApp.instance.settingsRepository.setPinCode(newPin)
         return i18n(R.string.rc_pin_changed)
     }
@@ -810,9 +876,14 @@ object RemoteCommands {
 
     /** Sends a reply on the channel the command came in on. */
     fun reply(context: Context, source: CommandSource, message: String) {
+        val text = source.sealedBy?.let { id ->
+            val sealed = SecureChannel.seal(context, id, message)
+            if (sealed == null) { Log.w(TAG, "the encrypted connection is gone: reply not sent"); return }
+            "$REPLY_START\n$sealed"
+        } ?: message
         when (source) {
-            is CommandSource.Sms -> smsReply(context, source.number, message)
-            is CommandSource.Telegram -> com.seniorenlauncher.data.telegram.TelegramClient.sendText(source.chatId, message)
+            is CommandSource.Sms -> smsReply(context, source.number, text)
+            is CommandSource.Telegram -> com.seniorenlauncher.data.telegram.TelegramClient.sendText(source.chatId, text)
         }
     }
 
@@ -822,9 +893,10 @@ object RemoteCommands {
                 @Suppress("DEPRECATION")
                 SmsManager.getDefault()
             }
-            val parts = smsManager.divideMessage(message)
+            // Some phones refuse to split a message: better in one piece than no answer (as SmsSender does for the SOS).
+            val parts = try { smsManager.divideMessage(message) } catch (e: Exception) { arrayListOf(message) }
             if (parts.size > 1) smsManager.sendMultipartTextMessage(address, null, parts, null, null)
             else smsManager.sendTextMessage(address, null, message, null, null)
-        } catch (e: Exception) { Log.e(TAG, "SMS reply failed") }
+        } catch (e: Exception) { Log.e(TAG, "SMS reply failed", e) }
     }
 }

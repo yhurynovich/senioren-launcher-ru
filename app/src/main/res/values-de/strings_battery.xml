@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sent to the SOS contacts after "🔋 14%" -->
+    <string name="bat_low_message">Der Akku ist fast leer. Bitte sorgen Sie dafür, dass das Telefon geladen wird.</string>
+    <string name="bat_charge_title">🔌 Bitte das Telefon aufladen</string>
+    <string name="bat_charge_text">Akku: %1$d%%. Dann ist er morgen voll.</string>
+</resources>

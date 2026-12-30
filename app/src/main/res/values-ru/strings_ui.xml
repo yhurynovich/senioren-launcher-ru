@@ -22,7 +22,7 @@
     <string name="met_ochtendritueel">С утренним ритуалом</string>
     <string name="verwijderen">Удалить</string>
     <string name="elke_dag">Каждый день</string>
-    <string name="nooit">Никогда</string>
+    <string name="alarm_once">Один раз</string>
     <string name="zo">Вс</string>
     <string name="ma">Пн</string>
     <string name="di">Вт</string>
@@ -245,7 +245,7 @@
     <string name="toets_een_nummer">НАБЕРИТЕ НОМЕР</string>
     <string name="onbekend_2">НЕИЗВЕСТНО</string>
     <string name="noodnummer_bellen">ПОЗВОНИТЬ В ЭКСТРЕННУЮ СЛУЖБУ?</string>
-    <string name="weet_u_zeker_dat_u_2">Вы уверены, что хотите позвонить на 112?</string>
+    <string name="weet_u_zeker_dat_u_2">Вы уверены, что хотите позвонить на %1$s?</string>
     <string name="ja_bel_nu">ДА, ПОЗВОНИТЬ</string>
     <string name="zoek_op_naam_of_nummer">Поиск по имени или номеру...</string>
     <string name="nieuw_contact_toevoegen">ДОБАВИТЬ НОВЫЙ КОНТАКТ</string>
@@ -441,8 +441,6 @@
     <string name="blijf_binnen_gevaarlijk_glad_of">🔴 Оставайтесь дома! Опасная гололедица или буря.</string>
     <string name="let_op_kans_op_regen_2">🟠 Внимание: возможны дождь или сильный ветер.</string>
     <string name="heerlijk_weer_om_naar_buiten">🟢 Прекрасная погода, чтобы выйти на улицу!</string>
-    <string name="sos_toegang">Доступ для SOS</string>
-    <string name="om_hulp_te_kunnen_inschakelen">Чтобы вызвать помощь при падении, нам нужно разрешение на геолокацию, звонки и SMS.</string>
     <string name="val_gedetecteerd">ОБНАРУЖЕНО ПАДЕНИЕ!</string>
     <string name="bent_u_gevallen_we_gaan">Вы упали? Мы вызовем помощь через:</string>
     <string name="stop_annuleer">СТОП / ОТМЕНА</string>
@@ -472,7 +470,6 @@
     <string name="terug_2">НАЗАД</string>
     <string name="toestaan_2">РАЗРЕШИТЬ</string>
     <string name="handmatig_instellen">НАСТРОИТЬ ВРУЧНУЮ</string>
-    <string name="om_hulp_te_kunnen_inschakelen_2">Чтобы вызвать помощь, нам нужно разрешение на геолокацию, звонки и SMS.</string>
     <string name="sos_alarm_wordt_verstuurd_over">СИГНАЛ SOS БУДЕТ ОТПРАВЛЕН ЧЕРЕЗ:</string>
     <string name="bluetooth">BLUETOOTH</string>
     <string name="bluetooth_staat_aan">BLUETOOTH ВКЛЮЧЁН</string>

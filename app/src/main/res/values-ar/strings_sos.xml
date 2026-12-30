@@ -24,4 +24,10 @@
     <string name="set_sos_bar_hint">أوقفه إذا كان هناك شخص قريب دائمًا. يبقى مربع SOS عندها في الشاشة الرئيسية؛ ويستمر عمل اكتشاف السقوط و‎#SOS_NU.</string>
     <string name="set_sos_tile_kept">يبقى مربع SOS في الشاشة الرئيسية ما دام شريط SOS مخفيًا.</string>
     <string name="sos_tap_button">اضغط على الزر. بعدها لديك 5 ثوانٍ للإلغاء.</string>
+    <!-- On Home while a permission for the SOS is missing -->
+    <string name="sos_perm_title">لا يعمل SOS بالكامل</string>
+    <string name="sos_perm_text">غير مسموح: %1$s. اضغط للإصلاح.</string>
+    <string name="sos_perm_location">الموقع</string>
+    <string name="sos_perm_sms">الرسائل القصيرة</string>
+    <string name="sos_perm_call">المكالمات</string>
 </resources>

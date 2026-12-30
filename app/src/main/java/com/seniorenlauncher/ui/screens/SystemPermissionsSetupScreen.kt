@@ -355,6 +355,12 @@ fun SystemPermissionsSetupScreen(
                 textAlign = TextAlign.Center
             )
         }
+        if (!allGranted && !advanced) {
+            // Some phones refuse one of these; never leave the helper stuck here. Settings → Advanced has them too.
+            TextButton(onClick = onNext, modifier = Modifier.align(Alignment.CenterHorizontally)) {
+                Text(i18n(R.string.nu_even_niet), fontSize = 18.sp, fontWeight = FontWeight.Black, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
         Spacer(Modifier.height(16.dp))
     }
 }

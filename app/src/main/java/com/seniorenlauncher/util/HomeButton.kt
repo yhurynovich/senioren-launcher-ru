@@ -16,16 +16,17 @@ object HomeButton {
     /** For AppNavigation: back to the home route. */
     val navigate: SharedFlow<Unit> = _navigate
 
-    private val _firstPage = MutableStateFlow(false)
-    /** For the home grid: show page 1. Stays set until the home screen did it (it may not be composed yet). */
-    val firstPage: StateFlow<Boolean> = _firstPage
+    private val _presses = MutableStateFlow(0)
+    /**
+     * For the home grid: every press starts it afresh on page 1. Scrolling there instead was not enough: coming
+     * from another screen, Home puts back the page it was on after that.
+     */
+    val presses: StateFlow<Int> = _presses
 
     fun pressed() {
-        _firstPage.value = true
+        _presses.value++
         _navigate.tryEmit(Unit)
     }
-
-    fun firstPageShown() { _firstPage.value = false }
 
     /** The intent of a Home button press, not one of the app's own navigation intents (those carry NAVIGATE_TO). */
     fun isHomePress(intent: Intent): Boolean =

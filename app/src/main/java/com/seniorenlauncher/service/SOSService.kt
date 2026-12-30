@@ -11,7 +11,6 @@ import android.location.Location
 import android.net.Uri
 import android.os.Build
 import android.os.IBinder
-import android.telephony.SmsManager
 import android.util.Log
 import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationCompat
@@ -20,12 +19,10 @@ import com.google.android.gms.location.Priority
 import com.google.android.gms.tasks.CancellationTokenSource
 import com.seniorenlauncher.LauncherApp
 import com.seniorenlauncher.data.model.QuickContact
-import android.app.Activity
 import android.app.NotificationManager
 import android.app.PendingIntent
-import android.content.BroadcastReceiver
 import android.content.Context
-import android.content.IntentFilter
+import android.telephony.SmsManager
 import android.telephony.TelephonyManager
 import androidx.core.content.ContextCompat
 import com.seniorenlauncher.MainActivity
@@ -49,6 +46,13 @@ sealed interface SosStatus {
 }
 
 enum class SosFailure { NoContacts, NoSimNoTelegram, SendFailed }
+
+/** What an alarm can use on this phone. Everything it can't goes over Telegram, which needs no permission. */
+internal data class SosRoutes(val sms: Boolean, val phone: Boolean) {
+    companion object {
+        fun of(hasSim: Boolean, maySms: Boolean, mayCall: Boolean) = SosRoutes(sms = hasSim && maySms, phone = hasSim && mayCall)
+    }
+}
 
 class SOSService : Service() {
     companion object {
@@ -183,10 +187,11 @@ class SOSService : Service() {
             i18n(R.string.sionro_noodgeval_ik_heb_direct_2)
         }
 
-        // 2. SMS to every SOS contact when there is a SIM; wait for each send result.
+        // 2. SMS to every SOS contact when there is a SIM and it is allowed; wait for each send result.
         val hasSim = com.seniorenlauncher.util.SimUtil.hasUsableSim(this)
+        val routes = SosRoutes.of(hasSim, maySms = allowed(Manifest.permission.SEND_SMS), mayCall = allowed(Manifest.permission.CALL_PHONE))
         val smsOk = java.util.Collections.synchronizedSet(mutableSetOf<String>())
-        if (hasSim) {
+        if (routes.sms) {
             coroutineScope {
                 sosContacts.map { contact ->
                     async {
@@ -197,14 +202,15 @@ class SOSService : Service() {
                     }
                 }.awaitAll()
             }
-        } else Log.w(tag, "Geen SIM-kaart: SOS via Telegram")
+        } else Log.w(tag, if (hasSim) "no permission for SMS: SOS over Telegram" else "Geen SIM-kaart: SOS via Telegram")
 
-        // 3. Telegram for every contact the SMS did not reach (all of them without a SIM).
+        // 3. Telegram for every contact the SMS did not reach (all of them without SMS), and to call them there
+        // when the phone itself can't.
         var tgOk = 0
         val tgSentIds = mutableListOf<Long>()
         val tgTargets = mutableListOf<Pair<Long, String>>()
         val needTelegram = sosContacts.filter { it.phoneNumber !in smsOk }
-        if (needTelegram.isNotEmpty() || !hasSim) {
+        if (needTelegram.isNotEmpty() || !routes.phone) {
             if (TelegramClient.awaitReady(context)) {
                 for (contact in sosContacts) {
                     val chatId = TelegramClient.chatForPhone(contact.phoneNumber) ?: continue
@@ -218,11 +224,10 @@ class SOSService : Service() {
             } else Log.w(tag, "Telegram niet beschikbaar voor SOS")
         }
 
-        // 4. Calls: phone calls with a SIM, otherwise Telegram calls (on speaker).
-        val canCall = if (hasSim) ActivityCompat.checkSelfPermission(this, Manifest.permission.CALL_PHONE) == PackageManager.PERMISSION_GRANTED
-            else tgTargets.isNotEmpty()
+        // 4. Calls: phone calls with a SIM (when allowed), otherwise Telegram calls (on speaker).
+        val canCall = routes.phone || tgTargets.isNotEmpty()
         val sent = smsOk.size + tgOk
-        Log.i(tag, "SOS result: sim=$hasSim sms=${smsOk.size} telegram=$tgOk canCall=$canCall")
+        Log.i(tag, "SOS result: sim=$hasSim $routes sms=${smsOk.size} telegram=$tgOk canCall=$canCall")
         if (sent == 0 && !canCall) {
             reportFailure(if (hasSim) SosFailure.SendFailed else SosFailure.NoSimNoTelegram)
             return
@@ -230,7 +235,7 @@ class SOSService : Service() {
         alarmSmsTo = smsOk.toList(); alarmTgTo = tgSentIds.toList()
         _status.value = SosStatus.Sent(sms = smsOk.size, telegram = tgOk, called = canCall)
         updateNotification(i18n(R.string.sos_alarm_actief), i18n(R.string.sos_sent_summary, smsOk.size, tgOk))
-        if (canCall) callUntilAnswered(sosContacts, tgTargets, hasSim)
+        if (canCall) callUntilAnswered(sosContacts, tgTargets, routes.phone)
     }
 
     /** How an SOS call went. */
@@ -244,13 +249,13 @@ class SOSService : Service() {
      *   help?" with a countdown; no answer = keep calling;
      * - no answer, busy, declined, or a very short answered call (voicemail) -> next contact.
      */
-    private suspend fun callUntilAnswered(contacts: List<QuickContact>, tg: List<Pair<Long, String>>, hasSim: Boolean) {
+    private suspend fun callUntilAnswered(contacts: List<QuickContact>, tg: List<Pair<Long, String>>, byPhone: Boolean) {
         stopCalls = false
-        val count = if (hasSim) contacts.size else tg.size
+        val count = if (byPhone) contacts.size else tg.size
         repeat(3) { round ->
             for (i in 0 until count) {
                 if (stopCalls) return
-                val o = if (hasSim) phoneCallAndWait(contacts[i].phoneNumber) else tgCallAndWait(tg[i])
+                val o = if (byPhone) phoneCallAndWait(contacts[i].phoneNumber) else tgCallAndWait(tg[i])
                 Log.i(tag, "SOS call round ${round + 1}, contact ${i + 1}: $o")
                 if (stopCalls) return
                 when {
@@ -327,38 +332,8 @@ class SOSService : Service() {
     }
 
     /** Sends an SMS (in parts if long) and waits for the radio's result. True only if every part was sent. */
-    @Suppress("DEPRECATION")
-    private suspend fun sendSmsConfirmed(number: String, text: String): Boolean {
-        val sms = (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) getSystemService(SmsManager::class.java)
-            else SmsManager.getDefault()) ?: return false
-        val parts = try { sms.divideMessage(text) } catch (e: Exception) { arrayListOf(text) }
-        val action = "com.seniorenlauncher.SOS_SMS_SENT." + System.nanoTime()
-        val done = CompletableDeferred<Boolean>()
-        var remaining = parts.size
-        var allOk = true
-        val receiver = object : BroadcastReceiver() {
-            override fun onReceive(c: Context, i: Intent) {
-                if (resultCode != Activity.RESULT_OK) allOk = false
-                remaining -= 1
-                if (remaining <= 0) done.complete(allOk)
-            }
-        }
-        ContextCompat.registerReceiver(this, receiver, IntentFilter(action), ContextCompat.RECEIVER_NOT_EXPORTED)
-        return try {
-            val sent = ArrayList(parts.indices.map { idx ->
-                PendingIntent.getBroadcast(this, idx, Intent(action).setPackage(packageName),
-                    PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_ONE_SHOT)
-            })
-            if (parts.size == 1) sms.sendTextMessage(number, null, text, sent[0], null)
-            else sms.sendMultipartTextMessage(number, null, parts, sent, null)
-            withTimeoutOrNull(30_000) { done.await() } ?: false
-        } catch (e: Exception) {
-            Log.e(tag, "SMS naar $number mislukt", e)
-            false
-        } finally {
-            try { unregisterReceiver(receiver) } catch (_: Exception) {}
-        }
-    }
+    private suspend fun sendSmsConfirmed(number: String, text: String): Boolean =
+        com.seniorenlauncher.util.SmsSender.sendConfirmed(this, number, text)
 
     /** Nobody was reached: tell the senior clearly, also over the lock screen. */
     private fun reportFailure(reason: SosFailure) {
@@ -433,6 +408,9 @@ class SOSService : Service() {
             Log.e(tag, "foreground service refused", e)
         }
     }
+
+    private fun allowed(permission: String) =
+        ActivityCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED
 
     private fun hasLocationPermission(): Boolean =
         ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ||

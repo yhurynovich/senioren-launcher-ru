@@ -17,3 +17,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "SeniorenLauncher"
 include(":app")
+include(":phonetest") // drives the test phones, see phonetest/README.md

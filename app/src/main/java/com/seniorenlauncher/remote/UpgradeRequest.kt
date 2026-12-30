@@ -23,6 +23,7 @@ object UpgradeRequest {
     fun remember(context: Context, source: CommandSource, from: String, to: String) {
         val e = prefs(context).edit().clear()
             .putString("from", from).putString("to", to).putLong("time", System.currentTimeMillis())
+            .putString("sealed_by", source.sealedBy)
         when (source) {
             is CommandSource.Sms -> e.putString("kind", "sms").putString("number", source.number)
             is CommandSource.Telegram -> e.putString("kind", "tg").putLong("chat", source.chatId)
@@ -42,7 +43,7 @@ object UpgradeRequest {
             "sms" -> CommandSource.Sms(p.getString("number", null) ?: return null)
             "tg" -> CommandSource.Telegram(p.getLong("chat", 0), p.getLong("user", 0), p.getString("phone", "") ?: "")
             else -> return null
-        }
+        }.let { s -> p.getString("sealed_by", null)?.let { s.sealed(it) } ?: s }
         return Triple(source, p.getString("from", "") ?: "", p.getString("to", "") ?: "")
     }
 

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sent to the SOS contacts after "🔋 14%" -->
+    <string name="bat_low_message">البطارية على وشك النفاد. يرجى التأكد من شحن الهاتف.</string>
+    <string name="bat_charge_title">🔌 ضع الهاتف على الشاحن</string>
+    <string name="bat_charge_text">البطارية: %1$d%%. ستكون ممتلئة غدًا.</string>
+</resources>

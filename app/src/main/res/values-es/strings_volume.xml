@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Keep the ring volume" (util/VolumeGuard.kt): Settings → Calls, and the message shown when it sets the volume back. -->
+<resources>
+    <string name="set_volume_guard">Mantener el volumen del timbre</string>
+    <string name="set_volume_guard_hint">Si se baja el volumen del timbre en el teléfono, o si el teléfono se pone en silencio o en vibración, el launcher lo restablece para que se oigan las llamadas. Ponga primero el volumen que quiera: ese nivel se mantiene.</string>
+    <string name="set_volume_guard_hint_on">Se mantiene en %1$d de %2$d. Subirlo no es problema. Para cambiar el nivel, desactive esta opción, ajuste el volumen con los botones y actívela de nuevo, o envíe #VOLUME. No molestar no cambia.</string>
+    <string name="volume_guard_kept">El timbre sigue alto, así oye las llamadas</string>
+</resources>

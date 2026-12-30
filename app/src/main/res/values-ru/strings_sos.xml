@@ -24,4 +24,10 @@
     <string name="set_sos_bar_hint">Отключите, если рядом всегда кто-то есть. Тогда плитка SOS остаётся на главном экране; обнаружение падения и #SOS_NU продолжают работать.</string>
     <string name="set_sos_tile_kept">Плитка SOS остаётся на главном экране, пока полоса SOS скрыта.</string>
     <string name="sos_tap_button">Нажмите на кнопку. После этого у вас будет 5 секунд, чтобы отменить.</string>
+    <!-- On Home while a permission for the SOS is missing -->
+    <string name="sos_perm_title">SOS работает не полностью</string>
+    <string name="sos_perm_text">Не разрешено: %1$s. Нажмите, чтобы исправить.</string>
+    <string name="sos_perm_location">геолокация</string>
+    <string name="sos_perm_sms">SMS</string>
+    <string name="sos_perm_call">звонки</string>
 </resources>

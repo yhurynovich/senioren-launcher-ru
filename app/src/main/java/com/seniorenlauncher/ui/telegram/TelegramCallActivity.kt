@@ -8,6 +8,7 @@ import android.os.Bundle
 import android.os.PowerManager
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -63,6 +64,7 @@ import com.seniorenlauncher.util.i18n
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import org.webrtc.RendererCommon
+import com.seniorenlauncher.ui.components.tapGuard
 import org.webrtc.SurfaceViewRenderer
 
 /**
@@ -232,7 +234,9 @@ private fun statusText(call: TgCall): String {
 }
 
 @Composable
-private fun CallScreen(call: TgCall, autoAnswerIn: Int?, onAnswer: () -> Unit, onToggleCamera: () -> Unit) {
+internal fun CallScreen(call: TgCall, autoAnswerIn: Int?, onAnswer: () -> Unit, onToggleCamera: () -> Unit) {
+    // Back must not close this screen during a call: the senior would have no way left to hang up.
+    BackHandler(enabled = call.phase !is TgCallPhase.Ended) {}
     val inCall = call.phase !is TgCallPhase.Ended && call.phase != TgCallPhase.Incoming
     if (inCall && (call.cameraOn || call.remoteVideo || call.video)) VideoCallScreen(call, onToggleCamera)
     else VoiceCallScreen(call, autoAnswerIn, onAnswer, onToggleCamera)
@@ -243,6 +247,8 @@ private fun VoiceCallScreen(call: TgCall, autoAnswerIn: Int?, onAnswer: () -> Un
     val status = statusText(call)
     Column(
         Modifier
+            // Answer and Decline work at once; Hang up not yet, so that tapping Answer twice doesn't end the call.
+            .tapGuard(enabled = call.phase != TgCallPhase.Incoming)
             .fillMaxSize()
             .background(Color(0xFF0F172A))
             .verticalScroll(rememberScrollState())
@@ -300,6 +306,7 @@ private fun VideoCallScreen(call: TgCall, onToggleCamera: () -> Unit) {
     var panelOpen by rememberSaveable { mutableStateOf(true) }
     BoxWithConstraints(
         Modifier
+            .tapGuard()
             .fillMaxSize()
             .background(Color.Black)
             .pointerInput(Unit) { detectTapGestures { panelOpen = !panelOpen } }

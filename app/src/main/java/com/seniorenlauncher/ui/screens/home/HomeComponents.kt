@@ -37,7 +37,7 @@ import java.util.*
 fun HomeTopBar(notificationCount: Int, onNotificationsClick: () -> Unit) {
     val context = LocalContext.current
     var currentTime by remember { mutableStateOf(Date()) }
-    var currentDate by remember { mutableStateOf(SimpleDateFormat("EEEE d MMMM", Locale.getDefault()).format(Date())) }
+    var currentDate by remember { mutableStateOf(SimpleDateFormat("EEEE d MMMM", com.seniorenlauncher.util.Str.language()).format(Date())) }
     
     var batteryLevel by remember { mutableIntStateOf(100) }
     var isCharging by remember { mutableStateOf(false) }
@@ -49,7 +49,7 @@ fun HomeTopBar(notificationCount: Int, onNotificationsClick: () -> Unit) {
         while (true) {
             val now = Date()
             currentTime = now
-            currentDate = SimpleDateFormat("EEEE d MMMM", Locale.getDefault()).format(now)
+            currentDate = SimpleDateFormat("EEEE d MMMM", com.seniorenlauncher.util.Str.language()).format(now)
 
             val batteryStatus: Intent? = IntentFilter(Intent.ACTION_BATTERY_CHANGED).let { filter ->
                 context.registerReceiver(null, filter)
@@ -235,7 +235,7 @@ fun BigClockDialog(onDismiss: () -> Unit) {
     LaunchedEffect(Unit) {
         while (true) { now = Date(); kotlinx.coroutines.delay(1_000) }
     }
-    val locale = Locale.getDefault()
+    val locale = com.seniorenlauncher.util.Str.language()
     androidx.compose.ui.window.Dialog(
         onDismissRequest = onDismiss,
         properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_tg_photos">Fotos en los chats de Telegram</string>
+    <string name="set_tg_photos_hint">Muestra las fotos que envía la familia y permite enviar fotos de la cámara o la galería.</string>
+    <string name="set_auto_answer">Contestar automáticamente las llamadas de Telegram de contactos con estrella</string>
+    <string name="set_auto_answer_hint">A los 5 segundos, por el altavoz. Marque el contacto con una estrella en la app Contactos del teléfono.</string>
+    <string name="tgc_missed_title">Llamada perdida de Telegram</string>
+    <string name="tgc_missed_text">%1$s intentó llamarle</string>
+    <string name="tgc_call_back">DEVOLVER LA LLAMADA</string>
+    <string name="tgc_auto_answer">Se contestará automáticamente en %1$d…</string>
+    <string name="tg_keepalive_channel">Conexión de Telegram</string>
+    <string name="tg_keepalive_text">Telegram está conectado, así llegan las llamadas y los mensajes.</string>
+    <string name="tg_send_photo">Enviar foto</string>
+    <string name="tg_photo_caption_none">Foto</string>
+</resources>

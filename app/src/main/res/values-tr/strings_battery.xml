@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sent to the SOS contacts after "🔋 14%" -->
+    <string name="bat_low_message">Pil bitmek üzere. Lütfen telefonun şarj edilmesini sağlayın.</string>
+    <string name="bat_charge_title">🔌 Telefonu şarja takın</string>
+    <string name="bat_charge_text">Pil: %1$d%%. Böylece yarın dolu olur.</string>
+</resources>

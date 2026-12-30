@@ -16,7 +16,7 @@ Open an issue using the Bug Report template.
 4. Push: `git push origin feature/my-feature`
 5. Open a Pull Request **against `dev`** (`main` only receives releases)
 
-Every pull request is checked automatically (GitHub Actions): the release build must compile and the unit tests must pass. Run the same before you push: `./gradlew :app:assembleRelease :app:testDebugUnitTest`.
+Every pull request is checked automatically (GitHub Actions): the release build must compile and the unit tests must pass. Run the same before you push: `./gradlew :app:assembleRelease :app:testDebugUnitTest`. The unit tests include screen tests (`app/src/test/.../ui`): they open the real screens on a simulated small phone, no device needed, and save screenshots to `app/build/ui-shots`. When you change a screen, add or adjust a test.
 
 ### Changing the database
 The senior's contacts, SOS contacts, medications and alarms are kept in a Room database, and phones update themselves. An update must never lose them, so the app has no "start empty" fallback. When you change an entity in `data/model/` (a field, a table, an index), do all three in the same change:

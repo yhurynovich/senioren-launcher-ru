@@ -24,4 +24,10 @@
     <string name="set_sos_bar_hint">Disattivala se c\'è sempre qualcuno vicino. Il riquadro SOS resta nella Home; il rilevamento delle cadute e #SOS_NU continuano a funzionare.</string>
     <string name="set_sos_tile_kept">Il riquadro SOS resta nella Home finché la barra SOS è nascosta.</string>
     <string name="sos_tap_button">Tocca il pulsante. Poi hai 5 secondi per annullare.</string>
+    <!-- On Home while a permission for the SOS is missing -->
+    <string name="sos_perm_title">SOS non funziona del tutto</string>
+    <string name="sos_perm_text">Non consentito: %1$s. Tocca per risolvere.</string>
+    <string name="sos_perm_location">posizione</string>
+    <string name="sos_perm_sms">SMS</string>
+    <string name="sos_perm_call">chiamate</string>
 </resources>

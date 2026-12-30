@@ -11,6 +11,12 @@
     <string name="pin_mismatch">رمزا PIN غير متطابقين. اختر رمز PIN الجديد مرة أخرى.</string>
     <string name="pin_weak">من السهل جدًا تخمين رمز PIN هذا. اختر رمزًا آخر.</string>
     <string name="pin_same">هذا هو رمز PIN الحالي. اختر رمزًا مختلفًا.</string>
-    <string name="pin_factory_hint">لم يتم اختيار رمز PIN بعد: أدخل رمز المصنع 1234.</string>
+    <string name="pin_choose_own">الجميع يعرف رمز PIN الافتراضي 1234. اختر رمزك الخاص، وبعدها تُفتح الإعدادات.</string>
     <string name="pin_changed_nanny">تلقّت جهات اتصال SOS رسالة بأن رمز PIN قد تغيّر (من دون الرمز نفسه). هل تستخدم تطبيق Senioren Launcher Nanny؟ أدخل رمز PIN الجديد هناك أيضًا في «رمز PIN للمساعد». حتى ذلك الحين تُرفض أوامر Nanny.</string>
+    <string name="nanny_links">اتصالات مشفّرة مع Nanny</string>
+    <string name="nanny_links_none">لا يوجد بعد. في تطبيق Nanny: الإعدادات ← تشفير الأوامر. الأوامر المكتوبة يدويًا تستمر في العمل.</string>
+    <string name="nanny_links_hint">ترسل تطبيقات Nanny هذه أوامر مشفّرة. يجب أن يكون الرمز مطابقًا للرمز في تطبيق Nanny، وإلا فاحذف الاتصال.</string>
+    <string name="nanny_link_code">الرمز: %1$s</string>
+    <string name="nanny_link_remove">حذف الاتصال</string>
+    <string name="nanny_link_remove_text">بعد ذلك يجب أن يتصل تطبيق Nanny على ذلك الهاتف من جديد. الأوامر المكتوبة يدويًا تستمر في العمل.</string>
 </resources>

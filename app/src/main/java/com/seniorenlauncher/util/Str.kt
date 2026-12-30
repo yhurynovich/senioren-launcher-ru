@@ -28,6 +28,13 @@ object Str {
         return if (args.isEmpty()) c.getString(id) else c.getString(id, *args)
     }
 
+    /**
+     * The language of the launcher, for times and dates. Not [Locale.getDefault]: Android puts that back to the
+     * phone's own language now and then, for example after a call.
+     */
+    @Suppress("DEPRECATION")
+    fun language(): Locale = Locale(LocaleHelper.saved(LauncherApp.instance))
+
     fun locale(): Locale = Locale.forLanguageTag(LocaleHelper.ttsTag(LocaleHelper.saved(LauncherApp.instance)))
 }
 

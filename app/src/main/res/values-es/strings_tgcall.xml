@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tgc_title">Llamada de Telegram</string>
+    <string name="tgc_incoming">Llamada entrante de Telegram</string>
+    <string name="tgc_calling">Llamando…</string>
+    <string name="tgc_ringing">Sonando…</string>
+    <string name="tgc_connecting">Conectando…</string>
+    <string name="tgc_ended">Llamada terminada</string>
+    <string name="tgc_declined">Llamada rechazada</string>
+    <string name="tgc_busy">Ocupado</string>
+    <string name="tgc_no_answer">No contesta</string>
+    <string name="tgc_failed">La llamada ha fallado</string>
+    <string name="tgc_mic_on">MICRÓFONO ACTIVADO</string>
+    <string name="tgc_mic_off">MICRÓFONO APAGADO</string>
+    <string name="tgc_ongoing">Llamada de Telegram en curso</string>
+    <string name="tgc_channel">Llamadas de Telegram</string>
+    <string name="tgc_call">Llamar</string>
+    <string name="tgc_incoming_video">Videollamada entrante de Telegram</string>
+    <string name="tgc_camera_on">CÁMARA ACTIVADA</string>
+    <string name="tgc_camera_off">CÁMARA APAGADA</string>
+    <string name="tgc_switch_camera">CAMBIAR CÁMARA</string>
+    <string name="tgc_start_video">ACTIVAR CÁMARA</string>
+    <string name="tgc_video">Vídeo</string>
+    <string name="tgc_no_sim_no_tg">No hay tarjeta SIM y este contacto no está en Telegram. No se puede hacer la llamada.</string>
+    <string name="tgc_calling_via_tg">Llamando por Telegram…</string>
+</resources>

@@ -51,6 +51,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.text.SimpleDateFormat
+import com.seniorenlauncher.ui.components.tapGuard
 import java.util.*
 
 @Composable
@@ -106,7 +107,8 @@ fun MessagesScreen(
     }
 
     Scaffold(
-        modifier = Modifier.fillMaxSize(),
+        // A chat has Call at the top, where the list has its first conversations.
+        modifier = Modifier.tapGuard(key = activeView).fillMaxSize(),
         containerColor = Color(0xFF0F172A)
     ) { innerPadding ->
         Column(
@@ -126,17 +128,16 @@ fun MessagesScreen(
                     MessageView.TelegramSetup -> "Telegram"
                 },
                 onBack = backHandler,
-                inner = inner
+                inner = inner,
+                extraWidth = TEXT_ZOOM_WIDTH,
+                extra = if (activeView != MessageView.Overview && activeView != MessageView.Chat) null else {{
+                    TextZoomControl(
+                        onSmaller = { if (textZoom > 0.8f) textZoom -= 0.1f },
+                        onLarger = { if (textZoom < 1.8f) textZoom += 0.1f },
+                        modifier = Modifier.width(TEXT_ZOOM_WIDTH)
+                    )
+                }}
             )
-
-            // Text size, on its own row: next to Home and Back it left no room for the name.
-            if (activeView == MessageView.Overview || activeView == MessageView.Chat) {
-                TextZoomControl(
-                    onSmaller = { if (textZoom > 0.8f) textZoom -= 0.1f },
-                    onLarger = { if (textZoom < 1.8f) textZoom += 0.1f },
-                    modifier = Modifier.align(Alignment.End).padding(bottom = 12.dp)
-                )
-            }
 
             // Telegram private chat (chat id == user id, > 0): big Call and video buttons on their own row
             // under the header (in the header row they squeezed the back button and hid the name).
@@ -209,16 +210,18 @@ fun MessagesScreen(
 
 enum class MessageView { Overview, Chat, NewMessage, TelegramSetup }
 
+internal val TEXT_ZOOM_WIDTH = 132.dp
+
 /** A- / A+: makes the text of the conversations smaller or larger. */
 @Composable
-private fun TextZoomControl(onSmaller: () -> Unit, onLarger: () -> Unit, modifier: Modifier = Modifier) {
+internal fun TextZoomControl(onSmaller: () -> Unit, onLarger: () -> Unit, modifier: Modifier = Modifier) {
     Surface(
         color = Color(0xFF1E293B),
         shape = RoundedCornerShape(40.dp),
         border = BorderStroke(1.dp, Color.White.copy(alpha = 0.1f)),
         modifier = modifier
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
             IconButton(onClick = onSmaller, modifier = Modifier.size(56.dp)) {
                 Icon(Icons.Default.Remove, i18n(R.string.kleiner), tint = Color.White)
             }
@@ -502,28 +505,12 @@ fun MessageBubble(message: SmsMessage, zoom: Float) {
             modifier = Modifier.widthIn(max = 280.dp)
         ) {
             Column {
-                message.imagePath?.let { path ->
-                    var fullScreen by remember { mutableStateOf(false) }
-                    coil.compose.AsyncImage(
-                        model = java.io.File(path), contentDescription = i18n(R.string.tg_photo_caption_none),
-                        contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                        modifier = Modifier.fillMaxWidth().heightIn(max = 320.dp).clickable { fullScreen = true }
-                    )
-                    if (fullScreen) {
-                        androidx.compose.ui.window.Dialog(
-                            onDismissRequest = { fullScreen = false },
-                            properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)
-                        ) {
-                            Box(Modifier.fillMaxSize().background(Color.Black).clickable { fullScreen = false }, contentAlignment = Alignment.Center) {
-                                coil.compose.AsyncImage(model = java.io.File(path), contentDescription = null,
-                                    contentScale = androidx.compose.ui.layout.ContentScale.Fit, modifier = Modifier.fillMaxSize())
-                            }
-                        }
-                    }
-                }
-                if (message.body.isNotBlank()) {
+                var unreadable by remember(message.imagePath) { mutableStateOf(false) }
+                if (!unreadable) ChatMedia(message, onUnreadable = { unreadable = true })
+                val text = if (unreadable) (message.body + " " + i18n(R.string.tg_media)).trim() else message.body
+                if (text.isNotBlank()) {
                     Text(
-                        text = message.body,
+                        text = text,
                         modifier = Modifier.padding(18.dp),
                         fontSize = (20 * zoom).sp,
                         fontWeight = FontWeight.Black,

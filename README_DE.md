@@ -1,6 +1,6 @@
 # 📱 Senioren Launcher 🛡️
 
-**🌐** [English](README.md) · [Русский](README_RU.md) · [Nederlands](README_NL.md) · **Deutsch** · [Français](README_FR.md) · [Türkçe](README_TR.md) · [العربية](README_AR.md)
+**🌐** [English](README.md) · [Русский](README_RU.md) · [Nederlands](README_NL.md) · **Deutsch** · [Français](README_FR.md) · [Italiano](README_IT.md) · [Español](README_ES.md) · [Türkçe](README_TR.md) · [العربية](README_AR.md)
 
 [![Open Source Love](https://badges.frapsoft.com/os/v1/open-source.svg?v=103)](https://github.com/cma58/senioren-launcher)
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](LICENSE)
@@ -53,7 +53,7 @@ Die meisten Smartphones sind für Menschen gemacht, die damit aufgewachsen sind.
 
 ### 🆘 Notfall und Sicherheit
 - **SOS-Taste:** nach einem Countdown geht eine SMS mit dem GPS-Standort an alle SOS-Kontakte (über Telegram, wenn keine SIM da ist oder die SMS scheitert). Danach werden die Kontakte nacheinander angerufen, bis jemand abnimmt. Stummmodus und „Nicht stören“ werden dafür ausgeschaltet.
-- **Hilfe muss ankommen:** konnte nichts gesendet werden, sagt ein roter Bildschirm das deutlich und bietet eine große Taste für den Notruf (112, in Nordamerika 911).
+- **Hilfe muss ankommen:** konnte nichts gesendet werden, sagt ein roter Bildschirm das deutlich und bietet eine große Taste für den Notruf (911 in Nordamerika und den meisten Ländern Lateinamerikas, 123 in Kolumbien, 133 in Chile, sonst 112).
 - **Sturzerkennung** startet dieselbe SOS-Kette.
 - **Alarm bei der Betreuungsperson:** läuft dieser Launcher auch auf ihrem Telefon, ertönt dort ein lauter Vollbildalarm, sobald eine SOS-Nachricht von einer bekannten Nummer ankommt.
 
@@ -71,15 +71,15 @@ SOS-Kontakte können aus der Ferne helfen, auch ohne Internet, mit kurzen Befehl
 - **Abfragen:** `#WAAR` (Standort), `#STATUS` (Akku, Lautstärke), `#AGENDA_VANDAAG`, `#ZOEK` (das Telefon klingelt laut, damit man es findet) und mehr. Diese gehen ohne PIN.
 - **Ändern:** Lautstärke, WLAN, Schriftgröße, Wecker, Medikamente, eine Nachricht über den ganzen Bildschirm, `#UPGRADE` (neueste Version installieren) und mehr. Dafür braucht es die PIN der Betreuungsperson vorne: `#1234 #VEILIG ON`.
 - Befehle funktionieren per **SMS** und als **Telegram-Nachricht** von einem SOS-Kontakt. Nur SOS-Kontakten wird gehorcht, verglichen wird die vollständige Telefonnummer.
-- Auch **englische und französische Namen** funktionieren: `#WHERE` / `#OÙ` für `#WAAR`, `#FIND` / `#TROUVER` für `#ZOEK`, `#1234 #SAFE ON` für `#1234 #VEILIG ON` usw. (Tabelle in [COMMANDS.md](COMMANDS.md)).
+- Auch **englische und französische Namen** funktionieren: `#WHERE` / `#OÙ` für `#WAAR`, `#FIND` / `#TROUVER` für `#ZOEK`, `#1234 #SAFE ON` für `#1234 #VEILIG ON` usw. (Tabelle in [COMMANDS.md](COMMANDS.md)); auch spanische Namen: `#DÓNDE`, `#BUSCAR` (Tabelle in [COMMANDS_ES.md](COMMANDS_ES.md)).
 - Antworten kommen in der **Sprache des Telefons der Seniorin / des Seniors**; die Befehle selbst sind in jeder Sprache gleich.
 - Die Seniorin / der Senior bekommt immer eine Benachrichtigung, wenn aus der Ferne etwas geändert wurde, und von wem.
 
 ---
 
 ## 🌍 Sprachen
-- **Russisch (Standard), Niederländisch, Englisch, Französisch, Deutsch, Türkisch, Arabisch und Italienisch**; die Sprache wird auf dem ersten Bildschirm des Assistenten gewählt (später in den *Einstellungen* änderbar). Arabisch wird von rechts nach links angezeigt.
-- Französisch, Deutsch, Türkisch und Arabisch sind maschinell unterstützte Übersetzungen; Korrekturen von Muttersprachlern sind willkommen, siehe [CONTRIBUTING_EN.md](CONTRIBUTING_EN.md).
+- **Russisch (Standard), Niederländisch, Englisch, Französisch, Deutsch, Türkisch, Arabisch, Italienisch und Spanisch**; die Sprache wird auf dem ersten Bildschirm des Assistenten gewählt (später in den *Einstellungen* änderbar). Arabisch wird von rechts nach links angezeigt.
+- Französisch, Deutsch, Türkisch, Arabisch und Spanisch sind maschinell unterstützte Übersetzungen; Korrekturen von Muttersprachlern sind willkommen, siehe [CONTRIBUTING_EN.md](CONTRIBUTING_EN.md).
 - Die italienische Übersetzung stammt von [studioimmaginario-ship-it](https://github.com/studioimmaginario-ship-it).
 - Die Ortssuche für das Wetter und die Vorlesestimme folgen der gewählten Sprache.
 
@@ -98,7 +98,7 @@ Der Launcher hat keinen eigenen Server und schickt uns keine Daten. Nachrichten 
 ## 🛠️ Technische Details
 - Oberfläche in **Jetpack Compose**, **Room**-Datenbank, **WorkManager** und Vordergrunddienste für Zuverlässigkeit rund um die Uhr, MVVM.
 - **Telegram:** TDLib (Nachrichten, Anruf-Signalisierung) und NTgCalls (WebRTC-Medien); siehe [TELEGRAM.md](TELEGRAM.md).
-- **Texte:** `res/values*/` (Niederländisch ist der Standard der Ressourcen) in 8 Sprachen; der Code nutzt `i18n(R.string.key, args)`, das auch in Diensten und Receivern funktioniert.
+- **Texte:** `res/values*/` (Niederländisch ist der Standard der Ressourcen) in 9 Sprachen; der Code nutzt `i18n(R.string.key, args)`, das auch in Diensten und Receivern funktioniert.
 - **Voraussetzungen:** `minSdk 26`, `compileSdk 37`, JDK 17; der Gradle-Wrapper ist dabei.
 
 ### 🔧 Aus dem Quellcode bauen
@@ -126,7 +126,7 @@ Für Telegram braucht es eine eigene `telegram.properties` (siehe [TELEGRAM.md](
 ---
 
 ## 📚 Weitere Dokumentation
-Die ausführlichen Anleitungen gibt es auf Englisch, Russisch und Niederländisch.
+Die ausführlichen Anleitungen gibt es auf Englisch, Russisch und Niederländisch; die Anleitung und die Befehle auch auf Spanisch: [DOCS_ADMIN_ES.md](DOCS_ADMIN_ES.md), [COMMANDS_ES.md](COMMANDS_ES.md).
 
 | Dokument | English | Русский | Nederlands |
 |:---|:---|:---|:---|
@@ -137,7 +137,7 @@ Die ausführlichen Anleitungen gibt es auf Englisch, Russisch und Niederländisc
 | Verhaltenskodex | [CODE_OF_CONDUCT_EN.md](CODE_OF_CONDUCT_EN.md) | [CODE_OF_CONDUCT_RU.md](CODE_OF_CONDUCT_RU.md) | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) |
 
 ## 🙏 Danksagung
-Der Senioren Launcher wurde von **Amine ([cma58](https://github.com/cma58))** entwickelt; die ursprüngliche App ist [cma58/senioren-launcher](https://github.com/cma58/senioren-launcher). Startbildschirm, SOS und Sturzerkennung, Medikamentenerinnerungen, Wetterhinweise und die ersten SMS-Fernbefehle stammen aus dieser Arbeit. Dieser Fork, betreut von [Yury](https://github.com/yhurynovich), ergänzt die sieben Sprachen, Telegram-Nachrichten und -Anrufe, PIN-geschützte Fernbefehle und Selbst-Updates. Danke, Amine!
+Der Senioren Launcher wurde von **Amine ([cma58](https://github.com/cma58))** entwickelt; die ursprüngliche App ist [cma58/senioren-launcher](https://github.com/cma58/senioren-launcher). Startbildschirm, SOS und Sturzerkennung, Medikamentenerinnerungen, Wetterhinweise und die ersten SMS-Fernbefehle stammen aus dieser Arbeit. Dieser Fork, betreut von [Yury](https://github.com/yhurynovich), ergänzt die acht Sprachen, Telegram-Nachrichten und -Anrufe, PIN-geschützte Fernbefehle und Selbst-Updates. Danke, Amine!
 
 ## ❤️ Unterstützung
 Der Senioren Launcher ist und bleibt kostenlos und quelloffen. Digitale Teilhabe für ältere Menschen ist ein Recht, kein Luxus.

@@ -28,7 +28,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun SeniorWelcomeStep(onNext: () -> Unit) {
     Column(
-        modifier = Modifier.fillMaxSize().padding(24.dp),
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
@@ -137,19 +137,20 @@ fun SeniorColorsStep(onNext: () -> Unit, settingsVm: SettingsViewModel) {
 
 @Composable
 fun SeniorThemeCard(label: String, theme: AppTheme, selected: Boolean, onClick: () -> Unit) {
-    val bgColor = if (theme == AppTheme.HIGH_CONTRAST) Color.Black else Color(0xFFF0F2F5)
-    val textColor = if (theme == AppTheme.HIGH_CONTRAST) Color.Yellow else Color.Black
+    // The colours the theme really has: Classic is white on dark blue.
+    val bgColor = if (theme == AppTheme.HIGH_CONTRAST) Color.Black else Color(0xFF0F172A)
+    val textColor = if (theme == AppTheme.HIGH_CONTRAST) Color.Yellow else Color.White
     
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .height(140.dp)
+            .heightIn(min = 140.dp)
             .clickable { onClick() },
         shape = RoundedCornerShape(24.dp),
         border = if (selected) androidx.compose.foundation.BorderStroke(4.dp, MaterialTheme.colorScheme.primary) else null
     ) {
-        Box(Modifier.fillMaxSize().background(bgColor), contentAlignment = Alignment.Center) {
-            Text(label, color = textColor, fontSize = 26.sp, fontWeight = FontWeight.Bold)
+        Box(Modifier.fillMaxWidth().heightIn(min = 140.dp).background(bgColor).padding(20.dp), contentAlignment = Alignment.Center) {
+            Text(label, color = textColor, fontSize = 26.sp, lineHeight = 34.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
         }
     }
 }

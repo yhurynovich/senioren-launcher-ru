@@ -25,7 +25,7 @@ object AlarmScheduler {
                 set(Calendar.SECOND, 0)
                 set(Calendar.MILLISECOND, 0)
             }
-            if (calendar.before(now)) {
+            if (!calendar.after(now)) {
                 calendar.add(Calendar.DATE, 1)
             }
             minTime = calendar.timeInMillis
@@ -39,7 +39,7 @@ object AlarmScheduler {
                     set(Calendar.DAY_OF_WEEK, day)
                 }
                 
-                if (calendar.before(now)) {
+                if (!calendar.after(now)) {
                     calendar.add(Calendar.WEEK_OF_YEAR, 1)
                 }
                 

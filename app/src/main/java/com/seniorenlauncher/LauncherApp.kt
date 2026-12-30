@@ -50,6 +50,8 @@ class LauncherApp : Application() {
         com.seniorenlauncher.util.Tidy.init(this)
         // "Keep the ring volume" (off unless a caregiver switched it on): sets it back when turned down.
         com.seniorenlauncher.util.VolumeGuard.start(this)
+        // "Battery SMS" to the SOS contacts and the 22:00 charging reminder
+        com.seniorenlauncher.util.BatteryCare.start(this)
         if (com.seniorenlauncher.util.Miui.isMiui(this)) android.util.Log.i("Miui",
             "autostart=${com.seniorenlauncher.util.Miui.autostartAllowed(this)} popups+lockscreen=${com.seniorenlauncher.util.Miui.popupsAllowed(this)}")
 

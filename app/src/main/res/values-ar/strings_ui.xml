@@ -22,7 +22,7 @@
     <string name="met_ochtendritueel">مع روتين الصباح</string>
     <string name="verwijderen">حذف</string>
     <string name="elke_dag">كل يوم</string>
-    <string name="nooit">أبدًا</string>
+    <string name="alarm_once">مرة واحدة</string>
     <string name="zo">الأحد</string>
     <string name="ma">الاثنين</string>
     <string name="di">الثلاثاء</string>
@@ -245,7 +245,7 @@
     <string name="toets_een_nummer">أدخل رقمًا</string>
     <string name="onbekend_2">غير معروف</string>
     <string name="noodnummer_bellen">الاتصال برقم الطوارئ؟</string>
-    <string name="weet_u_zeker_dat_u_2">هل أنت متأكد أنك تريد الاتصال بالرقم 112؟</string>
+    <string name="weet_u_zeker_dat_u_2">هل أنت متأكد أنك تريد الاتصال بالرقم %1$s؟</string>
     <string name="ja_bel_nu">نعم، اتصل الآن</string>
     <string name="zoek_op_naam_of_nummer">ابحث بالاسم أو الرقم...</string>
     <string name="nieuw_contact_toevoegen">إضافة جهة اتصال جديدة</string>
@@ -441,8 +441,6 @@
     <string name="blijf_binnen_gevaarlijk_glad_of">🔴 ابقَ في الداخل! انزلاق خطير أو عاصفة.</string>
     <string name="let_op_kans_op_regen_2">🟠 انتبه: احتمال مطر أو رياح قوية.</string>
     <string name="heerlijk_weer_om_naar_buiten">🟢 طقس رائع للخروج!</string>
-    <string name="sos_toegang">الوصول إلى SOS</string>
-    <string name="om_hulp_te_kunnen_inschakelen">لنتمكن من طلب المساعدة بعد السقوط، نحتاج إلى إذن الموقع والاتصال والرسائل النصية.</string>
     <string name="val_gedetecteerd">تم اكتشاف سقوط!</string>
     <string name="bent_u_gevallen_we_gaan">هل سقطت؟ سنطلب المساعدة خلال:</string>
     <string name="stop_annuleer">إيقاف / إلغاء</string>
@@ -472,7 +470,6 @@
     <string name="terug_2">رجوع</string>
     <string name="toestaan_2">سماح</string>
     <string name="handmatig_instellen">إعداد يدوي</string>
-    <string name="om_hulp_te_kunnen_inschakelen_2">لنتمكن من طلب المساعدة، نحتاج إلى إذن الموقع والاتصال والرسائل النصية.</string>
     <string name="sos_alarm_wordt_verstuurd_over">سيتم إرسال إنذار SOS خلال:</string>
     <string name="bluetooth">بلوتوث</string>
     <string name="bluetooth_staat_aan">البلوتوث قيد التشغيل</string>

@@ -19,11 +19,16 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
+/**
+ * Sets alarms and reminders again and starts the background services after a restart, and after an update of the
+ * launcher: the phone may not restart for months, and an alarm that an older version lost must come back.
+ */
 class BootReceiver : BroadcastReceiver() {
     private companion object { const val TAG = "BootReceiver" }
 
     override fun onReceive(ctx: Context, intent: Intent) {
-        if (intent.action == Intent.ACTION_BOOT_COMPLETED || intent.action == "android.intent.action.QUICKBOOT_POWERON") {
+        if (intent.action == Intent.ACTION_BOOT_COMPLETED || intent.action == "android.intent.action.QUICKBOOT_POWERON" ||
+            intent.action == Intent.ACTION_MY_PACKAGE_REPLACED) {
             val pendingResult = goAsync()
             CoroutineScope(Dispatchers.IO).launch {
                 try {
@@ -76,7 +81,7 @@ class BootReceiver : BroadcastReceiver() {
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            Log.w(TAG, "after reboot: $what failed", e)
+            Log.w(TAG, "after a restart or update: $what failed", e)
         }
     }
 

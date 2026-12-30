@@ -117,6 +117,9 @@ class SmsReceiver : BroadcastReceiver() {
             showNotification(context.applicationContext, address, fullBody)
         }
 
+        // Between two apps, unreadable for the senior.
+        if (com.seniorenlauncher.remote.PairCrypto.isMine(cleanBody)) return
+
         // A command may carry the PIN ("#1234 #VEILIG UIT"): never keep it readable in the Messages app.
         val stored = if (isCommand) RemoteCommands.redactPin(fullBody) else fullBody
         saveMessageToInbox(context.applicationContext, address, stored, timestamp)

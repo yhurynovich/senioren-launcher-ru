@@ -44,6 +44,7 @@ import com.seniorenlauncher.data.repository.SettingsRepository
 @Composable
 fun SettingsScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBack: () -> Unit) {
     val settings by vm.settings.collectAsState()
+    val loaded by vm.loadedSettings.collectAsState()
     val volumeGuard by com.seniorenlauncher.util.VolumeGuard.state.collectAsState()
     val appContext = LocalContext.current.applicationContext
     SettingsScreenContent(
@@ -73,7 +74,8 @@ fun SettingsScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBack: 
         onToggleTidy = { vm.toggleTidy() },
         onSetKeepOpenApps = { vm.setKeepOpenApps(it) },
         onToggleSosBar = { vm.toggleSosBar() },
-        onSetPin = { vm.savePinCode(it) }
+        onSetPin = { vm.savePinCode(it) },
+        loaded = loaded != null
     )
 }
 
@@ -106,7 +108,9 @@ fun SettingsScreenContent(
     onSetPin: suspend (String) -> Unit = {},
     /** "Keep the ring volume" is kept by VolumeGuard, not in AppSettings: its receiver needs it at once. */
     volumeGuard: com.seniorenlauncher.util.VolumeGuard.State = com.seniorenlauncher.util.VolumeGuard.State(),
-    onToggleVolumeGuard: () -> Unit = {}
+    onToggleVolumeGuard: () -> Unit = {},
+    /** False for the moment before the settings are read from storage: whether there is a PIN isn't known yet. */
+    loaded: Boolean = true
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -196,12 +200,15 @@ fun SettingsScreenContent(
         return
     }
 
-    val change = pinChange
+    // The factory PIN is no secret: whoever gets in with it, here or from Home, first chooses their own.
+    val firstPin = loaded && !settings.pinIsSet && !pinChangedDone
+    val change = pinChange ?: if (firstPin) PinChange.start().currentAccepted(SettingsRepository.DEFAULT_PIN) else null
     if (change != null) {
         val cancelChange = {
             pinChange = null
             enteredPin = ""
             pinMessage = null
+            if (firstPin) onBack()
         }
         // Back goes one step back: from "repeat" to "new PIN", otherwise out of the PIN change.
         BackHandler {
@@ -223,7 +230,7 @@ fun SettingsScreenContent(
                 PinChange.Problem.SAME_AS_CURRENT -> i18n(R.string.pin_same)
                 null -> null
             },
-            hint = if (change.step == PinChange.Step.CURRENT && !settings.pinIsSet) i18n(R.string.pin_factory_hint) else null,
+            hint = if (firstPin) i18n(R.string.pin_choose_own) else null,
             onPinChange = { key ->
                 pinKey(key) { typed ->
                     if (change.step == PinChange.Step.CURRENT) {
@@ -232,10 +239,10 @@ fun SettingsScreenContent(
                         val next = change.entered(typed)
                         enteredPin = ""
                         if (next.step == PinChange.Step.DONE) {
-                            pinChange = null
                             scope.launch {
                                 onSetPin(next.newPin)
                                 pinChangedDone = true
+                                pinChange = null
                             }
                         } else pinChange = next
                     }
@@ -256,6 +263,11 @@ fun SettingsScreenContent(
             }
         )
     }
+
+    // The whole page at once froze the phone for a third of a second after the PIN: the first group now, the rest
+    // one per frame. Saveable: back from SOS contacts everything is there, and so is the place on the page.
+    var groups by androidx.compose.runtime.saveable.rememberSaveable { mutableIntStateOf(1) }
+    LaunchedEffect(Unit) { while (groups < 9) { withFrameNanos { }; groups++ } }
 
     Column(Modifier.fillMaxSize().background(Color(0xFF0F172A)).padding(horizontal = 16.dp, vertical = 8.dp)) {
         ScreenHeader(title = i18n(R.string.beheer_instellingen), onBack = onBack)
@@ -286,18 +298,17 @@ fun SettingsScreenContent(
                                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                                     onUpdateTheme(t) 
                                 }
-                                .padding(12.dp),
+                                .padding(horizontal = 4.dp, vertical = 12.dp), // narrow sides: room for long words ("Классическая")
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
                             Box(Modifier.size(24.dp).background(if (t == AppTheme.LIGHT) Color.Black else Color.White, CircleShape))
-                            Text(
-                                text = when(t){ 
+                            com.seniorenlauncher.ui.components.FittedWord(
+                                when(t){ 
                                     AppTheme.CLASSIC -> i18n(R.string.klassiek)
                                     AppTheme.HIGH_CONTRAST -> i18n(R.string.contrast)
                                     AppTheme.LIGHT -> i18n(R.string.licht) 
                                 },
-                                fontSize = 14.sp,
-                                fontWeight = FontWeight.SemiBold,
+                                maxSize = 14f,
                                 color = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
                             )
                         }
@@ -317,9 +328,10 @@ fun SettingsScreenContent(
                             },
                             modifier = Modifier.weight(1f),
                             shape = RoundedCornerShape(20.dp),
-                            colors = if (selected) ButtonDefaults.buttonColors() else ButtonDefaults.filledTonalButtonColors()
+                            colors = if (selected) ButtonDefaults.buttonColors() else ButtonDefaults.filledTonalButtonColors(),
+                            contentPadding = PaddingValues(4.dp) // longer words ("Compacto") stay whole
                         ) {
-                            Text(label, fontSize = 14.sp)
+                            com.seniorenlauncher.ui.components.FittedWord(label, maxSize = 14f, color = LocalContentColor.current, weight = FontWeight.Medium)
                         }
                     }
                 }
@@ -345,11 +357,10 @@ fun SettingsScreenContent(
             }
 
             // --- GROEP 2: APPS & TAAL ---
-            SettingsGroup(title = i18n(R.string.apps_taal), icon = Icons.Default.Language) {
+            if (groups > 1) SettingsGroup(title = i18n(R.string.apps_taal), icon = Icons.Default.Language) {
                 Text(i18n(R.string.taal), fontSize = 16.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = 8.dp))
-                val languages = listOf("nl" to "Nederlands", "en" to "English", "fr" to "Français", "de" to "Deutsch", "ru" to "Русский", "it" to "Italiano")
-                // Two rows of three, so the buttons stay readable on small screens.
-                languages.chunked(3).forEach { rowLanguages ->
+                // The same languages as in the setup, in rows of three so the buttons stay readable on small screens.
+                com.seniorenlauncher.util.LocaleHelper.SUPPORTED.toList().chunked(3).forEach { rowLanguages ->
                 Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     rowLanguages.forEach { (code, name) ->
                         val selected = settings.language == code
@@ -369,6 +380,7 @@ fun SettingsScreenContent(
                             Text(name, fontSize = 12.sp)
                         }
                     }
+                    repeat(3 - rowLanguages.size) { Spacer(Modifier.weight(1f)) }
                 }
                 }
 
@@ -386,7 +398,7 @@ fun SettingsScreenContent(
             }
 
             // --- GROEP 3: VEILIGHEID & NOODHULP ---
-            SettingsGroup(title = i18n(R.string.veiligheid_noodhulp), icon = Icons.Default.Security) {
+            if (groups > 2) SettingsGroup(title = i18n(R.string.veiligheid_noodhulp), icon = Icons.Default.Security) {
                 SettRow(i18n(R.string.medische_noodinfo_bewerken)) { 
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     onNavigate("emergency") 
@@ -427,7 +439,7 @@ fun SettingsScreenContent(
             }
 
             // --- GROEP 3b: BELLEN ---
-            SettingsGroup(title = i18n(R.string.calls_title), icon = Icons.Default.Call) {
+            if (groups > 3) SettingsGroup(title = i18n(R.string.calls_title), icon = Icons.Default.Call) {
                 // Xiaomi: only the permissions that are still off (they stop Telegram calls reaching the launcher).
                 MiuiPermissionRows(rememberMiuiState(), isSenior = false, onlyMissing = true)
                 SettToggle(i18n(R.string.calls_telegram_all), settings.telegramCallsAll) {
@@ -469,7 +481,7 @@ fun SettingsScreenContent(
             }
 
             // --- GROEP 3c: TELEGRAM ---
-            SettingsGroup(title = "Telegram", icon = Icons.Default.Image) {
+            if (groups > 4) SettingsGroup(title = "Telegram", icon = Icons.Default.Image) {
                 SettToggle(i18n(R.string.set_tg_photos), settings.telegramPhotos) {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     onToggleTelegramPhotos()
@@ -483,14 +495,14 @@ fun SettingsScreenContent(
             }
 
             // --- GROEP 3d: OPRUIMEN (close idle apps when the screen is off) ---
-            TidySettingsGroup(
+            if (groups > 5) TidySettingsGroup(
                 settings = settings,
                 onToggleTidy = { haptic.performHapticFeedback(HapticFeedbackType.LongPress); onToggleTidy() },
                 onSetKeepOpenApps = onSetKeepOpenApps
             )
 
             // --- GROEP 4: SYSTEEM & BEHEER ---
-            SettingsGroup(title = i18n(R.string.systeem_beheer), icon = Icons.Default.Build) {
+            if (groups > 6) SettingsGroup(title = i18n(R.string.systeem_beheer), icon = Icons.Default.Build) {
                 SettRow(i18n(R.string.hulp_op_afstand_web)) { 
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     onNavigate("remote_support") 
@@ -509,6 +521,10 @@ fun SettingsScreenContent(
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     pinChange = PinChange.start()
                 }
+
+                HorizontalDivider(Modifier.padding(vertical = 8.dp), thickness = 0.5.dp)
+
+                ConnectedNannies()
 
                 HorizontalDivider(Modifier.padding(vertical = 8.dp), thickness = 0.5.dp)
 
@@ -541,7 +557,7 @@ fun SettingsScreenContent(
             }
 
             // --- GROEP 5: OVER & PRIVACY ---
-            SettingsGroup(title = i18n(R.string.over_privacy), icon = Icons.Default.Info) {
+            if (groups > 7) SettingsGroup(title = i18n(R.string.over_privacy), icon = Icons.Default.Info) {
                 Text(
                     i18n(R.string.app_name) + " " + com.seniorenlauncher.BuildConfig.VERSION_NAME,
                     fontSize = 20.sp,
@@ -601,7 +617,7 @@ fun SettingsScreenContent(
             }
 
             // --- GROEP 6: WAARDERING & TOEKOMST ---
-            SettingsGroup(title = i18n(R.string.waardering), icon = Icons.Default.Favorite) {
+            if (groups > 8) SettingsGroup(title = i18n(R.string.waardering), icon = Icons.Default.Favorite) {
                 Text(
                     i18n(R.string.dit_is_een_open_source),
                     fontSize = 16.sp,
@@ -647,6 +663,43 @@ fun SettingsGroup(title: String, icon: ImageVector, content: @Composable ColumnS
             Spacer(Modifier.height(20.dp))
             content()
         }
+    }
+}
+
+/** The caregivers' Nanny apps that send encrypted commands, with the code to compare and a button to end it. */
+@Composable
+private fun ConnectedNannies() {
+    val context = LocalContext.current
+    var connections by remember { mutableStateOf(com.seniorenlauncher.remote.SecureChannel.connections(context)) }
+    var asking by remember { mutableStateOf<String?>(null) }
+    Text(i18n(R.string.nanny_links), fontSize = 18.sp, fontWeight = FontWeight.Black, color = Color.White, modifier = Modifier.padding(top = 8.dp))
+    Text(
+        i18n(if (connections.isEmpty()) R.string.nanny_links_none else R.string.nanny_links_hint),
+        fontSize = 14.sp, lineHeight = 18.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(vertical = 4.dp)
+    )
+    connections.forEach { c ->
+        Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+            Text("🔒 " + c.number, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Text(i18n(R.string.nanny_link_code, c.code), fontSize = 16.sp, lineHeight = 22.sp)
+            OutlinedButton(onClick = { asking = c.id }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp).heightIn(min = 56.dp)) {
+                Text(i18n(R.string.nanny_link_remove), fontSize = 16.sp, fontWeight = FontWeight.Bold)
+            }
+        }
+    }
+    asking?.let { id ->
+        AlertDialog(
+            onDismissRequest = { asking = null },
+            title = { Text(i18n(R.string.nanny_link_remove), fontWeight = FontWeight.Black) },
+            text = { Text(i18n(R.string.nanny_link_remove_text), fontSize = 18.sp) },
+            confirmButton = {
+                Button(onClick = {
+                    com.seniorenlauncher.remote.SecureChannel.remove(context, id)
+                    connections = com.seniorenlauncher.remote.SecureChannel.connections(context)
+                    asking = null
+                }) { Text(i18n(R.string.nanny_link_remove), fontWeight = FontWeight.Bold) }
+            },
+            dismissButton = { TextButton(onClick = { asking = null }) { Text(i18n(R.string.annuleren)) } }
+        )
     }
 }
 
@@ -827,7 +880,7 @@ fun Switch(
 fun SettingsScreenPreview() {
     SeniorenLauncherTheme {
         SettingsScreenContent(
-            settings = AppSettings(),
+            settings = AppSettings(pinIsSet = true),
             onNavigate = {},
             onBack = {},
             onVerifyPin = { SettingsRepository.PinCheck.Ok },

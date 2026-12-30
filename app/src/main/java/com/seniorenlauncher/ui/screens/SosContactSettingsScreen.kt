@@ -2,13 +2,8 @@ package com.seniorenlauncher.ui.screens
 import com.seniorenlauncher.R
 import com.seniorenlauncher.util.i18n
 
-import android.Manifest
-import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.provider.ContactsContract
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -28,13 +23,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
-import androidx.core.content.ContextCompat
 import com.seniorenlauncher.LauncherApp
 import com.seniorenlauncher.data.model.QuickContact
 import com.seniorenlauncher.ui.components.ScreenHeader
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 @Composable
 fun SosContactSettingsScreen(onBack: () -> Unit) {
@@ -136,48 +128,16 @@ fun SosContactSettingsScreen(onBack: () -> Unit) {
 @Composable
 fun SosContactPickerDialog(onDismiss: () -> Unit, onContactSelected: (String, String) -> Unit) {
     val context = LocalContext.current
-    var contacts by remember { mutableStateOf(emptyList<Pair<String, String>>()) }
+    val phone = com.seniorenlauncher.ui.components.rememberPhoneContacts()
     var searchQuery by remember { mutableStateOf("") }
-    var isLoading by remember { mutableStateOf(true) }
-    
-    val hasPermission = ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED
-    val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (!granted) onDismiss()
+
+    val filteredContacts = remember(searchQuery, phone.list) {
+        phone.list.orEmpty().filter { it.first.contains(searchQuery.trim(), ignoreCase = true) || it.second.contains(searchQuery.trim()) }
     }
 
-    LaunchedEffect(Unit) {
-        if (!hasPermission) {
-            permissionLauncher.launch(Manifest.permission.READ_CONTACTS)
-        } else {
-            withContext(Dispatchers.IO) {
-                val list = mutableListOf<Pair<String, String>>()
-                val cursor = context.contentResolver.query(
-                    ContactsContract.CommonDataKinds.Phone.CONTENT_URI,
-                    arrayOf(ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME, ContactsContract.CommonDataKinds.Phone.NUMBER),
-                    null, null, ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME + " ASC"
-                )
-                cursor?.use {
-                    val nameIdx = it.getColumnIndex(ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME)
-                    val numIdx = it.getColumnIndex(ContactsContract.CommonDataKinds.Phone.NUMBER)
-                    while (it.moveToNext()) {
-                        val name = it.getString(nameIdx)
-                        val num = it.getString(numIdx)
-                        if (name != null && num != null) list.add(name to num)
-                    }
-                }
-                contacts = list.distinctBy { it.second.replace(" ", "").replace("-", "") }
-                isLoading = false
-            }
-        }
-    }
-
-    val filteredContacts = remember(searchQuery, contacts) {
-        if (searchQuery.isBlank()) contacts
-        else contacts.filter { it.first.contains(searchQuery, ignoreCase = true) || it.second.contains(searchQuery) }
-    }
-
-    Dialog(onDismissRequest = onDismiss) {
-        Card(Modifier.fillMaxWidth().fillMaxHeight(0.9f), shape = RoundedCornerShape(28.dp)) {
+    // Its own width: at Android's default one, a text field in a dialog can keep laying itself out.
+    Dialog(onDismissRequest = onDismiss, properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
+        Card(Modifier.padding(horizontal = 16.dp).fillMaxWidth().fillMaxHeight(0.9f), shape = RoundedCornerShape(28.dp)) {
             Column(Modifier.padding(20.dp)) {
                 Text(i18n(R.string.wie_wilt_u_toevoegen), fontSize = 24.sp, fontWeight = FontWeight.Black)
                 
@@ -214,10 +174,8 @@ fun SosContactPickerDialog(onDismiss: () -> Unit, onContactSelected: (String, St
 
                 Spacer(Modifier.height(16.dp))
 
-                if (isLoading) {
-                    Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                        CircularProgressIndicator()
-                    }
+                if (phone.list == null || !phone.allowed) {
+                    com.seniorenlauncher.ui.components.PhoneContactsMissing(phone, Modifier.weight(1f))
                 } else {
                     LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         items(filteredContacts) { contact: Pair<String, String> ->

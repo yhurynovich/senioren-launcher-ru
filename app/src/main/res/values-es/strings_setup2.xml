@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_bg_title">Funcionar en segundo plano</string>
+    <string name="setup_bg_desc">En Ahorro de batería, elija «Sin restricciones». Así el launcher sigue funcionando con la pantalla apagada: llamadas, SOS y alarmas.</string>
+    <string name="setup_notif_title">Permitir notificaciones</string>
+    <string name="setup_notif_desc">Active las notificaciones de Senior Launcher. Hacen falta para las llamadas entrantes, los avisos de medicamentos y el SOS.</string>
+    <string name="adv_app_info">Información de la app Senior Launcher</string>
+    <string name="adv_android_settings">Abrir los ajustes de Android</string>
+    <string name="adv_device_owner">Abrir %1$s</string>
+    <string name="adv_device_owner_hint">Esta app administra el teléfono como propietaria del dispositivo.</string>
+    <string name="adv_device_owner_none">Abrir la app propietaria del dispositivo</string>
+    <string name="adv_device_owner_none_hint">En este teléfono no hay ninguna app propietaria del dispositivo (como OwnDroid).</string>
+    <string name="adv_back">Atrás</string>
+    <string name="setup_same_app_note">Los dos botones configuran la misma app en este teléfono; solo cambian los pasos. Para el teléfono del cuidador hay una app aparte: Senioren Launcher Nanny.</string>
+</resources>

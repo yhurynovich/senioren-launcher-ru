@@ -1,6 +1,6 @@
 # 📱 Senioren Launcher 🛡️
 
-**🌐** [English](README.md) · [Русский](README_RU.md) · [Nederlands](README_NL.md) · [Deutsch](README_DE.md) · [Français](README_FR.md) · **Türkçe** · [العربية](README_AR.md)
+**🌐** [English](README.md) · [Русский](README_RU.md) · [Nederlands](README_NL.md) · [Deutsch](README_DE.md) · [Français](README_FR.md) · [Italiano](README_IT.md) · [Español](README_ES.md) · **Türkçe** · [العربية](README_AR.md)
 
 [![Open Source Love](https://badges.frapsoft.com/os/v1/open-source.svg?v=103)](https://github.com/cma58/senioren-launcher)
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](LICENSE)
@@ -53,7 +53,7 @@ Başlatıcının kurulum sihirbazında iki düğme de (*BEN BAKICIYIM* / *BEN KU
 
 ### 🆘 Acil durum ve güvenlik
 - **SOS düğmesi:** geri sayımdan sonra GPS konumunu içeren bir SMS tüm SOS kişilerine gider (SIM yoksa veya SMS başarısız olursa Telegram ile). Ardından kişiler, biri açana kadar sırayla aranır. Bunun için sessiz mod ve Rahatsız Etmeyin kapatılır.
-- **Yardım ulaşmalı:** hiçbir şey gönderilemezse kırmızı bir ekran bunu açıkça söyler ve acil numara için büyük bir düğme sunar (112, Kuzey Amerika'da 911).
+- **Yardım ulaşmalı:** hiçbir şey gönderilemezse kırmızı bir ekran bunu açıkça söyler ve acil numara için büyük bir düğme sunar (Kuzey Amerika'da ve Latin Amerika'nın çoğunda 911, Kolombiya'da 123, Şili'de 133, diğer yerlerde 112).
 - **Düşme algılama** aynı SOS zincirini başlatır.
 - **Bakıcıda alarm:** bu başlatıcı bakıcının telefonunda da çalışıyorsa, bilinen bir numaradan SOS mesajı geldiğinde tam ekran yüksek sesli bir alarm çalar.
 
@@ -71,15 +71,15 @@ SOS kişileri internet olmadan bile, hepsi `#` ile başlayan kısa komutlarla uz
 - **Sorgulama:** `#WAAR` (konum), `#STATUS` (pil, ses), `#AGENDA_VANDAAG`, `#ZOEK` (telefon bulunması için yüksek sesle çalar) ve daha fazlası. PIN gerekmez.
 - **Değiştirme:** ses, Wi-Fi, yazı boyutu, alarmlar, ilaçlar, tam ekran mesaj, `#UPGRADE` (en yeni sürümü kur) ve daha fazlası. Bunlar için başta bakıcının PIN'i gerekir: `#1234 #VEILIG ON`.
 - Komutlar bir SOS kişisinden **SMS** ve **Telegram mesajı** olarak çalışır. Yalnızca SOS kişilerine uyulur; telefon numarasının tamamı karşılaştırılır.
-- **İngilizce ve Fransızca adlar** da çalışır: `#WAAR` yerine `#WHERE` / `#OÙ`, `#ZOEK` yerine `#FIND` / `#TROUVER`, `#1234 #VEILIG ON` yerine `#1234 #SAFE ON` vb. (tablo: [COMMANDS.md](COMMANDS.md)).
+- **İngilizce ve Fransızca adlar** da çalışır: `#WAAR` yerine `#WHERE` / `#OÙ`, `#ZOEK` yerine `#FIND` / `#TROUVER`, `#1234 #VEILIG ON` yerine `#1234 #SAFE ON` vb. (tablo: [COMMANDS.md](COMMANDS.md)); İspanyolca adlar da vardır: `#DÓNDE`, `#BUSCAR` (tablo: [COMMANDS_ES.md](COMMANDS_ES.md)).
 - Yanıtlar **yaşlının telefonunun dilinde** gelir; komutların kendisi her dilde aynıdır.
 - Uzaktan bir şey değiştirildiğinde yaşlı her zaman bir bildirim alır ve kimin değiştirdiğini görür.
 
 ---
 
 ## 🌍 Diller
-- **Rusça (varsayılan), Felemenkçe, İngilizce, Fransızca, Almanca, Türkçe, Arapça ve İtalyanca**; dil sihirbazın ilk ekranında seçilir (sonra *Ayarlar*'dan değiştirilebilir). Arapça sağdan sola gösterilir.
-- Fransızca, Almanca, Türkçe ve Arapça makine destekli çevirilerdir; anadili konuşanların düzeltmeleri memnuniyetle karşılanır, bkz. [CONTRIBUTING_EN.md](CONTRIBUTING_EN.md).
+- **Rusça (varsayılan), Felemenkçe, İngilizce, Fransızca, Almanca, Türkçe, Arapça, İtalyanca ve İspanyolca**; dil sihirbazın ilk ekranında seçilir (sonra *Ayarlar*'dan değiştirilebilir). Arapça sağdan sola gösterilir.
+- Fransızca, Almanca, Türkçe, Arapça ve İspanyolca makine destekli çevirilerdir; anadili konuşanların düzeltmeleri memnuniyetle karşılanır, bkz. [CONTRIBUTING_EN.md](CONTRIBUTING_EN.md).
 - İtalyanca çeviri: [studioimmaginario-ship-it](https://github.com/studioimmaginario-ship-it).
 - Hava durumu için yer arama ve sesli okuma seçilen dili izler.
 
@@ -98,7 +98,7 @@ Başlatıcının kendi sunucusu yoktur ve bize hiçbir veri göndermez. Mesajlar
 ## 🛠️ Teknik ayrıntılar
 - **Jetpack Compose** arayüzü, **Room** veritabanı, 7/24 güvenilirlik için **WorkManager** ve ön plan hizmetleri, MVVM.
 - **Telegram:** TDLib (mesajlar, arama sinyalleşmesi) ve NTgCalls (WebRTC medyası); bkz. [TELEGRAM.md](TELEGRAM.md).
-- **Metinler:** 8 dilde `res/values*/` (kaynakların varsayılanı Felemenkçe); kod, hizmetlerde ve alıcılarda da çalışan `i18n(R.string.key, args)` kullanır.
+- **Metinler:** 9 dilde `res/values*/` (kaynakların varsayılanı Felemenkçe); kod, hizmetlerde ve alıcılarda da çalışan `i18n(R.string.key, args)` kullanır.
 - **Gereksinimler:** `minSdk 26`, `compileSdk 37`, JDK 17; Gradle wrapper dahildir.
 
 ### 🔧 Kaynaktan derleme
@@ -126,7 +126,7 @@ Telegram için kendi `telegram.properties` dosyanız gerekir (bkz. [TELEGRAM.md]
 ---
 
 ## 📚 Diğer belgeler
-Ayrıntılı kılavuzlar İngilizce, Rusça ve Felemenkçe olarak mevcuttur.
+Ayrıntılı kılavuzlar İngilizce, Rusça ve Felemenkçe olarak mevcuttur; kılavuz ve komutlar İspanyolca da vardır: [DOCS_ADMIN_ES.md](DOCS_ADMIN_ES.md), [COMMANDS_ES.md](COMMANDS_ES.md).
 
 | Belge | English | Русский | Nederlands |
 |:---|:---|:---|:---|
@@ -137,7 +137,7 @@ Ayrıntılı kılavuzlar İngilizce, Rusça ve Felemenkçe olarak mevcuttur.
 | Davranış kuralları | [CODE_OF_CONDUCT_EN.md](CODE_OF_CONDUCT_EN.md) | [CODE_OF_CONDUCT_RU.md](CODE_OF_CONDUCT_RU.md) | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) |
 
 ## 🙏 Teşekkürler
-Senioren Launcher'ı **Amine ([cma58](https://github.com/cma58))** geliştirdi; orijinal uygulama: [cma58/senioren-launcher](https://github.com/cma58/senioren-launcher). Ana ekran, SOS ve düşme algılama, ilaç hatırlatıcıları, hava durumu tavsiyeleri ve ilk SMS uzaktan komutları bu çalışmadan gelir. [Yury](https://github.com/yhurynovich) tarafından sürdürülen bu fork; yedi dil, Telegram mesajları ve aramaları, PIN korumalı uzaktan komutlar ve otomatik güncellemeler ekler. Teşekkürler, Amine!
+Senioren Launcher'ı **Amine ([cma58](https://github.com/cma58))** geliştirdi; orijinal uygulama: [cma58/senioren-launcher](https://github.com/cma58/senioren-launcher). Ana ekran, SOS ve düşme algılama, ilaç hatırlatıcıları, hava durumu tavsiyeleri ve ilk SMS uzaktan komutları bu çalışmadan gelir. [Yury](https://github.com/yhurynovich) tarafından sürdürülen bu fork; sekiz dil, Telegram mesajları ve aramaları, PIN korumalı uzaktan komutlar ve otomatik güncellemeler ekler. Teşekkürler, Amine!
 
 ## ❤️ Destek
 Senioren Launcher ücretsizdir ve açık kaynak kalacaktır. Yaşlılar için dijital katılım bir lüks değil, bir haktır.

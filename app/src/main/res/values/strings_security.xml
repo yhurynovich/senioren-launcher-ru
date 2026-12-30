@@ -11,6 +11,12 @@
     <string name="pin_mismatch">De twee PIN-codes waren niet gelijk. Kies de nieuwe PIN opnieuw.</string>
     <string name="pin_weak">Deze PIN is te makkelijk te raden. Kies een andere.</string>
     <string name="pin_same">Dit is de huidige PIN. Kies een andere.</string>
-    <string name="pin_factory_hint">Er is nog geen PIN gekozen: voer de fabrieks-PIN 1234 in.</string>
+    <string name="pin_choose_own">Iedereen kent de fabrieks-PIN 1234. Kies een eigen PIN; daarna gaan de instellingen open.</string>
     <string name="pin_changed_nanny">Uw SOS-contacten hebben een bericht gekregen dat de PIN is veranderd (de PIN zelf staat er niet in). Gebruikt u de app Senioren Launcher Nanny? Vul de nieuwe PIN daar ook in bij Beheerders-PIN. Tot dan worden de opdrachten van de Nanny geweigerd.</string>
+    <string name="nanny_links">Versleutelde verbindingen met de Nanny</string>
+    <string name="nanny_links_none">Nog geen. In de Nanny-app: Instellingen → Opdrachten versleutelen. Zelf getypte opdrachten blijven werken.</string>
+    <string name="nanny_links_hint">Deze Nanny-apps sturen versleutelde opdrachten. De code moet dezelfde zijn als in de Nanny-app; zo niet, verwijder de verbinding.</string>
+    <string name="nanny_link_code">Code: %1$s</string>
+    <string name="nanny_link_remove">Verbinding verwijderen</string>
+    <string name="nanny_link_remove_text">De Nanny-app op die telefoon moet daarna opnieuw verbinding maken. Zelf getypte opdrachten blijven werken.</string>
 </resources>

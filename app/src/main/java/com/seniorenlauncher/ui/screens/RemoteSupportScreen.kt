@@ -67,7 +67,7 @@ fun RemoteSupportScreen(onBack: () -> Unit) {
                     .fillMaxWidth()
                     .height(90.dp),
                 shape = RoundedCornerShape(24.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4A5568))
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4A5568), contentColor = Color.White)
             ) {
                 Icon(Icons.Default.Launch, null, modifier = Modifier.size(32.dp))
                 Spacer(Modifier.width(12.dp))

@@ -27,6 +27,8 @@
     <string name="rc_upgrade_done">⬆️ ✅ %1$s sürümüne güncellendi (önceki: %2$s)</string>
     <string name="rc_privacy">Gizlilik</string>
     <string name="rc_calls">Aramalar</string>
+    <string name="rc_no_sim">SIM kart yok</string>
+    <string name="rc_only_telegram">yalnızca Telegram ile</string>
     <string name="rc_yes_ok">OK</string>
     <string name="rc_no">HAYIR</string>
     <string name="rc_font_size">✅ Yazı boyutu seviyesi %1$d</string>
@@ -119,4 +121,5 @@
     <string name="rc_sos_bar">SOS çubuğu</string>
     <string name="rc_volume_guard">Zil sesini koru</string>
     <string name="rc_pin_changed_on_phone">🔐 Bu telefonun yardımcı PIN\'i Ayarlar\'da değiştirildi. Nanny uygulamasını mı kullanıyorsunuz? Yeni PIN\'i orada Yardımcı PIN\'i bölümüne girin.</string>
+    <string name="rc_delete_contact_usage">❌ #VERWIJDER_CONTACT [ad]</string>
 </resources>

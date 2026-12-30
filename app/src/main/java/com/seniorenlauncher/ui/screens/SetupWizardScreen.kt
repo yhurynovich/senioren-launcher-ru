@@ -1,9 +1,7 @@
 package com.seniorenlauncher.ui.screens
 import com.seniorenlauncher.util.i18n
 
-import android.content.Context
 import android.os.Build
-import android.provider.ContactsContract
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
@@ -22,6 +20,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.activity.compose.BackHandler
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -37,9 +36,7 @@ import androidx.compose.ui.window.Dialog
 import com.seniorenlauncher.LauncherApp
 import com.seniorenlauncher.data.model.*
 import com.seniorenlauncher.ui.screens.setup.*
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
-import androidx.compose.ui.res.stringResource
+import com.seniorenlauncher.ui.components.tapGuard
 import com.seniorenlauncher.R
 
 /** Height the wizard screens were designed for; shorter screens get everything scaled down to fit. */
@@ -58,14 +55,15 @@ fun SetupWizardScreen(
  * - keeps clear of the navigation bar, camera cutout and keyboard (the app draws edge-to-edge, and
  *   without this the bottom button sat under the 3-button navigation bar);
  * - scales all sizes (dp and sp) with the available height, so small screens, a large "Display size"
- *   or a large system font don't push the button off screen. Never scales up.
+ *   or a large system font don't push the button off screen. Never scales up;
+ * - in the colours of the theme: with the Light theme (setting up again) the text was dark on dark blue.
  */
 @Composable
 private fun WizardFrame(content: @Composable () -> Unit) {
     BoxWithConstraints(
         Modifier
             .fillMaxSize()
-            .background(Color(0xFF0F172A))
+            .background(MaterialTheme.colorScheme.background)
             .windowInsetsPadding(WindowInsets.safeDrawing)
     ) {
         val d = androidx.compose.ui.platform.LocalDensity.current
@@ -74,7 +72,8 @@ private fun WizardFrame(content: @Composable () -> Unit) {
         val needed = WIZARD_DESIGN_HEIGHT_DP * (0.6f + 0.4f * font)
         val scale = (maxHeight.value / needed).coerceIn(0.6f, 1f)
         CompositionLocalProvider(
-            androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(d.density * scale, font)
+            androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(d.density * scale, font),
+            LocalContentColor provides MaterialTheme.colorScheme.onBackground
         ) {
             Box(Modifier.fillMaxSize()) { content() }
         }
@@ -103,12 +102,14 @@ private fun SetupWizardContent(
 ) {
     val settings by settingsVm.settings.collectAsState()
     
-    var flow by remember { mutableStateOf(WizardSetupFlow.NONE) }
-    var caregiverStep by remember { mutableIntStateOf(1) }
-    var seniorStep by remember { mutableIntStateOf(1) }
+    // Saveable: Android may stop the app while the helper is in Android's own settings (Xiaomi does so readily);
+    // the wizard then goes on where it was.
+    var flow by rememberSaveable { mutableStateOf(WizardSetupFlow.NONE) }
+    var caregiverStep by rememberSaveable { mutableIntStateOf(1) }
+    var seniorStep by rememberSaveable { mutableIntStateOf(1) }
     // True when the user chose "I am the user" without a caregiver first: then the permission
     // and default-app steps must be part of the senior flow, because nobody else has done them.
-    var seniorDirect by remember { mutableStateOf(false) }
+    var seniorDirect by rememberSaveable { mutableStateOf(false) }
 
     val ctx = LocalContext.current
     if (!settings.privacyAccepted && !com.seniorenlauncher.util.LocaleHelper.isChosen(ctx)) {
@@ -122,7 +123,8 @@ private fun SetupWizardContent(
     }
 
     if (!settings.privacyAccepted) {
-        PrivacyConsentScreen(onAccepted = { settingsVm.acceptPrivacy() })
+        // Right after the choice of a language: that tap must not agree to anything.
+        Box(Modifier.fillMaxSize().tapGuard()) { PrivacyConsentScreen(onAccepted = { settingsVm.acceptPrivacy() }) }
         return
     }
 
@@ -142,54 +144,57 @@ private fun SetupWizardContent(
         }
     }
 
-    when (flow) {
-        WizardSetupFlow.NONE -> {
-            FlowSelectionScreen(onFlowSelected = {
-                seniorDirect = (it == WizardSetupFlow.SENIOR)
-                seniorStep = 1
-                flow = it
-            })
-        }
-        WizardSetupFlow.CAREGIVER -> {
-            when (caregiverStep) {
-                1 -> PermissionsSetupScreen(onNext = { caregiverStep = 2 }, isSenior = false)
-                2 -> SystemPermissionsSetupScreen(onNext = { caregiverStep = 3 }, isSenior = false)
-                3 -> TidySetupScreen(onNext = { caregiverStep = 4 }, settingsVm = settingsVm)
-                4 -> DefaultAppsSetupScreen(onNext = { caregiverStep = 5 }, isSenior = false)
-                5 -> SosSetupScreen(onNext = { caregiverStep = 6 }, settingsVm = settingsVm)
-                6 -> FallDetectionSetupScreen(onNext = { caregiverStep = 7 }, settingsVm = settingsVm)
-                7 -> SecuritySetupScreen(onNext = { caregiverStep = 8 }, settingsVm = settingsVm)
-                CAREGIVER_LAST_STEP -> HandoverScreen(onNext = {
-                    flow = WizardSetupFlow.SENIOR
+    // Pressing Next twice must not skip a step unseen.
+    Box(Modifier.fillMaxSize().tapGuard(key = Triple(flow, caregiverStep, seniorStep))) {
+        when (flow) {
+            WizardSetupFlow.NONE -> {
+                FlowSelectionScreen(onFlowSelected = {
+                    seniorDirect = (it == WizardSetupFlow.SENIOR)
                     seniorStep = 1
+                    flow = it
                 })
-                else -> {}
             }
-        }
-        WizardSetupFlow.SENIOR -> {
-            val contactDao = remember { LauncherApp.instance.database.contactDao() }
-            val sosCount by contactDao.getSosContacts().collectAsState(initial = emptyList())
-
-            when (seniorStep) {
-                1 -> SeniorWelcomeStep(onNext = { seniorStep = if (seniorDirect) 2 else 5 })
-                2 -> PermissionsSetupScreen(onNext = { seniorStep = 3 }, isSenior = true)
-                3 -> DefaultAppsSetupScreen(onNext = { seniorStep = 5 }, isSenior = true)
-                5 -> SeniorReadingStep(onNext = { seniorStep = 6 }, settingsVm = settingsVm)
-                6 -> SeniorColorsStep(onNext = { seniorStep = 7 }, settingsVm = settingsVm)
-                7 -> {
-                    if (sosCount.isNotEmpty()) {
-                        LaunchedEffect(Unit) {
-                            settingsVm.completeSetup()
-                            onFinished()
-                        }
-                    } else {
-                        SeniorEmergencyStep(onNext = { 
-                            settingsVm.completeSetup()
-                            onFinished()
-                        })
-                    }
+            WizardSetupFlow.CAREGIVER -> {
+                when (caregiverStep) {
+                    1 -> PermissionsSetupScreen(onNext = { caregiverStep = 2 }, isSenior = false)
+                    2 -> SystemPermissionsSetupScreen(onNext = { caregiverStep = 3 }, isSenior = false)
+                    3 -> TidySetupScreen(onNext = { caregiverStep = 4 }, settingsVm = settingsVm)
+                    4 -> DefaultAppsSetupScreen(onNext = { caregiverStep = 5 }, isSenior = false)
+                    5 -> SosSetupScreen(onNext = { caregiverStep = 6 }, settingsVm = settingsVm)
+                    6 -> FallDetectionSetupScreen(onNext = { caregiverStep = 7 }, settingsVm = settingsVm)
+                    7 -> SecuritySetupScreen(onNext = { caregiverStep = 8 }, settingsVm = settingsVm)
+                    CAREGIVER_LAST_STEP -> HandoverScreen(onNext = {
+                        flow = WizardSetupFlow.SENIOR
+                        seniorStep = 1
+                    })
+                    else -> {}
                 }
-                else -> {}
+            }
+            WizardSetupFlow.SENIOR -> {
+                val contactDao = remember { LauncherApp.instance.database.contactDao() }
+                val sosCount by contactDao.getSosContacts().collectAsState(initial = emptyList())
+
+                when (seniorStep) {
+                    1 -> SeniorWelcomeStep(onNext = { seniorStep = if (seniorDirect) 2 else 5 })
+                    2 -> PermissionsSetupScreen(onNext = { seniorStep = 3 }, isSenior = true)
+                    3 -> DefaultAppsSetupScreen(onNext = { seniorStep = 5 }, isSenior = true)
+                    5 -> SeniorReadingStep(onNext = { seniorStep = 6 }, settingsVm = settingsVm)
+                    6 -> SeniorColorsStep(onNext = { seniorStep = 7 }, settingsVm = settingsVm)
+                    7 -> {
+                        if (sosCount.isNotEmpty()) {
+                            LaunchedEffect(Unit) {
+                                settingsVm.completeSetup()
+                                onFinished()
+                            }
+                        } else {
+                            SeniorEmergencyStep(onNext = { 
+                                settingsVm.completeSetup()
+                                onFinished()
+                            })
+                        }
+                    }
+                    else -> {}
+                }
             }
         }
     }
@@ -249,7 +254,7 @@ fun PrivacyConsentScreen(onAccepted: () -> Unit) {
         Spacer(Modifier.height(32.dp))
         
         Text(
-            text = stringResource(R.string.privacy_title).uppercase(),
+            text = i18n(R.string.privacy_title).uppercase(),
             fontSize = 32.sp,
             fontWeight = FontWeight.Black,
             textAlign = TextAlign.Center,
@@ -268,24 +273,24 @@ fun PrivacyConsentScreen(onAccepted: () -> Unit) {
             Column(Modifier.padding(24.dp)) {
                 PrivacyPoint(
                     icon = Icons.Default.Lock,
-                    title = stringResource(R.string.privacy_promise_title),
-                    description = stringResource(R.string.privacy_promise_desc)
+                    title = i18n(R.string.privacy_promise_title),
+                    description = i18n(R.string.privacy_promise_desc)
                 )
                 
                 Spacer(Modifier.height(20.dp))
                 
                 PrivacyPoint(
                     icon = Icons.Default.Gavel,
-                    title = stringResource(R.string.privacy_processing_title),
-                    description = stringResource(R.string.privacy_processing_desc)
+                    title = i18n(R.string.privacy_processing_title),
+                    description = i18n(R.string.privacy_processing_desc)
                 )
                 
                 Spacer(Modifier.height(20.dp))
                 
                 PrivacyPoint(
                     icon = Icons.Default.Info,
-                    title = stringResource(R.string.privacy_rights_title),
-                    description = stringResource(R.string.privacy_rights_desc)
+                    title = i18n(R.string.privacy_rights_title),
+                    description = i18n(R.string.privacy_rights_desc)
                 )
             }
         }
@@ -321,7 +326,7 @@ fun PrivacyConsentScreen(onAccepted: () -> Unit) {
             shape = RoundedCornerShape(40.dp),
             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF3B82F6))
         ) {
-            Text(stringResource(R.string.privacy_accept).uppercase(), fontSize = 24.sp, fontWeight = FontWeight.Black)
+            Text(i18n(R.string.privacy_accept).uppercase(), fontSize = 24.sp, fontWeight = FontWeight.Black)
         }
         
         Spacer(Modifier.height(16.dp))
@@ -334,6 +339,7 @@ fun FlowSelectionScreen(onFlowSelected: (WizardSetupFlow) -> Unit) {
         modifier = Modifier
             .fillMaxSize()
             .background(Color(0xFF0F172A)) // Slate 900
+            .verticalScroll(rememberScrollState())
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
@@ -395,41 +401,17 @@ fun FlowSelectionScreen(onFlowSelected: (WizardSetupFlow) -> Unit) {
 
 @Composable
 fun ContactPickerDialog(onDismiss: () -> Unit, onContactSelected: (String, String) -> Unit) {
-    val context = LocalContext.current
-    var contacts by remember { mutableStateOf(emptyList<Pair<String, String>>()) }
+    val phone = com.seniorenlauncher.ui.components.rememberPhoneContacts()
     var searchQuery by remember { mutableStateOf("") }
-    var isLoading by remember { mutableStateOf(true) }
-    
-    LaunchedEffect(Unit) {
-        withContext(Dispatchers.IO) {
-            val list = mutableListOf<Pair<String, String>>()
-            val cursor = context.contentResolver.query(
-                ContactsContract.CommonDataKinds.Phone.CONTENT_URI,
-                arrayOf(ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME, ContactsContract.CommonDataKinds.Phone.NUMBER),
-                null, null, ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME + " ASC"
-            )
-            cursor?.use {
-                val nameIdx = it.getColumnIndex(ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME)
-                val numIdx = it.getColumnIndex(ContactsContract.CommonDataKinds.Phone.NUMBER)
-                while (it.moveToNext()) {
-                    val name = it.getString(nameIdx)
-                    val num = it.getString(numIdx)
-                    if (name != null && num != null) list.add(name to num)
-                }
-            }
-            contacts = list.distinctBy { it.second.replace(" ", "") }
-            isLoading = false
-        }
+
+    val filteredContacts = remember(searchQuery, phone.list) {
+        phone.list.orEmpty().filter { it.first.contains(searchQuery.trim(), ignoreCase = true) || it.second.contains(searchQuery.trim()) }
     }
 
-    val filteredContacts = remember(searchQuery, contacts) {
-        if (searchQuery.isBlank()) contacts
-        else contacts.filter { it.first.contains(searchQuery, ignoreCase = true) || it.second.contains(searchQuery) }
-    }
-
-    Dialog(onDismissRequest = onDismiss) {
+    // Its own width: at Android's default one, a text field in a dialog can keep laying itself out.
+    Dialog(onDismissRequest = onDismiss, properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
         Card(
-            Modifier.fillMaxWidth().fillMaxHeight(0.9f),
+            Modifier.padding(horizontal = 16.dp).fillMaxWidth().fillMaxHeight(0.9f),
             shape = RoundedCornerShape(40.dp),
             border = BorderStroke(1.dp, Color.White.copy(alpha = 0.1f)),
             colors = CardDefaults.cardColors(containerColor = Color(0xFF1E293B))
@@ -459,10 +441,8 @@ fun ContactPickerDialog(onDismiss: () -> Unit, onContactSelected: (String, Strin
 
                 Spacer(Modifier.height(20.dp))
 
-                if (isLoading) {
-                    Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                        CircularProgressIndicator(color = Color(0xFF3B82F6))
-                    }
+                if (phone.list == null || !phone.allowed) {
+                    com.seniorenlauncher.ui.components.PhoneContactsMissing(phone, Modifier.weight(1f))
                 } else {
                     LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         items(filteredContacts) { contact ->

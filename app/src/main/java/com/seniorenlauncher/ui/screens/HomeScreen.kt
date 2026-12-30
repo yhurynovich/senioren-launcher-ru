@@ -188,6 +188,8 @@ fun HomeScreenContent(
     // Totaal aantal items inclusief de i18n(R.string.toevoegen) knop
     val totalItemsCount = allVisibleApps.size + 1
 
+    // Everything on Home but SOS: that must work at once, always.
+    val tapGuard = rememberTapGuard()
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         containerColor = MaterialTheme.colorScheme.background,
@@ -211,13 +213,17 @@ fun HomeScreenContent(
                 .padding(innerPadding)
         ) {
             // Top Bar: Clock, Battery & Notifications
-            HomeTopBar(
-                notificationCount = activeNotificationsCount,
-                onNotificationsClick = { onNavigate("notifications") }
-            )
+            Box(Modifier.tapGuard(tapGuard)) {
+                HomeTopBar(
+                    notificationCount = activeNotificationsCount,
+                    onNotificationsClick = { onNavigate("notifications") }
+                )
+            }
+
+            SosPermissionCard()
 
             // Status Card: Alleen nog voor Medicijnen
-            if (pendingMedsCount > 0) {
+            if (pendingMedsCount > 0) Box(Modifier.tapGuard(tapGuard)) {
                 HomeStatusCard(
                     pendingMedsCount = pendingMedsCount,
                     onMedsClick = { onNavigate("meds") }
@@ -242,19 +248,13 @@ fun HomeScreenContent(
             val centerPad = ((availH - gridH) / 2).coerceAtLeast(0.dp)
             val appsPerPage = rows * cols
             val pageCount = max(1, ceil(totalItemsCount.toDouble() / appsPerPage.toDouble()).toInt())
-            val pagerState = rememberPagerState(pageCount = { pageCount })
+            // Home button: page 1, also when Home comes back from another screen (nothing to restore under a new key).
+            val homePresses by com.seniorenlauncher.util.HomeButton.presses.collectAsState()
+            val pagerState = key(homePresses) { rememberPagerState(pageCount = { pageCount }) }
             val pagerScope = rememberCoroutineScope()
             // Back on page 2 or later goes to page 1 (on page 1 it does nothing: MainActivity keeps the launcher open).
             BackHandler(enabled = pagerState.currentPage > 0) {
                 pagerScope.launch { pagerState.animateScrollToPage(0) }
-            }
-            // Home button: page 1.
-            val homePressed by com.seniorenlauncher.util.HomeButton.firstPage.collectAsState()
-            LaunchedEffect(homePressed) {
-                if (homePressed) {
-                    pagerState.scrollToPage(0)
-                    com.seniorenlauncher.util.HomeButton.firstPageShown()
-                }
             }
 
             Column(Modifier.fillMaxSize()) {
@@ -291,6 +291,7 @@ fun HomeScreenContent(
                             } else 0,
                             weatherText = app.weatherOverlay,
                             heightOverride = tileH,
+                            modifier = if (app.id == SOS_TILE_ID) Modifier else Modifier.tapGuard(tapGuard),
                             onClick = {
                                 when {
                                     app.id == "camera" -> AppLauncher.openSystemCamera(context)
@@ -325,6 +326,7 @@ fun HomeScreenContent(
                             color = Color(0xFF718096),
                             small = settings.layout == LayoutType.GRID_3x4,
                             heightOverride = tileH,
+                            modifier = Modifier.tapGuard(tapGuard),
                             onClick = onAddApp
                         )
                     }

@@ -1,6 +1,6 @@
 # 📱 Senioren Launcher 🛡️
 
-**🌐** [English](README.md) · [Русский](README_RU.md) · **Nederlands** · [Deutsch](README_DE.md) · [Français](README_FR.md) · [Türkçe](README_TR.md) · [العربية](README_AR.md)
+**🌐** [English](README.md) · [Русский](README_RU.md) · **Nederlands** · [Deutsch](README_DE.md) · [Français](README_FR.md) · [Italiano](README_IT.md) · [Español](README_ES.md) · [Türkçe](README_TR.md) · [العربية](README_AR.md)
 
 [![Open Source Love](https://badges.frapsoft.com/os/v1/open-source.svg?v=103)](https://github.com/cma58/senioren-launcher)
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](LICENSE)
@@ -53,7 +53,7 @@ De meeste smartphones zijn gemaakt voor mensen die ermee opgegroeid zijn. Deze l
 
 ### 🆘 Nood en veiligheid
 - **SOS-knop:** na een aftelling gaat een sms met de GPS-locatie naar alle SOS-contacten (via Telegram als er geen simkaart is of de sms mislukt). Daarna worden de contacten om de beurt gebeld tot iemand opneemt. Stille modus en Niet storen worden hiervoor uitgezet.
-- **Hulp moet aankomen:** lukte het versturen niet, dan zegt een rood scherm dat duidelijk en biedt een grote knop voor het alarmnummer (112, of 911 in Noord-Amerika).
+- **Hulp moet aankomen:** lukte het versturen niet, dan zegt een rood scherm dat duidelijk en biedt een grote knop voor het alarmnummer (911 in Noord-Amerika en het grootste deel van Latijns-Amerika, 123 in Colombia, 133 in Chili, anders 112).
 - **Valdetectie** start dezelfde SOS-keten.
 - **Alarm bij de mantelzorger:** draait deze launcher ook op de telefoon van de mantelzorger, dan klinkt daar een luid alarm over het hele scherm zodra een SOS-bericht van een bekend nummer binnenkomt.
 
@@ -71,15 +71,15 @@ SOS-contacten kunnen op afstand helpen, ook zonder internet, met korte commando'
 - **Opvragen:** `#WAAR` (locatie), `#STATUS` (batterij, volume), `#AGENDA_VANDAAG`, `#ZOEK` (de telefoon gaat hard rinkelen om hem te vinden) en meer. Die werken zonder PIN.
 - **Wijzigen:** volume, wifi, tekstgrootte, wekkers, medicijnen, een bericht over het hele scherm, `#UPGRADE` (nieuwste versie installeren) en meer. Daarvoor is de PIN van de beheerder vooraan nodig: `#1234 #VEILIG AAN`.
 - Commando's werken per **sms** en als **Telegram-bericht** van een SOS-contact. Alleen SOS-contacten worden gehoorzaamd, vergeleken op het volledige telefoonnummer.
-- Ook **Engelse en Franse namen** werken: `#WHERE` / `#OÙ` voor `#WAAR`, `#FIND` / `#TROUVER` voor `#ZOEK`, `#1234 #SAFE ON` voor `#1234 #VEILIG ON`, enzovoort (tabel in [COMMANDS_NL.md](COMMANDS_NL.md)).
+- Ook **Engelse en Franse namen** werken: `#WHERE` / `#OÙ` voor `#WAAR`, `#FIND` / `#TROUVER` voor `#ZOEK`, `#1234 #SAFE ON` voor `#1234 #VEILIG ON`, enzovoort (tabel in [COMMANDS_NL.md](COMMANDS_NL.md)); ook Spaanse namen: `#DÓNDE`, `#BUSCAR` (tabel in [COMMANDS_ES.md](COMMANDS_ES.md)).
 - Antwoorden komen in de **taal van de telefoon van de senior**; de commando's zelf zijn in elke taal hetzelfde.
 - De senior krijgt altijd een melding als er op afstand iets is gewijzigd, en door wie.
 
 ---
 
 ## 🌍 Talen
-- **Russisch (standaard), Nederlands, Engels, Frans, Duits, Turks, Arabisch en Italiaans**; de taal wordt gekozen op het eerste scherm van de wizard (later te wijzigen in *Instellingen*). Arabisch wordt van rechts naar links getoond.
-- Frans, Duits, Turks en Arabisch zijn machinaal ondersteunde vertalingen; verbeteringen door moedertaalsprekers zijn welkom, zie [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Russisch (standaard), Nederlands, Engels, Frans, Duits, Turks, Arabisch, Italiaans en Spaans**; de taal wordt gekozen op het eerste scherm van de wizard (later te wijzigen in *Instellingen*). Arabisch wordt van rechts naar links getoond.
+- Frans, Duits, Turks, Arabisch en Spaans zijn machinaal ondersteunde vertalingen; verbeteringen door moedertaalsprekers zijn welkom, zie [CONTRIBUTING.md](CONTRIBUTING.md).
 - De Italiaanse vertaling is van [studioimmaginario-ship-it](https://github.com/studioimmaginario-ship-it).
 - Het zoeken van een plaats voor het weer en de voorleesstem volgen de gekozen taal.
 
@@ -98,7 +98,7 @@ De launcher heeft geen eigen server en stuurt geen gegevens naar ons. Berichten 
 ## 🛠️ Technische details
 - UI in **Jetpack Compose**, **Room**-database, **WorkManager** en foreground services voor 24/7 betrouwbaarheid, MVVM.
 - **Telegram:** TDLib (berichten, signalering van gesprekken) en NTgCalls (WebRTC-media); zie [TELEGRAM.md](TELEGRAM.md).
-- **Teksten:** `res/values*/` (Nederlands is de standaard van de resources) in 8 talen; de code gebruikt `i18n(R.string.key, args)`, dat ook in services en receivers werkt.
+- **Teksten:** `res/values*/` (Nederlands is de standaard van de resources) in 9 talen; de code gebruikt `i18n(R.string.key, args)`, dat ook in services en receivers werkt.
 - **Vereisten:** `minSdk 26`, `compileSdk 37`, JDK 17; de Gradle-wrapper zit erbij.
 
 ### 🔧 Zelf bouwen
@@ -126,7 +126,7 @@ Voor Telegram is een eigen `telegram.properties` nodig (zie [TELEGRAM.md](TELEGR
 ---
 
 ## 📚 Meer documentatie
-De uitgebreide handleidingen zijn er in het Engels, Russisch en Nederlands.
+De uitgebreide handleidingen zijn er in het Engels, Russisch en Nederlands; de handleiding en de commando's ook in het Spaans: [DOCS_ADMIN_ES.md](DOCS_ADMIN_ES.md), [COMMANDS_ES.md](COMMANDS_ES.md).
 
 | Document | English | Русский | Nederlands |
 |:---|:---|:---|:---|
@@ -137,7 +137,7 @@ De uitgebreide handleidingen zijn er in het Engels, Russisch en Nederlands.
 | Gedragscode | [CODE_OF_CONDUCT_EN.md](CODE_OF_CONDUCT_EN.md) | [CODE_OF_CONDUCT_RU.md](CODE_OF_CONDUCT_RU.md) | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) |
 
 ## 🙏 Met dank aan
-De Senioren Launcher is gemaakt door **Amine ([cma58](https://github.com/cma58))**; de oorspronkelijke app staat op [cma58/senioren-launcher](https://github.com/cma58/senioren-launcher). Het startscherm, SOS en valdetectie, medicijnherinneringen, weeradvies en de eerste SMS-commando's komen uit dat werk. Deze fork, onderhouden door [Yury](https://github.com/yhurynovich), voegt de zeven talen, Telegram-berichten en -gesprekken, met PIN beveiligde commando's op afstand en zelf-updates toe. Bedankt, Amine!
+De Senioren Launcher is gemaakt door **Amine ([cma58](https://github.com/cma58))**; de oorspronkelijke app staat op [cma58/senioren-launcher](https://github.com/cma58/senioren-launcher). Het startscherm, SOS en valdetectie, medicijnherinneringen, weeradvies en de eerste SMS-commando's komen uit dat werk. Deze fork, onderhouden door [Yury](https://github.com/yhurynovich), voegt de acht talen, Telegram-berichten en -gesprekken, met PIN beveiligde commando's op afstand en zelf-updates toe. Bedankt, Amine!
 
 ## ❤️ Steun
 De Senioren Launcher is en blijft gratis en open source. Digitale inclusie voor ouderen is een recht, geen luxe.

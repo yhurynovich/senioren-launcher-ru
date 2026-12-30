@@ -34,6 +34,21 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+      # The screen tests run on whole Android versions (about 550 MB), which Robolectric downloads itself,
+      # outside Gradle's cache. Maven Central sometimes refuses that (error 429), and then the tests fail.
+      # The key changes only with Robolectric's version or the Android versions named in the tests.
+      - name: Robolectric cache key
+        id: robolectric
+        run: |
+          key=$( (grep '^robolectric = "' gradle/libs.versions.toml; grep -rhoE 'sdk = \[[^]]*\]' app/src/test | sort -u) | sha256sum | cut -c1-16)
+          echo "key=$key" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ steps.robolectric.outputs.key }}
+          restore-keys: robolectric-
+
       - name: Release build (unsigned) and unit tests
         run: ./gradlew --no-daemon :app:assembleRelease :app:testDebugUnitTest
 

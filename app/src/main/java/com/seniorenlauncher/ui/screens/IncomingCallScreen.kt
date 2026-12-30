@@ -14,6 +14,7 @@ import android.provider.ContactsContract
 import android.telecom.Call
 import android.telecom.CallAudioState
 import android.view.WindowManager
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -35,6 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.seniorenlauncher.ui.components.tapGuard
 import com.seniorenlauncher.service.SeniorInCallService
 
 /**
@@ -49,6 +51,9 @@ fun IncomingCallScreen(onEnd: () -> Unit = {}) {
     val audioState by SeniorInCallService.audioState.collectAsState()
     val context = LocalContext.current
     val activity = context as? Activity
+
+    // Back must not close this screen during a call: the senior would have no way left to hang up.
+    BackHandler(enabled = currentCall != null && callState != Call.STATE_DISCONNECTED) {}
 
     LaunchedEffect(currentCall, callState) {
         // Alleen afsluiten als het gesprek echt beëindigd is
@@ -174,6 +179,8 @@ fun IncomingCallScreen(onEnd: () -> Unit = {}) {
 
     Column(
         modifier = Modifier
+            // Answer and Decline work at once; Hang up not yet, so that tapping Answer twice doesn't end the call.
+            .tapGuard(enabled = !isRinging)
             .fillMaxSize()
             .background(Color(0xFF1A202C))
             .verticalScroll(rememberScrollState())

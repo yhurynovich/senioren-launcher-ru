@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="miui_title">Ajustes de Xiaomi</string>
+    <string name="miui_autostart">Inicio automático</string>
+    <string name="miui_autostart_desc">Active «Inicio automático» para Senior Launcher. Si no, Xiaomi puede detener el launcher y las llamadas de Telegram solo llegan a la app Telegram.</string>
+    <string name="miui_popups">Ventanas emergentes y pantalla de bloqueo</string>
+    <string name="miui_popups_desc">En «Otros permisos», permita «Mostrar ventanas emergentes mientras se ejecuta en segundo plano» y «Mostrar en la pantalla de bloqueo». Hace falta para mostrar enseguida la pantalla de llamada y el SOS.</string>
+</resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sos_not_coming_title">LA AYUDA NO ESTÁ EN CAMINO</string>
+    <string name="sos_not_coming_notif">La alarma SOS no se envió. Nadie ha sido avisado.</string>
+    <string name="sos_reason_no_contacts">No hay contactos SOS configurados.</string>
+    <string name="sos_reason_no_network">No hay tarjeta SIM y no se pudo conectar con Telegram.</string>
+    <string name="sos_reason_send_failed">No se pudieron enviar los mensajes por SMS ni por Telegram.</string>
+    <string name="sos_call_emergency">LLAMAR AL %1$s</string>
+    <string name="sos_emergency_hint">El número de emergencia %1$s suele funcionar también sin tarjeta SIM.</string>
+    <string name="sos_try_again">INTENTAR DE NUEVO</string>
+    <string name="sos_close">CERRAR</string>
+    <string name="sos_sending">Enviando la alarma…</string>
+    <string name="sos_sent_summary">Alarma enviada: %1$d por SMS, %2$d por Telegram.</string>
+    <string name="cg_title">EMERGENCIA: %1$s NECESITA AYUDA</string>
+    <string name="cg_call_back">DEVOLVER LA LLAMADA</string>
+    <string name="cg_open_map">ABRIR EL MAPA</string>
+    <string name="cg_stop">PARAR LA ALARMA</string>
+    <string name="sos_contact_tip">Consejo para sus contactos SOS: en iPhone, activen «Omisión de emergencia» para este número; en Android, marquen el contacto con una estrella y permitan los contactos destacados y las llamadas repetidas en No molestar. Con esta app en su teléfono, un SOS suena como una alarma fuerte.</string>
+    <string name="sos_ask_stop_title">¿Dejar de pedir ayuda?</string>
+    <string name="sos_ask_stop_text">Colgó antes de que alguien contestara. Si no elige, las llamadas continúan en %1$d segundos.</string>
+    <string name="sos_keep_calling">SEGUIR LLAMANDO</string>
+    <string name="sos_false_alarm_msg">Falsa alarma: estoy bien, no necesito ayuda.</string>
+    <string name="set_sos_bar">🆘 Barra SOS en la pantalla de inicio</string>
+    <string name="set_sos_bar_hint">Desactívela si siempre hay alguien cerca. El botón SOS sigue en la pantalla de inicio; la detección de caídas y #SOS_NU siguen funcionando.</string>
+    <string name="set_sos_tile_kept">El botón SOS sigue en la pantalla de inicio mientras la barra SOS está oculta.</string>
+    <string name="sos_tap_button">Toque el botón. Después tiene 5 segundos para cancelar.</string>
+    <!-- On Home while a permission for the SOS is missing -->
+    <string name="sos_perm_title">SOS no funciona del todo</string>
+    <string name="sos_perm_text">No permitido: %1$s. Toque para solucionarlo.</string>
+    <string name="sos_perm_location">ubicación</string>
+    <string name="sos_perm_sms">SMS</string>
+    <string name="sos_perm_call">llamadas</string>
+</resources>

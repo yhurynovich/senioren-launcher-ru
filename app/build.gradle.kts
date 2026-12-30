@@ -18,8 +18,8 @@ android {
         applicationId = "com.seniorenlauncher"
         minSdk = 26
         targetSdk = 36
-        versionCode = 23
-        versionName = "1.6.0"
+        versionCode = 24
+        versionName = "1.7.0"
     }
 
     // Telegram API credentials: read from telegram.properties (git-ignored). See TELEGRAM.md.
@@ -74,6 +74,15 @@ android {
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
+        // Only for the test phone: records which code runs (phonetest/README.md). Signed like the release, so it
+        // installs over it and keeps the data. It is debuggable: never publish it. Needs -PphoneCoverage.
+        create("coverage") {
+            initWith(getByName("debug"))
+            if (hasSigning) signingConfig = signingConfigs.getByName("release")
+            enableAndroidTestCoverage = true
+        }
+        // -PunitCoverage: the tests on the computer record it too.
+        debug { enableUnitTestCoverage = project.hasProperty("unitCoverage") }
     }
 
     compileOptions {
@@ -87,6 +96,25 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
+    }
+
+    testCoverage { jacocoVersion = "0.8.14" }
+    // Android only adds the recorder to the build type that is tested on a phone: build the "coverage" one with -PphoneCoverage.
+    if (project.hasProperty("phoneCoverage")) testBuildType = "coverage"
+
+    // Screen tests (src/test/.../ui/UiTest.kt) run the real screens on the computer with Robolectric.
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+        unitTests.all {
+            it.maxHeapSize = "2g"
+            it.maxParallelForks = minOf(3, Runtime.getRuntime().availableProcessors() / 2).coerceAtLeast(1)
+            it.systemProperty("uiShots", layout.buildDirectory.dir("ui-shots").get().asFile.path)
+            // Robolectric loads the app's classes itself; without this JaCoCo skips them.
+            it.extensions.findByType(JacocoTaskExtension::class.java)?.apply {
+                isIncludeNoLocationClasses = true
+                excludes = listOf("jdk.internal.*")
+            }
+        }
     }
 }
 
@@ -126,13 +154,62 @@ val fetchTdlib by tasks.registering {
 }
 tasks.named("preBuild") { dependsOn(fetchTdlib) }
 
+// The tests run on the debug build. Its Compose must be the release's: the release once had an older one for scrolling
+// and animation, because only the test libraries asked for the newer.
+val sameCompose by tasks.registering {
+    fun compose(variant: String) = configurations.named("${variant}RuntimeClasspath").flatMap { it.incoming.resolutionResult.rootComponent }.map { root ->
+        val seen = mutableSetOf<org.gradle.api.artifacts.result.ResolvedComponentResult>()
+        val todo = ArrayDeque(listOf(root))
+        while (todo.isNotEmpty()) todo.removeFirst().takeIf(seen::add)?.dependencies
+            ?.filterIsInstance<org.gradle.api.artifacts.result.ResolvedDependencyResult>()?.forEach { todo.add(it.selected) }
+        seen.mapNotNull { it.moduleVersion }.filter { it.group.startsWith("androidx.compose") }.associate { "${it.group}:${it.name}" to it.version }
+    }
+    val debug = compose("debug")
+    val release = compose("release")
+    doLast {
+        val tested = debug.get()
+        val different = release.get().filter { (name, version) -> tested[name] != null && tested[name] != version }
+        check(different.isEmpty()) { "The tests use another Compose than the release: " + different.map { "${it.key} ${it.value} (tests ${tested[it.key]})" } }
+    }
+}
+tasks.matching { it.name == "testDebugUnitTest" }.configureEach { dependsOn(sameCompose) }
+
+// One report for the tests on the computer and on the phones together (phonetest/README.md, "Coverage").
+if (project.hasProperty("unitCoverage")) {
+    val jacocoTool = configurations.detachedConfiguration(dependencies.create("org.jacoco:org.jacoco.ant:0.8.14"))
+    tasks.register<JacocoReport>("allCoverageReport") {
+        mustRunAfter("testDebugUnitTest")
+        dependsOn("compileDebugKotlin", "compileDebugJavaWithJavac")
+        jacocoClasspath = jacocoTool
+        executionData.from(
+            fileTree(layout.buildDirectory.dir("outputs/unit_test_code_coverage")) { include("**/*.exec") },
+            fileTree(layout.buildDirectory.dir("phone-coverage")) { include("*.ec") },
+        )
+        classDirectories.from(
+            fileTree(layout.buildDirectory.dir("intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes")),
+            fileTree(layout.buildDirectory.dir("intermediates/javac/debug/compileDebugJavaWithJavac/classes")),
+        )
+        sourceDirectories.from("src/main/java")
+        reports {
+            xml.required.set(true)
+            xml.outputLocation.set(layout.buildDirectory.file("reports/coverage/all/report.xml"))
+            html.outputLocation.set(layout.buildDirectory.dir("reports/coverage/all/html"))
+        }
+    }
+}
+
 dependencies {
     testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.work.testing)
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
-    implementation(libs.androidx.compose.material3)
+    // Held back on purpose: 1.4 (in this BOM) changes how sliders, switches and fields look.
+    implementation(libs.androidx.compose.material3) { version { strictly("1.3.1") } }
     implementation(libs.androidx.compose.material.icons.extended)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)

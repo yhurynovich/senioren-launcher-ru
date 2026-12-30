@@ -17,11 +17,14 @@ import com.seniorenlauncher.data.model.Conversation
 import com.seniorenlauncher.data.model.SmsMessage
 import com.seniorenlauncher.util.i18n
 import io.github.up9cloud.td.JsonClient
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.update
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -52,12 +55,21 @@ private data class TgChat(
     val isGroup: Boolean = false
 )
 
+/** A video from a chat on its way to the phone. */
+sealed interface VideoLoad {
+    data class Loading(val percent: Int) : VideoLoad
+    data class Ready(val path: String) : VideoLoad
+    data object Failed : VideoLoad
+}
+
 /**
  * Thin wrapper around TDLib's JSON interface (libtdjson.so). Text chats only (v1).
  * Telegram conversations use the address "tg-<chatId>" so they can share the SMS UI.
  */
 object TelegramClient {
     private const val TAG = "TelegramClient"
+    /** Half seconds without any download going on (no internet) before a video is given up. */
+    private const val VIDEO_IDLE_POLLS = 40
     const val ADDRESS_PREFIX = "tg-"
 
     fun isTelegramAddress(address: String) = address.startsWith(ADDRESS_PREFIX) && address.drop(ADDRESS_PREFIX.length).toLongOrNull() != null
@@ -278,6 +290,14 @@ object TelegramClient {
         }
     }
 
+    /** Who is calling (see [TgCallScreening]); null when Telegram doesn't say. */
+    internal suspend fun caller(userId: Long): TgCallScreening.Caller? = kotlinx.coroutines.suspendCancellableCoroutine { cont ->
+        send(obj("getUser").put("user_id", userId)) { u ->
+            val caller = if (u.optString("@type") == "user") TgCallScreening.Caller(userId, u.optString("phone_number"), u.optBoolean("is_contact")) else null
+            if (cont.isActive) cont.resumeWith(Result.success(caller))
+        }
+    }
+
     /** findChatByPhone as a suspend function. */
     suspend fun chatForPhone(phone: String): Long? = kotlinx.coroutines.suspendCancellableCoroutine { cont ->
         findChatByPhone(phone) { id -> if (cont.isActive) cont.resumeWith(Result.success(id)) }
@@ -340,6 +360,8 @@ object TelegramClient {
                 val m = o.getJSONObject("message")
                 val old = o.optLong("old_message_id")
                 pendingSends.remove(old)?.invoke(true)
+                // An encrypted reply is of no use to the senior: gone from this side of the chat once it is sent.
+                if (isSecretReply(m)) send(obj("deleteMessages").put("chat_id", m.optLong("chat_id")).put("message_ids", JSONArray().put(m.optLong("id"))).put("revoke", false))
                 if (m.optLong("chat_id") == openChatId) {
                     val sms = toSms(m)
                     _messages.value = _messages.value.filter { it.id != old && it.id != m.optLong("id") }.let { l ->
@@ -428,15 +450,23 @@ object TelegramClient {
             .map { Conversation(address = addressOf(it.id), snippet = it.lastText, date = it.lastDate, contactName = it.title, threadId = it.id, isRead = it.unread == 0, unreadCount = it.unread) }
     }
 
+    /** A message in words: for the list of conversations and for notifications. */
     private fun textOf(m: JSONObject): String {
         val c = m.optJSONObject("content") ?: return ""
-        return when (c.optString("@type")) {
-            "messageText" -> c.optJSONObject("text")?.optString("text").orEmpty()
-            "messagePhoto" -> if (photosEnabled) c.optJSONObject("caption")?.optString("text").orEmpty().ifBlank { i18n(R.string.tg_photo_caption_none) }
-                else i18n(R.string.tg_media)
-            else -> i18n(R.string.tg_media)
+        when (c.optString("@type")) {
+            "messageText" -> return if (isSecretReply(m)) "🔒" else c.optJSONObject("text")?.optString("text").orEmpty()
+            "messageAnimatedEmoji" -> return c.optString("emoji") // a single emoji
+            "messageCall" -> return TgCallMessage.text(c, m.optBoolean("is_outgoing"))
         }
+        val picture = pictureOf(m) ?: return i18n(R.string.tg_media)
+        return pictureText(picture).ifBlank { picture.emoji }.ifBlank { i18n(R.string.tg_photo_caption_none) }
     }
+
+    private fun pictureOf(m: JSONObject) = if (photosEnabled) TgMedia.pictureOf(m.optJSONObject("content")) else null
+
+    /** What stands below a picture. A video says so: in the chat only a still of it is shown. */
+    private fun pictureText(p: TgMedia.Picture) =
+        if (p.kind == TgMedia.Kind.VIDEO) listOf(i18n(R.string.tg_video), p.caption).filter { it.isNotBlank() }.joinToString("\n") else p.caption
 
     /** "Anna: " before incoming group messages. */
     private fun senderPrefix(m: JSONObject): String {
@@ -450,42 +480,78 @@ object TelegramClient {
         return name?.takeIf { it.isNotBlank() }?.let { "$it: " } ?: ""
     }
 
+    private fun isSecretReply(m: JSONObject): Boolean = m.optBoolean("is_outgoing") &&
+        com.seniorenlauncher.remote.RemoteCommands.isSecretReply(m.optJSONObject("content")?.optJSONObject("text")?.optString("text").orEmpty())
+
     private fun toSms(m: JSONObject): SmsMessage? {
+        if (isSecretReply(m)) return null
         val chatId = m.optLong("chat_id")
-        val content = m.optJSONObject("content")
-        val isPhoto = photosEnabled && content?.optString("@type") == "messagePhoto"
-        val body = if (isPhoto) content?.optJSONObject("caption")?.optString("text").orEmpty() else textOf(m)
+        val picture = pictureOf(m)
+        val still = picture?.file
+        val path = still?.let { TgMedia.localPath(it) }
+        if (still != null && path == null) downloadPicture(m.optLong("id"), still)
         return SmsMessage(
-            id = m.optLong("id"), address = addressOf(chatId), body = senderPrefix(m) + body,
+            id = m.optLong("id"), address = addressOf(chatId),
+            body = senderPrefix(m) + (if (picture != null) pictureText(picture) else textOf(m)),
             timestamp = m.optLong("date") * 1000, isSent = m.optBoolean("is_outgoing"), isRead = true,
-            imagePath = if (isPhoto) photoFile(m) else null
+            imagePath = path, imageLoading = still != null && path == null,
+            videoFileId = picture?.video?.optInt("id")?.takeIf { it != 0 }
         )
     }
 
-    /**
-     * Local path of a message's photo (a size of about screen width), or null while it downloads;
-     * the message list is updated when the download is done.
-     */
-    private fun photoFile(m: JSONObject): String? {
-        val sizes = m.optJSONObject("content")?.optJSONObject("photo")?.optJSONArray("sizes") ?: return null
-        if (sizes.length() == 0) return null
-        var best = sizes.getJSONObject(sizes.length() - 1)
-        for (i in 0 until sizes.length()) {
-            val s = sizes.getJSONObject(i)
-            if (s.optInt("width") in 600..1600) { best = s; break }
-        }
-        val file = best.optJSONObject("photo") ?: return null
-        val local = file.optJSONObject("local")
-        if (local?.optBoolean("is_downloading_completed") == true) return local.optString("path").takeIf { it.isNotBlank() }
-        val msgId = m.optLong("id")
+    /** Gets a message's picture; the open chat is updated when it is there. After three failures the text says there is one. */
+    private fun downloadPicture(msgId: Long, file: JSONObject, attempt: Int = 1) {
         send(obj("downloadFile").put("file_id", file.optInt("id")).put("priority", 16).put("offset", 0).put("limit", 0).put("synchronous", true)) { f ->
-            val path = f.optJSONObject("local")?.takeIf { it.optBoolean("is_downloading_completed") }?.optString("path")
-            if (!path.isNullOrBlank()) {
-                _messages.value = _messages.value.map { if (it.id == msgId) it.copy(imagePath = path) else it }
+            val path = TgMedia.localPath(f)
+            when {
+                path != null -> updateMessage(msgId) { it.copy(imagePath = path, imageLoading = false) }
+                attempt < 3 -> main.postDelayed({ if (_messages.value.any { it.id == msgId }) downloadPicture(msgId, file, attempt + 1) }, 3000)
+                else -> {
+                    Log.w(TAG, "picture not downloaded: ${f.optString("message")}")
+                    // A video can still be played without its preview.
+                    updateMessage(msgId) { it.copy(imageLoading = false, body = if (it.videoFileId != null) it.body else (it.body + " " + i18n(R.string.tg_media)).trim()) }
+                }
             }
         }
-        return null
     }
+
+    /**
+     * Downloads a video to play it, telling how far it is. Stops downloading when nobody waits for it any more;
+     * TDLib keeps the part it has.
+     */
+    fun videoFile(fileId: Int): Flow<VideoLoad> = flow {
+        var done = false
+        try {
+            var file = ask(obj("downloadFile").put("file_id", fileId).put("priority", 32).put("offset", 0).put("limit", 0).put("synchronous", false))
+            var idle = 0
+            while (true) {
+                val local = file?.optJSONObject("local")
+                val path = file?.let { TgMedia.localPath(it) }
+                if (path != null) { done = true; emit(VideoLoad.Ready(path)); return@flow }
+                idle = if (local?.optBoolean("is_downloading_active") == true) 0 else idle + 1
+                if (local == null || idle > VIDEO_IDLE_POLLS) {
+                    Log.w(TAG, "video not downloaded: ${file?.optString("message")}")
+                    emit(VideoLoad.Failed)
+                    return@flow
+                }
+                val size = maxOf(file.optLong("size"), file.optLong("expected_size"), 1L)
+                emit(VideoLoad.Loading((local.optLong("downloaded_size") * 100 / size).toInt().coerceIn(0, 100)))
+                kotlinx.coroutines.delay(500)
+                file = ask(obj("getFile").put("file_id", fileId))
+            }
+        } finally {
+            if (!done) request(obj("cancelDownloadFile").put("file_id", fileId).put("only_if_pending", false))
+        }
+    }
+
+    private suspend fun ask(req: JSONObject): JSONObject? = kotlinx.coroutines.withTimeoutOrNull(10_000) {
+        kotlinx.coroutines.suspendCancellableCoroutine { cont ->
+            request(req) { r -> if (cont.isActive) cont.resumeWith(Result.success(r)) }
+        }
+    }
+
+    private fun updateMessage(id: Long, change: (SmsMessage) -> SmsMessage) =
+        _messages.update { list -> list.map { if (it.id == id) change(it) else it } }
 
     /** Sends a photo (a local file) to a chat. */
     fun sendPhoto(chatId: Long, path: String) {
@@ -522,6 +588,7 @@ object TelegramClient {
         val ctx = appContext ?: return false
         if (System.currentTimeMillis() / 1000 - m.optLong("date") > 10 * 60) {
             Log.i(TAG, "old command message: not run")
+            if (com.seniorenlauncher.remote.PairCrypto.isMine(text)) return true // unreadable for the senior
             content.optJSONObject("text")?.put("text", com.seniorenlauncher.remote.RemoteCommands.redactPin(text))
             return false
         }
@@ -547,10 +614,14 @@ object TelegramClient {
         if (chatId == openChatId) {
             if (_messages.value.none { it.id == sms.id }) _messages.value = listOf(sms) + _messages.value
             if (!sms.isSent) markViewed(chatId, listOf(sms.id))
-        } else if (!sms.isSent) {
-            notifyIncoming(chatId, sms.body)
+        } else if (!sms.isSent && !isAnnouncedCall(m)) {
+            notifyIncoming(chatId, senderPrefix(m) + textOf(m))
         }
     }
+
+    /** A call that just ended had its own screen, and its own notification when it was missed. An older one came while we were offline. */
+    private fun isAnnouncedCall(m: JSONObject) = m.optJSONObject("content")?.optString("@type") == "messageCall" &&
+        System.currentTimeMillis() / 1000 - m.optLong("date") < 5 * 60
 
     private fun notifyIncoming(chatId: Long, body: String) {
         val ctx = appContext ?: return

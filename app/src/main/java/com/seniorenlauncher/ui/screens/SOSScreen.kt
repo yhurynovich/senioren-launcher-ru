@@ -202,36 +202,38 @@ fun SOSScreen(onBack: () -> Unit) {
                                         fontSize = 14.sp,
                                         color = Color.White.copy(alpha = 0.7f)
                                     )
-                                }
-                                Button(
-                                    onClick = {
-                                        if (!hasLocationPermission) {
-                                            val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
-                                                data = android.net.Uri.fromParts("package", context.packageName, null)
-                                            }
-                                            context.startActivity(intent)
-                                        } else {
-                                            val locationRequest = LocationRequest.Builder(Priority.PRIORITY_HIGH_ACCURACY, 1000).build()
-                                            val builder = LocationSettingsRequest.Builder().addLocationRequest(locationRequest)
-                                            val client = LocationServices.getSettingsClient(context)
-                                            val task = client.checkLocationSettings(builder.build())
+                                    // Under the text, not next to it: with large letters nothing would be left for the text.
+                                    Spacer(Modifier.height(8.dp))
+                                    Button(
+                                        onClick = {
+                                            if (!hasLocationPermission) {
+                                                val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                                                    data = android.net.Uri.fromParts("package", context.packageName, null)
+                                                }
+                                                context.startActivity(intent)
+                                            } else {
+                                                val locationRequest = LocationRequest.Builder(Priority.PRIORITY_HIGH_ACCURACY, 1000).build()
+                                                val builder = LocationSettingsRequest.Builder().addLocationRequest(locationRequest)
+                                                val client = LocationServices.getSettingsClient(context)
+                                                val task = client.checkLocationSettings(builder.build())
                                             
-                                            task.addOnFailureListener { exception ->
-                                                if (exception is ResolvableApiException) {
-                                                    try {
-                                                        val intentSenderRequest = IntentSenderRequest.Builder(exception.resolution).build()
-                                                        gpsLauncher.launch(intentSenderRequest)
-                                                    } catch (sendEx: IntentSender.SendIntentException) {
-                                                        Log.e("SOS", "Error sending resolution", sendEx)
+                                                task.addOnFailureListener { exception ->
+                                                    if (exception is ResolvableApiException) {
+                                                        try {
+                                                            val intentSenderRequest = IntentSenderRequest.Builder(exception.resolution).build()
+                                                            gpsLauncher.launch(intentSenderRequest)
+                                                        } catch (sendEx: IntentSender.SendIntentException) {
+                                                            Log.e("SOS", "Error sending resolution", sendEx)
+                                                        }
                                                     }
                                                 }
                                             }
-                                        }
-                                    },
-                                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFF59E0B)),
-                                    shape = RoundedCornerShape(16.dp)
-                                ) {
-                                    Text(i18n(R.string.herstel), fontWeight = FontWeight.Black)
+                                        },
+                                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFF59E0B)),
+                                        shape = RoundedCornerShape(16.dp)
+                                    ) {
+                                        Text(i18n(R.string.herstel), fontWeight = FontWeight.Black)
+                                    }
                                 }
                             }
                         }

@@ -22,7 +22,7 @@
     <string name="met_ochtendritueel">With morning routine</string>
     <string name="verwijderen">Delete</string>
     <string name="elke_dag">Every day</string>
-    <string name="nooit">Never</string>
+    <string name="alarm_once">Once</string>
     <string name="zo">Sun</string>
     <string name="ma">Mon</string>
     <string name="di">Tue</string>
@@ -245,7 +245,7 @@
     <string name="toets_een_nummer">ENTER A NUMBER</string>
     <string name="onbekend_2">UNKNOWN</string>
     <string name="noodnummer_bellen">CALL EMERGENCY NUMBER?</string>
-    <string name="weet_u_zeker_dat_u_2">Are you sure you want to call 112?</string>
+    <string name="weet_u_zeker_dat_u_2">Are you sure you want to call %1$s?</string>
     <string name="ja_bel_nu">YES, CALL NOW</string>
     <string name="zoek_op_naam_of_nummer">Search by name or number...</string>
     <string name="nieuw_contact_toevoegen">ADD NEW CONTACT</string>
@@ -441,8 +441,6 @@
     <string name="blijf_binnen_gevaarlijk_glad_of">🔴 Stay inside! Dangerously slippery or storm.</string>
     <string name="let_op_kans_op_regen_2">🟠 Careful: chance of rain or strong wind.</string>
     <string name="heerlijk_weer_om_naar_buiten">🟢 Lovely weather to go outside!</string>
-    <string name="sos_toegang">SOS Access</string>
-    <string name="om_hulp_te_kunnen_inschakelen">To be able to call for help after a fall, we need permission for location, calling and SMS.</string>
     <string name="val_gedetecteerd">FALL DETECTED!</string>
     <string name="bent_u_gevallen_we_gaan">Did you fall? We are going to call for help in:</string>
     <string name="stop_annuleer">STOP / CANCEL</string>
@@ -472,7 +470,6 @@
     <string name="terug_2">BACK</string>
     <string name="toestaan_2">ALLOW</string>
     <string name="handmatig_instellen">SET UP MANUALLY</string>
-    <string name="om_hulp_te_kunnen_inschakelen_2">To be able to call for help, we need permission for location, calling and SMS.</string>
     <string name="sos_alarm_wordt_verstuurd_over">SOS ALARM WILL BE SENT IN:</string>
     <string name="bluetooth">BLUETOOTH</string>
     <string name="bluetooth_staat_aan">BLUETOOTH IS ON</string>

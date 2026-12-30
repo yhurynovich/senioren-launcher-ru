@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_title">Llamadas</string>
+    <string name="calls_telegram_all">Preferir Telegram para todas las llamadas</string>
+    <string name="calls_telegram_international">Preferir Telegram para las llamadas internacionales</string>
+    <string name="calls_telegram_hint">Funciona si el contacto usa Telegram y la app Telegram está instalada en este teléfono. Si no, se hace una llamada normal. Los números de emergencia siempre usan la red telefónica.</string>
+    <string name="restart_setup_on_reboot">Repetir la configuración tras reiniciar</string>
+    <string name="restart_setup_on_reboot_hint">Para entregar el teléfono a otra persona: el asistente de configuración empieza de nuevo tras el próximo reinicio. Ocurre una sola vez.</string>
+    <string name="sort_most_used">Más usados</string>
+</resources>

@@ -1,6 +1,11 @@
 package com.seniorenlauncher.ui
 
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
 import androidx.navigation.NamedNavArgument
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavGraphBuilder
@@ -9,7 +14,11 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.*
 import androidx.navigation.navArgument
 import com.seniorenlauncher.ui.components.LocalOpenedFromScreen
+import com.seniorenlauncher.ui.components.tapGuard
 import com.seniorenlauncher.ui.screens.*
+
+/** Navigation's own fade takes 700 ms: every screen seemed slow to open. */
+private const val SCREEN_FADE_MS = 150
 
 @Composable
 fun AppNavigation(
@@ -40,7 +49,7 @@ fun AppNavigation(
 
     LaunchedEffect(initialIncomingCall) {
         if (initialIncomingCall) {
-            navController.navigate("incoming_call")
+            navController.navigate("incoming_call") { launchSingleTop = true }
             onNavigatedToCall()
         }
     }
@@ -73,7 +82,12 @@ fun AppNavigation(
         }
     }
     androidx.compose.runtime.CompositionLocalProvider(com.seniorenlauncher.ui.components.LocalGoHome provides goHome) {
-    NavHost(navController = navController, startDestination = "home") {
+    NavHost(
+        navController = navController,
+        startDestination = "home",
+        enterTransition = { fadeIn(tween(SCREEN_FADE_MS)) },
+        exitTransition = { fadeOut(tween(SCREEN_FADE_MS)) },
+    ) {
         composable("home") {
             HomeScreen(
                 onNavigate = { route -> navController.navigate(route) },
@@ -117,7 +131,9 @@ fun AppNavigation(
         screen(navController, "privacy") { back -> PrivacyScreen(onBack = back) }
         // Settings → Advanced: live status of the system permissions (same rows as setup step 2).
         composable("advanced") {
-            SystemPermissionsSetupScreen(onNext = { navController.popBackStack() }, advanced = true)
+            Box(Modifier.tapGuard(), propagateMinConstraints = true) {
+                SystemPermissionsSetupScreen(onNext = { navController.popBackStack() }, advanced = true)
+            }
         }
         screen(navController, "all_apps") { back -> AllAppsScreen(onBack = back) }
         screen(navController, "settings") { back ->
@@ -144,7 +160,8 @@ fun AppNavigation(
  * A screen with a [com.seniorenlauncher.ui.components.ScreenHeader]. It tells the header whether another
  * screen than Home opened it (Settings → SOS contacts), so the header offers Back next to Home, and gives
  * the screen a `back` that only works while it is the current screen: a second tap while it is closing
- * would otherwise also close the screen below it, and in the end Home itself.
+ * would otherwise also close the screen below it, and in the end Home itself. Taps on the screen itself count
+ * only when it has been there for a moment ([tapGuard]).
  */
 private fun NavGraphBuilder.screen(
     navController: NavHostController,
@@ -158,8 +175,10 @@ private fun NavGraphBuilder.screen(
     // before the current one is another screen's.
     if (current?.id == entry.id) openedBy = navController.previousBackStackEntry?.destination?.route
     CompositionLocalProvider(LocalOpenedFromScreen provides (openedBy != null && openedBy != "home")) {
-        entry.content {
-            if (navController.currentBackStackEntry?.id == entry.id) navController.popBackStack()
+        Box(Modifier.tapGuard(), propagateMinConstraints = true) {
+            entry.content {
+                if (navController.currentBackStackEntry?.id == entry.id) navController.popBackStack()
+            }
         }
     }
 }

@@ -50,6 +50,7 @@ import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.seniorenlauncher.ui.components.ScreenHeader
 import kotlinx.coroutines.launch
+import com.seniorenlauncher.ui.components.tapGuard
 import java.io.File
 
 data class PhotoItem(val uri: Uri, val id: Long, val folderName: String)
@@ -142,7 +143,8 @@ fun PhotosScreen(onBack: () -> Unit) {
         isLoading = false
     }
 
-    Column(Modifier.fillMaxSize().background(Color(0xFF0F172A)).padding(horizontal = 12.dp, vertical = 8.dp)) {
+    val level = selectedFolder to (initialPageIndex != null)
+    Column(Modifier.tapGuard(key = level).fillMaxSize().background(Color(0xFF0F172A)).padding(horizontal = 12.dp, vertical = 8.dp)) {
         val title = when {
             initialPageIndex != null -> i18n(R.string.foto_bekijken)
             selectedFolder != null -> selectedFolder!!
@@ -355,6 +357,7 @@ fun PhotoPagerView(
     if (showDeleteConfirm) {
         AlertDialog(
             onDismissRequest = { showDeleteConfirm = false },
+            modifier = Modifier.tapGuard(),
             title = { Text(i18n(R.string.verwijderen_2), fontSize = 24.sp, fontWeight = FontWeight.Bold) },
             text = { Text(i18n(R.string.wilt_u_deze_foto_uit), fontSize = 18.sp) },
             confirmButton = {

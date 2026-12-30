@@ -27,6 +27,8 @@
     <string name="rc_upgrade_done">⬆️ ✅ Aggiornato a %1$s (prima %2$s)</string>
     <string name="rc_privacy">Privacy</string>
     <string name="rc_calls">Chiamate</string>
+    <string name="rc_no_sim">nessuna scheda SIM</string>
+    <string name="rc_only_telegram">solo tramite Telegram</string>
     <string name="rc_yes_ok">OK</string>
     <string name="rc_no">NO</string>
     <string name="rc_font_size">✅ Dimensione testo livello %1$d</string>
@@ -119,4 +121,5 @@
     <string name="rc_sos_bar">Barra SOS</string>
     <string name="rc_pin_changed_on_phone">🔐 Il PIN assistente di questo telefono è stato cambiato nelle Impostazioni. Usi l\'app Nanny? Inserisci lì il nuovo PIN, in PIN assistente.</string>
     <string name="rc_volume_guard">Mantieni volume suoneria</string>
+    <string name="rc_delete_contact_usage">❌ #VERWIJDER_CONTACT [nome]</string>
 </resources>

@@ -36,6 +36,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -162,7 +163,7 @@ fun WeatherScreen(onBack: () -> Unit, viewModel: WeatherViewModel = viewModel())
                         Column(Modifier.padding(32.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                             Text(i18n(R.string.kledingadvies), fontSize = 14.sp, fontWeight = FontWeight.Black, color = Color(0xFF60A5FA), letterSpacing = 2.sp)
                             Spacer(Modifier.height(12.dp))
-                            Text(data.clothingIcons, fontSize = 80.sp)
+                            ClothingIcons(data.clothingIcons)
                         }
                     }
 
@@ -226,6 +227,27 @@ fun WeatherScreen(onBack: () -> Unit, viewModel: WeatherViewModel = viewModel())
             onSearch = { viewModel.searchAndAddCity(it) },
             onDelete = { viewModel.deleteLocation(it) }
         )
+    }
+}
+
+/**
+ * The icons on one line: large, or smaller to fit (three in cold weather). Where that would make them tiny
+ * (very large text on a small phone) they go below each other instead.
+ */
+@Composable
+fun ClothingIcons(icons: String) {
+    BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        val measurer = rememberTextMeasurer()
+        val base = LocalTextStyle.current
+        val width = constraints.maxWidth
+        val size = remember(icons, width, base, measurer) {
+            fun fits(text: String, sp: Int) =
+                measurer.measure(text, base.copy(fontSize = sp.sp), softWrap = false).size.width <= width
+            (80 downTo 24 step 2).firstOrNull { fits(icons, it) }
+                ?: (80 downTo 8 step 2).firstOrNull { sp -> icons.split(' ').all { fits(it, sp) } }
+                ?: 8
+        }
+        Text(icons, fontSize = size.sp, lineHeight = (size * 1.25f).sp, textAlign = TextAlign.Center)
     }
 }
 

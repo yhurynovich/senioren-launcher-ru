@@ -9,13 +9,13 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.os.Build
-import android.telephony.SmsManager
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import com.seniorenlauncher.LauncherApp
 import com.seniorenlauncher.MainActivity
 import com.seniorenlauncher.data.model.Medication
 import com.seniorenlauncher.data.model.MedicationLog
+import com.seniorenlauncher.util.ContactNotice
 import com.seniorenlauncher.util.MedicationAlarmScheduler
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -39,7 +39,7 @@ class MedicationAlarmReceiver : BroadcastReceiver() {
         CoroutineScope(Dispatchers.IO).launch {
             try {
                 val dao = LauncherApp.instance.database.medicationDao()
-                val med = dao.getById(medicationId) ?: return@launch
+                val med = dao.getById(medicationId)?.takeIf { it.active } ?: return@launch
 
                 if (isEscalation) {
                     handleEscalation(ctx, med)
@@ -97,28 +97,12 @@ class MedicationAlarmReceiver : BroadcastReceiver() {
         val currentMed = dao.getById(med.id)
         
         if (currentMed?.isPending == true) {
-            // Medicijn is nog niet ingenomen na 1 uur -> SMS sturen naar mantelzorger
-            val contactDao = LauncherApp.instance.database.contactDao()
-            val sosContacts = contactDao.getSosContactsSync()
-            
-            if (sosContacts.isNotEmpty()) {
-                val message = i18n(R.string.let_op_uw_familielid_heeft, med.name, med.dose)
-                val smsManager = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                    ctx.getSystemService(SmsManager::class.java)
-                } else {
-                    @Suppress("DEPRECATION")
-                    SmsManager.getDefault()
-                }
-
-                sosContacts.forEach { contact ->
-                    try {
-                        smsManager.sendTextMessage(contact.phoneNumber, null, message, null, null)
-                    } catch (e: Exception) {
-                        Log.e("MedEscalation", "SMS failed", e)
-                    }
-                }
+            // Not taken after an hour: tell the SOS contacts. Not waited for: the broadcast must end within a minute.
+            CoroutineScope(Dispatchers.IO).launch {
+                try { ContactNotice.send(ctx.applicationContext, i18n(R.string.let_op_uw_familielid_heeft, med.name, med.dose)) }
+                catch (e: Exception) { Log.e("MedEscalation", "SOS contacts not told", e) }
             }
-            
+
             // Log als gemist
             dao.insertLog(MedicationLog(
                 medicationId = med.id, 

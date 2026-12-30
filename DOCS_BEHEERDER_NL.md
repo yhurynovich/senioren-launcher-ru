@@ -1,6 +1,6 @@
 # 📖 Handleiding voor Beheerders & Familie
 
-**🌐 Taal:** [English](DOCS_ADMIN.md) · [Русский](DOCS_ADMIN_RU.md) · **Nederlands**
+**🌐 Taal:** [English](DOCS_ADMIN.md) · [Русский](DOCS_ADMIN_RU.md) · **Nederlands** · [Español](DOCS_ADMIN_ES.md)
 
 Welkom bij de Senioren Launcher. Deze handleiding is bedoeld voor familieleden, mantelzorgers en beheerders. De launcher is volledig voorbereid op **Android 16 (Baklava)** en voldoet aan de strenge Europese privacywetgeving (**AVG/GDPR**).
 
@@ -37,10 +37,10 @@ Om de telefoon op afstand te kunnen beheren, moet uw nummer herkend worden als e
 ---
 
 ## 🔑 Pincode van de instellingen
-- **De installatiewizard vraagt om een pincode van 4 cijfers** (stappen voor de mantelzorger); overslaan kan niet. Op telefoons die met een oudere versie zijn ingesteld werkt `1234` tot er een pincode is gekozen, en tot dan worden sms-commando's die iets wijzigen geweigerd.
+- **De installatiewizard vraagt om een pincode van 4 cijfers** (stappen voor de mantelzorger); overslaan kan niet. Op telefoons die met een oudere versie zijn ingesteld opent `1234` de instellingen alleen om eerst een eigen pincode te kiezen, en tot dan worden sms-commando's die iets wijzigen geweigerd.
 - De pincode wordt alleen als gezouten hash bewaard. **Na 5 verkeerde pincodes** wacht het toetsenbord 30 seconden, daarna na elke volgende fout langer (tot 15 minuten).
 - **Vergrendelen:** het menu vraagt pas om de pincode nadat u onderaan *Instellingen* op **"Menu vergrendelen"** tikt.
-- **Op de telefoon wijzigen:** *Instellingen* → Systeem & beheer → **🔑 PIN wijzigen**: de huidige pincode (de fabriekspincode `1234` als er nog geen gekozen is), dan twee keer de nieuwe. Makkelijke pincodes (`0000`, `1234`, `4321`…) en de huidige pincode worden geweigerd. **Gebruikt u de Nanny-app, vul de nieuwe pincode daar dan ook in** (Instellingen → Beheerders-PIN), anders worden de opdrachten geweigerd. Alle SOS-contacten krijgen een 🔐-bericht dat de pincode is veranderd (zonder de pincode); de Nanny-app toont dan een melding en markeert zijn pincode als verouderd.
+- **Op de telefoon wijzigen:** *Instellingen* → Systeem & beheer → **🔑 PIN wijzigen**: de huidige pincode, dan twee keer de nieuwe. Makkelijke pincodes (`0000`, `1234`, `4321`…) en de huidige pincode worden geweigerd. **Gebruikt u de Nanny-app, vul de nieuwe pincode daar dan ook in** (Instellingen → Beheerders-PIN), anders worden de opdrachten geweigerd. Alle SOS-contacten krijgen een 🔐-bericht dat de pincode is veranderd (zonder de pincode); de Nanny-app toont dan een melding en markeert zijn pincode als verouderd.
 - **Op afstand wijzigen:** stuur vanaf een SOS-contact een SMS `#1234 #PIN 5678`: eerst de huidige pincode, dan de nieuwe (zie [COMMANDS_NL.md](COMMANDS_NL.md)).
 - **Pincode vergeten:** per sms herstellen kan niet meer (dan zou iedereen die uw nummer vervalst de telefoon kunnen overnemen). Wis de gegevens van de app of installeer hem opnieuw (alle instellingen worden gewist) en doorloop de installatiewizard opnieuw.
 
@@ -70,7 +70,7 @@ Telegram zit in de launcher ingebouwd, zodat de senior de Telegram-app niet hoef
 
 **Geen simkaart:** oproepen vanuit het Telefoon-scherm gaan automatisch via Telegram. Heeft het contact geen Telegram, dan meldt de telefoon dat bellen niet lukt. Alarmnummers (112/911) werken ook zonder simkaart.
 
-**Groepschats en foto's:** groepschats staan ook in Berichten. Foto's van familie verschijnen in de chat, en de senior kan een foto sturen met de camera of uit de galerij; zet dit uit in *Instellingen* → **"Foto's in Telegram-chats"**. Spraakberichten en bestanden verschijnen nog als "[Foto of bestand]".
+**Groepschats en foto's:** groepschats staan ook in Berichten. Foto's en video's van familie verschijnen in de chat (tik erop voor het hele scherm; een video speelt dan af), en de senior kan een foto sturen met de camera of uit de galerij; zet dit uit in *Instellingen* → **"Foto's in Telegram-chats"**. Spraakberichten en bestanden verschijnen nog als "[Foto of bestand]".
 
 **Ontkoppelen:** Berichten → Telegram → **"Telegram loskoppelen"**. Dit logt uit en wist de Telegram-gegevens op de telefoon.
 
@@ -86,6 +86,7 @@ Als de senior op SOS drukt (of een val wordt gedetecteerd):
 2. **Bellen:** de telefoon belt de SOS-contacten om de beurt, op de luidspreker, tot iemand ongeveer 25 seconden met de senior praat (hooguit 3 rondes). Zonder simkaart zijn dat Telegram-oproepen. **"Ik ben veilig"** stopt het bellen.
 3. **Stille modus telt niet:** tijdens een noodgeval zet de telefoon stille modus en Niet storen uit en het volume van beltoon, gesprek en wekker op maximaal, zodat het terugbellen gehoord wordt. De oude instellingen komen terug na **"Ik ben veilig"** of na 30 minuten. Dat gebeurt ook als de senior een alarmnummer belt.
 4. **Komt er niets door** (geen simkaart, geen internet, geen SOS-contacten…), dan zegt een rood scherm **"HULP KOMT NIET"**, met de reden en een grote knop om **112/911** te bellen, wat ook zonder simkaart werkt.
+5. **Ontbrekende toestemmingen houden het alarm nooit tegen.** SOS en valdetectie gaan altijd af en gebruiken wat is toegestaan: zonder toestemming voor sms of bellen gaan het bericht en de oproepen via Telegram, zonder locatietoestemming is er geen kaartlink. Zolang er iets ontbreekt, staat op het beginscherm een gele kaart **"SOS werkt niet volledig"**; tik erop om het toe te staan.
 
 **Voor de SOS-contacten (beheerders): zorg dat de senior doorkomt als uw telefoon op stil staat.**
 - **iPhone:** Contacten → de senior → Wijzig → Beltoon → zet **Noodgevallen omzeilen** aan (ook bij Berichttoon).
@@ -94,11 +95,25 @@ Als de senior op SOS drukt (of een val wordt gedetecteerd):
 
 **Benodigde toestemmingen** (de wizard vraagt de meeste): toegang tot Niet storen (*Instellingen → Apps → Speciale app-toegang → Toegang tot Niet storen → Senioren Launcher*), toegang tot meldingen, en op **Xiaomi/Redmi/POCO**-telefoons **Autostart** voor de launcher (*Instellingen → Apps → Apps beheren → Senioren Launcher → Autostart*). Zonder Autostart blokkeert MIUI de meldingendienst: dan werken "Alles wissen" en het verbergen van de belmelding van de Telegram-app niet.
 
+### 👆 Dubbel tikken
+Een scherm dat net is geopend, negeert tikken gedurende 0,7 seconde. Zo hangt een tweede tik niet per ongeluk een gesprek op, zet hij geen wekker uit en opent hij geen tegel. Reageert een knop niet, tik dan nog een keer. SOS op het startscherm, Opnemen en Weigeren werken altijd meteen.
+
+### 💊 Medicijnen en wekkers
+- **Medicijnherinnering:** op het hele scherm, met geluid. De senior tikt op "ingenomen" of "herinner over 15 minuten".
+- **Niet ingenomen:** de SOS-contacten krijgen een bericht na 5 minuten als er op de herinnering op het scherm geen antwoord komt, of na een uur als het alleen een melding was. Per sms, of via Telegram zonder simkaart. Het staat ook in de geschiedenis van het medicijn.
+- **Wekker:** gaat af op elke gekozen dag. Zonder dag gaat hij één keer af en zet hij zichzelf uit ("Eenmalig").
+
+### 🔋 Batterij
+Beide staan in *Instellingen* → Veiligheid & noodhulp en zijn standaard aan:
+- **Batterij-SMS (<15%):** zakt de batterij onder 15%, dan krijgt elk SOS-contact één sms ("🔋 14% De batterij is bijna leeg…"), of een Telegram-bericht als de sms niet aankomt. De volgende komt pas nadat de telefoon is opgeladen. Het alarm voor beheerders gaat hier niet van af.
+- **Oplaadherinnering (22:00):** een melding voor de senior om 22:00 als de telefoon niet oplaadt en de batterij onder 80% is.
+
 ### 🔔 Meldingen en de terugknop
 - **"Alles wissen"** in het meldingenscherm markeert chats in Telegram, WhatsApp en vergelijkbare apps ook als gelezen, zodat de meldingen niet meteen terugkomen.
 - Het **huisje** linksboven op elk scherm gaat direct naar het startscherm. De **terugpijl** ernaast gaat één stap terug, bijvoorbeeld van een chat naar de lijst met gesprekken; de pijl staat er alleen als er een stap terug is.
 - **Terugknop / -gebaar:** gaat één scherm terug. Op de telefoon van de senior (Senioren Launcher is de startscherm-app) gaat Terug op het startscherm naar pagina 1 en doet daarna niets, zodat de senior de launcher niet per ongeluk verlaat. Op de telefoon van een helper sluit de app zoals gewoonlijk.
 - **Homeknop:** gaat altijd terug naar het startscherm, pagina 1, ook vanuit de launcher zelf (behalve tijdens een SOS of een binnenkomende oproep).
+- **Tijdens een gesprek** (telefoon of Telegram) doet Terug niets, zodat de knop om op te hangen op het scherm blijft. Komt er een tweede telefonische oproep binnen, dan wacht de eerste en komt die vanzelf terug.
 - **Installatiewizard:** Terug gaat naar de vorige stap.
 
 ### 🧹 Opruimen
@@ -115,7 +130,7 @@ Als de senior op SOS drukt (of een val wordt gedetecteerd):
 De app gebruikt **Privacy by Design**. Dit betekent:
 *   **Privacy Labels:** Op schermen waar gevoelige data wordt gebruikt (zoals Locatie of Contacten), ziet de senior nu expliciet een blauw privacy-icoon met uitleg waarom deze data nodig is.
 *   **Veilige Updates:** bij het starten en één keer per dag kijkt de launcher op GitHub, downloadt een nieuwe versie via HTTPS, controleert dat het dezelfde app met dezelfde handtekening is en installeert die (nooit tijdens een oproep of SOS). De eerste update vraagt één tik op **"Bijwerken"**; daarna installeren updates zich op Android 12 en nieuwer vanzelf. **Xiaomi/Redmi/POCO**-telefoons tonen altijd hun installatiescherm: tik elke keer op **"Bijwerken"** (het scherm opent vanzelf, of tik op de melding). *Onbekende apps installeren* moet toegestaan zijn (stap 2 van de wizard). Zelf controleren: *Instellingen* → **Over & Privacy** toont de versie en de knop **CONTROLEER OP UPDATES**.
-*   **Scambescherming:** De launcher blokkeert automatisch bekende spam-nummers en waarschuwt bij verdachte SMS-berichten.
+*   **Scambescherming:** *Instellingen* → Veiligheid & noodhulp → **Anti-Scam Filter** (staat standaard uit; op afstand `#VEILIG ON`) weigert oproepen van nummers die niet in de contacten staan en van verborgen nummers. Het maakt niet uit hoe een nummer is opgeslagen (`06-12345678` of `+31612345678`). Tot 30 minuten na een SOS of een oproep naar een alarmnummer komt iedereen erdoor, zodat de hulpdienst kan terugbellen. Nummers die met `#BLOKKEER` zijn geblokkeerd, worden altijd geweigerd. Voor **Telegram-oproepen** gelden dezelfde regels; wie zijn nummer verbergt komt erdoor als hij in de Telegram-contacten van de senior staat, of als het nummer van een contact bij dat Telegram-account hoort.
 
 ---
 
@@ -133,7 +148,7 @@ Stuur een SMS naar de senior met een van de volgende codes. De app reageert dire
 | | `#ALARM [tekst]` | Activeer een luid alarm met een boodschap. |
 | **Instellingen** | `#VOLUME [0-10]` | Pas het belvolume aan (bijv. `#VOLUME 8`). |
 | | `#VOLUME_VAST AAN` / `#VOLUME_VAST UIT` | Houd het belvolume vast (zie Bellen hierboven): lager zetten op de telefoon wordt teruggedraaid. |
-| | `#HELDER [1-100]` | Pas de schermhelderheid aan. |
+| | `#HELDER [1-10]` | Pas de schermhelderheid aan. |
 | | `#WIFI AAN` / `#WIFI UIT` | Beheer de internetverbinding. Android 10 en nieuwer laat apps wifi niet schakelen: het antwoord zegt dat dan. |
 | | `#STIL AAN` / `#STIL UIT` | Schakel de stille modus (Niet Storen). Vraagt toegang tot Niet storen voor de launcher, anders meldt het antwoord dat die ontbreekt. |
 | **Beheer** | `#PRIVACY` | Ontvang een overzicht van de privacy-instellingen. |

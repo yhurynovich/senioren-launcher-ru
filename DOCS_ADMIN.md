@@ -1,6 +1,6 @@
 # 📖 Guide for Caregivers & Family
 
-**🌐 Language:** **English** · [Русский](DOCS_ADMIN_RU.md) · [Nederlands](DOCS_BEHEERDER_NL.md)
+**🌐 Language:** **English** · [Русский](DOCS_ADMIN_RU.md) · [Nederlands](DOCS_BEHEERDER_NL.md) · [Español](DOCS_ADMIN_ES.md)
 
 Welcome to the Senioren Launcher. This guide is meant for family members, caregivers and administrators. The launcher is fully prepared for **Android 16 (Baklava)** and complies with strict European privacy legislation (**GDPR**).
 
@@ -47,10 +47,10 @@ To manage the phone remotely, your number must be recognised as an authorised SO
 - **12- or 24-hour time:** the launcher shows times the way the phone does ("2:05 PM" or "14:05"): on the home screen, alarms, reminders, messages and calls. Change it in the phone's own *Settings* → Date & time → **24-hour format**.
 
 ### 🔑 Settings PIN
-- **The setup wizard asks for a 4-digit PIN** (caregiver steps); it can't be skipped. On phones set up with an older version, `1234` works until a PIN is chosen, and SMS commands that change something are refused until then.
+- **The setup wizard asks for a 4-digit PIN** (caregiver steps); it can't be skipped. On phones set up with an older version, `1234` opens the settings only to choose your own PIN first, and SMS commands that change something are refused until then.
 - The PIN is stored only as a salted hash. **After 5 wrong PINs** the keypad waits 30 seconds, then longer after each further wrong try (up to 15 minutes).
 - **Locking:** the menu only asks for the PIN after you tap **"Lock menu"** at the bottom of *Settings*.
-- **Changing it on the phone:** *Settings* → System & management → **🔑 Change PIN**: the current PIN (the factory PIN `1234` if none was chosen yet), then the new PIN twice. Easy PINs (`0000`, `1234`, `4321`…) and the current PIN are refused. **If you use the Nanny app, enter the new PIN there too** (Settings → Helper PIN), or its commands are refused. All SOS contacts get a 🔐 message that the PIN was changed (without the PIN); the Nanny app then shows a notification and marks its PIN as out of date.
+- **Changing it on the phone:** *Settings* → System & management → **🔑 Change PIN**: the current PIN, then the new PIN twice. Easy PINs (`0000`, `1234`, `4321`…) and the current PIN are refused. **If you use the Nanny app, enter the new PIN there too** (Settings → Helper PIN), or its commands are refused. All SOS contacts get a 🔐 message that the PIN was changed (without the PIN); the Nanny app then shows a notification and marks its PIN as out of date.
 - **Changing it remotely:** send an SMS `#1234 #PIN 5678` from an SOS contact: the current PIN first, then the new one (see [COMMANDS.md](COMMANDS.md)).
 - **Forgotten PIN:** it can't be reset by SMS any more (that would let anyone faking your number take over). Clear the app's data or reinstall it (this clears all settings) and run the setup wizard again.
 
@@ -80,7 +80,7 @@ The launcher has Telegram built in, so the senior doesn't need to learn the Tele
 
 **No SIM card:** calls from the Phone screen automatically go over Telegram. If the contact is not on Telegram, a message says the call can't be made. Emergency numbers (112/911) still work without a SIM.
 
-**Group chats and photos:** group chats appear in Messages too. Photos from family are shown in the chat, and the senior can send a photo from the camera or gallery; switch this off in *Settings* → **"Photos in Telegram chats"**. Voice messages and files still show as "[Photo or file]".
+**Group chats and photos:** group chats appear in Messages too. Photos and videos from family are shown in the chat (tap one to see it full screen; a video then plays), and the senior can send a photo from the camera or gallery; switch this off in *Settings* → **"Photos in Telegram chats"**. Voice messages and files still show as "[Photo or file]".
 
 **Disconnecting:** Messages → Telegram → **"Disconnect Telegram"**. This signs out and deletes the Telegram data stored on the phone.
 
@@ -92,6 +92,7 @@ When the senior presses SOS (or a fall is detected):
 2. **Calls:** the phone calls the SOS contacts one after another, on the speaker, until someone talks with the senior for about 25 seconds (at most 3 rounds). Without a SIM card these are Telegram calls. Tapping **"I'm safe"** stops it.
 3. **Silent mode is ignored:** during an emergency the phone switches off silent mode and Do Not Disturb and sets ring, call and alarm volume to maximum, so the call-back is heard. The old settings come back after **"I'm safe"** or after 30 minutes. This also happens when the senior dials an emergency number.
 4. **If nothing got through** (no SIM, no internet, no SOS contacts…), a red screen says **"HELP IS NOT COMING"** with the reason and a big button to call **112/911**, which works even without a SIM card.
+5. **Missing permissions never hold up the alarm.** SOS and fall detection always go off and use what is allowed: without the SMS or call permission the message and the calls go over Telegram, without the location permission there is no map link. While something is missing, Home shows an amber card **"SOS doesn't work fully"**; tap it to allow it.
 
 **For the SOS contacts (caregivers): make sure the senior gets through when your phone is on silent.**
 - **iPhone:** Contacts → the senior → Edit → Ringtone → turn on **Emergency Bypass** (do the same for Text Tone).
@@ -100,11 +101,25 @@ When the senior presses SOS (or a fall is detected):
 
 **Permissions for all of this** (the setup wizard asks for most): Do Not Disturb access (*Settings → Apps → Special app access → Do Not Disturb access → Senioren Launcher*), notification access, and on **Xiaomi/Redmi/POCO** phones **Autostart** for the launcher (*Settings → Apps → Manage apps → Senioren Launcher → Autostart*). Without Autostart, MIUI blocks the notification service: then "Clear all" and hiding the Telegram app's call banner don't work.
 
+### 👆 Double taps
+A screen that has just opened ignores taps for 0.7 seconds, so a second tap doesn't hang up a call, stop an alarm or press a tile by accident. If a button doesn't react, tap it again. SOS on Home, Answer and Decline always work at once.
+
+### 💊 Medicines and alarms
+- **Medicine reminder:** full screen, with sound. The senior taps "taken" or "remind me in 15 minutes".
+- **Not taken:** the SOS contacts get a message after 5 minutes when the reminder on the screen gets no answer, or after an hour when it was only shown as a notification. By SMS, or over Telegram without a SIM card. It is also in the medicine's history.
+- **Alarm clock:** rings on every day that is chosen. Without any day it rings once and then switches itself off ("Once").
+
+### 🔋 Battery
+Both are in *Settings* → Safety & emergency help, and on by default:
+- **Battery SMS (<15%):** when the battery drops below 15%, every SOS contact gets one SMS ("🔋 14% The battery is almost empty…"), or a Telegram message where the SMS doesn't arrive. The next one comes only after the phone was charged. It doesn't sound the caregiver alarm.
+- **Charging reminder (22:00):** a notification for the senior at 22:00 when the phone isn't charging and the battery is below 80%.
+
 ### 🔔 Notifications and the back button
 - **"Clear all"** in the notifications screen also marks chats in Telegram, WhatsApp and similar apps as read, so they don't come back immediately.
 - The **house** at the top left of every screen goes straight to the home screen. The **back arrow** next to it goes one step back, for example from a chat to the list of conversations; it only appears when there is a step to go back to.
 - **Back button / gesture:** goes one screen back. On the senior's phone (Senioren Launcher is the Home app), Back on the home screen goes to page 1 and then does nothing, so the senior can't leave the launcher by accident. On a helper's phone it closes the app as usual.
 - **Home button:** always returns to the home screen, page 1, also from inside the launcher (except during an SOS or a ringing call).
+- **During a call** (phone or Telegram) Back does nothing, so the button to hang up stays on the screen. When a second phone call comes in, the first one waits and comes back by itself.
 - **Setup wizard:** Back goes to the previous step.
 
 ### 🧹 Tidy up
@@ -121,7 +136,7 @@ When the senior presses SOS (or a fall is detected):
 The app uses **Privacy by Design**. This means:
 *   **Privacy Labels:** on screens where sensitive data is used (such as Location or Contacts), the senior now sees a blue privacy icon with an explicit explanation of why the data is needed.
 *   **Secure Updates:** the launcher checks GitHub for a new version when it starts and once a day, downloads it over HTTPS, checks that it is the same app signed with the same key, and installs it (never during a call or an SOS). The first update asks for one tap on **"Update"**; after that, on Android 12 and newer, updates install by themselves. **Xiaomi/Redmi/POCO** phones always show their installer screen: tap **"Update"** each time (the screen opens by itself, or tap the notification). *Install unknown apps* must be allowed (setup step 2). To check by hand: *Settings* → **About & Privacy** shows the version and a **CHECK FOR UPDATES** button.
-*   **Scam Protection:** the launcher automatically blocks known spam numbers and warns about suspicious SMS messages.
+*   **Scam Protection:** *Settings* → Safety & emergency help → **Anti-Scam Filter** (off by default; remotely `#VEILIG ON`) rejects calls from numbers that aren't in the contacts, and from hidden numbers. It doesn't matter how a number was saved (`(202) 555-0143` or `+12025550143`). For 30 minutes after an SOS or a call to an emergency number everyone gets through, so the emergency service can call back. Numbers blocked with `#BLOKKEER` are always rejected. **Telegram calls** follow the same rules; a caller who hides their number gets through when they are in the senior's Telegram contacts, or when a contact's number belongs to that Telegram account.
 
 ---
 
@@ -139,7 +154,7 @@ Send an SMS to the senior with one of the following codes. The app reacts immedi
 | | `#ALARM [text]` | Trigger a loud alarm with a message. |
 | **Settings** | `#VOLUME [0-10]` | Adjust the ringtone volume (e.g. `#VOLUME 8`). |
 | | `#VOLUME_VAST AAN` / `#VOLUME_VAST UIT` | Keep the ring volume (see Calls above): turning it down on the phone is undone. |
-| | `#HELDER [1-100]` | Adjust the screen brightness. |
+| | `#HELDER [1-10]` | Adjust the screen brightness. |
 | | `#WIFI AAN` / `#WIFI UIT` | Manage the internet connection. Android 10 and later does not let apps switch Wi-Fi: the reply then says so. |
 | | `#STIL AAN` / `#STIL UIT` | Switch silent mode (Do Not Disturb). Needs Do Not Disturb access for the launcher, otherwise the reply says it is missing. |
 | **Management** | `#PRIVACY` | Receive an overview of the privacy settings. |

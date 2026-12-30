@@ -51,6 +51,7 @@ import com.seniorenlauncher.util.AppLauncher
 import com.seniorenlauncher.util.InstalledApp
 
 import androidx.compose.ui.tooling.preview.Preview
+import com.seniorenlauncher.ui.components.tapGuard
 import com.seniorenlauncher.ui.theme.SeniorenLauncherTheme
 
 @Preview(showBackground = true)
@@ -608,33 +609,17 @@ fun PermissionRequestDialog(
     }
 }
 
+/**
+ * The countdown before an SOS. It never waits for a permission: [SOSService] uses whatever is allowed, and says so
+ * when nothing gets through. Missing permissions are asked for on Home, at a calm moment ([SosPermissionCard]).
+ */
 @Composable
 fun SOSCountdownDialog(
     onDismiss: () -> Unit,
     onConfirm: () -> Unit
 ) {
-    val context = LocalContext.current
     var secondsLeft by remember { mutableIntStateOf(5) }
-    var hasPermission by remember { mutableStateOf(PermissionUtils.hasSosPermissions(context)) }
 
-    val permissionLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.RequestMultiplePermissions()
-    ) { results ->
-        hasPermission = results.values.all { it }
-    }
-
-    if (!hasPermission) {
-        PermissionRequestDialog(
-            title = "SOS Toegang",
-            description = i18n(R.string.om_hulp_te_kunnen_inschakelen_2),
-            onDismiss = onDismiss,
-            onGrant = {
-                permissionLauncher.launch(PermissionUtils.getRequiredSosPermissions().toTypedArray())
-            }
-        )
-        return
-    }
-    
     LaunchedEffect(Unit) {
         val toneG = ToneGenerator(AudioManager.STREAM_ALARM, 100)
         while (secondsLeft > 0) {
@@ -653,7 +638,8 @@ fun SOSCountdownDialog(
             shape = RoundedCornerShape(40.dp),
             colors = CardDefaults.cardColors(containerColor = Color(0xFFEF4444)),
             border = BorderStroke(2.dp, Color.White.copy(alpha = 0.2f)),
-            modifier = Modifier.fillMaxWidth().padding(16.dp)
+            // Pressing SOS twice must not cancel it.
+            modifier = Modifier.tapGuard().fillMaxWidth().padding(16.dp)
         ) {
             Column(
                 Modifier.padding(32.dp),
@@ -809,6 +795,7 @@ fun TileOptionsDialog(
     if (confirmRemove) {
         AlertDialog(
             onDismissRequest = { confirmRemove = false },
+            modifier = Modifier.tapGuard(),
             title = { Text(i18n(R.string.verwijderen_2), fontSize = 26.sp, fontWeight = FontWeight.Black) },
             text = { Text(i18n(R.string.wilt_u_verwijderen, appName), fontSize = 20.sp) },
             confirmButton = {
