@@ -12,4 +12,15 @@
     <string name="adv_device_owner_none_hint">Bu telefonda cihaz sahibi uygulaması (OwnDroid gibi) kurulu değil.</string>
     <string name="adv_back">Geri</string>
     <string name="setup_same_app_note">İki düğme de bu telefona aynı uygulamayı kurar; yalnızca adımlar farklıdır. Bakıcının kendi telefonu için ayrı bir uygulama var: Senioren Launcher Nanny.</string>
+    <string name="setup_extra_title">Ekstralar (isteğe bağlı)</string>
+    <string name="setup_extra_desc">Telefon bunlar olmadan da çalışır. Atlayıp daha sonra yapabilirsiniz.</string>
+    <string name="setup_display_title">Parlaklık ve ekran süresi</string>
+    <string name="setup_display_desc">Bir yardımcı, ekranın parlaklığını ve ne kadar açık kalacağını uzaktan ayarlayabilir. Android bir sayfa açar: orada açın.</string>
+    <string name="setup_allow">İzin ver</string>
+    <string name="setup_allowed">İzin verildi</string>
+    <string name="setup_tg_desc">Aileyle ücretsiz mesajlar ve görüntülü aramalar için. Başlatıcının kendi Telegram ekranları var, ama önce numaranın bir hesabı olmalı; hesap Telegram uygulamasında açılır.</string>
+    <string name="setup_tg_install">Telegram\'ı yükle</string>
+    <string name="setup_tg_installed">Telegram yüklü</string>
+    <string name="setup_tg_next">Hesabı oluşturmak için bir kez açın. Kurulumdan sonra başlatıcıyı bağlayın: %1$s → %2$s.</string>
+    <string name="setup_tg_open">Telegram\'ı aç</string>
 </resources>

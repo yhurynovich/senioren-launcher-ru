@@ -104,6 +104,9 @@ Vanaf versie 1.5 werkt elk commando ook onder een Engelse of Franse naam; de oor
 | `#HELDER` | `#BRIGHTNESS` | `#LUMINOSITÉ` |
 | `#VOLUME_VAST` | `#KEEP_VOLUME` | `#GARDER_VOLUME` |
 | `#SLOT` | `#LOCK` | `#VERROU` |
+| `#VAL` | `#FALL` | `#CHUTE` |
+| `#ACCU` | `#BATTERY_SMS` | `#SMS_BATTERIE` |
+| `#HOME_SLOT` | `#LOCK_HOME` | `#VERROU_ACCUEIL` |
 | `#PIN` | `#PIN` | `#NIP` |
 
 ---
@@ -116,6 +119,8 @@ Cruciaal voor de directe veiligheid en hulpverlening.
 | **`#WAAR`** | Vraagt de GPS-locatie op. U krijgt een Google Maps link terug. |
 | **`#SOS_NU`** | Start direct de volledige noodprocedure (alle SOS-contacten worden gebeld). |
 | **`#SOS_BALK [ON/OFF]`** | Toont of verbergt de rode SOS-balk onderaan het startscherm. Zolang hij verborgen is, blijft de 🆘-tegel op het startscherm. |
+| **`#VAL [AAN/UIT] [10-120]`** | Zet valdetectie aan of uit, en bepaalt hoeveel seconden de senior heeft om na een val te antwoorden voordat het alarm afgaat. *Voorbeelden: `#VAL AAN`, `#VAL 45`, `#VAL AAN 45`* Het antwoord zegt ook wanneer het aan staat maar niet kan werken, bijvoorbeeld omdat de toestemming ontbreekt. |
+| **`#ACCU AAN/UIT`** | De sms aan de SOS-contacten als de batterij onder 15% zakt. |
 | **`#PING`** | Toont een grote melding: "ALLES GOED?" op het scherm. De senior kan op "Begrepen" tikken. |
 | **`#BEL_TERUG`** | Laat de telefoon van de senior direct naar uw nummer bellen. |
 | **`#SPEAKER`** | Forceert de luidspreker aan voor het eerstvolgende telefoongesprek. |
@@ -135,8 +140,8 @@ Herstel instellingen of pas het toestel aan op afstand.
 | **`#VOLUME [0-10]`** | Zet het belvolume op een schaal van 0 tot 10. *Voorbeeld: `#VOLUME 8`* |
 | **`#VOLUME_VAST AAN/UIT`** | Houdt het belvolume vast: lager zetten op de telefoon, of de telefoon op stil of trillen zetten, wordt na een seconde teruggedraaid. Houdt het niveau dat de telefoon nu heeft (vol volume als de beltoon uit staat); `#VOLUME n` verandert het. `#STIL AAN` en `#VOLUME 0` zetten de telefoon nog steeds bewust stil. Hetzelfde als *Instellingen* → Bellen → "Belvolume vasthouden". |
 | **`#VOLUME_MEDIA [0-10]`** | Zet het volume voor muziek/radio. *Voorbeeld: `#VOLUME_MEDIA 5`* |
-| **`#HELDER [1-10]`** | Past de schermhelderheid aan. *Voorbeeld: `#HELDER 10`* |
-| **`#SCHERM_TIJD [min]`** | Hoe lang het scherm aan blijft (1, 2, 5 of MAX). *Voorbeeld: `#SCHERM_TIJD 5`* |
+| **`#HELDER [1-10]`** | Past de schermhelderheid aan. Moet één keer op de telefoon worden toegestaan: *Instellingen* → **Geavanceerde Instellingen** → **Helderheid en schermtijd**. Automatische helderheid blijft zoals die is. *Voorbeeld: `#HELDER 10`* |
+| **`#SCHERM_TIJD [min]`** | Hoe lang het scherm aan blijft (1, 2, 5 of MAX). Heeft dezelfde toestemming nodig als `#HELDER`. *Voorbeeld: `#SCHERM_TIJD 5`* |
 | **`#RESTART`** | Herstart de Senioren Launcher app bij problemen. |
 | **`#UPGRADE`** | Installeert de nieuwste launcherversie van GitHub (PIN nodig). Antwoordt meteen, en nog eens zodra hij geïnstalleerd is, als de senior op "Bijwerken" moet tikken, of als het mislukt. Wacht als er een gesprek of SOS bezig is. `#UPDATE_CHECK` doet hetzelfde. |
 
@@ -150,6 +155,7 @@ Pas de interface aan de behoeften van de senior aan.
 | **`#LETTER [1-5]`** | Verander de tekstgrootte. 1 is normaal, 5 is gigantisch. *Voorbeeld: `#LETTER 4`* |
 | **`#THEMA [1-3]`** | 1: Klassiek, 2: Hoog Contrast (geel/zwart), 3: Licht thema. *Voorbeeld: `#THEMA 2`* |
 | **`#SLOT AAN/UIT`** | Vergrendel de instellingenknop zodat de senior niets per ongeluk wijzigt. |
+| **`#HOME_SLOT AAN/UIT`** | Vergrendelt of ontgrendelt het startscherm: zolang het vergrendeld is, kunnen er geen tegels bij, weg of van plaats. |
 | **`#PIN [code]`** | Wijzig de toegangscode voor de instellingen. *Voorbeeld: `#1234 #PIN 5678` (eerst de oude PIN)* |
 | **`#OPEN [naam]`** | Opent een app op de voorgrond. *Voorbeeld: `#OPEN Foto's`* |
 | **`#NOTIFICATIES_WEG`** | Veegt alle verwarrende meldingen bovenin het scherm weg. |
@@ -174,7 +180,7 @@ Krijg informatie over de status van de telefoon.
 
 | Commando | Wat krijgt u terug? |
 |:---|:---|
-| **`#STATUS`** | Batterijpercentage, huidig volume en of de telefoon op stil staat. |
+| **`#STATUS`** | Batterijpercentage, belvolume en of de telefoon op stil staat, mediavolume, helderheid (en of die op afstand te wijzigen is), tekstgrootte, en of valdetectie (en of die echt werkt), de batterij-sms en de vergrendeling van het startscherm aan staan. |
 | **`#INFO_PLUS`** | Batterij, vrije opslagruimte, de Android-versie en de geïnstalleerde versie van de launcher (bijv. Senioren Launcher 1.6.0). |
 | **`#PRIVACY`** | Wat er op de telefoon werkt: locatie, sms, Telegram en bellen. Meldt het als een toestemming ontbreekt of er geen simkaart is. |
 | **`#LAATSTE_OPROEP`**| Wie heeft als laatste gebeld en was dit inkomend of gemist? |

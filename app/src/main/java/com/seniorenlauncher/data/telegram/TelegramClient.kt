@@ -350,7 +350,7 @@ object TelegramClient {
                 publishChats()
             }
             "updateChatTitle" -> chats[o.getLong("chat_id")]?.let { c ->
-                chats[c.id] = c.copy(title = o.optString("title"))
+                chats[c.id] = c.copy(title = titleOf(o, c.isGroup))
                 publishChats()
             }
             "updateNewMessage" -> onNewMessage(o.getJSONObject("message"))
@@ -426,6 +426,10 @@ object TelegramClient {
         }
     }
 
+    /** Telegram gives a person who deleted their account no name at all. */
+    private fun titleOf(chat: JSONObject, isGroup: Boolean): String =
+        chat.optString("title").ifBlank { if (isGroup) "Telegram" else i18n(R.string.tg_deleted_account) }
+
     private fun upsertChat(c: JSONObject) {
         val type = c.optJSONObject("type")
         val t = type?.optString("@type")
@@ -435,7 +439,7 @@ object TelegramClient {
         val lm = c.optJSONObject("last_message")
         chats[c.getLong("id")] = TgChat(
             id = c.getLong("id"),
-            title = c.optString("title"),
+            title = titleOf(c, isGroup),
             lastText = lm?.let { textOf(it) } ?: "",
             lastDate = (lm?.optLong("date") ?: 0L) * 1000,
             unread = c.optInt("unread_count"),

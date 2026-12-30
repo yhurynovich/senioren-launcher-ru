@@ -6,4 +6,21 @@
     <string name="tile_move_later">Después ▶</string>
     <string name="tile_more">Cambiar o quitar</string>
     <string name="tile_done">LISTO</string>
+    <string name="tile_add_title">¿Qué quiere en Inicio?</string>
+    <string name="tile_add_app">Aplicación</string>
+    <string name="tile_add_person">Persona a quien llamar</string>
+    <string name="home_lock">Bloquear Inicio</string>
+    <string name="home_lock_hint">Ya no se pueden añadir, mover ni quitar botones. Usted todavía puede hacerlo con el botón de abajo.</string>
+    <string name="home_arrange">Organizar Inicio</string>
+    <string name="home_arrange_hint">Toque un botón para moverlo o quitarlo</string>
+    <string name="home_locked">Su ayudante bloqueó Inicio</string>
+    <string name="clock_talks">Reloj que habla</string>
+    <string name="clock_talks_hint">Toque el reloj en Inicio: el teléfono dice la hora, quién llamó y el tiempo.</string>
+    <string name="clock_say_time">Son las %1$s.</string>
+    <string name="clock_say_no_missed">Ninguna llamada perdida.</string>
+    <string name="clock_say_missed">Llamadas perdidas: %1$d. La última: %2$s, %3$s.</string>
+    <string name="clock_say_weather">El tiempo: %1$s, ahora %2$d grados, hoy hasta %3$d.</string>
+    <string name="fall_seconds">Tiempo para detener la alarma de caída</string>
+    <string name="fall_seconds_value">%1$d s</string>
+    <string name="tile_remove_question">¿Quitar \'%1$s\' de Inicio? En el teléfono se conserva todo.</string>
 </resources>

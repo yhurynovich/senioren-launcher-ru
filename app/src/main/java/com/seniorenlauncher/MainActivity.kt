@@ -19,6 +19,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import com.seniorenlauncher.ui.AppNavigation
 import com.seniorenlauncher.ui.components.RadioMiniPlayer
@@ -74,6 +75,21 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         // Gemini Nano only runs for the app in front: let it decide now what may be closed later.
         com.seniorenlauncher.util.TidyAi.maybeRun(this)
+        // Switched on from a distance, or after an update: Android may only let it start while the launcher is on screen.
+        lifecycleScope.launch {
+            if (LauncherApp.instance.settingsRepository.settingsFlow.first().fallDetectionEnabled) com.seniorenlauncher.util.FallDetection.ensureRunning(this@MainActivity)
+        }
+    }
+
+    /** Any touch on the launcher's own screens (dialogs have a window of their own). */
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        com.seniorenlauncher.util.HomeEdit.touched()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        com.seniorenlauncher.util.HomeEdit.stop() // screen off, or another app
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
@@ -194,6 +210,7 @@ class MainActivity : ComponentActivity() {
                         )
                     } else if (isFallDetected) {
                         FallDetectionDialog(
+                            seconds = settings.fallSeconds,
                             onConfirm = {
                                 fallDetectedTriggered.value = false
                                 val intent = Intent(this@MainActivity, com.seniorenlauncher.service.SOSService::class.java)

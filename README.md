@@ -92,6 +92,7 @@ The launcher has no server of its own and sends no data to us. Messages go direc
 - **Camera:** photos of medication; Telegram video calls.
 - **Microphone:** calls.
 - **Physical activity:** step counter.
+- **Modify system settings** (optional): a helper sets the screen brightness and timeout.
 
 ---
 

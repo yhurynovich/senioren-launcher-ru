@@ -1,5 +1,6 @@
 package com.seniorenlauncher.ui.screens.home
 
+import com.seniorenlauncher.ui.components.isTight
 import android.Manifest
 import android.content.Intent
 import android.net.Uri
@@ -72,8 +73,9 @@ fun SosPermissionCard() {
                 Spacer(Modifier.width(14.dp))
             }
             Column {
-                WholeWordsText(i18n(R.string.sos_perm_title), 18f, Color.White, weight = FontWeight.Black)
-                WholeWordsText(i18n(R.string.sos_perm_text, names.joinToString(", ")), 16f, Color.White)
+                WholeWordsText(i18n(R.string.sos_perm_title), if (isTight()) 13f else 18f, Color.White, weight = FontWeight.Black)
+                // On a small screen this would leave no room for the tiles; the tap itself shows what is missing.
+                if (!isTight()) WholeWordsText(i18n(R.string.sos_perm_text, names.joinToString(", ")), 16f, Color.White)
             }
         } }
     }

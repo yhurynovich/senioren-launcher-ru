@@ -7,4 +7,12 @@
     <string name="restart_setup_on_reboot">Начать настройку заново после перезагрузки</string>
     <string name="restart_setup_on_reboot_hint">Для передачи телефона новому владельцу: после следующей перезагрузки мастер настройки запустится заново. Срабатывает один раз.</string>
     <string name="sort_most_used">Частые</string>
+    <string name="call_louder">ГРОМЧЕ</string>
+    <string name="call_loudest">ГРОМЧЕ НЕКУДА</string>
+    <string name="calls_count">Звонков: %1$d</string>
+    <string name="calls_none">За последние 30 дней звонков не было</string>
+    <string name="call_was_missed">Пропущенный</string>
+    <string name="call_was_incoming">Вам звонили</string>
+    <string name="call_was_outgoing">Вы звонили</string>
+    <string name="call_hidden_number">Неизвестный номер</string>
 </resources>

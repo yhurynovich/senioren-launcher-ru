@@ -7,4 +7,12 @@
     <string name="restart_setup_on_reboot">Yeniden başlatmadan sonra kurulumu tekrarla</string>
     <string name="restart_setup_on_reboot_hint">Telefonu yeni bir sahibine devretmek için: bir sonraki yeniden başlatmada kurulum sihirbazı tekrar başlar. Bu bir kez olur.</string>
     <string name="sort_most_used">En çok</string>
+    <string name="call_louder">DAHA YÜKSEK</string>
+    <string name="call_loudest">EN YÜKSEK</string>
+    <string name="calls_count">Arama: %1$d</string>
+    <string name="calls_none">Son 30 günde arama yok</string>
+    <string name="call_was_missed">Cevapsız</string>
+    <string name="call_was_incoming">Sizi aradılar</string>
+    <string name="call_was_outgoing">Siz aradınız</string>
+    <string name="call_hidden_number">Bilinmeyen numara</string>
 </resources>

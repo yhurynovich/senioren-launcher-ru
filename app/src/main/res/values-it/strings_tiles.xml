@@ -6,4 +6,21 @@
     <string name="tile_move_later">Dopo ▶</string>
     <string name="tile_more">Modifica o rimuovi</string>
     <string name="tile_done">FATTO</string>
+    <string name="tile_add_title">Che cosa volete nella schermata Home?</string>
+    <string name="tile_add_app">App</string>
+    <string name="tile_add_person">Persona da chiamare</string>
+    <string name="home_lock">Blocca la schermata Home</string>
+    <string name="home_lock_hint">I riquadri non si possono più aggiungere, spostare o togliere. Voi potete ancora farlo con il pulsante qui sotto.</string>
+    <string name="home_arrange">Organizza la schermata Home</string>
+    <string name="home_arrange_hint">Toccate un riquadro per spostarlo o toglierlo</string>
+    <string name="home_locked">Il vostro assistente ha bloccato la schermata Home</string>
+    <string name="clock_talks">Orologio parlante</string>
+    <string name="clock_talks_hint">Toccate l\'orologio nella schermata Home: il telefono dice l\'ora, chi ha chiamato e il tempo.</string>
+    <string name="clock_say_time">Sono le %1$s.</string>
+    <string name="clock_say_no_missed">Nessuna chiamata persa.</string>
+    <string name="clock_say_missed">Chiamate perse: %1$d. L\'ultima: %2$s, %3$s.</string>
+    <string name="clock_say_weather">Il tempo: %1$s, ora %2$d gradi, oggi fino a %3$d.</string>
+    <string name="fall_seconds">Tempo per fermare l\'allarme di caduta</string>
+    <string name="fall_seconds_value">%1$d s</string>
+    <string name="tile_remove_question">Togliere \'%1$s\' dalla schermata Home? Sul telefono resta tutto.</string>
 </resources>

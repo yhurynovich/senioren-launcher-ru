@@ -27,7 +27,7 @@ class SosCountdownTest : UiTest() {
         shadowOf(LauncherApp.instance).denyPermissions(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.SEND_SMS, Manifest.permission.CALL_PHONE)
         rule.mainClock.autoAdvance = false
         rule.setContent { SeniorenLauncherTheme { if (sent + cancelled == 0) {
-            if (fall) FallDetectionDialog(onConfirm = { sent++ }, onCancel = { cancelled++ })
+            if (fall) FallDetectionDialog(seconds = 30, onConfirm = { sent++ }, onCancel = { cancelled++ })
             else SOSCountdownDialog(onDismiss = { cancelled++ }, onConfirm = { sent++ })
         } } }
         rule.mainClock.advanceTimeByFrame()

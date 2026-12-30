@@ -7,4 +7,12 @@
     <string name="restart_setup_on_reboot">Restart setup after reboot</string>
     <string name="restart_setup_on_reboot_hint">For handing the phone to a new owner: the setup wizard starts again after the next reboot. This happens once.</string>
     <string name="sort_most_used">Most used</string>
+    <string name="call_louder">LOUDER</string>
+    <string name="call_loudest">AT ITS LOUDEST</string>
+    <string name="calls_count">Calls: %1$d</string>
+    <string name="calls_none">No calls in the last 30 days</string>
+    <string name="call_was_missed">Missed</string>
+    <string name="call_was_incoming">They called you</string>
+    <string name="call_was_outgoing">You called</string>
+    <string name="call_hidden_number">Unknown number</string>
 </resources>

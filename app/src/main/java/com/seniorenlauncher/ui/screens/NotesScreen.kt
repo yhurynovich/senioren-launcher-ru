@@ -1,4 +1,11 @@
 package com.seniorenlauncher.ui.screens
+import com.seniorenlauncher.ui.components.WholeWordsText
+import com.seniorenlauncher.ui.components.orTight
+import com.seniorenlauncher.ui.components.isTight
+import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.Dialog
+import com.seniorenlauncher.ui.components.FittedWord
+import androidx.compose.ui.text.style.TextAlign
 import com.seniorenlauncher.R
 import com.seniorenlauncher.util.i18n
 
@@ -25,7 +32,6 @@ import com.seniorenlauncher.LauncherApp
 import com.seniorenlauncher.data.model.Note
 import com.seniorenlauncher.ui.components.ScreenHeader
 import kotlinx.coroutines.launch
-import java.text.SimpleDateFormat
 import java.util.*
 
 @Composable
@@ -43,10 +49,10 @@ fun NotesScreen(onBack: () -> Unit) {
         if (notes.isEmpty()) {
             Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("📝", fontSize = 80.sp)
-                    Spacer(Modifier.height(16.dp))
-                    Text(i18n(R.string.nog_geen_notities), fontSize = 20.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text(i18n(R.string.druk_op_de_knop_om), fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("📝", fontSize = if (isTight()) 40.sp else 80.sp)
+                    Spacer(Modifier.height(16.dp.orTight(4.dp)))
+                    WholeWordsText(i18n(R.string.nog_geen_notities), 20f, MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+                    WholeWordsText(i18n(R.string.druk_op_de_knop_om), 16f, MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
                 }
             }
         } else {
@@ -72,11 +78,11 @@ fun NotesScreen(onBack: () -> Unit) {
                 noteToEdit = null
                 showAddDialog = true
             },
-            modifier = Modifier.align(Alignment.BottomEnd).padding(24.dp),
+            modifier = Modifier.align(Alignment.BottomEnd).padding(24.dp.orTight(8.dp)).size(96.dp.orTight(60.dp)),
             containerColor = MaterialTheme.colorScheme.primaryContainer,
             shape = RoundedCornerShape(20.dp)
         ) {
-            Icon(Icons.Default.Add, i18n(R.string.nieuwe_notitie), modifier = Modifier.size(40.dp))
+            Icon(Icons.Default.Add, i18n(R.string.nieuwe_notitie), modifier = Modifier.size(40.dp.orTight(32.dp)))
         }
     }
 
@@ -102,20 +108,20 @@ fun NotesScreen(onBack: () -> Unit) {
 
 @Composable
 fun NoteCard(note: Note, onClick: () -> Unit, onDelete: () -> Unit) {
-    val dateStr = SimpleDateFormat("d MMMM " + com.seniorenlauncher.util.Clock.pattern(), com.seniorenlauncher.util.Str.language()).format(Date(note.updatedAt))
+    val dateStr = com.seniorenlauncher.util.Dates.month(Date(note.updatedAt)) + ", " + com.seniorenlauncher.util.Clock.format(note.updatedAt)
     
     Card(
         modifier = Modifier.fillMaxWidth().clickable { onClick() },
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f))
     ) {
-        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.padding(16.dp.orTight(10.dp)), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(note.title.ifBlank { i18n(R.string.geen_titel_2) }, fontSize = 20.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                WholeWordsText(note.title.ifBlank { i18n(R.string.geen_titel_2) }, 20f, weight = FontWeight.Bold, maxLines = 2)
                 Text(note.content, fontSize = 16.sp, maxLines = 2, overflow = TextOverflow.Ellipsis, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text(dateStr, fontSize = 12.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 4.dp))
+                Text(dateStr, fontSize = 14.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 4.dp))
             }
-            IconButton(onClick = onDelete) {
+            IconButton(onClick = onDelete, modifier = Modifier.size(width = 56.dp.orTight(44.dp), height = 56.dp)) {
                 Icon(Icons.Default.Delete, i18n(R.string.verwijder_2), tint = Color.Red.copy(alpha = 0.7f))
             }
         }
@@ -127,11 +133,18 @@ fun NoteDialog(note: Note?, onDismiss: () -> Unit, onSave: (String, String) -> U
     var title by remember { mutableStateOf(note?.title ?: "") }
     var content by remember { mutableStateOf(note?.content ?: "") }
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(if (note == null) i18n(R.string.nieuwe_notitie_2) else i18n(R.string.notitie_bewerken), fontWeight = FontWeight.Bold) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    // The whole screen: room for the text, and Save stays in sight above the keyboard.
+    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Card(
+            modifier = Modifier.fillMaxSize().padding(16.dp.orTight(4.dp)),
+            shape = RoundedCornerShape(28.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+        ) {
+            Column(Modifier.padding(24.dp.orTight(12.dp)), verticalArrangement = Arrangement.spacedBy(12.dp.orTight(6.dp))) {
+                WholeWordsText(
+                    if (note == null) i18n(R.string.nieuwe_notitie_2) else i18n(R.string.notitie_bewerken),
+                    if (isTight()) 22f else 28f, MaterialTheme.colorScheme.primary, weight = FontWeight.Black
+                )
                 OutlinedTextField(
                     value = title,
                     onValueChange = { title = it },
@@ -143,23 +156,20 @@ fun NoteDialog(note: Note?, onDismiss: () -> Unit, onSave: (String, String) -> U
                     value = content,
                     onValueChange = { content = it },
                     label = { Text(i18n(R.string.uw_tekst)) },
-                    modifier = Modifier.fillMaxWidth().height(200.dp),
-                    minLines = 5
+                    modifier = Modifier.fillMaxWidth().weight(1f)
                 )
-            }
-        },
-        confirmButton = {
-            Button(
-                onClick = { if (content.isNotBlank() || title.isNotBlank()) onSave(title, content) },
-                shape = RoundedCornerShape(12.dp)
-            ) {
-                Text(i18n(R.string.opslaan_2), fontSize = 18.sp)
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(i18n(R.string.annuleren_2), fontSize = 18.sp)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = onDismiss, modifier = Modifier.weight(1f).height(60.dp), contentPadding = PaddingValues(4.dp)) {
+                        FittedWord(i18n(R.string.annuleren_2), 18f, MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Button(
+                        onClick = { if (content.isNotBlank() || title.isNotBlank()) onSave(title, content) },
+                        modifier = Modifier.weight(1f).height(60.dp),
+                        contentPadding = PaddingValues(4.dp),
+                        shape = RoundedCornerShape(16.dp)
+                    ) { FittedWord(i18n(R.string.opslaan_2), 18f, LocalContentColor.current) }
+                }
             }
         }
-    )
+    }
 }

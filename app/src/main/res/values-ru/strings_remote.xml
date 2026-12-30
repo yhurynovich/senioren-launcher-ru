@@ -31,11 +31,11 @@
     <string name="rc_only_telegram">только через Telegram</string>
     <string name="rc_yes_ok">OK</string>
     <string name="rc_no">НЕТ</string>
-    <string name="rc_font_size">✅ Размер текста: уровень %1$d</string>
     <string name="rc_theme_changed">✅ Тема изменена</string>
     <string name="rc_block_usage">❌ Пример: #BLOKKEER +7999...</string>
     <string name="rc_blocked">✅ Номер %1$s заблокирован</string>
-    <string name="rc_no_write_settings">❌ Нет разрешения на изменение системных настроек</string>
+    <string name="rc_no_write_settings">❌ Не разрешено: включите «Яркость и время работы экрана» на самом телефоне, Настройки → Расширенные настройки</string>
+    <string name="rc_not_allowed">не разрешено</string>
     <string name="rc_screen_timeout_set">✅ Время до выключения экрана установлено</string>
     <string name="rc_screen_timeout_error">❌ Не удалось изменить время до выключения экрана</string>
     <string name="rc_unknown">неизвестно</string>
@@ -54,7 +54,6 @@
     <string name="rc_agenda_empty">Сегодня встреч нет</string>
     <string name="rc_alarms">Будильники</string>
     <string name="rc_alarms_empty">Активных будильников нет</string>
-    <string name="rc_media_volume">✅ Громкость мультимедиа: уровень %1$d</string>
     <string name="rc_media_volume_error">❌ Не удалось изменить громкость мультимедиа</string>
     <string name="rc_flash_minutes">✅ Фонарик включён на %1$d мин</string>
     <string name="rc_apps">Приложения</string>
@@ -82,7 +81,6 @@
     <string name="rc_dnd_on">ВКЛ (тихо)</string>
     <string name="rc_dnd_priority">только важные</string>
     <string name="rc_steps_today">Шагов сегодня</string>
-    <string name="rc_brightness">✅ Яркость: уровень %1$d</string>
     <string name="rc_brightness_error">❌ Не удалось изменить яркость</string>
     <string name="rc_volume_level">✅ Громкость звонка: уровень %1$d</string>
     <string name="rc_volume_error">❌ Не удалось изменить громкость</string>
@@ -117,9 +115,17 @@
     <string name="rc_help_1">Команды 1:\n#WAAR, #STATUS, #STAPPEN, #PING, #ZOEK, #GELUID, #BEL_TERUG, #LAMP [ON/OFF], #KNIPPER, #OPEN [приложение], #BERICHT [текст], #VEILIG [ON/OFF]</string>
     <string name="rc_help_2">Команды 2:\n#WIFI [ON/OFF], #BT [ON/OFF], #STIL [ON/OFF], #LETTER [1-5], #THEMA [1-3], #APP_LIJST, #INFO_PLUS</string>
     <string name="rc_help_3">Команды 3:\n#SLOT [ON/OFF], #PIN [код], #VOORRAAD [название] [количество], #CONTACT [имя] [номер], #VOLUME [0-10], #VOLUME_VAST [ON/OFF], #HELDER [1-10]</string>
-    <string name="rc_help_4">Команды 4:\n#BLOKKEER [номер], #SCHERM_TIJD [1/2/5/MAX], #LAATSTE_OPROEP, #SOS_NU, #SOS_BALK [ON/OFF], #RESTART, #UPGRADE, #AGENDA_VANDAAG, #WEKKERS_LIJST, #VOLUME_MEDIA [0-10], #NETWERK, #RADIO_STOP</string>
+    <string name="rc_help_4">Команды 4:\n#BLOKKEER [номер], #SCHERM_TIJD [1/2/5/MAX], #LAATSTE_OPROEP, #SOS_NU, #SOS_BALK [ON/OFF], #RESTART, #UPGRADE, #AGENDA_VANDAAG, #WEKKERS_LIJST, #VOLUME_MEDIA [0-10], #NETWERK, #RADIO_STOP, #VAL [ON/OFF/10-120 s], #ACCU [ON/OFF], #HOME_SLOT [ON/OFF]</string>
     <string name="rc_sos_bar">Полоса SOS</string>
     <string name="rc_volume_guard">Сохранение громкости звонка</string>
     <string name="rc_pin_changed_on_phone">🔐 PIN помощника на этом телефоне изменили в настройках. Пользуетесь приложением Nanny? Введите там новый PIN в пункте «PIN помощника».</string>
     <string name="rc_delete_contact_usage">❌ #VERWIJDER_CONTACT [имя]</string>
+    <string name="rc_media">Медиа</string>
+    <string name="rc_bright">Яркость</string>
+    <string name="rc_text_size">Размер текста</string>
+    <string name="rc_fall">Обнаружение падений</string>
+    <string name="rc_fall_no_permission">но не работает: нет разрешения. Выключите и снова включите обнаружение падений на самом телефоне</string>
+    <string name="rc_fall_not_running">но заработает, только когда на телефоне откроют лаунчер</string>
+    <string name="rc_battery_sms">SMS о батарее</string>
+    <string name="rc_home_lock">Главный экран закреплён</string>
 </resources>

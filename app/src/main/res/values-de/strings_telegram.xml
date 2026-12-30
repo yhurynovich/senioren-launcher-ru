@@ -30,4 +30,5 @@
     <string name="tg_error">Etwas ist schiefgelaufen: %1$s</string>
     <string name="tg_open_chat">Telegram öffnen</string>
     <string name="tg_registration">Diese Nummer ist neu bei Telegram. Erstellen Sie zuerst ein Konto in der Telegram-App.</string>
+    <string name="tg_deleted_account">Gelöschtes Konto</string>
 </resources>

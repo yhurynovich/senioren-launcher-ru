@@ -32,13 +32,14 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.seniorenlauncher.ui.components.tapGuard
 import com.seniorenlauncher.ui.theme.SeniorenLauncherTheme
 
-/** After a fall: the alarm goes out by itself after 30 seconds, whatever is allowed. Nobody may be able to tap. */
+/** After a fall: the alarm goes out by itself after [seconds] (a setting), whatever is allowed. Nobody may be able to tap. */
 @Composable
 fun FallDetectionDialog(
+    seconds: Int,
     onConfirm: () -> Unit,
     onCancel: () -> Unit
 ) {
-    var timeLeft by remember { mutableIntStateOf(30) }
+    var timeLeft by remember { mutableIntStateOf(seconds) }
 
     LaunchedEffect(Unit) {
         while (timeLeft > 0) {
@@ -139,6 +140,6 @@ fun FallDetectionDialog(
 @Composable
 fun PreviewFallDetectionDialog() {
     SeniorenLauncherTheme {
-        FallDetectionDialog(onConfirm = {}, onCancel = {})
+        FallDetectionDialog(seconds = 30, onConfirm = {}, onCancel = {})
     }
 }

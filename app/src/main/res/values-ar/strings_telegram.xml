@@ -30,4 +30,5 @@
     <string name="tg_error">حدث خطأ: %1$s</string>
     <string name="tg_open_chat">فتح تيليجرام</string>
     <string name="tg_registration">هذا الرقم جديد على تيليجرام. أنشئ حسابًا أولًا في تطبيق تيليجرام.</string>
+    <string name="tg_deleted_account">حساب محذوف</string>
 </resources>

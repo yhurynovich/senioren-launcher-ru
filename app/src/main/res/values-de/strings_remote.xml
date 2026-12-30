@@ -31,11 +31,11 @@
     <string name="rc_only_telegram">nur über Telegram</string>
     <string name="rc_yes_ok">OK</string>
     <string name="rc_no">NEIN</string>
-    <string name="rc_font_size">✅ Schriftgröße Stufe %1$d</string>
     <string name="rc_theme_changed">✅ Design geändert</string>
     <string name="rc_block_usage">❌ Beispiel: #BLOKKEER +4917...</string>
     <string name="rc_blocked">✅ Nummer %1$s blockiert</string>
-    <string name="rc_no_write_settings">❌ Keine Berechtigung, Systemeinstellungen zu ändern</string>
+    <string name="rc_no_write_settings">❌ Nicht erlaubt: „Helligkeit und Bildschirm-Zeit“ am Telefon selbst einschalten, unter Einstellungen → Erweiterte Einstellungen</string>
+    <string name="rc_not_allowed">nicht erlaubt</string>
     <string name="rc_screen_timeout_set">✅ Bildschirmzeit eingestellt</string>
     <string name="rc_screen_timeout_error">❌ Bildschirmzeit konnte nicht eingestellt werden</string>
     <string name="rc_unknown">unbekannt</string>
@@ -54,7 +54,6 @@
     <string name="rc_agenda_empty">Heute keine Termine</string>
     <string name="rc_alarms">Wecker</string>
     <string name="rc_alarms_empty">Keine aktiven Wecker</string>
-    <string name="rc_media_volume">✅ Medienlautstärke Stufe %1$d</string>
     <string name="rc_media_volume_error">❌ Medienlautstärke konnte nicht eingestellt werden</string>
     <string name="rc_flash_minutes">✅ Taschenlampe AN für %1$d Min.</string>
     <string name="rc_apps">Apps</string>
@@ -82,7 +81,6 @@
     <string name="rc_dnd_on">AN (still)</string>
     <string name="rc_dnd_priority">nur Priorität</string>
     <string name="rc_steps_today">Schritte heute</string>
-    <string name="rc_brightness">✅ Helligkeit Stufe %1$d</string>
     <string name="rc_brightness_error">❌ Helligkeit konnte nicht eingestellt werden</string>
     <string name="rc_volume_level">✅ Lautstärke Stufe %1$d</string>
     <string name="rc_volume_error">❌ Lautstärke konnte nicht eingestellt werden</string>
@@ -117,9 +115,17 @@
     <string name="rc_help_1">Befehle 1:\n#WAAR, #STATUS, #STAPPEN, #PING, #ZOEK, #GELUID, #BEL_TERUG, #LAMP [ON/OFF], #KNIPPER, #OPEN [App], #BERICHT [Text], #VEILIG [ON/OFF]</string>
     <string name="rc_help_2">Befehle 2:\n#WIFI [ON/OFF], #BT [ON/OFF], #STIL [ON/OFF], #LETTER [1-5], #THEMA [1-3], #APP_LIJST, #INFO_PLUS</string>
     <string name="rc_help_3">Befehle 3:\n#SLOT [ON/OFF], #PIN [Code], #VOORRAAD [Name] [Anzahl], #CONTACT [Name] [Nummer], #VOLUME [0-10], #VOLUME_VAST [ON/OFF], #HELDER [1-10]</string>
-    <string name="rc_help_4">Befehle 4:\n#BLOKKEER [Nummer], #SCHERM_TIJD [1/2/5/MAX], #LAATSTE_OPROEP, #SOS_NU, #SOS_BALK [ON/OFF], #RESTART, #UPGRADE, #AGENDA_VANDAAG, #WEKKERS_LIJST, #VOLUME_MEDIA [0-10], #NETWERK, #RADIO_STOP</string>
+    <string name="rc_help_4">Befehle 4:\n#BLOKKEER [Nummer], #SCHERM_TIJD [1/2/5/MAX], #LAATSTE_OPROEP, #SOS_NU, #SOS_BALK [ON/OFF], #RESTART, #UPGRADE, #AGENDA_VANDAAG, #WEKKERS_LIJST, #VOLUME_MEDIA [0-10], #NETWERK, #RADIO_STOP, #VAL [ON/OFF/10-120 s], #ACCU [ON/OFF], #HOME_SLOT [ON/OFF]</string>
     <string name="rc_sos_bar">SOS-Leiste</string>
     <string name="rc_volume_guard">Klingeltonlautstärke halten</string>
     <string name="rc_pin_changed_on_phone">🔐 Die Helfer-PIN dieses Telefons wurde in den Einstellungen geändert. Nutzen Sie die Nanny-App? Geben Sie dort die neue PIN unter Helfer-PIN ein.</string>
     <string name="rc_delete_contact_usage">❌ #VERWIJDER_CONTACT [Name]</string>
+    <string name="rc_media">Medien</string>
+    <string name="rc_bright">Helligkeit</string>
+    <string name="rc_text_size">Textgröße</string>
+    <string name="rc_fall">Sturzerkennung</string>
+    <string name="rc_fall_no_permission">aber sie arbeitet nicht: die Berechtigung fehlt. Sturzerkennung am Telefon selbst aus- und wieder einschalten</string>
+    <string name="rc_fall_not_running">aber sie startet erst, wenn der Launcher am Telefon geöffnet wird</string>
+    <string name="rc_battery_sms">Akku-SMS</string>
+    <string name="rc_home_lock">Startbildschirm gesperrt</string>
 </resources>

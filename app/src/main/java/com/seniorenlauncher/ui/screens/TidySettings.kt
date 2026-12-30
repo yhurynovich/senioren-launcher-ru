@@ -1,5 +1,6 @@
 package com.seniorenlauncher.ui.screens
 
+import com.seniorenlauncher.ui.components.WholeWordsText
 import android.content.Intent
 import android.provider.Settings
 import androidx.compose.foundation.background
@@ -74,7 +75,7 @@ fun TidySettingsGroup(
 ) {
     val context = LocalContext.current
     val hint: @Composable (String) -> Unit = {
-        Text(it, fontSize = 14.sp, lineHeight = 18.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        WholeWordsText(it, 14f, MaterialTheme.colorScheme.onSurfaceVariant)
     }
     // Re-check the accessibility switch while this screen is shown (the helper comes back from Android's settings).
     var allowed by remember { mutableStateOf(Tidy.accessibilityEnabled(context)) }

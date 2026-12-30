@@ -1,16 +1,10 @@
 package com.seniorenlauncher.ui.screens
 
-import android.Manifest
-import android.content.Context
-import android.content.Intent
-import android.content.pm.PackageManager
-import android.os.Build
-import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.seniorenlauncher.LauncherApp
 import com.seniorenlauncher.data.model.*
-import com.seniorenlauncher.service.FallDetectionService
+import com.seniorenlauncher.util.FallDetection
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
@@ -53,40 +47,19 @@ class SettingsViewModel : ViewModel() {
     }
 
     fun toggleFallDetection() {
-        viewModelScope.launch {
-            val newValue = !settings.value.fallDetectionEnabled
-            repository.setFallDetection(newValue)
-            
-            val context = LauncherApp.instance.applicationContext
-            val intent = Intent(context, FallDetectionService::class.java)
-            if (newValue) {
-                if (hasFallDetectionPermissions(context)) {
-                    try {
-                        context.startForegroundService(intent)
-                    } catch (e: Exception) {
-                        e.printStackTrace()
-                        // Revert setting if service failed to start (e.g. background restriction)
-                        repository.setFallDetection(false)
-                    }
-                }
-            } else {
-                context.stopService(intent)
-            }
-        }
+        viewModelScope.launch { FallDetection.set(LauncherApp.instance, !settings.value.fallDetectionEnabled) }
     }
 
-    private fun hasFallDetectionPermissions(context: Context): Boolean {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            if (ContextCompat.checkSelfPermission(context, Manifest.permission.ACTIVITY_RECOGNITION) != PackageManager.PERMISSION_GRANTED) {
-                return false
-            }
-        }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            if (ContextCompat.checkSelfPermission(context, Manifest.permission.FOREGROUND_SERVICE_HEALTH) != PackageManager.PERMISSION_GRANTED) {
-                return false
-            }
-        }
-        return true
+    fun setFallSeconds(seconds: Int) {
+        viewModelScope.launch { repository.setFallSeconds(seconds) }
+    }
+
+    fun toggleHomeLocked() {
+        viewModelScope.launch { repository.setHomeLocked(!settings.value.homeLocked) }
+    }
+
+    fun toggleTalkingClock() {
+        viewModelScope.launch { repository.setTalkingClock(!settings.value.talkingClock) }
     }
 
     fun toggleScamProtection() {

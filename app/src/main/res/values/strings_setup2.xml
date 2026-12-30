@@ -12,4 +12,15 @@
     <string name="adv_device_owner_none_hint">Op deze telefoon is geen app als apparaateigenaar ingesteld (zoals OwnDroid).</string>
     <string name="adv_back">Terug</string>
     <string name="setup_same_app_note">Beide knoppen richten dezelfde app in op deze telefoon; alleen de stappen verschillen. Voor de telefoon van de mantelzorger zelf is er een aparte app: Senioren Launcher Nanny.</string>
+    <string name="setup_extra_title">Extra\'s (optioneel)</string>
+    <string name="setup_extra_desc">De telefoon werkt ook zonder. U kunt dit overslaan en later doen.</string>
+    <string name="setup_display_title">Helderheid en schermtijd</string>
+    <string name="setup_display_desc">Zo kan een helper op afstand instellen hoe helder het scherm is en hoe lang het aan blijft. Android opent een pagina: zet het daar aan.</string>
+    <string name="setup_allow">Toestaan</string>
+    <string name="setup_allowed">Toegestaan</string>
+    <string name="setup_tg_desc">Voor gratis berichten en videobellen met familie. De launcher heeft eigen Telegram-schermen, maar het nummer heeft eerst een account nodig, en dat maakt u in de Telegram-app.</string>
+    <string name="setup_tg_install">Telegram installeren</string>
+    <string name="setup_tg_installed">Telegram is geïnstalleerd</string>
+    <string name="setup_tg_next">Open de app één keer om het account te maken. Koppel na de installatie de launcher: %1$s → %2$s.</string>
+    <string name="setup_tg_open">Telegram openen</string>
 </resources>

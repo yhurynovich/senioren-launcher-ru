@@ -31,11 +31,11 @@
     <string name="rc_only_telegram">solo tramite Telegram</string>
     <string name="rc_yes_ok">OK</string>
     <string name="rc_no">NO</string>
-    <string name="rc_font_size">✅ Dimensione testo livello %1$d</string>
     <string name="rc_theme_changed">✅ Tema cambiato</string>
     <string name="rc_block_usage">❌ Uso: #BLOKKEER +39...</string>
     <string name="rc_blocked">✅ Numero %1$s bloccato</string>
-    <string name="rc_no_write_settings">❌ Nessuna autorizzazione a modificare le impostazioni di sistema</string>
+    <string name="rc_no_write_settings">❌ Non consentito: attivate “Luminosità e durata dello schermo” sul telefono stesso, in Impostazioni → Impostazioni avanzate</string>
+    <string name="rc_not_allowed">non consentito</string>
     <string name="rc_screen_timeout_set">✅ Spegnimento schermo impostato</string>
     <string name="rc_screen_timeout_error">❌ Impossibile impostare lo spegnimento dello schermo</string>
     <string name="rc_unknown">sconosciuto</string>
@@ -54,7 +54,6 @@
     <string name="rc_agenda_empty">Nessun appuntamento oggi</string>
     <string name="rc_alarms">Sveglie</string>
     <string name="rc_alarms_empty">Nessuna sveglia attiva</string>
-    <string name="rc_media_volume">✅ Volume multimediale livello %1$d</string>
     <string name="rc_media_volume_error">❌ Impossibile impostare il volume multimediale</string>
     <string name="rc_flash_minutes">✅ Torcia ACCESA per %1$d min</string>
     <string name="rc_apps">App</string>
@@ -82,7 +81,6 @@
     <string name="rc_dnd_on">ATTIVO (silenzioso)</string>
     <string name="rc_dnd_priority">solo priorità</string>
     <string name="rc_steps_today">Passi oggi</string>
-    <string name="rc_brightness">✅ Luminosità livello %1$d</string>
     <string name="rc_brightness_error">❌ Impossibile impostare la luminosità</string>
     <string name="rc_volume_level">✅ Volume livello %1$d</string>
     <string name="rc_volume_error">❌ Impossibile impostare il volume</string>
@@ -117,9 +115,17 @@
     <string name="rc_help_1">Codici 1:\n#WAAR, #STATUS, #STAPPEN, #PING, #ZOEK, #GELUID, #BEL_TERUG, #LAMP [ON/OFF], #KNIPPER, #OPEN [app], #BERICHT [testo], #VEILIG [ON/OFF]</string>
     <string name="rc_help_2">Codici 2:\n#WIFI [ON/OFF], #BT [ON/OFF], #STIL [ON/OFF], #LETTER [1-5], #THEMA [1-3], #APP_LIJST, #INFO_PLUS</string>
     <string name="rc_help_3">Codici 3:\n#SLOT [ON/OFF], #PIN [codice], #VOORRAAD [nome] [quantità], #CONTACT [nome] [numero], #VOLUME [0-10], #VOLUME_VAST [ON/OFF], #HELDER [1-10]</string>
-    <string name="rc_help_4">Codici 4:\n#BLOKKEER [numero], #SCHERM_TIJD [1/2/5/MAX], #LAATSTE_OPROEP, #SOS_NU, #SOS_BALK [ON/OFF], #RESTART, #UPGRADE, #AGENDA_VANDAAG, #WEKKERS_LIJST, #VOLUME_MEDIA [0-10], #NETWERK, #RADIO_STOP</string>
+    <string name="rc_help_4">Codici 4:\n#BLOKKEER [numero], #SCHERM_TIJD [1/2/5/MAX], #LAATSTE_OPROEP, #SOS_NU, #SOS_BALK [ON/OFF], #RESTART, #UPGRADE, #AGENDA_VANDAAG, #WEKKERS_LIJST, #VOLUME_MEDIA [0-10], #NETWERK, #RADIO_STOP, #VAL [ON/OFF/10-120 s], #ACCU [ON/OFF], #HOME_SLOT [ON/OFF]</string>
     <string name="rc_sos_bar">Barra SOS</string>
     <string name="rc_pin_changed_on_phone">🔐 Il PIN assistente di questo telefono è stato cambiato nelle Impostazioni. Usi l\'app Nanny? Inserisci lì il nuovo PIN, in PIN assistente.</string>
     <string name="rc_volume_guard">Mantieni volume suoneria</string>
     <string name="rc_delete_contact_usage">❌ #VERWIJDER_CONTACT [nome]</string>
+    <string name="rc_media">Multimedia</string>
+    <string name="rc_bright">Luminosità</string>
+    <string name="rc_text_size">Dimensione testo</string>
+    <string name="rc_fall">Rilevamento cadute</string>
+    <string name="rc_fall_no_permission">ma non funziona: manca l\'autorizzazione. Sul telefono, disattivate e riattivate il rilevamento cadute</string>
+    <string name="rc_fall_not_running">ma parte solo quando si apre il launcher sul telefono</string>
+    <string name="rc_battery_sms">SMS batteria</string>
+    <string name="rc_home_lock">Schermata Home bloccata</string>
 </resources>

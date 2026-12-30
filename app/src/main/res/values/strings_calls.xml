@@ -7,4 +7,12 @@
     <string name="restart_setup_on_reboot">Installatie opnieuw starten na herstart</string>
     <string name="restart_setup_on_reboot_hint">Voor het overdragen van de telefoon aan een nieuwe eigenaar: bij de volgende herstart begint de installatiewizard opnieuw. Dit gebeurt één keer.</string>
     <string name="sort_most_used">Meest gebeld</string>
+    <string name="call_louder">HARDER</string>
+    <string name="call_loudest">OP ZIJN HARDST</string>
+    <string name="calls_count">Oproepen: %1$d</string>
+    <string name="calls_none">Geen oproepen in de laatste 30 dagen</string>
+    <string name="call_was_missed">Gemist</string>
+    <string name="call_was_incoming">U werd gebeld</string>
+    <string name="call_was_outgoing">U belde</string>
+    <string name="call_hidden_number">Onbekend nummer</string>
 </resources>

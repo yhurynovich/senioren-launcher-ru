@@ -1,4 +1,10 @@
 package com.seniorenlauncher.ui.screens
+import com.seniorenlauncher.ui.components.WholeWordsText
+import com.seniorenlauncher.ui.components.FittedWord
+import com.seniorenlauncher.ui.components.orTight
+import com.seniorenlauncher.ui.components.isTight
+import com.seniorenlauncher.ui.components.DayPicker
+import androidx.compose.ui.text.style.TextAlign
 import com.seniorenlauncher.R
 import com.seniorenlauncher.util.i18n
 
@@ -84,19 +90,14 @@ fun AlarmScreen(onBack: () -> Unit, viewModel: AlarmViewModel = viewModel()) {
                     Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Default.Warning, null, tint = Color(0xFFE65100))
                         Spacer(Modifier.width(12.dp))
-                        Text(
-                            i18n(R.string.toestemming_nodig_voor_nauwkeurige_wekke),
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = Color(0xFFE65100)
-                        )
+                        WholeWordsText(i18n(R.string.toestemming_nodig_voor_nauwkeurige_wekke), 16f, Color(0xFFB23C00), Modifier.weight(1f), FontWeight.Bold)
                     }
                 }
             }
 
             if (alarms.isEmpty()) {
                 Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                    Text(i18n(R.string.geen_wekkers_ingesteld), fontSize = 18.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    WholeWordsText(i18n(R.string.geen_wekkers_ingesteld), 18f, MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
                 }
             } else {
                 LazyColumn(
@@ -126,8 +127,8 @@ fun AlarmScreen(onBack: () -> Unit, viewModel: AlarmViewModel = viewModel()) {
             },
             modifier = Modifier
                 .align(Alignment.BottomEnd)
-                .padding(24.dp)
-                .size(72.dp),
+                .padding(24.dp.orTight(8.dp))
+                .size(72.dp.orTight(60.dp)),
             containerColor = MaterialTheme.colorScheme.primary
         ) {
             Icon(Icons.Default.Add, contentDescription = i18n(R.string.wekker_toevoegen), modifier = Modifier.size(36.dp))
@@ -170,7 +171,8 @@ fun AlarmItem(alarm: AlarmEntry, onToggle: () -> Unit, onDelete: () -> Unit, onE
                             else MaterialTheme.colorScheme.surfaceVariant
         )
     ) {
-        Column(Modifier.padding(16.dp)) {
+        val tight = isTight()
+        Column(Modifier.padding(if (tight) 10.dp else 16.dp)) {
             Row(
                 Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
@@ -178,19 +180,20 @@ fun AlarmItem(alarm: AlarmEntry, onToggle: () -> Unit, onDelete: () -> Unit, onE
                 Column(Modifier.weight(1f)) {
                     Text(
                         text = com.seniorenlauncher.util.Clock.styled(com.seniorenlauncher.util.Clock.dateOf(alarm.hour, alarm.minute), 0.5f),
-                        fontSize = 36.sp,
+                        fontSize = if (tight) 22.sp else 36.sp,
+                        maxLines = 1,
                         fontWeight = FontWeight.ExtraBold,
                         color = if (alarm.enabled) MaterialTheme.colorScheme.onPrimaryContainer 
                                 else MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     if (alarm.label.isNotBlank()) {
-                        Text(alarm.label, fontSize = 18.sp, fontWeight = FontWeight.Medium)
+                        WholeWordsText(alarm.label, 18f, weight = FontWeight.Medium)
                     }
                     if (alarm.isMorningRoutine) {
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
                             Icon(Icons.Default.WbSunny, null, Modifier.size(16.dp), tint = Color(0xFFE65100))
                             Spacer(Modifier.width(4.dp))
-                            Text(i18n(R.string.met_ochtendritueel), fontSize = 14.sp, color = Color(0xFFE65100))
+                            WholeWordsText(i18n(R.string.met_ochtendritueel), 14f, Color(0xFFE65100), Modifier.weight(1f, fill = false))
                         }
                     }
                 }
@@ -198,10 +201,10 @@ fun AlarmItem(alarm: AlarmEntry, onToggle: () -> Unit, onDelete: () -> Unit, onE
                 Switch(
                     checked = alarm.enabled,
                     onCheckedChange = { onToggle() },
-                    modifier = Modifier.scale(1.2f)
+                    modifier = Modifier.scale(if (tight) 1f else 1.2f)
                 )
 
-                IconButton(onClick = onDelete) {
+                IconButton(onClick = onDelete, modifier = Modifier.size(width = if (tight) 44.dp else 56.dp, height = 56.dp)) {
                     Icon(Icons.Default.Delete, contentDescription = i18n(R.string.verwijderen), tint = Color.Red)
                 }
             }
@@ -296,15 +299,15 @@ fun AlarmEditDialog(initialAlarm: AlarmEntry, isNew: Boolean, onDismiss: () -> U
         onDismiss() 
     }) {
         Card(
-            Modifier.fillMaxWidth().padding(16.dp),
+            Modifier.fillMaxWidth().padding(16.dp.orTight(0.dp)),
             shape = RoundedCornerShape(28.dp)
         ) {
             Column(
-                Modifier.padding(24.dp).verticalScroll(rememberScrollState()),
+                Modifier.padding(24.dp.orTight(12.dp)).verticalScroll(rememberScrollState()),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                Text(if (isNew) i18n(R.string.nieuwe_wekker) else i18n(R.string.wekker_aanpassen), fontSize = 24.sp, fontWeight = FontWeight.Bold)
+                WholeWordsText(if (isNew) i18n(R.string.nieuwe_wekker) else i18n(R.string.wekker_aanpassen), 24f, weight = FontWeight.Bold, textAlign = TextAlign.Center)
                 
                 // --- Taak 2: TimeStepper (Plus/Min Knoppen) ---
                 Row(
@@ -317,19 +320,19 @@ fun AlarmEditDialog(initialAlarm: AlarmEntry, isNew: Boolean, onDismiss: () -> U
                         range = 0..23,
                         label = i18n(R.string.uren),
                         onValueChange = { hour = it },
-                        fontSize = 52.sp,
-                        buttonSize = 64.dp,
+                        fontSize = if (isTight()) 32.sp else 52.sp,
+                        buttonSize = 64.dp.orTight(48.dp),
                         text = { com.seniorenlauncher.util.Clock.pickerHour(it) },
                         caption = com.seniorenlauncher.util.Clock.pickerMarker(hour)
                     )
-                    Text(":", fontSize = 48.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 12.dp))
+                    Text(":", fontSize = if (isTight()) 32.sp else 48.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 12.dp.orTight(4.dp)))
                     TimeStepper(
                         value = minute,
                         range = 0..59,
                         label = i18n(R.string.minuten),
                         onValueChange = { minute = it },
-                        fontSize = 52.sp,
-                        buttonSize = 64.dp,
+                        fontSize = if (isTight()) 32.sp else 52.sp,
+                        buttonSize = 64.dp.orTight(48.dp),
                         caption = if (com.seniorenlauncher.util.Clock.is24h()) null else ""
                     )
                 }
@@ -348,7 +351,7 @@ fun AlarmEditDialog(initialAlarm: AlarmEntry, isNew: Boolean, onDismiss: () -> U
                         .fillMaxWidth()
                         .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(16.dp))
                         .clickable { isMorningRoutine = !isMorningRoutine }
-                        .padding(16.dp)
+                        .padding(16.dp.orTight(10.dp))
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -356,21 +359,16 @@ fun AlarmEditDialog(initialAlarm: AlarmEntry, isNew: Boolean, onDismiss: () -> U
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Column(Modifier.weight(1f)) {
-                            Text(i18n(R.string.ochtendritueel), fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                            Text(i18n(R.string.weerbericht_openen), fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            WholeWordsText(i18n(R.string.ochtendritueel), 18f, weight = FontWeight.Bold)
+                            WholeWordsText(i18n(R.string.weerbericht_openen), 14f, MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         Switch(
                             checked = isMorningRoutine,
                             onCheckedChange = { isMorningRoutine = it },
-                            modifier = Modifier.scale(1.1f)
+                            modifier = Modifier.padding(start = 10.dp).scale(if (isTight()) 1f else 1.1f)
                         )
                     }
-                    Text(
-                        i18n(R.string.indien_ingeschakeld_opent_de_app),
-                        fontSize = 12.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 8.dp)
-                    )
+                    WholeWordsText(i18n(R.string.indien_ingeschakeld_opent_de_app), 14f, MaterialTheme.colorScheme.onSurfaceVariant, Modifier.padding(top = 8.dp))
                 }
 
                 Text(i18n(R.string.kies_geluid), fontWeight = FontWeight.Bold, modifier = Modifier.align(Alignment.Start))
@@ -379,12 +377,11 @@ fun AlarmEditDialog(initialAlarm: AlarmEntry, isNew: Boolean, onDismiss: () -> U
                     Box(Modifier.weight(1f)) {
                         OutlinedButton(
                             onClick = { expanded = true },
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
                             shape = RoundedCornerShape(12.dp)
                         ) {
-                            val displayText = selectedSound.name
-                            Text(displayText, fontSize = 18.sp, maxLines = 1)
-                            Spacer(Modifier.weight(1f))
+                            WholeWordsText(selectedSound.name, 18f, modifier = Modifier.weight(1f))
                             Icon(Icons.Default.ArrowDropDown, null)
                         }
                         DropdownMenu(
@@ -414,32 +411,8 @@ fun AlarmEditDialog(initialAlarm: AlarmEntry, isNew: Boolean, onDismiss: () -> U
                 }
 
                 Text(i18n(R.string.dagen), fontWeight = FontWeight.Bold, modifier = Modifier.align(Alignment.Start))
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    val dayNames = listOf(i18n(R.string.zo), i18n(R.string.ma), i18n(R.string.di), i18n(R.string.wo), i18n(R.string.do_day), i18n(R.string.vr), i18n(R.string.za))
-                    for (i in 1..7) {
-                        val isSelected = selectedDays.contains(i)
-                        Box(
-                            Modifier
-                                .size(38.dp)
-                                .background(
-                                    if (isSelected) MaterialTheme.colorScheme.primary else Color.LightGray,
-                                    RoundedCornerShape(8.dp)
-                                )
-                                .clickable {
-                                    if (isSelected) selectedDays.remove(i) else selectedDays.add(i)
-                                },
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                dayNames[i-1], 
-                                fontSize = 14.sp, 
-                                fontWeight = FontWeight.Bold,
-                                color = if (isSelected) Color.White else Color.Black
-                            )
-                        }
-                    }
-                }
-                
+                DayPicker(selectedDays) { if (it in selectedDays) selectedDays.remove(it) else selectedDays.add(it) }
+
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     OutlinedButton(
                         onClick = {
@@ -447,9 +420,10 @@ fun AlarmEditDialog(initialAlarm: AlarmEntry, isNew: Boolean, onDismiss: () -> U
                             onDismiss()
                         },
                         modifier = Modifier.weight(1f).height(60.dp),
+                        contentPadding = PaddingValues(6.dp),
                         shape = RoundedCornerShape(16.dp)
                     ) {
-                        Text(i18n(R.string.annuleren), fontWeight = FontWeight.Bold)
+                        FittedWord(i18n(R.string.annuleren), 16f, LocalContentColor.current, weight = FontWeight.Bold)
                     }
                     Button(
                         onClick = { 
@@ -464,10 +438,11 @@ fun AlarmEditDialog(initialAlarm: AlarmEntry, isNew: Boolean, onDismiss: () -> U
                             ))
                         },
                         modifier = Modifier.weight(1f).height(60.dp),
+                        contentPadding = PaddingValues(6.dp),
                         enabled = selectedDays.isNotEmpty(),
                         shape = RoundedCornerShape(16.dp)
                     ) {
-                        Text(i18n(R.string.opslaan), fontWeight = FontWeight.Bold)
+                        FittedWord(i18n(R.string.opslaan), 16f, LocalContentColor.current, weight = FontWeight.Bold)
                     }
                 }
             }

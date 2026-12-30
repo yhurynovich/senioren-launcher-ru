@@ -35,7 +35,8 @@ class CalendarReminderReceiver : BroadcastReceiver() {
                 val projection = arrayOf(
                     CalendarContract.CalendarAlerts.TITLE,
                     CalendarContract.CalendarAlerts.EVENT_ID,
-                    CalendarContract.CalendarAlerts.BEGIN
+                    CalendarContract.CalendarAlerts.BEGIN,
+                    CalendarContract.CalendarAlerts.ALL_DAY
                 )
                 
                 // Zoek naar meldingen die net zijn afgegaan (alarm time in the last 15 minutes)
@@ -45,12 +46,14 @@ class CalendarReminderReceiver : BroadcastReceiver() {
                 val args = arrayOf((nowMs - 15 * 60_000L).toString(), (nowMs + 60_000L).toString())
 
                 var found = false
+                var allDay = false
                 context.contentResolver.query(alertUri, projection, selection, args, sortOrder)?.use { cursor ->
                     if (cursor.moveToFirst()) {
                         found = true
                         eventTitle = cursor.getString(cursor.getColumnIndexOrThrow(CalendarContract.CalendarAlerts.TITLE)) ?: eventTitle
                         eventId = cursor.getLong(cursor.getColumnIndexOrThrow(CalendarContract.CalendarAlerts.EVENT_ID))
                         startTime = cursor.getLong(cursor.getColumnIndexOrThrow(CalendarContract.CalendarAlerts.BEGIN))
+                        allDay = cursor.getInt(cursor.getColumnIndexOrThrow(CalendarContract.CalendarAlerts.ALL_DAY)) != 0
                     }
                 }
 
@@ -66,7 +69,7 @@ class CalendarReminderReceiver : BroadcastReceiver() {
                 val eventHour = cal.get(Calendar.HOUR_OF_DAY)
                 val eventMinute = cal.get(Calendar.MINUTE)
 
-                val eventTimeString = if (eventMinute == 0) i18n(R.string.om_uur, eventHour) else i18n(R.string.om_uur_2, eventHour, eventMinute)
+                val eventTimeString = if (allDay) i18n(R.string.de_hele_dag) else if (eventMinute == 0) i18n(R.string.om_uur, eventHour) else i18n(R.string.om_uur_2, eventHour, eventMinute)
                 val ttsLabel = i18n(R.string.u_heeft_een_afspraak_voor, eventTitle, eventTimeString)
 
                 // 2. Bouw de Intent (EXTREEM DWINGEND)

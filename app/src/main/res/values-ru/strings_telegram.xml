@@ -30,4 +30,5 @@
     <string name="tg_error">Что-то пошло не так: %1$s</string>
     <string name="tg_open_chat">Открыть Telegram</string>
     <string name="tg_registration">Этот номер новый в Telegram. Сначала создайте аккаунт в приложении Telegram.</string>
+    <string name="tg_deleted_account">Удалённый аккаунт</string>
 </resources>

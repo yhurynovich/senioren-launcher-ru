@@ -1,4 +1,9 @@
 package com.seniorenlauncher.ui.screens
+import com.seniorenlauncher.ui.components.WholeWordsText
+import com.seniorenlauncher.ui.components.FittedWord
+import com.seniorenlauncher.ui.components.orTight
+import com.seniorenlauncher.ui.components.isTight
+import com.seniorenlauncher.ui.components.DayPicker
 import com.seniorenlauncher.R
 import com.seniorenlauncher.util.i18n
 
@@ -57,7 +62,7 @@ fun MedicationScreen(onBack: () -> Unit) {
     var editingMed by remember { mutableStateOf<Medication?>(null) }
     var showHistory by remember { mutableStateOf(false) }
     
-    Column(Modifier.fillMaxSize().background(Color(0xFF0F172A)).padding(horizontal = 20.dp)) {
+    Column(Modifier.fillMaxSize().background(Color(0xFF0F172A)).padding(horizontal = 20.dp.orTight(12.dp))) {
         val goBack = { if (showHistory) showHistory = false else onBack() }
         BackHandler(enabled = showHistory) { goBack() }
         ScreenHeader(
@@ -72,7 +77,7 @@ fun MedicationScreen(onBack: () -> Unit) {
             shape = RoundedCornerShape(40.dp),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(vertical = 12.dp)
+                .padding(vertical = 12.dp.orTight(4.dp))
                 .border(1.dp, Color.White.copy(alpha = 0.1f), RoundedCornerShape(40.dp))
         ) {
             Row(
@@ -144,25 +149,23 @@ fun MedicationTabButton(icon: ImageVector, label: String, isSelected: Boolean, m
 
     Surface(
         onClick = onClick,
-        modifier = modifier.height(64.dp),
+        modifier = modifier.height(64.dp.orTight(56.dp)),
         color = containerColor,
         shape = RoundedCornerShape(40.dp)
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center,
-            modifier = Modifier.padding(horizontal = 8.dp)
-        ) {
-            Icon(icon, null, modifier = Modifier.size(24.dp), tint = contentColor)
-            if (isSelected) {
-                Spacer(Modifier.width(8.dp))
-                Text(
-                    label, 
-                    fontSize = 14.sp, 
-                    fontWeight = FontWeight.Black,
-                    color = contentColor,
-                    maxLines = 1
-                )
+        BoxWithConstraints(contentAlignment = Alignment.Center) {
+            // Without room for the name of the open tab the icon is enough.
+            val withLabel = isSelected && maxWidth >= 100.dp
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center,
+                modifier = Modifier.padding(horizontal = 8.dp)
+            ) {
+                Icon(icon, label, modifier = Modifier.size(24.dp), tint = contentColor)
+                if (withLabel) {
+                    Spacer(Modifier.width(8.dp))
+                    FittedWord(label, 14f, contentColor, Modifier.weight(1f, fill = false), FontWeight.Black)
+                }
             }
         }
     }
@@ -185,12 +188,12 @@ fun MedicationOverview(
         ) {
             if (medications.isEmpty()) {
                 Box(Modifier.fillMaxWidth().padding(top = 60.dp), contentAlignment = Alignment.Center) {
-                    Text(i18n(R.string.nog_geen_medicijnen_toegevoegd), fontSize = 20.sp, color = Color.Gray, fontWeight = FontWeight.Black)
+                    WholeWordsText(i18n(R.string.nog_geen_medicijnen_toegevoegd), 20f, Color.Gray, weight = FontWeight.Black, textAlign = TextAlign.Center)
                 }
             } else {
                 val pendingMeds = medications.filter { it.isPending }
                 if (pendingMeds.isNotEmpty()) {
-                    Text(i18n(R.string.nu_innemen), fontWeight = FontWeight.Black, fontSize = 20.sp, color = Color(0xFFEF4444), modifier = Modifier.padding(start = 4.dp))
+                    WholeWordsText(i18n(R.string.nu_innemen), 20f, Color(0xFFEF4444), Modifier.padding(start = 4.dp), FontWeight.Black)
                     pendingMeds.forEach { med ->
                         MedicationActionCard(med, onTaken = {
                             scope.launch {
@@ -212,7 +215,7 @@ fun MedicationOverview(
                     }
                 }
 
-                Text(i18n(R.string.mijn_lijst_2), fontWeight = FontWeight.Black, fontSize = 20.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
+                WholeWordsText(i18n(R.string.mijn_lijst_2), 20f, MaterialTheme.colorScheme.primary, Modifier.padding(start = 4.dp, top = 8.dp), FontWeight.Black)
                 medications.forEach { med ->
                     MedicationInfoCard(
                         med = med, 
@@ -234,8 +237,8 @@ fun MedicationOverview(
             onClick = onAddClick,
             modifier = Modifier
                 .align(Alignment.BottomEnd)
-                .padding(16.dp)
-                .size(80.dp),
+                .padding(16.dp.orTight(8.dp))
+                .size(80.dp.orTight(60.dp)),
             shape = CircleShape,
             color = MaterialTheme.colorScheme.primary,
             shadowElevation = 12.dp
@@ -255,18 +258,20 @@ fun MedicationActionCard(med: Medication, onTaken: () -> Unit) {
         border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFEF4444).copy(alpha = 0.5f)),
         shape = RoundedCornerShape(40.dp)
     ) {
-        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+        val tight = isTight()
+        val picture = if (tight) 44.dp else 70.dp
+        Row(Modifier.padding(if (tight) 10.dp else 16.dp), verticalAlignment = Alignment.CenterVertically) {
             if (med.photoUri != null) {
                 AsyncImage(
                     model = med.photoUri,
                     contentDescription = null,
-                    modifier = Modifier.size(70.dp).clip(RoundedCornerShape(20.dp)),
+                    modifier = Modifier.size(picture).clip(RoundedCornerShape(20.dp)),
                     contentScale = ContentScale.Crop
                 )
-                Spacer(Modifier.width(16.dp))
-            } else {
+                Spacer(Modifier.width(if (tight) 8.dp else 16.dp))
+            } else if (!tight) {
                 Box(
-                    Modifier.size(70.dp).background(Color(0xFFEF4444).copy(alpha = 0.2f), RoundedCornerShape(20.dp)),
+                    Modifier.size(picture).background(Color(0xFFEF4444).copy(alpha = 0.2f), RoundedCornerShape(20.dp)),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(Icons.Default.Medication, null, tint = Color(0xFFEF4444), modifier = Modifier.size(32.dp))
@@ -274,14 +279,15 @@ fun MedicationActionCard(med: Medication, onTaken: () -> Unit) {
                 Spacer(Modifier.width(16.dp))
             }
             Column(Modifier.weight(1f)) {
-                Text(med.name, fontSize = 22.sp, fontWeight = FontWeight.Black, color = Color.White)
-                Text(med.dose, fontSize = 18.sp, color = Color.White.copy(alpha = 0.7f))
+                WholeWordsText(med.name, 22f, Color.White, weight = FontWeight.Black)
+                WholeWordsText(med.dose, 18f, Color.White.copy(alpha = 0.7f))
             }
-            
+            Spacer(Modifier.width(8.dp))
+
             // Taken "Orb"
             Surface(
                 onClick = onTaken,
-                modifier = Modifier.size(70.dp),
+                modifier = Modifier.size(70.dp.orTight(56.dp)),
                 shape = CircleShape,
                 color = Color(0xFF10B981),
                 shadowElevation = 8.dp
@@ -305,17 +311,18 @@ fun MedicationInfoCard(med: Medication, onDelete: () -> Unit, onEdit: () -> Unit
         border = androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.1f)),
         modifier = Modifier.fillMaxWidth()
     ) {
-        Column(Modifier.padding(20.dp)) {
+        val tight = isTight()
+        Column(Modifier.padding(if (tight) 12.dp else 20.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (med.photoUri != null) {
                     AsyncImage(
                         model = med.photoUri,
                         contentDescription = null,
-                        modifier = Modifier.size(60.dp).clip(CircleShape).border(2.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f), CircleShape),
+                        modifier = Modifier.size(if (tight) 40.dp else 60.dp).clip(CircleShape).border(2.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f), CircleShape),
                         contentScale = ContentScale.Crop
                     )
-                    Spacer(Modifier.width(16.dp))
-                } else {
+                    Spacer(Modifier.width(if (tight) 8.dp else 16.dp))
+                } else if (!tight) {
                     Box(
                         Modifier.size(60.dp).background(MaterialTheme.colorScheme.primary.copy(alpha = 0.1f), CircleShape),
                         contentAlignment = Alignment.Center
@@ -325,11 +332,11 @@ fun MedicationInfoCard(med: Medication, onDelete: () -> Unit, onEdit: () -> Unit
                     Spacer(Modifier.width(16.dp))
                 }
                 Column(Modifier.weight(1f)) {
-                    Text(med.name, fontSize = 22.sp, fontWeight = FontWeight.Black, color = MaterialTheme.colorScheme.onSurface)
-                    Text(i18n(R.string.txt_2, med.dose, com.seniorenlauncher.util.Clock.formatStoredList(med.times)), fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    WholeWordsText(med.name, if (tight) 20f else 22f, MaterialTheme.colorScheme.onSurface, weight = FontWeight.Black)
+                    WholeWordsText(i18n(R.string.txt_2, med.dose, com.seniorenlauncher.util.Clock.formatStoredList(med.times)), 16f, MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                IconButton(onClick = onDelete) {
-                    Icon(Icons.Default.Delete, contentDescription = null, tint = Color.White.copy(alpha = 0.3f))
+                IconButton(onClick = onDelete, modifier = Modifier.size(width = if (tight) 44.dp else 56.dp, height = 56.dp)) {
+                    Icon(Icons.Default.Delete, contentDescription = i18n(R.string.verwijderen), tint = Color.White.copy(alpha = 0.6f))
                 }
             }
             
@@ -351,11 +358,10 @@ fun MedicationInfoCard(med: Medication, onDelete: () -> Unit, onEdit: () -> Unit
                             tint = if (isLowStock) Color(0xFFF87171) else MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Spacer(Modifier.width(8.dp))
-                        Text(
-                            text = if (isLowStock) i18n(R.string.bijna_op_nog_stuks, med.stockCount) else i18n(R.string.voorraad, med.stockCount),
-                            fontSize = 15.sp,
-                            fontWeight = if (isLowStock) FontWeight.Black else FontWeight.Bold,
-                            color = if (isLowStock) Color(0xFFF87171) else MaterialTheme.colorScheme.onSurfaceVariant
+                        WholeWordsText(
+                            if (isLowStock) i18n(R.string.bijna_op_nog_stuks, med.stockCount) else i18n(R.string.voorraad, med.stockCount), 15f,
+                            if (isLowStock) Color(0xFFF87171) else MaterialTheme.colorScheme.onSurfaceVariant,
+                            Modifier.weight(1f), if (isLowStock) FontWeight.Black else FontWeight.Bold
                         )
                     }
                 }
@@ -374,7 +380,7 @@ fun MedicationHistoryView(logs: List<MedicationLog>, meds: List<Medication>) {
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             items(logs) { log ->
                 val med = meds.find { it.id == log.medicationId }
-                val dateStr = SimpleDateFormat("EEEE d MMMM", com.seniorenlauncher.util.Str.locale()).format(Date(log.date))
+                val dateStr = com.seniorenlauncher.util.Dates.dayAndMonth(Date(log.date))
                 
                 Surface(
                     Modifier.fillMaxWidth(),
@@ -382,17 +388,18 @@ fun MedicationHistoryView(logs: List<MedicationLog>, meds: List<Medication>) {
                     shape = RoundedCornerShape(40.dp),
                     border = androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.1f))
                 ) {
-                    Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
+                    val tight = isTight()
+                    Row(Modifier.padding(if (tight) 10.dp else 20.dp), verticalAlignment = Alignment.CenterVertically) {
                         Box(
-                            Modifier.size(50.dp).background(if (log.status == "TAKEN") Color(0xFF10B981).copy(alpha = 0.1f) else Color(0xFFEF4444).copy(alpha = 0.1f), CircleShape),
+                            Modifier.size(if (tight) 40.dp else 50.dp).background(if (log.status == "TAKEN") Color(0xFF10B981).copy(alpha = 0.1f) else Color(0xFFEF4444).copy(alpha = 0.1f), CircleShape),
                             contentAlignment = Alignment.Center
                         ) {
-                            Text(if (log.status == "TAKEN") "✅" else "❌", fontSize = 24.sp)
+                            Text(if (log.status == "TAKEN") "✅" else "❌", fontSize = if (tight) 14.sp else 24.sp)
                         }
-                        Spacer(Modifier.width(20.dp))
-                        Column {
-                            Text(med?.name ?: i18n(R.string.verwijderd_medicijn), fontWeight = FontWeight.Black, fontSize = 20.sp, color = MaterialTheme.colorScheme.onSurface)
-                            Text(i18n(R.string.om_2, dateStr, com.seniorenlauncher.util.Clock.formatStored(log.time)), fontSize = 15.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Spacer(Modifier.width(if (tight) 8.dp else 20.dp))
+                        Column(Modifier.weight(1f)) {
+                            WholeWordsText(med?.name ?: i18n(R.string.verwijderd_medicijn), 20f, MaterialTheme.colorScheme.onSurface, weight = FontWeight.Black)
+                            WholeWordsText(i18n(R.string.om_2, dateStr, com.seniorenlauncher.util.Clock.formatStored(log.time)), 15f, MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }
@@ -419,7 +426,6 @@ fun MedicationEditDialog(
         list
     }
 
-    val dayNames = listOf(i18n(R.string.zo), i18n(R.string.ma), i18n(R.string.di), i18n(R.string.wo), i18n(R.string.do_day), i18n(R.string.vr), i18n(R.string.za))
     val selectedDays = remember { 
         val list = mutableStateListOf<Int>()
         medication?.daysOfWeek?.split(",")?.filter { it.isNotBlank() }?.map { it.toInt() }?.let { list.addAll(it) } ?: list.addAll(listOf(1,2,3,4,5,6,7))
@@ -437,8 +443,8 @@ fun MedicationEditDialog(
             color = Color(0xFF1E293B), // Slate 800
             border = androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.1f))
         ) {
-            Column(Modifier.padding(24.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                Text(if (medication == null) i18n(R.string.nieuw_medicijn) else i18n(R.string.aanpassen), fontSize = 28.sp, fontWeight = FontWeight.Black, color = Color.White)
+            Column(Modifier.padding(24.dp.orTight(12.dp)).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp.orTight(8.dp))) {
+                WholeWordsText(if (medication == null) i18n(R.string.nieuw_medicijn) else i18n(R.string.aanpassen), 28f, Color.White, weight = FontWeight.Black)
                 
                 OutlinedTextField(
                     value = name, 
@@ -481,41 +487,28 @@ fun MedicationEditDialog(
                 )
                 
                 Text(i18n(R.string.herhaal_op), fontWeight = FontWeight.Black, color = Color.White)
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    for (i in 1..7) {
-                        val isSelected = selectedDays.contains(i)
-                        Surface(
-                            onClick = { if (isSelected) selectedDays.remove(i) else selectedDays.add(i) },
-                            modifier = Modifier.size(42.dp),
-                            shape = CircleShape,
-                            color = if (isSelected) MaterialTheme.colorScheme.primary else Color.White.copy(alpha = 0.1f),
-                            border = androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.1f))
-                        ) {
-                            Box(contentAlignment = Alignment.Center) {
-                                Text(dayNames[i-1].take(1), color = Color.White, fontWeight = FontWeight.Black)
-                            }
-                        }
-                    }
-                }
+                DayPicker(selectedDays) { if (it in selectedDays) selectedDays.remove(it) else selectedDays.add(it) }
 
                 Text(i18n(R.string.foto), fontWeight = FontWeight.Black, color = Color.White)
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    val picture = 80.dp.orTight(44.dp)
                     if (photoUri != null) {
-                        AsyncImage(model = photoUri, contentDescription = null, modifier = Modifier.size(80.dp).clip(RoundedCornerShape(20.dp)), contentScale = ContentScale.Crop)
+                        AsyncImage(model = photoUri, contentDescription = null, modifier = Modifier.size(picture).clip(RoundedCornerShape(20.dp)), contentScale = ContentScale.Crop)
                     } else {
-                        Box(Modifier.size(80.dp).background(Color.White.copy(alpha = 0.05f), RoundedCornerShape(20.dp)), contentAlignment = Alignment.Center) {
+                        if (!isTight()) Box(Modifier.size(picture).background(Color.White.copy(alpha = 0.05f), RoundedCornerShape(20.dp)), contentAlignment = Alignment.Center) {
                             Icon(Icons.Default.PhotoCamera, null, tint = Color.White.copy(alpha = 0.3f), modifier = Modifier.size(32.dp))
                         }
                     }
                     Button(
                         onClick = { galleryLauncher.launch("image/*") }, 
-                        modifier = Modifier.weight(1f).height(70.dp),
+                        modifier = Modifier.weight(1f).heightIn(min = 70.dp.orTight(56.dp)),
+                        contentPadding = PaddingValues(horizontal = 16.dp.orTight(8.dp), vertical = 4.dp),
                         shape = RoundedCornerShape(40.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary)
                     ) {
                         Icon(Icons.Default.PhotoLibrary, null)
                         Spacer(Modifier.width(8.dp))
-                        Text(i18n(R.string.kies_foto), fontWeight = FontWeight.Black)
+                        WholeWordsText(i18n(R.string.kies_foto), 16f, modifier = Modifier.weight(1f, fill = false), weight = FontWeight.Black, textAlign = TextAlign.Center)
                     }
                 }
 
@@ -528,7 +521,7 @@ fun MedicationEditDialog(
                     ) {
                         Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                             Text(com.seniorenlauncher.util.Clock.formatStored(time), fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color.White, modifier = Modifier.weight(1f))
-                            IconButton(onClick = { selectedTimes.remove(time) }) { Icon(Icons.Default.Close, null, tint = Color(0xFFEF4444)) }
+                            IconButton(onClick = { selectedTimes.remove(time) }, modifier = Modifier.size(56.dp)) { Icon(Icons.Default.Close, null, tint = Color(0xFFEF4444)) }
                         }
                     }
                 }
@@ -543,23 +536,25 @@ fun MedicationEditDialog(
                             }
                         }, c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE), com.seniorenlauncher.util.Clock.is24h()).show()
                     }, 
-                    modifier = Modifier.fillMaxWidth().height(70.dp),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 70.dp.orTight(56.dp)),
+                    contentPadding = PaddingValues(horizontal = 16.dp.orTight(8.dp), vertical = 4.dp),
                     shape = RoundedCornerShape(40.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = Color.White.copy(alpha = 0.1f))
                 ) {
                     Icon(Icons.Default.Add, null, tint = Color.White)
                     Spacer(Modifier.width(8.dp))
-                    Text(i18n(R.string.tijd_toevoegen), fontWeight = FontWeight.Black, color = Color.White)
+                    WholeWordsText(i18n(R.string.tijd_toevoegen), 16f, Color.White, modifier = Modifier.weight(1f, fill = false), weight = FontWeight.Black, textAlign = TextAlign.Center)
                 }
 
                 Spacer(Modifier.height(16.dp))
                 
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    TextButton(onClick = onDismiss, modifier = Modifier.weight(1f).height(70.dp)) { 
-                        Text(i18n(R.string.annuleren), color = Color.White.copy(alpha = 0.6f), fontWeight = FontWeight.Black) 
+                    TextButton(onClick = onDismiss, modifier = Modifier.weight(1f).height(70.dp.orTight(56.dp)), contentPadding = PaddingValues(4.dp)) { 
+                        FittedWord(i18n(R.string.annuleren), 16f, Color.White.copy(alpha = 0.7f), weight = FontWeight.Black) 
                     }
                     Button(
-                        modifier = Modifier.weight(1f).height(70.dp),
+                        modifier = Modifier.weight(1f).height(70.dp.orTight(56.dp)),
+                        contentPadding = PaddingValues(8.dp),
                         enabled = name.isNotBlank() && selectedTimes.isNotEmpty() && selectedDays.isNotEmpty(),
                         shape = RoundedCornerShape(40.dp),
                         onClick = {
@@ -573,7 +568,7 @@ fun MedicationEditDialog(
                                 photoUri = photoUri?.toString()
                             ))
                         }
-                    ) { Text(i18n(R.string.opslaan), fontWeight = FontWeight.Black) }
+                    ) { FittedWord(i18n(R.string.opslaan), 16f, LocalContentColor.current, weight = FontWeight.Black) }
                 }
             }
         }

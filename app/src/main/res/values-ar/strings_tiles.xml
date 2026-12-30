@@ -6,4 +6,21 @@
     <string name="tile_move_later">أبعد ▶</string>
     <string name="tile_more">تعديل أو إزالة</string>
     <string name="tile_done">تم</string>
+    <string name="tile_add_title">ماذا تريد على الشاشة الرئيسية؟</string>
+    <string name="tile_add_app">تطبيق</string>
+    <string name="tile_add_person">شخص للاتصال به</string>
+    <string name="home_lock">قفل الشاشة الرئيسية</string>
+    <string name="home_lock_hint">لا يمكن إضافة المربعات أو نقلها أو إزالتها. يمكنك أنت ذلك بالزر أدناه.</string>
+    <string name="home_arrange">ترتيب الشاشة الرئيسية</string>
+    <string name="home_arrange_hint">اضغط على مربع لنقله أو إزالته</string>
+    <string name="home_locked">قفل مساعدك الشاشة الرئيسية</string>
+    <string name="clock_talks">الساعة الناطقة</string>
+    <string name="clock_talks_hint">اضغط على الساعة في الشاشة الرئيسية: يخبرك الهاتف بالوقت ومن اتصل وحالة الطقس.</string>
+    <string name="clock_say_time">الساعة الآن %1$s.</string>
+    <string name="clock_say_no_missed">لا توجد مكالمات فائتة.</string>
+    <string name="clock_say_missed">المكالمات الفائتة: %1$d. آخرها: %2$s، %3$s.</string>
+    <string name="clock_say_weather">الطقس: %1$s، الآن %2$d درجة، وحتى %3$d اليوم.</string>
+    <string name="fall_seconds">الوقت المتاح لإيقاف إنذار السقوط</string>
+    <string name="fall_seconds_value">%1$d ث</string>
+    <string name="tile_remove_question">هل تريد إزالة \'%1$s\' من الشاشة الرئيسية؟ يبقى كل شيء على الهاتف.</string>
 </resources>

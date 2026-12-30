@@ -92,6 +92,7 @@ El launcher no tiene servidor propio y no nos envía ningún dato. Los mensajes 
 - **Cámara:** fotos de los medicamentos; videollamadas de Telegram.
 - **Micrófono:** llamadas.
 - **Actividad física:** contador de pasos.
+- **Modificar ajustes del sistema** (opcional): quien ayuda cambia el brillo y el tiempo de pantalla.
 
 ---
 

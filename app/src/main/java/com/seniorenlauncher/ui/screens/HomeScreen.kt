@@ -3,6 +3,10 @@ import com.seniorenlauncher.R
 import com.seniorenlauncher.util.i18n
 
 import android.content.Intent
+import android.widget.Toast
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -30,6 +34,8 @@ import com.seniorenlauncher.ui.components.*
 import com.seniorenlauncher.ui.screens.home.*
 import com.seniorenlauncher.ui.theme.SeniorenLauncherTheme
 import com.seniorenlauncher.util.AppLauncher
+import com.seniorenlauncher.util.ContactTile
+import com.seniorenlauncher.util.HomeEdit
 import kotlin.math.ceil
 import kotlin.math.max
 
@@ -51,6 +57,10 @@ fun HomeScreen(onNavigate: (String) -> Unit, settingsVm: SettingsViewModel) {
         homeVm.setWeatherData(weatherData)
     }
 
+    // While Home is locked its tiles stay as they are, except after "Arrange Home" in Settings.
+    val arranging by HomeEdit.on.collectAsState()
+    var showAddChoice by remember { mutableStateOf(false) }
+    var showContactPicker by remember { mutableStateOf(false) }
     var showAppPickerFor by remember { mutableStateOf<String?>(null) }
     var showTileOptionsFor by remember { mutableStateOf<String?>(null) }
     var showPinDialogForSettings by remember { mutableStateOf(false) }
@@ -65,12 +75,36 @@ fun HomeScreen(onNavigate: (String) -> Unit, settingsVm: SettingsViewModel) {
         badgeCounts = badgeCounts,
         pendingMedsCount = uiState.pendingMedsCount,
         onNavigate = onNavigate,
-        onAddApp = { showAppPickerFor = "new" },
-        onAppLongClick = { id -> showTileOptionsFor = id },
+        onAddApp = { showAddChoice = true },
+        onAppLongClick = { id ->
+            if (arranging || !uiState.settings.homeLocked) showTileOptionsFor = id
+            else Toast.makeText(context, i18n(R.string.home_locked), Toast.LENGTH_LONG).show()
+        },
+        arranging = arranging,
+        onArranged = { HomeEdit.stop() },
+        onCallPerson = { makeDirectCall(context, it.number) },
         onSettingsClick = { showPinDialogForSettings = true },
         onWifiClick = { showWifiDialog = true },
         onBluetoothClick = { showBluetoothDialog = true },
-        onSOSClick = { showSOSCountdown = true }
+        onSOSClick = { showSOSCountdown = true },
+        weather = weatherData
+    )
+
+    // Touches in these dialogs don't reach the activity (MainActivity.onUserInteraction).
+    LaunchedEffect(uiState.settings, showAddChoice, showContactPicker, showAppPickerFor, showTileOptionsFor) { HomeEdit.touched() }
+
+    if (showAddChoice) AddTileDialog(
+        onApp = { showAddChoice = false; showAppPickerFor = "new" },
+        onPerson = { showAddChoice = false; showContactPicker = true },
+        onDismiss = { showAddChoice = false }
+    )
+
+    if (showContactPicker) ContactPickerDialog(
+        onPicked = {
+            settingsVm.addAppMappingsBulk(mapOf(ContactTile.newId() to it.encode()))
+            showContactPicker = false
+        },
+        onDismiss = { showContactPicker = false }
     )
 
     showTileOptionsFor?.let { tileId ->
@@ -87,8 +121,9 @@ fun HomeScreen(onNavigate: (String) -> Unit, settingsVm: SettingsViewModel) {
                 onMoveLater = { settingsVm.moveApp(tileId, 1, ids) },
                 // de vaste tegel Instellingen kan niet verwijderd worden;
                 // de SOS-tegel ook niet zolang de SOS-balk verborgen is
-                showMore = tileId != "settings" &&
+                showMore = tileId != "settings" && !ContactTile.isId(tileId) &&
                     !(tileId == SOS_TILE_ID && !uiState.settings.sosBarVisible),
+                canRemove = tileId != "settings" && !(tileId == SOS_TILE_ID && !uiState.settings.sosBarVisible),
                 onMore = {
                     showTileOptionsFor = null
                     showAppPickerFor = tileId
@@ -168,7 +203,12 @@ fun HomeScreenContent(
     onSettingsClick: () -> Unit,
     onWifiClick: () -> Unit,
     onBluetoothClick: () -> Unit,
-    onSOSClick: () -> Unit
+    onSOSClick: () -> Unit,
+    /** "Arrange Home" in Settings: a tap on a tile opens its options, and "Done" ends it. */
+    arranging: Boolean = false,
+    onArranged: () -> Unit = {},
+    onCallPerson: (ContactTile) -> Unit = {},
+    weather: WeatherData? = null
 ) {
     val context = LocalContext.current
     
@@ -186,7 +226,10 @@ fun HomeScreenContent(
     }
 
     // Totaal aantal items inclusief de i18n(R.string.toevoegen) knop
-    val totalItemsCount = allVisibleApps.size + 1
+    val canAdd = arranging || !settings.homeLocked
+    val totalItemsCount = allVisibleApps.size + if (canAdd) 1 else 0
+    // A second tap while the first call is being placed would call twice.
+    var calledAt by remember { mutableLongStateOf(Long.MIN_VALUE / 2) }
 
     // Everything on Home but SOS: that must work at once, always.
     val tapGuard = rememberTapGuard()
@@ -195,15 +238,20 @@ fun HomeScreenContent(
         containerColor = MaterialTheme.colorScheme.background,
         bottomBar = {
             // Fixed SOS Button at bottom (the helper can hide it in Settings)
-            if (settings.sosBarVisible) Box(
+            if (arranging || settings.sosBarVisible) Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 8.dp)
-                    .navigationBarsPadding()
+                    .navigationBarsPadding(),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                HomeSOSButton(
-                    onClick = onSOSClick
-                )
+                if (arranging) Button(
+                    onClick = onArranged,
+                    modifier = Modifier.fillMaxWidth().height(64.dp),
+                    shape = RoundedCornerShape(32.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF047857), contentColor = Color.White)
+                ) { Text(i18n(R.string.tile_done) + " ✓", fontSize = 22.sp, fontWeight = FontWeight.Black) }
+                if (settings.sosBarVisible) HomeSOSButton(onClick = onSOSClick)
             }
         }
     ) { innerPadding ->
@@ -216,7 +264,9 @@ fun HomeScreenContent(
             Box(Modifier.tapGuard(tapGuard)) {
                 HomeTopBar(
                     notificationCount = activeNotificationsCount,
-                    onNotificationsClick = { onNavigate("notifications") }
+                    onNotificationsClick = { onNavigate("notifications") },
+                    talkingClock = settings.talkingClock,
+                    weather = weather
                 )
             }
 
@@ -290,10 +340,16 @@ fun HomeScreenContent(
                                NotificationListener.getBadgeCountByAppId(app.id, settings.appMappings, badgeCounts)
                             } else 0,
                             weatherText = app.weatherOverlay,
+                            person = app.person,
                             heightOverride = tileH,
                             modifier = if (app.id == SOS_TILE_ID) Modifier else Modifier.tapGuard(tapGuard),
                             onClick = {
                                 when {
+                                    arranging && app.id != SOS_TILE_ID -> onAppLongClick(app.id)
+                                    app.person != null -> {
+                                        val now = android.os.SystemClock.elapsedRealtime()
+                                        if (now - calledAt > 3_000) { calledAt = now; onCallPerson(app.person) }
+                                    }
                                     app.id == "camera" -> AppLauncher.openSystemCamera(context)
                                     // Same as the SOS bar: a 5-second countdown that can be cancelled
                                     app.id == SOS_TILE_ID -> onSOSClick()
@@ -318,7 +374,7 @@ fun HomeScreenContent(
                 val start = startIdx
                 val limit = startIdx + appsPerPage
                 
-                if (addBtnIdx in start until limit) {
+                if (canAdd && addBtnIdx in start until limit) {
                     item {
                         BigButton(
                             emoji = "➕",

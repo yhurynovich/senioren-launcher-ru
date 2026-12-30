@@ -30,14 +30,18 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.seniorenlauncher.ui.theme.SeniorenLauncherTheme
-import java.text.SimpleDateFormat
 import java.util.*
 
 @Composable
-fun HomeTopBar(notificationCount: Int, onNotificationsClick: () -> Unit) {
+fun HomeTopBar(
+    notificationCount: Int,
+    onNotificationsClick: () -> Unit,
+    talkingClock: Boolean = false,
+    weather: com.seniorenlauncher.data.model.WeatherData? = null
+) {
     val context = LocalContext.current
     var currentTime by remember { mutableStateOf(Date()) }
-    var currentDate by remember { mutableStateOf(SimpleDateFormat("EEEE d MMMM", com.seniorenlauncher.util.Str.language()).format(Date())) }
+    var currentDate by remember { mutableStateOf(com.seniorenlauncher.util.Dates.dayAndMonth(Date())) }
     
     var batteryLevel by remember { mutableIntStateOf(100) }
     var isCharging by remember { mutableStateOf(false) }
@@ -49,7 +53,7 @@ fun HomeTopBar(notificationCount: Int, onNotificationsClick: () -> Unit) {
         while (true) {
             val now = Date()
             currentTime = now
-            currentDate = SimpleDateFormat("EEEE d MMMM", com.seniorenlauncher.util.Str.language()).format(now)
+            currentDate = com.seniorenlauncher.util.Dates.dayAndMonth(now)
 
             val batteryStatus: Intent? = IntentFilter(Intent.ACTION_BATTERY_CHANGED).let { filter ->
                 context.registerReceiver(null, filter)
@@ -99,39 +103,42 @@ fun HomeTopBar(notificationCount: Int, onNotificationsClick: () -> Unit) {
     }
 
     val bell: @Composable () -> Unit = {
-        Surface(
-            onClick = onNotificationsClick,
-            modifier = Modifier.size(60.dp),
-            shape = CircleShape,
-            color = Color(0xFF1E293B).copy(alpha = 0.6f),
-            border = BorderStroke(1.dp, Color.White.copy(alpha = 0.1f))
-        ) {
-            Box(contentAlignment = Alignment.Center) {
-                Icon(
-                    Icons.Default.Notifications,
-                    contentDescription = i18n(R.string.meldingen_2),
-                    modifier = Modifier.size(32.dp),
-                    tint = if (notificationCount > 0) Color(0xFF60A5FA) else Color.White.copy(alpha = 0.4f)
-                )
-                if (notificationCount > 0) {
-                    Surface(
-                        modifier = Modifier
-                            .align(Alignment.TopEnd)
-                            .padding(2.dp)
-                            .size(22.dp),
-                        shape = CircleShape,
-                        color = Color(0xFFEF4444),
-                        border = BorderStroke(1.5.dp, Color(0xFF0F172A))
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Text(
-                                "$notificationCount",
-                                color = Color.White,
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Black
-                            )
-                        }
-                    }
+        Box(Modifier.size(60.dp)) {
+            Surface(
+                onClick = onNotificationsClick,
+                modifier = Modifier.fillMaxSize(),
+                shape = CircleShape,
+                color = Color(0xFF1E293B).copy(alpha = 0.6f),
+                border = BorderStroke(1.dp, Color.White.copy(alpha = 0.1f))
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Icon(
+                        Icons.Default.Notifications,
+                        contentDescription = i18n(R.string.meldingen_2),
+                        modifier = Modifier.size(32.dp),
+                        tint = if (notificationCount > 0) Color(0xFF60A5FA) else Color.White.copy(alpha = 0.4f)
+                    )
+                }
+            }
+            // On top of the round button, not inside it: its edge would cut the number off
+            if (notificationCount > 0) {
+                Box(
+                    Modifier
+                        .align(Alignment.TopEnd)
+                        .height(24.dp)
+                        .widthIn(min = 24.dp)
+                        .background(Color(0xFFEF4444), CircleShape)
+                        .border(1.5.dp, Color(0xFF0F172A), CircleShape)
+                        .padding(horizontal = 5.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    // As large as the circle allows, also when text grows more than the rest
+                    val size = with(androidx.compose.ui.platform.LocalDensity.current) { 12.dp.toSp() }
+                    Text(
+                        if (notificationCount > 99) "99+" else "$notificationCount",
+                        color = Color.White, fontSize = size, lineHeight = size * 1.2f, letterSpacing = 0.sp,
+                        fontWeight = FontWeight.Black, maxLines = 1, softWrap = false
+                    )
                 }
             }
         }
@@ -139,7 +146,7 @@ fun HomeTopBar(notificationCount: Int, onNotificationsClick: () -> Unit) {
 
     // Tapping the clock or date shows them in very large type (read-only; any tap closes it).
     var showBigClock by remember { mutableStateOf(false) }
-    if (showBigClock) BigClockDialog(onDismiss = { showBigClock = false })
+    if (showBigClock) BigClockDialog(onDismiss = { showBigClock = false }, talks = talkingClock, weather = weather)
     val openBigClock = Modifier.clickable(
         interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
         indication = null
@@ -162,15 +169,14 @@ fun HomeTopBar(notificationCount: Int, onNotificationsClick: () -> Unit) {
 
     val date: @Composable () -> Unit = {
         Text(
-            currentDate.uppercase(),
+            currentDate.uppercase(com.seniorenlauncher.util.Str.language()),
             maxLines = 2,
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
             fontSize = 12.sp,
             lineHeight = 14.sp,
             fontWeight = FontWeight.Black,
             color = Color(0xFF60A5FA), // Blue
-            letterSpacing = 1.sp,
-            modifier = openBigClock
+            letterSpacing = 1.sp
         )
     }
 
@@ -209,6 +215,10 @@ fun HomeTopBar(notificationCount: Int, onNotificationsClick: () -> Unit) {
                 bell()
             }
         } else {
+            // Between the oval (80dp) and the bell; next to a camera hole a long word doesn't fit there. Not on a line
+            // of its own: that would cost Home a row of tiles. The big clock has the whole date.
+            val roomy = maxWidth - 156.dp >= 96.dp
+            val words = if (roomy) currentDate else com.seniorenlauncher.util.Dates.short(currentTime)
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                 Row(
                     Modifier.fillMaxWidth(),
@@ -216,7 +226,13 @@ fun HomeTopBar(notificationCount: Int, onNotificationsClick: () -> Unit) {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     statusCapsule()
-                    Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { date() }
+                    Box(Modifier.weight(1f).height(60.dp).then(if (roomy) openBigClock else Modifier), contentAlignment = Alignment.Center) {
+                        // Beside the bell: no room for the words at their usual size
+                        com.seniorenlauncher.ui.components.WholeWordsText(
+                            words.uppercase(com.seniorenlauncher.util.Str.language()), 13f, Color(0xFF60A5FA),
+                            weight = FontWeight.Black, textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                        )
+                    }
                     bell()
                 }
                 clock()
@@ -230,7 +246,16 @@ fun HomeTopBar(notificationCount: Int, onNotificationsClick: () -> Unit) {
  * Font sizes follow the screen width so the time always fits on one line, also at the largest text size.
  */
 @Composable
-fun BigClockDialog(onDismiss: () -> Unit) {
+fun BigClockDialog(onDismiss: () -> Unit, talks: Boolean = false, weather: com.seniorenlauncher.data.model.WeatherData? = null) {
+    // "Talking clock": says the time, the missed calls and the weather, once; closing the clock ends it.
+    if (talks) {
+        val context = LocalContext.current
+        LaunchedEffect(Unit) {
+            val text = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { com.seniorenlauncher.util.TalkingClock.text(context, weather) }
+            val voice = com.seniorenlauncher.util.TalkingClock.say(context, text)
+            try { kotlinx.coroutines.awaitCancellation() } finally { voice.stop(); voice.shutdown() }
+        }
+    }
     var now by remember { mutableStateOf(Date()) }
     LaunchedEffect(Unit) {
         while (true) { now = Date(); kotlinx.coroutines.delay(1_000) }
@@ -269,13 +294,13 @@ fun BigClockDialog(onDismiss: () -> Unit) {
                 }
                 Spacer(Modifier.height(24.dp))
                 Text(
-                    SimpleDateFormat("EEEE", locale).format(now).replaceFirstChar { it.titlecase(locale) },
+                    com.seniorenlauncher.util.Dates.weekday(now).replaceFirstChar { it.titlecase(locale) },
                     fontSize = daySize, lineHeight = daySize * 1.15f, fontWeight = FontWeight.Black,
                     color = Color(0xFF60A5FA), textAlign = androidx.compose.ui.text.style.TextAlign.Center
                 )
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    SimpleDateFormat("d MMMM yyyy", locale).format(now),
+                    com.seniorenlauncher.util.Dates.monthAndYear(now),
                     fontSize = dateSize, lineHeight = dateSize * 1.15f, fontWeight = FontWeight.Bold,
                     color = Color.White, textAlign = androidx.compose.ui.text.style.TextAlign.Center
                 )
@@ -372,18 +397,19 @@ fun HomeSOSButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = 72.dp)
-                .padding(vertical = 8.dp)
                 .background(
                     Brush.horizontalGradient(
                         colors = listOf(Color(0xFFEF4444), Color(0xFF991B1B))
                     )
                 )
-                .border(1.dp, Color.White.copy(alpha = 0.2f), RoundedCornerShape(40.dp)),
+                .border(1.dp, Color.White.copy(alpha = 0.2f), RoundedCornerShape(40.dp))
+                .padding(vertical = 8.dp),
             contentAlignment = Alignment.Center
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center
+                horizontalArrangement = Arrangement.Center,
+                modifier = Modifier.padding(horizontal = 16.dp)
             ) {
                 Icon(
                     Icons.Default.HealthAndSafety,
@@ -392,14 +418,9 @@ fun HomeSOSButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
                     tint = Color.White
                 )
                 Spacer(Modifier.width(12.dp))
-                Text(
-                    i18n(R.string.sos_hulp_nodig),
-                    fontSize = 22.sp,
-                    lineHeight = 26.sp,
-                    fontWeight = FontWeight.W900,
-                    color = Color.White,
-                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                    letterSpacing = 0.5.sp
+                com.seniorenlauncher.ui.components.WholeWordsText(
+                    i18n(R.string.sos_hulp_nodig), if (com.seniorenlauncher.ui.components.isTight()) 16f else 22f, Color.White,
+                    Modifier.weight(1f, fill = false), FontWeight.W900, androidx.compose.ui.text.style.TextAlign.Center
                 )
             }
         }

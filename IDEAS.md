@@ -4,62 +4,6 @@ Feature requests and ideas that are not built yet.
 
 ## Home screen
 
-### Lock the home screen
-
-Add an option to lock the home screen so that no tiles can be added, removed or
-moved. It should be protected by a password or PIN, so the senior (or someone
-else) cannot change the layout by accident. Unlocking it would ask for the PIN.
-
-Today, long-pressing a tile (move, replace, remove) and the "+" tile work without
-the PIN, so the senior can put any app on Home, including Android's settings.
-
-PR #6 (rejected) asked for the PIN on every long-press and on "+". Things to avoid,
-learned from it:
-
-- An accidental long-press put the senior in front of a PIN dialog titled
-  "Protected settings".
-- The wrong-PIN counter is shared with the settings tile. After 5 wrong tries the
-  keypad waits 30 s, doubling up to 15 minutes, so a senior poking at the dialog
-  could lock the helper out of Settings.
-- Every tile touched needed the PIN again.
-- Phones still on the factory PIN got no protection.
-- The "+" tile stayed visible, though it only led to a PIN prompt.
-
-Options:
-
-**A. A "Lock Home" switch.**
-- A setting in Settings, also switchable from Nanny with a command such as
-  `#HOME_SLOT ON/OFF` (like `#SOS_BALK`).
-- While locked: "+" is hidden, long-press does nothing (or shows "Your helper
-  locked Home"), and the layout is changed only in Settings.
-- Good: the senior never sees a PIN prompt, there's no lockout risk, and the
-  helper can lock or unlock remotely.
-- Cost: Settings needs "add app" and "reorder" (today it only has visibility
-  toggles); also Nanny, 8 locales and the admin docs.
-
-**B. Edit mode with one PIN.**
-- Long-press asks for the PIN once. Home then enters an edit mode: "+" appears,
-  with a "Done ✓" bar at the bottom.
-- Edit mode ends on Done, when the screen turns off, or after 2 minutes
-  without a touch.
-- Good: one PIN for a whole rearrangement, and "+" shows only while editing.
-- Bad: an accidental long-press still shows the PIN prompt.
-
-**C. A + B together (preferred).**
-- The lock switch decides whether long-press does anything at all.
-- Settings gets an "Arrange Home" button that returns to Home in edit mode.
-  The PIN was already typed to open Settings, so it isn't asked again.
-- While Home is unlocked, it behaves as it does today.
-
-None of these is a full kiosk lock: the senior can still pull down the
-notification shade and reach Android's settings from the quick-settings gear.
-Blocking that needs device-owner or lock-task mode, a much larger step.
-
-### Contacts as tiles on a page
-
-Allow placing contacts directly on one of the home screen pages. Tapping a
-contact tile starts a call to that person right away, with no extra screens.
-
 ### Battery in words
 
 Say how the battery is instead of a small icon only: "Please charge" in red (20%
@@ -123,47 +67,6 @@ for one of them has to scroll past all of it, on a phone with very large text.
   check that every setting can be found in every language.
 - Nothing found: say so, and offer to show all settings.
 
-### Time and date the way the region writes them
-
-Times and dates should look the way people write them where the senior lives:
-"2:05 PM, Tuesday, December 29" in Canada and the US, "14:05, dinsdag 29
-december" in the Netherlands.
-
-- Done already: the clock on the launcher's screens follows the phone's
-  12/24-hour setting, which by default goes by the region (`util/Clock.kt`).
-- Dates always put the day first (`"EEEE d MMMM"` on Home, in the calendar and
-  in the medication log): "TUESDAY 29 DECEMBER" also in the US.
-  `DateFormat.getBestDateTimePattern` gives the right order per language and
-  region.
-- Replies to remote commands (`#WEKKER`, `#AGENDA_VANDAAG`) are always 24-hour,
-  and Nanny asks for "HH:MM" and "DD-MM". Nanny could show and ask for times its
-  own phone's way and still send 24-hour: the commands themselves must not
-  change, and Nanny recognises agenda lines by their "14:00:".
-- The region can differ from the language: English in Canada, Russian in Germany.
-  Offer a choice in Settings only if following the phone is not enough.
-
-## Small screens
-
-### Compact layouts for small phones
-
-Planned next. On a small phone (reported in discussion #9: Honor A7, 720x1440, Android 8)
-many screens are too big or cut off: titles on three lines, buttons with one letter per
-line, Settings switches that cover their text. Home, the screen headers and the PIN
-screens already adapt.
-
-- Go screen by screen, starting with the ones the senior uses most: Phone (dialer,
-  recents, contacts), Messages, then Settings, Weather, Medication, Calendar, Alarm, Notes.
-- Compact only when space is short: decide from the available width and height
-  (`BoxWithConstraints`), not from the phone model. Large text counts too, since the
-  text-size setting scales the whole layout. Large phones keep their big buttons.
-- Buttons stay at least 56dp, and a label never breaks in the middle of a word.
-- Settings: the text of a row in `weight(1f)`, the switch next to it, never over it.
-- The studioimmaginario-ship-it fork has compact versions to learn from (branches
-  `feature/contacts-screen` and `feature/compact-screens`). They are always compact and
-  depend on that fork's other changes, so take the ideas rather than the commits.
-- Check at 360x720dp with the text size at 18, 24 and 36, and in German and Russian
-  (long words).
-
 ## Notifications
 
 ### Notification history
@@ -183,46 +86,7 @@ by accident or cleared with `#NOTIFICATIES_WEG`.
 - Android has its own notification history (Settings > Notifications), but
   it is hard to find and off by default.
 
-### Missed calls: "New", and one row per person
-
-The senior should see at a glance who called and hasn't been called back.
-
-- Mark missed calls that haven't been looked at yet as "New".
-- One row per person with the number of calls, not a row for every call, and only
-  the last 30 days.
-- Tapping a row opens the person, with a big Call button. Today a tap in Recents
-  calls at once, so a wrong tap calls someone.
-- Today: `fetchCallLog` and `CallLogItem` in `PhoneScreen.kt`.
-- From SeniorPhone.
-
-## Safety
-
-### Switch the battery SMS from a distance
-
-The SOS contacts now get a message when the battery is low (`util/BatteryCare.kt`),
-but only Settings on the phone itself can turn that on or off. A command such as
-`#ACCU ON/OFF`, and a switch for it in Nanny, would save a visit.
-
 ## Speech
-
-### Talking clock
-
-Tap the clock on the home screen to hear the time, today's missed calls ("two
-missed calls, the last from Anna twenty minutes ago") and a one-line forecast.
-For someone who sees poorly.
-
-- Tapping the clock now opens the big clock (`BigClockDialog` in
-  `home/HomeComponents.kt`): it could speak when it opens, or have a button.
-- Text-to-speech is already used in `AlarmTriggerScreen`, `WeatherScreen` and
-  `CalendarScreen`, in the app language (`LocaleHelper.ttsTag`). Say the time
-  the phone's way (12/24-hour, `util/Clock.kt`).
-- Missed calls: only `CallLog.Calls.TYPE == MISSED_TYPE` from the last day. The
-  Darkaxt fork first read the newest call-log row, which is often a call the
-  senior made, and announced it as one they had received.
-- Say "no missed calls" out loud too: silence can't be told apart from a tap
-  that did nothing.
-- From the Darkaxt fork, branch `cover-and-voice` (`util/Speaker.kt`,
-  `service/MissedCalls.kt`, `weather/WeatherToday.kt`).
 
 ### Voice commands
 
@@ -249,17 +113,6 @@ Notes from the Darkaxt fork, which did this in Spanish:
   `VoiceCommandParserTest.kt`.
 
 ## Calls
-
-### A "Louder" button during a call
-
-The call screen has only Speaker and Hang up. For someone hard of hearing, a big
-"Louder" button that raises the call volume a step with each tap, and says when it
-is at its loudest.
-
-- `AudioManager.adjustStreamVolume(STREAM_VOICE_CALL, ...)`; also on the Telegram
-  call screen.
-- The buttons must still fit without scrolling on a small phone.
-- From SeniorPhone.
 
 ### The number pad suggests the contact
 
@@ -322,27 +175,3 @@ Needs new launcher commands. Today there are `#CONTACT` (add) and
 - Removing something, or changing who gets the SOS, should ask first.
 - From the Darkaxt fork of Nanny (branch `cover-and-voice`), which does this
   through its own server.
-
-### Fall detection settings
-
-Turn fall detection on or off from Nanny, and set how long the senior has to
-say "I'm fine" before the SOS contacts are told.
-
-- The launcher has fall detection (`service/FallDetectionService.kt`, setting
-  `fallDetectionEnabled`), but no remote command for it. It needs one, for
-  example `#VAL ON/OFF` and `#VAL 30` for the seconds.
-- Report in `#STATUS` whether it is on and really running: without its
-  permissions the service stops by itself.
-- Until the phone has reported it, show "unknown" in Nanny, never "off".
-- From the Darkaxt fork of Nanny (`ui/SafetyScreen.kt` on `cover-and-voice`).
-
-### A dash for media volume and brightness
-
-Nanny's settings screen always starts with media volume "0/10" and brightness
-"5/10" (`SeniorState`: `mediaVolumeLevel = 0`, `brightnessLevel = 5`). The
-senior's phone never reports either, so a caregiver reads made-up values.
-
-- Show "—" until the value is known, as battery and ring volume do.
-- `#STATUS` only has the ring volume. To show real values, the launcher would
-  have to report these two as well, and Nanny read them.
-- The text size slider has the same problem: it always starts at 3.

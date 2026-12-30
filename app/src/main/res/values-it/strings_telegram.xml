@@ -30,4 +30,5 @@
     <string name="tg_error">Si è verificato un errore: %1$s</string>
     <string name="tg_open_chat">Apri Telegram</string>
     <string name="tg_registration">Questo numero è nuovo su Telegram. Crea prima un account nell\'app Telegram.</string>
+    <string name="tg_deleted_account">Account eliminato</string>
 </resources>

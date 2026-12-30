@@ -306,6 +306,9 @@ fun SystemPermissionsSetupScreen(
         // (Tidy up has its own wizard step: TidySetupScreen.)
 
         if (advanced) {
+            Spacer(Modifier.height(16.dp))
+            DisplayPermissionCard()
+            Spacer(Modifier.height(16.dp))
             // Settings → Advanced: shortcuts to Android's own pages for this app.
             SettRow(i18n(R.string.adv_app_info)) {
                 try {

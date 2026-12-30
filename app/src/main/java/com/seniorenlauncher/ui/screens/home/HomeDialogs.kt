@@ -787,6 +787,7 @@ fun TileOptionsDialog(
     onMoveEarlier: () -> Unit,
     onMoveLater: () -> Unit,
     showMore: Boolean,
+    canRemove: Boolean,
     onMore: () -> Unit,
     onRemove: () -> Unit,
     onDismiss: () -> Unit
@@ -797,7 +798,7 @@ fun TileOptionsDialog(
             onDismissRequest = { confirmRemove = false },
             modifier = Modifier.tapGuard(),
             title = { Text(i18n(R.string.verwijderen_2), fontSize = 26.sp, fontWeight = FontWeight.Black) },
-            text = { Text(i18n(R.string.wilt_u_verwijderen, appName), fontSize = 20.sp) },
+            text = { Text(i18n(R.string.tile_remove_question, appName), fontSize = 20.sp) },
             confirmButton = {
                 Button(
                     onClick = { confirmRemove = false; onRemove() },
@@ -845,7 +846,7 @@ fun TileOptionsDialog(
                     modifier = Modifier.fillMaxWidth().height(56.dp),
                     shape = RoundedCornerShape(28.dp)
                 ) { Text(i18n(R.string.tile_more), fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.White) }
-                if (showMore) Button(
+                if (canRemove) Button(
                     onClick = { confirmRemove = true },
                     modifier = Modifier.fillMaxWidth().height(64.dp),
                     shape = RoundedCornerShape(32.dp),

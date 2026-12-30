@@ -6,4 +6,21 @@
     <string name="tile_move_later">Later ▶</string>
     <string name="tile_more">Change or remove</string>
     <string name="tile_done">DONE</string>
+    <string name="tile_add_title">What would you like on Home?</string>
+    <string name="tile_add_app">App</string>
+    <string name="tile_add_person">Person to call</string>
+    <string name="home_lock">Lock Home</string>
+    <string name="home_lock_hint">Tiles can no longer be added, moved or removed. You still can, with the button below.</string>
+    <string name="home_arrange">Arrange Home</string>
+    <string name="home_arrange_hint">Tap a tile to move or remove it</string>
+    <string name="home_locked">Your helper locked Home</string>
+    <string name="clock_talks">Talking clock</string>
+    <string name="clock_talks_hint">Tap the clock on Home: the phone says the time, who called and the weather.</string>
+    <string name="clock_say_time">It is %1$s.</string>
+    <string name="clock_say_no_missed">No missed calls.</string>
+    <string name="clock_say_missed">Missed calls: %1$d. The last one: %2$s, %3$s.</string>
+    <string name="clock_say_weather">The weather: %1$s, now %2$d degrees, up to %3$d today.</string>
+    <string name="fall_seconds">Time to stop the fall alarm</string>
+    <string name="fall_seconds_value">%1$d s</string>
+    <string name="tile_remove_question">Take \'%1$s\' off Home? Everything stays on the phone.</string>
 </resources>

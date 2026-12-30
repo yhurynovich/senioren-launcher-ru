@@ -92,6 +92,7 @@ De launcher heeft geen eigen server en stuurt geen gegevens naar ons. Berichten 
 - **Camera:** foto's van medicijnen; Telegram-videogesprekken.
 - **Microfoon:** gesprekken.
 - **Fysieke activiteit:** stappenteller.
+- **Systeeminstellingen wijzigen** (optioneel): een helper stelt de helderheid en de schermtijd in.
 
 ---
 

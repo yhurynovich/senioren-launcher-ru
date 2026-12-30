@@ -7,6 +7,7 @@ import com.seniorenlauncher.data.model.AppSettings
 import com.seniorenlauncher.data.model.WeatherData
 import com.seniorenlauncher.data.model.ALL_APPS
 import com.seniorenlauncher.util.AppLauncher
+import com.seniorenlauncher.util.ContactTile
 import kotlinx.coroutines.flow.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bluetooth
@@ -56,6 +57,10 @@ class HomeViewModel : ViewModel() {
                 )
             }
 
+        val people = settings.appMappings
+            .filter { (id, _) -> ContactTile.isId(id) && id in settings.visibleApps }
+            .map { (id, stored) -> ContactTile.decode(stored).let { HomeApp(id = id, name = it.name, color = Color(0xFF15803D), person = it) } }
+
         // Settings is always on Home, so the helper is never locked out.
         val visibleStandardApps = ALL_APPS.filter { it.id in settings.visibleApps || it.id == "settings" }.map { 
             HomeApp(
@@ -69,7 +74,7 @@ class HomeViewModel : ViewModel() {
             )
         }
         val order = settings.appOrder
-        return (visibleStandardApps + mappedApps).distinctBy { it.id }
+        return (visibleStandardApps + mappedApps + people).distinctBy { it.id }
             .sortedBy { app -> order.indexOf(app.id).let { if (it < 0) Int.MAX_VALUE else it } }
     }
 

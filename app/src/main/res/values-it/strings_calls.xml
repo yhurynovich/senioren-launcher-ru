@@ -7,4 +7,12 @@
     <string name="restart_setup_on_reboot">Ripeti la configurazione al riavvio</string>
     <string name="restart_setup_on_reboot_hint">Per passare il telefono a un nuovo proprietario: la configurazione guidata riparte al prossimo riavvio. Succede una volta sola.</string>
     <string name="sort_most_used">Più usati</string>
+    <string name="call_louder">PIÙ FORTE</string>
+    <string name="call_loudest">AL MASSIMO</string>
+    <string name="calls_count">Chiamate: %1$d</string>
+    <string name="calls_none">Nessuna chiamata negli ultimi 30 giorni</string>
+    <string name="call_was_missed">Persa</string>
+    <string name="call_was_incoming">Vi hanno chiamato</string>
+    <string name="call_was_outgoing">Avete chiamato</string>
+    <string name="call_hidden_number">Numero sconosciuto</string>
 </resources>

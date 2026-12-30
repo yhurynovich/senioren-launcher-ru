@@ -1,4 +1,8 @@
 package com.seniorenlauncher.ui.screens
+import com.seniorenlauncher.ui.components.WholeWordsText
+import com.seniorenlauncher.ui.components.FittedWord
+import com.seniorenlauncher.ui.components.orTight
+import com.seniorenlauncher.ui.components.isTight
 import com.seniorenlauncher.R
 import com.seniorenlauncher.util.i18n
 
@@ -62,7 +66,6 @@ import com.seniorenlauncher.ui.components.vibrateFeedback
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.text.SimpleDateFormat
 import com.seniorenlauncher.ui.components.tapGuard
 import java.util.*
 
@@ -139,7 +142,7 @@ fun CalendarScreen(onBack: () -> Unit) {
         if (hasPermission) refreshEvents()
     }
 
-    val groupedEvents = remember(events) { groupEventsByDay(events, localeNl) }
+    val groupedEvents = remember(events) { groupEventsByDay(events) }
 
     Column(Modifier.fillMaxSize().background(Color(0xFF0F172A)).padding(horizontal = 12.dp, vertical = 8.dp)) {
         ScreenHeader(title = i18n(R.string.agenda), onBack = onBack)
@@ -154,10 +157,10 @@ fun CalendarScreen(onBack: () -> Unit) {
                 shape = RoundedCornerShape(40.dp),
                 border = BorderStroke(1.dp, Color(0xFFEF4444).copy(alpha = 0.5f))
             ) {
-                Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Default.Warning, null, tint = Color(0xFFEF4444), modifier = Modifier.size(32.dp))
-                    Spacer(Modifier.width(16.dp))
-                    Text(i18n(R.string.zet_verschijnen_bovenop_aan_voor), fontSize = 16.sp, fontWeight = FontWeight.Black, color = Color.White)
+                Row(Modifier.padding(20.dp.orTight(10.dp)), verticalAlignment = Alignment.CenterVertically) {
+                    if (!isTight()) Icon(Icons.Default.Warning, null, tint = Color(0xFFEF4444), modifier = Modifier.size(32.dp))
+                    if (!isTight()) Spacer(Modifier.width(16.dp))
+                    WholeWordsText(i18n(R.string.zet_verschijnen_bovenop_aan_voor), 16f, Color.White, Modifier.weight(1f), FontWeight.Black)
                 }
             }
         }
@@ -166,11 +169,12 @@ fun CalendarScreen(onBack: () -> Unit) {
             Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
                 Button(
                     onClick = { launcher.launch(arrayOf(Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR)) },
-                    modifier = Modifier.fillMaxWidth().height(120.dp).padding(16.dp),
+                    modifier = Modifier.fillMaxWidth().padding(16.dp.orTight(4.dp)).heightIn(min = 88.dp),
+                    contentPadding = PaddingValues(12.dp),
                     shape = RoundedCornerShape(24.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFEF4444))
                 ) {
-                    Text(i18n(R.string.geef_toestemming_voor_agenda), fontSize = 20.sp, fontWeight = FontWeight.Black, textAlign = TextAlign.Center)
+                    WholeWordsText(i18n(R.string.geef_toestemming_voor_agenda), 20f, weight = FontWeight.Black, textAlign = TextAlign.Center)
                 }
             }
         } else {
@@ -178,7 +182,7 @@ fun CalendarScreen(onBack: () -> Unit) {
                 Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
             } else if (events.isEmpty()) {
                 Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                    Text(i18n(R.string.geen_afspraken_in_de_komende), fontSize = 20.sp, textAlign = TextAlign.Center)
+                    WholeWordsText(i18n(R.string.geen_afspraken_in_de_komende), 20f, MaterialTheme.colorScheme.onBackground, textAlign = TextAlign.Center)
                 }
             } else {
                 LazyColumn(
@@ -188,7 +192,7 @@ fun CalendarScreen(onBack: () -> Unit) {
                 ) {
                     groupedEvents.forEach { (dayLabel, dayEvents) ->
                         item {
-                            Text(text = dayLabel, fontSize = 24.sp, fontWeight = FontWeight.Black, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(start = 8.dp, top = 16.dp, bottom = 8.dp))
+                            WholeWordsText(dayLabel, if (isTight()) 20f else 24f, MaterialTheme.colorScheme.primary, Modifier.padding(start = 8.dp, top = 16.dp.orTight(4.dp), bottom = 8.dp.orTight(0.dp)), FontWeight.Black)
                         }
                         items(dayEvents, key = { it.id }) { event ->
                             var showDeleteConfirm by remember { mutableStateOf(false) }
@@ -196,7 +200,7 @@ fun CalendarScreen(onBack: () -> Unit) {
                                 val dayPrefix = when {
                                     isToday(event.startTime) -> i18n(R.string.vandaag)
                                     isTomorrow(event.startTime) -> i18n(R.string.morgen)
-                                    else -> SimpleDateFormat("EEEE d MMMM", localeNl).format(Date(event.startTime))
+                                    else -> com.seniorenlauncher.util.Dates.dayAndMonth(Date(event.startTime))
                                 }
                                 val timeMsg = if (event.isAllDay) i18n(R.string.de_hele_dag) else i18n(R.string.om) + com.seniorenlauncher.util.Clock.format(Date(event.startTime), localeNl)
                                 val msg = i18n(R.string.txt, dayPrefix, timeMsg, event.title)
@@ -218,7 +222,7 @@ fun CalendarScreen(onBack: () -> Unit) {
                                             showDeleteConfirm = false
                                         }, colors = ButtonDefaults.buttonColors(containerColor = Color.Red)) { Text(i18n(R.string.verwijder)) }
                                     },
-                                    dismissButton = { TextButton(onClick = { showDeleteConfirm = false }) { Text("ANNULEREN") } }
+                                    dismissButton = { TextButton(onClick = { showDeleteConfirm = false }) { Text(i18n(R.string.annuleren)) } }
                                 )
                             }
                         }
@@ -240,13 +244,14 @@ fun CalendarScreen(onBack: () -> Unit) {
                 Button(
                     onClick = { showAddDialog = true },
                     interactionSource = interactionSource,
-                    modifier = Modifier.align(Alignment.BottomCenter).padding(24.dp).fillMaxWidth().height(80.dp).scale(scale),
+                    modifier = Modifier.align(Alignment.BottomCenter).padding(24.dp.orTight(8.dp)).fillMaxWidth().heightIn(min = 80.dp.orTight(60.dp)).scale(scale),
+                    contentPadding = PaddingValues(horizontal = 16.dp.orTight(8.dp), vertical = 4.dp),
                     shape = RoundedCornerShape(40.dp),
                     border = BorderStroke(1.dp, Color.White.copy(alpha = 0.2f))
                 ) {
                     Icon(Icons.Default.Add, null)
                     Spacer(Modifier.width(12.dp))
-                    Text(i18n(R.string.nieuwe_afspraak), fontSize = 22.sp, fontWeight = FontWeight.Black)
+                    WholeWordsText(i18n(R.string.nieuwe_afspraak), 22f, modifier = Modifier.weight(1f, fill = false), weight = FontWeight.Black, textAlign = TextAlign.Center)
                 }
             }
         }
@@ -278,40 +283,40 @@ fun SeniorFriendlyAddEventDialog(onDismiss: () -> Unit, onSave: (String, Long) -
     var hour by remember { mutableIntStateOf(calendar.get(Calendar.HOUR_OF_DAY)) }
     var minute by remember { mutableIntStateOf(calendar.get(Calendar.MINUTE)) }
     
-    val dateLabel = SimpleDateFormat("EEEE d MMMM yyyy", com.seniorenlauncher.util.Str.locale()).format(Date(selectedDate)).uppercase()
+    val dateLabel = com.seniorenlauncher.util.Dates.dayMonthYear(Date(selectedDate)).uppercase(com.seniorenlauncher.util.Str.language())
 
     Dialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
         Card(
-            modifier = Modifier.fillMaxSize().padding(16.dp),
+            modifier = Modifier.fillMaxSize().padding(16.dp.orTight(4.dp)),
             shape = RoundedCornerShape(28.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Column(
-                Modifier.padding(24.dp).verticalScroll(rememberScrollState()),
+                Modifier.padding(24.dp.orTight(12.dp)).verticalScroll(rememberScrollState()),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(24.dp)
+                verticalArrangement = Arrangement.spacedBy(24.dp.orTight(12.dp))
             ) {
-                Text(i18n(R.string.afspraak_maken), fontSize = 32.sp, fontWeight = FontWeight.Black, color = MaterialTheme.colorScheme.primary)
+                WholeWordsText(i18n(R.string.afspraak_maken), if (isTight()) 24f else 32f, MaterialTheme.colorScheme.primary, weight = FontWeight.Black, textAlign = TextAlign.Center)
 
                 Column(Modifier.fillMaxWidth()) {
-                    Text(i18n(R.string.s_1_wat_gaat_u_doen), fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Color.Gray)
+                    WholeWordsText(i18n(R.string.s_1_wat_gaat_u_doen), 18f, MaterialTheme.colorScheme.onSurfaceVariant, weight = FontWeight.Bold)
                     Spacer(Modifier.height(8.dp))
                     OutlinedTextField(
                         value = title, 
                         onValueChange = { title = it }, 
-                        placeholder = { Text(i18n(R.string.bijv_kapper_of_dokter), fontSize = 20.sp) },
+                        placeholder = { FittedWord(i18n(R.string.bijv_kapper_of_dokter), 20f, LocalContentColor.current, weight = FontWeight.Normal) },
                         modifier = Modifier.fillMaxWidth(), 
-                        textStyle = LocalTextStyle.current.copy(fontSize = 26.sp, fontWeight = FontWeight.Bold), 
+                        textStyle = LocalTextStyle.current.copy(fontSize = if (isTight()) 20.sp else 26.sp, fontWeight = FontWeight.Bold), 
                         shape = RoundedCornerShape(16.dp),
                         colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = MaterialTheme.colorScheme.primary, unfocusedBorderColor = Color.LightGray)
                     )
                 }
 
                 Column(Modifier.fillMaxWidth()) {
-                    Text(i18n(R.string.s_2_welke_dag), fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Color.Gray)
+                    WholeWordsText(i18n(R.string.s_2_welke_dag), 18f, MaterialTheme.colorScheme.onSurfaceVariant, weight = FontWeight.Bold)
                     Spacer(Modifier.height(8.dp))
                     Button(
                         onClick = {
@@ -326,20 +331,21 @@ fun SeniorFriendlyAddEventDialog(onDismiss: () -> Unit, onSave: (String, Long) -
                             }, c.get(Calendar.YEAR), c.get(Calendar.MONTH), c.get(Calendar.DAY_OF_MONTH))
                             picker.show()
                         },
-                        modifier = Modifier.fillMaxWidth().height(100.dp),
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 100.dp.orTight(60.dp)),
+                        contentPadding = PaddingValues(horizontal = 16.dp.orTight(8.dp), vertical = 4.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer, contentColor = Color.Black),
                         shape = RoundedCornerShape(20.dp),
                         border = androidx.compose.foundation.BorderStroke(2.dp, MaterialTheme.colorScheme.tertiary)
                     ) {
-                        Icon(Icons.Default.CalendarMonth, null, modifier = Modifier.size(36.dp))
-                        Spacer(Modifier.width(16.dp))
-                        Text(dateLabel, fontSize = 22.sp, fontWeight = FontWeight.Black, textAlign = TextAlign.Center)
+                        Icon(Icons.Default.CalendarMonth, null, modifier = Modifier.size(36.dp.orTight(24.dp)))
+                        Spacer(Modifier.width(16.dp.orTight(8.dp)))
+                        WholeWordsText(dateLabel, 22f, modifier = Modifier.weight(1f, fill = false), weight = FontWeight.Black, textAlign = TextAlign.Center)
                     }
                 }
 
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(i18n(R.string.s_3_hoe_laat), fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Color.Gray)
-                    Spacer(Modifier.height(16.dp))
+                    WholeWordsText(i18n(R.string.s_3_hoe_laat), 18f, MaterialTheme.colorScheme.onSurfaceVariant, weight = FontWeight.Bold)
+                    Spacer(Modifier.height(16.dp.orTight(4.dp)))
                     Row(
                         Modifier.fillMaxWidth(), 
                         horizontalArrangement = Arrangement.SpaceEvenly, 
@@ -350,20 +356,20 @@ fun SeniorFriendlyAddEventDialog(onDismiss: () -> Unit, onSave: (String, Long) -
                             range = 0..23, 
                             label = i18n(R.string.uur), 
                             onValueChange = { hour = it }, 
-                            fontSize = 64.sp, 
-                            buttonSize = 80.dp,
+                            fontSize = if (isTight()) 36.sp else 64.sp, 
+                            buttonSize = 80.dp.orTight(52.dp),
                             containerColor = MaterialTheme.colorScheme.secondaryContainer,
                             text = { com.seniorenlauncher.util.Clock.pickerHour(it) },
                             caption = com.seniorenlauncher.util.Clock.pickerMarker(hour)
                         )
-                        Text(":", fontSize = 64.sp, fontWeight = FontWeight.Black)
+                        Text(":", fontSize = if (isTight()) 36.sp else 64.sp, fontWeight = FontWeight.Black)
                         TimeStepper(
                             value = minute, 
                             range = 0..59, 
                             label = i18n(R.string.min), 
                             onValueChange = { minute = it }, 
-                            fontSize = 64.sp, 
-                            buttonSize = 80.dp,
+                            fontSize = if (isTight()) 36.sp else 64.sp, 
+                            buttonSize = 80.dp.orTight(52.dp),
                             containerColor = MaterialTheme.colorScheme.secondaryContainer,
                             caption = if (com.seniorenlauncher.util.Clock.is24h()) null else ""
                         )
@@ -372,14 +378,15 @@ fun SeniorFriendlyAddEventDialog(onDismiss: () -> Unit, onSave: (String, Long) -
 
                 Spacer(Modifier.weight(1f))
 
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp.orTight(8.dp))) {
                     OutlinedButton(
                         onClick = onDismiss, 
-                        modifier = Modifier.weight(1f).height(90.dp), 
+                        modifier = Modifier.weight(1f).height(90.dp.orTight(60.dp)),
+                        contentPadding = PaddingValues(8.dp),
                         shape = RoundedCornerShape(20.dp),
                         border = androidx.compose.foundation.BorderStroke(2.dp, Color.Gray)
                     ) { 
-                        Text(i18n(R.string.stop), fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Color.Gray) 
+                        FittedWord(i18n(R.string.stop), 22f, MaterialTheme.colorScheme.onSurfaceVariant, weight = FontWeight.Bold)
                     }
                     Button(
                         onClick = {
@@ -392,12 +399,13 @@ fun SeniorFriendlyAddEventDialog(onDismiss: () -> Unit, onSave: (String, Long) -
                             }
                             if (title.isNotBlank()) onSave(title, finalCal.timeInMillis)
                         }, 
-                        modifier = Modifier.weight(1.5f).height(90.dp), 
+                        modifier = Modifier.weight(1.5f).height(90.dp.orTight(60.dp)),
+                        contentPadding = PaddingValues(8.dp),
                         shape = RoundedCornerShape(20.dp), 
                         enabled = title.isNotBlank(),
                         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
                     ) { 
-                        Text("OPSLAAN", fontSize = 26.sp, fontWeight = FontWeight.Black) 
+                        FittedWord(i18n(R.string.opslaan), 26f, LocalContentColor.current, weight = FontWeight.Black)
                     }
                 }
             }
@@ -440,7 +448,7 @@ fun EventCard(event: CalendarEventInfo, onClick: () -> Unit, onLongClick: () -> 
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 90.dp)
+            .heightIn(min = 90.dp.orTight(60.dp))
             .scale(scale)
             .combinedClickable(
                 interactionSource = interactionSource,
@@ -452,37 +460,28 @@ fun EventCard(event: CalendarEventInfo, onClick: () -> Unit, onLongClick: () -> 
         color = if (isPast) Color(0xFF1E293B).copy(alpha = 0.4f) else Color(0xFF1E293B).copy(alpha = 0.8f),
         border = BorderStroke(1.dp, Color.White.copy(alpha = 0.1f))
     ) {
-        Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(text = if (event.isAllDay) androidx.compose.ui.text.AnnotatedString(i18n(R.string.hele_dag)) else com.seniorenlauncher.util.Clock.styled(Date(event.startTime), 0.5f), fontSize = 24.sp, fontWeight = FontWeight.Black, color = if (isPast) Color.Gray else MaterialTheme.colorScheme.primary, modifier = Modifier.widthIn(min = 70.dp))
+        val time: @Composable (Modifier) -> Unit = {
+            Text(text = if (event.isAllDay) androidx.compose.ui.text.AnnotatedString(i18n(R.string.hele_dag)) else com.seniorenlauncher.util.Clock.styled(Date(event.startTime), 0.5f), fontSize = if (isTight()) 20.sp else 24.sp, fontWeight = FontWeight.Black, color = if (isPast) Color.Gray else MaterialTheme.colorScheme.primary, modifier = it)
+        }
+        // Little room: the time above the title, which then has the whole width.
+        if (isTight()) Column(Modifier.padding(horizontal = 16.dp, vertical = 10.dp)) {
+            time(Modifier)
+            WholeWordsText(event.title, 20f, if (isPast) Color.Gray else MaterialTheme.colorScheme.onPrimaryContainer, weight = FontWeight.Black)
+        } else Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
+            time(Modifier.widthIn(min = 70.dp))
             Spacer(Modifier.width(12.dp))
             Box(Modifier.width(2.dp).height(40.dp).background(if (isPast) Color.Gray else MaterialTheme.colorScheme.primary))
             Spacer(Modifier.width(20.dp))
-            Text(text = event.title, fontSize = 22.sp, fontWeight = FontWeight.Black, color = if (isPast) Color.Gray else MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.weight(1f))
+            WholeWordsText(event.title, 22f, if (isPast) Color.Gray else MaterialTheme.colorScheme.onPrimaryContainer, Modifier.weight(1f), FontWeight.Black)
         }
     }
 }
 
 private fun fetchCalendarInstances(contentResolver: ContentResolver): List<CalendarEventInfo> {
-    val eventList = mutableListOf<CalendarEventInfo>()
     val now = System.currentTimeMillis()
-    val end = now + (90L * 24 * 60 * 60 * 1000)
-    val uriBuilder = CalendarContract.Instances.CONTENT_URI.buildUpon()
-    ContentUris.appendId(uriBuilder, now); ContentUris.appendId(uriBuilder, end)
-    val projection = arrayOf(CalendarContract.Instances._ID, CalendarContract.Instances.EVENT_ID, CalendarContract.Instances.TITLE, CalendarContract.Instances.BEGIN, CalendarContract.Instances.END, CalendarContract.Instances.DESCRIPTION, CalendarContract.Instances.ALL_DAY)
-    try {
-        contentResolver.query(uriBuilder.build(), projection, null, null, CalendarContract.Instances.BEGIN + " ASC")?.use { cursor ->
-            val idIdx = cursor.getColumnIndexOrThrow(CalendarContract.Instances._ID)
-            val eventIdIdx = cursor.getColumnIndexOrThrow(CalendarContract.Instances.EVENT_ID)
-            val titleIdx = cursor.getColumnIndexOrThrow(CalendarContract.Instances.TITLE)
-            val beginIdx = cursor.getColumnIndexOrThrow(CalendarContract.Instances.BEGIN)
-            val endIdx = cursor.getColumnIndexOrThrow(CalendarContract.Instances.END)
-            val allDayIdx = cursor.getColumnIndexOrThrow(CalendarContract.Instances.ALL_DAY)
-            while (cursor.moveToNext()) {
-                eventList.add(CalendarEventInfo(cursor.getLong(idIdx), cursor.getLong(eventIdIdx), cursor.getString(titleIdx) ?: i18n(R.string.geen_titel), cursor.getLong(beginIdx), cursor.getLong(endIdx), null, cursor.getInt(allDayIdx) != 0))
-            }
-        }
-    } catch (e: Exception) { Log.e("Calendar", "Query error", e) }
-    return eventList
+    return try {
+        com.seniorenlauncher.util.Agenda.between(contentResolver, now, now + 90L * 24 * 60 * 60 * 1000)
+    } catch (e: Exception) { Log.e("Calendar", "Query error", e); emptyList() }
 }
 
 private fun fetchPrimaryCalendarId(contentResolver: ContentResolver): Long? {
@@ -508,12 +507,12 @@ private fun deleteEvent(contentResolver: ContentResolver, eventId: Long) {
     contentResolver.delete(ContentUris.withAppendedId(CalendarContract.Events.CONTENT_URI, eventId), null, null)
 }
 
-private fun groupEventsByDay(events: List<CalendarEventInfo>, locale: Locale): Map<String, List<CalendarEventInfo>> {
+private fun groupEventsByDay(events: List<CalendarEventInfo>): Map<String, List<CalendarEventInfo>> {
     return events.groupBy { event ->
         when {
             isToday(event.startTime) -> i18n(R.string.vandaag_2)
             isTomorrow(event.startTime) -> i18n(R.string.morgen_2)
-            else -> SimpleDateFormat("EEEE d MMMM", locale).format(Date(event.startTime)).uppercase()
+            else -> com.seniorenlauncher.util.Dates.dayAndMonth(Date(event.startTime)).uppercase(com.seniorenlauncher.util.Str.language())
         }
     }
 }

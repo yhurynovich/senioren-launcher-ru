@@ -31,11 +31,11 @@
     <string name="rc_only_telegram">seulement par Telegram</string>
     <string name="rc_yes_ok">OK</string>
     <string name="rc_no">NON</string>
-    <string name="rc_font_size">✅ Taille du texte : niveau %1$d</string>
     <string name="rc_theme_changed">✅ Thème modifié</string>
     <string name="rc_block_usage">❌ Exemple : #BLOKKEER +336...</string>
     <string name="rc_blocked">✅ Numéro %1$s bloqué</string>
-    <string name="rc_no_write_settings">❌ Pas d\'autorisation de modifier les paramètres système</string>
+    <string name="rc_no_write_settings">❌ Non autorisé : activez « Luminosité et mise en veille de l\'écran » sur le téléphone lui-même, dans Paramètres → Paramètres avancés</string>
+    <string name="rc_not_allowed">non autorisé</string>
     <string name="rc_screen_timeout_set">✅ Délai de mise en veille réglé</string>
     <string name="rc_screen_timeout_error">❌ Impossible de régler la mise en veille</string>
     <string name="rc_unknown">inconnu</string>
@@ -54,7 +54,6 @@
     <string name="rc_agenda_empty">Aucun rendez-vous aujourd\'hui</string>
     <string name="rc_alarms">Réveils</string>
     <string name="rc_alarms_empty">Aucun réveil actif</string>
-    <string name="rc_media_volume">✅ Volume multimédia : niveau %1$d</string>
     <string name="rc_media_volume_error">❌ Impossible de régler le volume multimédia</string>
     <string name="rc_flash_minutes">✅ Lampe torche allumée pendant %1$d min</string>
     <string name="rc_apps">Applis</string>
@@ -82,7 +81,6 @@
     <string name="rc_dnd_on">ACTIVÉ (silencieux)</string>
     <string name="rc_dnd_priority">prioritaires seulement</string>
     <string name="rc_steps_today">Pas aujourd\'hui</string>
-    <string name="rc_brightness">✅ Luminosité : niveau %1$d</string>
     <string name="rc_brightness_error">❌ Impossible de régler la luminosité</string>
     <string name="rc_volume_level">✅ Volume : niveau %1$d</string>
     <string name="rc_volume_error">❌ Impossible de régler le volume</string>
@@ -117,9 +115,17 @@
     <string name="rc_help_1">Commandes 1 :\n#WAAR, #STATUS, #STAPPEN, #PING, #ZOEK, #GELUID, #BEL_TERUG, #LAMP [ON/OFF], #KNIPPER, #OPEN [appli], #BERICHT [texte], #VEILIG [ON/OFF]</string>
     <string name="rc_help_2">Commandes 2 :\n#WIFI [ON/OFF], #BT [ON/OFF], #STIL [ON/OFF], #LETTER [1-5], #THEMA [1-3], #APP_LIJST, #INFO_PLUS</string>
     <string name="rc_help_3">Commandes 3 :\n#SLOT [ON/OFF], #PIN [code], #VOORRAAD [nom] [quantité], #CONTACT [nom] [numéro], #VOLUME [0-10], #VOLUME_VAST [ON/OFF], #HELDER [1-10]</string>
-    <string name="rc_help_4">Commandes 4 :\n#BLOKKEER [numéro], #SCHERM_TIJD [1/2/5/MAX], #LAATSTE_OPROEP, #SOS_NU, #SOS_BALK [ON/OFF], #RESTART, #UPGRADE, #AGENDA_VANDAAG, #WEKKERS_LIJST, #VOLUME_MEDIA [0-10], #NETWERK, #RADIO_STOP</string>
+    <string name="rc_help_4">Commandes 4 :\n#BLOKKEER [numéro], #SCHERM_TIJD [1/2/5/MAX], #LAATSTE_OPROEP, #SOS_NU, #SOS_BALK [ON/OFF], #RESTART, #UPGRADE, #AGENDA_VANDAAG, #WEKKERS_LIJST, #VOLUME_MEDIA [0-10], #NETWERK, #RADIO_STOP, #VAL [ON/OFF/10-120 s], #ACCU [ON/OFF], #HOME_SLOT [ON/OFF]</string>
     <string name="rc_sos_bar">Barre SOS</string>
     <string name="rc_volume_guard">Garder le volume de la sonnerie</string>
     <string name="rc_pin_changed_on_phone">🔐 Le PIN de l\'aidant de ce téléphone a été modifié dans les paramètres. Vous utilisez l\'appli Nanny ? Saisissez-y le nouveau PIN, sous PIN de l\'aidant.</string>
     <string name="rc_delete_contact_usage">❌ #SUPPRIMER_CONTACT [nom]</string>
+    <string name="rc_media">Médias</string>
+    <string name="rc_bright">Luminosité</string>
+    <string name="rc_text_size">Taille du texte</string>
+    <string name="rc_fall">Détection de chute</string>
+    <string name="rc_fall_no_permission">mais elle ne fonctionne pas : l\'autorisation manque. Désactivez puis réactivez la détection de chute sur le téléphone</string>
+    <string name="rc_fall_not_running">mais elle ne démarrera qu\'à l\'ouverture du launcher sur le téléphone</string>
+    <string name="rc_battery_sms">SMS batterie</string>
+    <string name="rc_home_lock">Accueil verrouillé</string>
 </resources>
