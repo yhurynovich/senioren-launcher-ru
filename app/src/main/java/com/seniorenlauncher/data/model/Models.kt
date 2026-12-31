@@ -49,7 +49,9 @@ data class AppSettings(
     /** Tiles can't be added, moved or removed on Home, except after "Arrange Home" in Settings. */
     val homeLocked: Boolean = false,
     /** Tapping the clock on Home also says the time, the missed calls and the weather. */
-    val talkingClock: Boolean = true
+    val talkingClock: Boolean = true,
+    /** Remember who sent something and when, for "Earlier notifications" ([com.seniorenlauncher.service.NotificationHistory]). */
+    val notificationHistory: Boolean = true
 )
 
 /** The id of the 🆘 tile on Home. */

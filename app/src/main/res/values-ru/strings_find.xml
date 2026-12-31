@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_hint">Найти настройку</string>
+    <string name="find_clear">Очистить поиск</string>
+    <string name="find_nothing">Нет настройки «%1$s».</string>
+    <string name="find_show_all">Показать все настройки</string>
+    <string name="find_theme">цвет цвета темная светлая черный белый контраст вид</string>
+    <string name="find_layout">плитки значки размер сетка крупнее мельче</string>
+    <string name="find_text">шрифт буквы крупнее мельче читать</string>
+    <string name="find_night">темный вечер сон глаза</string>
+    <string name="find_clock">время голос говорить вслух пропущенные погода</string>
+    <string name="find_language">язык перевод language</string>
+    <string name="find_home_lock">плитки переместить заблокировать случайно значки</string>
+    <string name="find_arrange">плитки переместить добавить удалить порядок контакт человек</string>
+    <string name="find_apps">скрыть показать плитки значки</string>
+    <string name="find_medical">врач болезнь аллергия группа крови лекарства кардиостимулятор адрес</string>
+    <string name="find_sos">экстренный контакт семья тревога помощь кто получит</string>
+    <string name="find_sos_bar">красная кнопка тревожная кнопка внизу</string>
+    <string name="find_scam">спам мошенники неизвестные номера блокировать реклама</string>
+    <string name="find_fall">падение упал несчастный случай секунды тревога</string>
+    <string name="find_battery">батарея аккумулятор разряжен зарядка предупреждение</string>
+    <string name="find_charging">зарядка зарядное устройство батарея вечер</string>
+    <string name="find_xiaomi">автозапуск xiaomi redmi poco экран блокировки</string>
+    <string name="find_tg_all">звонить интернет бесплатно видеозвонок</string>
+    <string name="find_tg_abroad">звонить за границу интернет бесплатно</string>
+    <string name="find_auto_answer">ответить сам автоматически громкая связь звезда избранное</string>
+    <string name="find_volume">мелодия звонок звук громко тихо беззвучный громкость</string>
+    <string name="find_photos">картинки изображения видео трафик</string>
+    <string name="find_tidy">закрыть приложения память медленно очистка</string>
+    <string name="find_remote">помощь удаленно показать экран управление</string>
+    <string name="find_advanced">разрешения яркость android система по умолчанию</string>
+    <string name="find_pin">пароль код пин безопасность</string>
+    <string name="find_nanny">шифрование безопасность помощник команды</string>
+    <string name="find_setup">заново мастер новый владелец сброс</string>
+    <string name="find_file">резервная копия новый телефон перенести восстановить экспорт импорт</string>
+    <string name="find_history">сообщения уведомления раньше пропущенные очистить</string>
+    <string name="find_lock">замок пин закрыть защитить</string>
+    <string name="find_update">новая версия программа обновить</string>
+    <string name="find_privacy">данные безопасность</string>
+    <string name="find_support">пожертвовать деньги paypal спасибо</string>
+</resources>

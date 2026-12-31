@@ -65,6 +65,15 @@ From version 1.5, every command also works under an English or a French name; th
 | `#LETTER` | `#TEXT_SIZE` | `#TAILLE` |
 | `#THEMA` | `#THEME` | `#THÈME` |
 | `#VERWIJDER_CONTACT` | `#DELETE_CONTACT` | `#SUPPRIMER_CONTACT` |
+| `#CONTACTEN` | `#CONTACTS` | `#LISTE_CONTACTS` |
+| `#CONTACT_WIJZIG` | `#CHANGE_CONTACT` | `#MODIFIER_CONTACT` |
+| `#CONTACT_WEG` | `#REMOVE_CONTACT` | `#RETIRER_CONTACT` |
+| `#CONTACT_PLAATS` | `#MOVE_CONTACT` | `#DÉPLACER_CONTACT` |
+| `#CONTACT_SOS` | `#SOS_CONTACT` | `#CONTACT_SOS` |
+| `#CONTACT_FOTO` | `#CONTACT_PHOTO` | `#CONTACT_PHOTO` |
+| `#WEKKER_WEG` | `#REMOVE_ALARM` | `#SUPPRIMER_RÉVEIL` |
+| `#GEBLOKKEERD` | `#BLOCKED` | `#BLOQUÉS` |
+| `#DEBLOKKEER` | `#UNBLOCK` | `#DÉBLOQUER` |
 | `#NOTIFICATIES_WEG` | `#CLEAR_NOTIFICATIONS` | `#EFFACER_NOTIFICATIONS` |
 | `#VEILIG` | `#SAFE`, `#ANTISCAM` | `#ANTIFRAUDE` |
 | `#BLOKKEER` | `#BLOCK` | `#BLOQUER` |
@@ -177,6 +186,17 @@ Manage the contact list remotely.
 | **`#BERICHT [text]`** | Shows a large popup message on the senior's screen. | *Example: `#BERICHT I will be there in 10 minutes!`* |
 | **`#CONTACT [name] [nr]`**| Adds a new contact to the quick-dial list. | *Example: `#CONTACT John 0611223344`* |
 | **`#VERWIJDER_CONTACT [name]`**| Removes a contact from the list. | *Example: `#VERWIJDER_CONTACT John`* |
+| **`#CONTACTEN`** | All contacts, each with a number of its own (ID), 🆘 for those who get the SOS and 📷 for those with a photo. Long lists come in several messages. | Two contacts can have the same name: the commands below use the ID. |
+| **`#CONTACT_WIJZIG [ID] [name] [nr]`** | Changes the name and the number. | *Example: `#CONTACT_WIJZIG 12 John 0611223344`* |
+| **`#CONTACT_WEG [ID]`** | Removes the contact. | *Example: `#CONTACT_WEG 12`* |
+| **`#CONTACT_PLAATS [ID] [1, 2, 3…]`** | Moves the contact to this place in the list. | *Example: `#CONTACT_PLAATS 12 1`* |
+| **`#CONTACT_SOS [ID] [ON/OFF]`** | Chooses who gets the SOS. Only encrypted (Nanny app) or over Telegram. | *Example: `#CONTACT_SOS 12 ON`* |
+| **`#CONTACT_FOTO [ID]`** | As the caption of a photo sent over Telegram: the picture of the contact. With `OFF` behind it, also by SMS: takes the photo away. | *Example: `#1234 #CONTACT_FOTO 12`* |
+| **`#WEKKER_WEG [ID]`** | Removes an alarm; `#WEKKERS_LIJST` shows the ID behind each one. | *Example: `#WEKKER_WEG 7`* |
+| **`#GEBLOKKEERD`** | The blocked numbers. | To see who can't call. |
+| **`#DEBLOKKEER [nr]`** | Lets a blocked number call again. | *Example: `#DEBLOKKEER 0612345678`* |
+
+All of these need the PIN, and are easier in the Nanny app: **Contacts** tab. **SOS contacts are protected:** whoever gets the SOS may also send commands, so making someone an SOS contact, or changing an SOS contact's number, is refused by plain SMS (an SMS can be read and its sender faked). The last SOS contact can't be removed.
 
 ---
 

@@ -88,6 +88,7 @@ fun SettingsScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBack: 
             goHome()
         },
         onToggleTalkingClock = { vm.toggleTalkingClock() },
+        onToggleHistory = { vm.toggleNotificationHistory() },
         onSetPin = { vm.savePinCode(it) },
         loaded = loaded != null
     )
@@ -123,6 +124,7 @@ fun SettingsScreenContent(
     onToggleHomeLock: () -> Unit = {},
     onArrangeHome: () -> Unit = {},
     onToggleTalkingClock: () -> Unit = {},
+    onToggleHistory: () -> Unit = {},
     onSetPin: suspend (String) -> Unit = {},
     /** "Keep the ring volume" is kept by VolumeGuard, not in AppSettings: its receiver needs it at once. */
     volumeGuard: com.seniorenlauncher.util.VolumeGuard.State = com.seniorenlauncher.util.VolumeGuard.State(),
@@ -285,17 +287,15 @@ fun SettingsScreenContent(
     // The whole page at once froze the phone for a third of a second after the PIN: the first group now, the rest
     // one per frame. Saveable: back from SOS contacts everything is there, and so is the place on the page.
     var groups by androidx.compose.runtime.saveable.rememberSaveable { mutableIntStateOf(1) }
-    LaunchedEffect(Unit) { while (groups < 9) { withFrameNanos { }; groups++ } }
+    LaunchedEffect(Unit) { while (groups < SettingsSection.entries.size) { withFrameNanos { }; groups++ } }
 
-    Column(Modifier.fillMaxSize().background(Color(0xFF0F172A)).padding(horizontal = 16.dp.orTight(8.dp), vertical = 8.dp)) {
-        ScreenHeader(title = i18n(R.string.beheer_instellingen), onBack = onBack)
-        
-        Column(
-            Modifier.weight(1f).verticalScroll(rememberScrollState()), 
-            verticalArrangement = Arrangement.spacedBy(20.dp.orTight(12.dp))
-        ) {
-            // --- GROEP 1: SCHERM & STIJL ---
-            SettingsGroup(title = i18n(R.string.scherm_stijl), icon = Icons.Default.Palette) {
+    var query by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
+    val miui = rememberMiuiState()
+
+    // Every setting; the compiler complains when one is missing.
+    val row: @Composable (Setting) -> Unit = { setting ->
+        when (setting) {
+            Setting.THEME -> {
                 Text(i18n(R.string.kleurthema), fontSize = 16.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = 8.dp))
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     AppTheme.entries.forEach { t ->
@@ -332,9 +332,8 @@ fun SettingsScreenContent(
                         }
                     }
                 }
-                
-                Spacer(Modifier.height(16.dp))
-
+            }
+            Setting.LAYOUT -> {
                 Text(i18n(R.string.knoppen_indeling), fontSize = 16.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = 8.dp))
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf(LayoutType.GRID_2x3 to i18n(R.string.groot), LayoutType.GRID_3x4 to i18n(R.string.compact), LayoutType.GRID_1x1 to i18n(R.string.enorm)).forEach { (type, label) ->
@@ -353,9 +352,8 @@ fun SettingsScreenContent(
                         }
                     }
                 }
-
-                Spacer(Modifier.height(16.dp))
-
+            }
+            Setting.TEXT_SIZE -> {
                 Text(i18n(R.string.tekstgrootte), fontSize = 16.sp, fontWeight = FontWeight.Bold)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("A", fontSize = 16.sp)
@@ -369,20 +367,21 @@ fun SettingsScreenContent(
                     )
                     Text("A", fontSize = 32.sp, fontWeight = FontWeight.Bold)
                 }
-                
+            }
+            Setting.NIGHT_MODE -> {
                 SettToggle(i18n(R.string.automatische_nachtmodus), settings.nightModeAuto) { 
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     onToggleNightMode() 
                 }
+            }
+            Setting.TALKING_CLOCK -> {
                 SettToggle(i18n(R.string.clock_talks), settings.talkingClock) {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     onToggleTalkingClock()
                 }
                 SettHint(i18n(R.string.clock_talks_hint))
             }
-
-            // --- GROEP 2: APPS & TAAL ---
-            if (groups > 1) SettingsGroup(title = i18n(R.string.apps_taal), icon = Icons.Default.Language) {
+            Setting.LANGUAGE -> {
                 Text(i18n(R.string.taal), fontSize = 16.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = 8.dp))
                 val perRow = if (isTight()) 2 else 3
                 // The same languages as in the setup, in rows of three so the buttons stay readable on small screens.
@@ -409,14 +408,15 @@ fun SettingsScreenContent(
                     repeat(perRow - rowLanguages.size) { Spacer(Modifier.weight(1f)) }
                 }
                 }
-
-                Spacer(Modifier.height(16.dp))
-
+            }
+            Setting.HOME_LOCK -> {
                 SettToggle(i18n(R.string.home_lock), settings.homeLocked) {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     onToggleHomeLock()
                 }
                 SettHint(i18n(R.string.home_lock_hint))
+            }
+            Setting.ARRANGE_HOME -> {
                 Button(
                     onClick = {
                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -426,9 +426,10 @@ fun SettingsScreenContent(
                     shape = RoundedCornerShape(32.dp),
                     contentPadding = PaddingValues(12.dp)
                 ) { com.seniorenlauncher.ui.components.WholeWordsText(i18n(R.string.home_arrange), 18f, LocalContentColor.current, weight = FontWeight.Black) }
-
+            }
+            Setting.VISIBLE_APPS -> {
                 Text(i18n(R.string.zichtbare_apps), fontSize = 16.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = 8.dp))
-                ALL_APPS.filter { it.id != "settings" && it.id != "all_apps" }.forEach { app ->
+                SettingsSearch.apps(query).forEach { app ->
                     SettToggle("${app.emoji} ${app.name}", app.id in settings.visibleApps) {
                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                         if (app.id == SOS_TILE_ID && !settings.sosBarVisible && app.id in settings.visibleApps) {
@@ -437,29 +438,32 @@ fun SettingsScreenContent(
                     }
                 }
             }
-
-            // --- GROEP 3: VEILIGHEID & NOODHULP ---
-            if (groups > 2) SettingsGroup(title = i18n(R.string.veiligheid_noodhulp), icon = Icons.Default.Security) {
+            Setting.MEDICAL -> {
                 SettRow(i18n(R.string.medische_noodinfo_bewerken)) { 
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     onNavigate("emergency") 
                 }
-                HorizontalDivider(Modifier.padding(vertical = 8.dp), thickness = 0.5.dp)
+            }
+            Setting.SOS_CONTACTS -> {
                 SettRow(i18n(R.string.sos_contacten_instellen)) { 
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     onNavigate("sos_settings")
                 }
-                HorizontalDivider(Modifier.padding(vertical = 8.dp), thickness = 0.5.dp)
+            }
+            Setting.SOS_BAR -> {
                 SettToggle(i18n(R.string.set_sos_bar), settings.sosBarVisible) {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     onToggleSosBar()
                 }
                 WholeWordsText(i18n(R.string.set_sos_bar_hint), 14f, MaterialTheme.colorScheme.onSurfaceVariant)
-                HorizontalDivider(Modifier.padding(vertical = 8.dp), thickness = 0.5.dp)
+            }
+            Setting.ANTI_SCAM -> {
                 SettToggle(i18n(R.string.anti_scam_filter), settings.scamProtectionEnabled) { 
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     onToggleScamProtection() 
                 }
+            }
+            Setting.FALL_DETECTION -> {
                 SettToggle(i18n(R.string.valdetectie), settings.fallDetectionEnabled) { 
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     onToggleFallDetection() 
@@ -478,35 +482,43 @@ fun SettingsScreenContent(
                         }
                     }
                 }
+            }
+            Setting.BATTERY_SMS -> {
                 SettToggle(i18n(R.string.batterij_sms_15), settings.batteryAlertEnabled) { 
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     onToggleBatteryAlert() 
                 }
+            }
+            Setting.CHARGING -> {
                 SettToggle(i18n(R.string.oplaadherinnering_22_00), settings.chargingReminderEnabled) { 
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     onToggleChargingReminder() 
                 }
             }
-
-            // --- GROEP 3b: BELLEN ---
-            if (groups > 3) SettingsGroup(title = i18n(R.string.calls_title), icon = Icons.Default.Call) {
-                // Xiaomi: only the permissions that are still off (they stop Telegram calls reaching the launcher).
-                MiuiPermissionRows(rememberMiuiState(), isSenior = false, onlyMissing = true)
+            Setting.XIAOMI -> {
+                MiuiPermissionRows(miui, isSenior = false, onlyMissing = true)
+            }
+            Setting.TELEGRAM_ALL -> {
                 SettToggle(i18n(R.string.calls_telegram_all), settings.telegramCallsAll) {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     onToggleTelegramCallsAll()
                 }
+            }
+            Setting.TELEGRAM_ABROAD -> {
                 SettToggle(i18n(R.string.calls_telegram_international), settings.telegramCallsAll || settings.telegramCallsInternational) {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     if (!settings.telegramCallsAll) onToggleTelegramCallsInternational()
                 }
                 WholeWordsText(i18n(R.string.calls_telegram_hint), 14f, MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Setting.AUTO_ANSWER -> {
                 SettToggle(i18n(R.string.set_auto_answer), settings.autoAnswerStarred) {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     onToggleAutoAnswerStarred()
                 }
                 WholeWordsText(i18n(R.string.set_auto_answer_hint), 14f, MaterialTheme.colorScheme.onSurfaceVariant)
-                HorizontalDivider(Modifier.padding(vertical = 8.dp), thickness = 0.5.dp)
+            }
+            Setting.RING_VOLUME -> {
                 SettToggle(i18n(R.string.set_volume_guard), volumeGuard.on) {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     onToggleVolumeGuard()
@@ -514,58 +526,59 @@ fun SettingsScreenContent(
                 WholeWordsText(if (volumeGuard.on) i18n(R.string.set_volume_guard_hint_on, volumeGuard.level, volumeGuard.max)
                     else i18n(R.string.set_volume_guard_hint), 14f, MaterialTheme.colorScheme.onSurfaceVariant)
             }
-
-            // --- GROEP 3c: TELEGRAM ---
-            if (groups > 4) SettingsGroup(title = "Telegram", icon = Icons.Default.Image) {
+            Setting.TELEGRAM_PHOTOS -> {
                 SettToggle(i18n(R.string.set_tg_photos), settings.telegramPhotos) {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     onToggleTelegramPhotos()
                 }
                 WholeWordsText(i18n(R.string.set_tg_photos_hint), 14f, MaterialTheme.colorScheme.onSurfaceVariant)
             }
-
-            // --- GROEP 3d: OPRUIMEN (close idle apps when the screen is off) ---
-            if (groups > 5) TidySettingsGroup(
-                settings = settings,
-                onToggleTidy = { haptic.performHapticFeedback(HapticFeedbackType.LongPress); onToggleTidy() },
-                onSetKeepOpenApps = onSetKeepOpenApps
-            )
-
-            // --- GROEP 4: SYSTEEM & BEHEER ---
-            if (groups > 6) SettingsGroup(title = i18n(R.string.systeem_beheer), icon = Icons.Default.Build) {
+            Setting.TIDY -> {
+                TidySettingsContent(
+                    settings = settings,
+                    onToggleTidy = { haptic.performHapticFeedback(HapticFeedbackType.LongPress); onToggleTidy() },
+                    onSetKeepOpenApps = onSetKeepOpenApps
+                )
+            }
+            Setting.REMOTE_SUPPORT -> {
                 SettRow(i18n(R.string.hulp_op_afstand_web)) { 
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     onNavigate("remote_support") 
                 }
-                
-                HorizontalDivider(Modifier.padding(vertical = 8.dp), thickness = 0.5.dp)
-
+            }
+            Setting.ADVANCED -> {
                 SettRow(i18n(R.string.geavanceerde_instellingen)) {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     onNavigate("advanced")
                 }
-
-                HorizontalDivider(Modifier.padding(vertical = 8.dp), thickness = 0.5.dp)
-
+            }
+            Setting.CHANGE_PIN -> {
                 SettRow(i18n(R.string.pin_change)) {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     pinChange = PinChange.start()
                 }
-
-                HorizontalDivider(Modifier.padding(vertical = 8.dp), thickness = 0.5.dp)
-
+            }
+            Setting.SETTINGS_FILE -> {
+                SettingsFileRows()
+            }
+            Setting.HISTORY -> {
+                SettToggle(i18n(R.string.history_setting), settings.notificationHistory) {
+                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    onToggleHistory()
+                }
+                SettHint(i18n(R.string.history_hint))
+            }
+            Setting.NANNIES -> {
                 ConnectedNannies()
-
-                HorizontalDivider(Modifier.padding(vertical = 8.dp), thickness = 0.5.dp)
-
+            }
+            Setting.RESTART_SETUP -> {
                 SettToggle(i18n(R.string.restart_setup_on_reboot), settings.restartSetupOnReboot) {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     onToggleRestartSetupOnReboot()
                 }
                 WholeWordsText(i18n(R.string.restart_setup_on_reboot_hint), 14f, if (settings.restartSetupOnReboot) Color(0xFFF59E0B) else MaterialTheme.colorScheme.onSurfaceVariant)
-                
-                Spacer(Modifier.height(16.dp))
-                
+            }
+            Setting.LOCK -> {
                 Button(
                     onClick = { 
                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -581,9 +594,7 @@ fun SettingsScreenContent(
                     WholeWordsText(i18n(R.string.menu_vergrendelen), 18f, modifier = Modifier.weight(1f, fill = false), weight = FontWeight.Black, textAlign = TextAlign.Center)
                 }
             }
-
-            // --- GROEP 5: OVER & PRIVACY ---
-            if (groups > 7) SettingsGroup(title = i18n(R.string.over_privacy), icon = Icons.Default.Info) {
+            Setting.UPDATE -> {
                 WholeWordsText(i18n(R.string.app_name) + " " + com.seniorenlauncher.BuildConfig.VERSION_NAME, 20f, weight = FontWeight.Black)
                 Text(
                     i18n(R.string.versie, "${com.seniorenlauncher.BuildConfig.VERSION_NAME} (${com.seniorenlauncher.BuildConfig.VERSION_CODE})"),
@@ -624,8 +635,8 @@ fun SettingsScreenContent(
                     }
                     updateResult?.let { Text(it, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 12.dp)) }
                 }
-
-                Spacer(Modifier.height(16.dp))
+            }
+            Setting.PRIVACY -> {
                 WholeWordsText(i18n(R.string.senioren_launcher_is_een_open), 16f, MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(12.dp))
                 SettRow(i18n(R.string.privacy_avg_details)) {
@@ -633,9 +644,7 @@ fun SettingsScreenContent(
                     onNavigate("privacy")
                 }
             }
-
-            // --- GROEP 6: WAARDERING & TOEKOMST ---
-            if (groups > 8) SettingsGroup(title = i18n(R.string.waardering), icon = Icons.Default.Favorite) {
+            Setting.SUPPORT -> {
                 WholeWordsText(i18n(R.string.dit_is_een_open_source), 16f, MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(16.dp))
                 Button(
@@ -654,11 +663,57 @@ fun SettingsScreenContent(
                     WholeWordsText(i18n(R.string.steun_het_project), 16f, modifier = Modifier.weight(1f, fill = false), weight = FontWeight.Black, textAlign = TextAlign.Center)
                 }
             }
+        }
+    }
+
+    Column(Modifier.fillMaxSize().background(Color(0xFF0F172A)).padding(horizontal = 16.dp.orTight(8.dp), vertical = 8.dp)) {
+        ScreenHeader(title = i18n(R.string.beheer_instellingen), onBack = onBack)
+        
+        Column(
+            Modifier.weight(1f).verticalScroll(rememberScrollState()), 
+            verticalArrangement = Arrangement.spacedBy(20.dp.orTight(12.dp))
+        ) {
+            SearchField(query) { query = it }
+            val searching = query.isNotBlank()
+            val shown = Setting.entries.filter { (it != Setting.XIAOMI || !miui.ok) && (!searching || SettingsSearch.matches(it, query)) }
+            SettingsSection.entries.forEachIndexed { i, section ->
+                val rows = shown.filter { it.section == section }
+                if (rows.isNotEmpty() && (searching || i < groups)) SettingsGroup(section.title(), section.icon) {
+                    rows.forEachIndexed { n, setting ->
+                        if (n > 0) HorizontalDivider(Modifier.padding(vertical = 8.dp), thickness = 0.5.dp)
+                        // Its own state (an open dialog) stays with a row while others come and go around it.
+                        key(setting) { row(setting) }
+                    }
+                }
+            }
+            if (searching && shown.isEmpty()) {
+                WholeWordsText(i18n(R.string.find_nothing, query.trim()), 20f, Color.White, Modifier.fillMaxWidth().padding(16.dp), FontWeight.Bold, TextAlign.Center)
+                Button(onClick = { query = "" }, modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp), shape = RoundedCornerShape(32.dp)) {
+                    WholeWordsText(i18n(R.string.find_show_all), 18f, LocalContentColor.current, weight = FontWeight.Black, textAlign = TextAlign.Center)
+                }
+            }
 
             Spacer(Modifier.height(60.dp))
         }
     }
 }
+
+/** "Find a setting", on top of the page. */
+@Composable
+private fun SearchField(query: String, onChange: (String) -> Unit) = OutlinedTextField(
+    value = query,
+    onValueChange = onChange,
+    modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
+    placeholder = { FittedWord(i18n(R.string.find_hint), 18f, Color.White.copy(alpha = 0.7f), weight = FontWeight.Medium) },
+    leadingIcon = { Icon(Icons.Default.Search, null, tint = MaterialTheme.colorScheme.primary) },
+    trailingIcon = if (query.isEmpty()) null else ({
+        IconButton(onClick = { onChange("") }, modifier = Modifier.size(56.dp)) { Icon(Icons.Default.Close, i18n(R.string.find_clear), tint = Color.White) }
+    }),
+    textStyle = LocalTextStyle.current.copy(fontSize = 20.sp),
+    singleLine = true,
+    shape = RoundedCornerShape(32.dp),
+    colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White)
+)
 
 @Composable
 fun SettingsGroup(title: String, icon: ImageVector, content: @Composable ColumnScope.() -> Unit) {

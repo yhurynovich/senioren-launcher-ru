@@ -87,6 +87,15 @@ Vanaf versie 1.5 werkt elk commando ook onder een Engelse of Franse naam; de oor
 | `#LETTER` | `#TEXT_SIZE` | `#TAILLE` |
 | `#THEMA` | `#THEME` | `#THÈME` |
 | `#VERWIJDER_CONTACT` | `#DELETE_CONTACT` | `#SUPPRIMER_CONTACT` |
+| `#CONTACTEN` | `#CONTACTS` | `#LISTE_CONTACTS` |
+| `#CONTACT_WIJZIG` | `#CHANGE_CONTACT` | `#MODIFIER_CONTACT` |
+| `#CONTACT_WEG` | `#REMOVE_CONTACT` | `#RETIRER_CONTACT` |
+| `#CONTACT_PLAATS` | `#MOVE_CONTACT` | `#DÉPLACER_CONTACT` |
+| `#CONTACT_SOS` | `#SOS_CONTACT` | `#CONTACT_SOS` |
+| `#CONTACT_FOTO` | `#CONTACT_PHOTO` | `#CONTACT_PHOTO` |
+| `#WEKKER_WEG` | `#REMOVE_ALARM` | `#SUPPRIMER_RÉVEIL` |
+| `#GEBLOKKEERD` | `#BLOCKED` | `#BLOQUÉS` |
+| `#DEBLOKKEER` | `#UNBLOCK` | `#DÉBLOQUER` |
 | `#NOTIFICATIES_WEG` | `#CLEAR_NOTIFICATIONS` | `#EFFACER_NOTIFICATIONS` |
 | `#VEILIG` | `#SAFE`, `#ANTISCAM` | `#ANTIFRAUDE` |
 | `#BLOKKEER` | `#BLOCK` | `#BLOQUER` |
@@ -199,6 +208,17 @@ Beheer de contactenlijst op afstand.
 | **`#BERICHT [tekst]`** | Toont een grote popup-melding op het scherm van de senior. *Voorbeeld: `#BERICHT Ik kom over 10 minuten!`* |
 | **`#CONTACT [naam] [nr]`** | Voegt een nieuw contact toe aan de lijst. *Voorbeeld: `#CONTACT Jan 0611223344`* |
 | **`#VERWIJDER_CONTACT [naam]`**| Verwijdert een contactpersoon. *Voorbeeld: `#VERWIJDER_CONTACT Jan`* |
+| **`#CONTACTEN`** | Alle contacten, elk met een eigen nummer (ID), 🆘 bij wie de SOS krijgt en 📷 bij wie een foto heeft. Een lange lijst komt in meerdere berichten. |
+| **`#CONTACT_WIJZIG [ID] [naam] [nr]`** | Wijzigt de naam en het nummer. *Voorbeeld: `#CONTACT_WIJZIG 12 Jan 0611223344`* |
+| **`#CONTACT_WEG [ID]`** | Verwijdert het contact. *Voorbeeld: `#CONTACT_WEG 12`* |
+| **`#CONTACT_PLAATS [ID] [1, 2, 3…]`** | Zet het contact op deze plaats in de lijst. *Voorbeeld: `#CONTACT_PLAATS 12 1`* |
+| **`#CONTACT_SOS [ID] [AAN/UIT]`** | Kiest wie de SOS krijgt. Alleen versleuteld (Nanny-app) of via Telegram. *Voorbeeld: `#CONTACT_SOS 12 AAN`* |
+| **`#CONTACT_FOTO [ID]`** | Als bijschrift bij een foto via Telegram: de foto van het contact. Met `UIT` erachter, ook per sms: haalt de foto weg. *Voorbeeld: `#1234 #CONTACT_FOTO 12`* |
+| **`#WEKKER_WEG [ID]`** | Verwijdert een wekker; `#WEKKERS_LIJST` toont het ID achter elke wekker. |
+| **`#GEBLOKKEERD`** | De geblokkeerde nummers. |
+| **`#DEBLOKKEER [nr]`** | Laat een geblokkeerd nummer weer bellen. *Voorbeeld: `#DEBLOKKEER 0612345678`* |
+
+Al deze commando's vragen de PIN, en zijn makkelijker in de Nanny-app: tabblad **Contacten**. **SOS-contacten zijn beschermd:** wie de SOS krijgt, mag ook commando's sturen. Iemand SOS-contact maken, of het nummer van een SOS-contact wijzigen, wordt daarom met een gewone sms geweigerd (een sms kan worden gelezen en de afzender nagemaakt). Het laatste SOS-contact kan niet worden verwijderd.
 
 ---
 

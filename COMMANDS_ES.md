@@ -64,6 +64,15 @@ Cada comando funciona también con un nombre en español (a partir de la versió
 | `#LETTER` | `#TAMAÑO` |
 | `#THEMA` | `#TEMA` |
 | `#VERWIJDER_CONTACT` | `#BORRAR_CONTACTO` |
+| `#CONTACTEN` | `#CONTACTOS` |
+| `#CONTACT_WIJZIG` | `#CAMBIAR_CONTACTO` |
+| `#CONTACT_WEG` | `#QUITAR_CONTACTO` |
+| `#CONTACT_PLAATS` | `#MOVER_CONTACTO` |
+| `#CONTACT_SOS` | `#CONTACTO_SOS` |
+| `#CONTACT_FOTO` | `#CONTACTO_FOTO` |
+| `#WEKKER_WEG` | `#QUITAR_ALARMA` |
+| `#GEBLOKKEERD` | `#BLOQUEADOS` |
+| `#DEBLOKKEER` | `#DESBLOQUEAR` |
 | `#NOTIFICATIES_WEG` | `#BORRAR_NOTIFICACIONES` |
 | `#VEILIG` | `#SEGURO`, `#ANTIESTAFAS` |
 | `#BLOKKEER` | `#BLOQUEAR` |
@@ -178,6 +187,17 @@ Para gestionar los contactos a distancia.
 | **`#BERICHT [texto]`** | Muestra un mensaje grande en la pantalla de la persona mayor. | *`#BERICHT ¡Llego en 10 minutos!`* |
 | **`#CONTACT [nombre] [número]`** | Añade un contacto a la lista de marcación rápida. | *`#CONTACT Juan 612345678`* |
 | **`#VERWIJDER_CONTACT [nombre]`** | Quita un contacto de la lista. | *`#VERWIJDER_CONTACT Juan`* |
+| **`#CONTACTEN`** | Todos los contactos, cada uno con su propio número (ID), 🆘 si recibe el SOS y 📷 si tiene foto. Las listas largas llegan en varios mensajes. | Dos contactos pueden llamarse igual: los comandos siguientes usan el ID. |
+| **`#CONTACT_WIJZIG [ID] [nombre] [número]`** | Cambia el nombre y el número. | *`#CONTACT_WIJZIG 12 Juan 612345678`* |
+| **`#CONTACT_WEG [ID]`** | Quita el contacto. | *`#CONTACT_WEG 12`* |
+| **`#CONTACT_PLAATS [ID] [1, 2, 3…]`** | Mueve el contacto a ese puesto de la lista. | *`#CONTACT_PLAATS 12 1`* |
+| **`#CONTACT_SOS [ID] [ON/OFF]`** | Elige quién recibe el SOS. Solo cifrado (app Nanny) o por Telegram. | *`#CONTACT_SOS 12 ON`* |
+| **`#CONTACT_FOTO [ID]`** | Como texto de una foto enviada por Telegram: la foto del contacto. Con `OFF` detrás, también por SMS: quita la foto. | *`#1234 #CONTACT_FOTO 12`* |
+| **`#WEKKER_WEG [ID]`** | Quita una alarma; `#WEKKERS_LIJST` muestra el ID detrás de cada una. | *`#WEKKER_WEG 7`* |
+| **`#GEBLOKKEERD`** | Los números bloqueados. | Para ver quién no puede llamar. |
+| **`#DEBLOKKEER [número]`** | Permite que un número bloqueado vuelva a llamar. | *`#DEBLOKKEER 612345678`* |
+
+Todos necesitan el PIN, y son más fáciles en la app Nanny: pestaña **Contactos**. **Los contactos SOS están protegidos:** quien recibe el SOS también puede enviar comandos, así que hacer a alguien contacto SOS, o cambiar el número de uno, se rechaza por SMS normal (un SMS se puede leer y su remitente falsificar). El último contacto SOS no se puede quitar.
 
 ---
 

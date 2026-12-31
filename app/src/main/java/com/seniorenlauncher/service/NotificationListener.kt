@@ -6,8 +6,12 @@ import android.service.notification.StatusBarNotification
 import android.util.Log
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 class NotificationListener : NotificationListenerService() {
+
+    private val history = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO + kotlinx.coroutines.SupervisorJob())
 
     companion object {
         private const val TAG = "NotificationListener"
@@ -128,7 +132,7 @@ class NotificationListener : NotificationListenerService() {
 
     override fun onNotificationPosted(sbn: StatusBarNotification?) {
         Log.d(TAG, "Notification posted from: ${sbn?.packageName}")
-        sbn?.let { hideIfTelegramCall(it) }
+        sbn?.let { hideIfTelegramCall(it); remember(it) }
         updateState()
     }
 
@@ -148,6 +152,53 @@ class NotificationListener : NotificationListenerService() {
         instance = null
     }
 
+    /** Messages, calls, mail and reminders; not what Android itself has to say. */
+    private fun isForTheSenior(sbn: StatusBarNotification): Boolean {
+        if (sbn.isOngoing) return false
+        
+        val pkg = sbn.packageName
+        val category = sbn.notification.category
+        
+        // Exclude some very common system noise
+        if (pkg == "android" && category != Notification.CATEGORY_MESSAGE && category != Notification.CATEGORY_CALL) {
+            if (sbn.id == 17) return false // Android System "USB debugging connected" etc
+            if (category == Notification.CATEGORY_SYSTEM) return false
+        }
+        if (pkg == "com.android.systemui") return false
+        
+        val isCommunication = category == Notification.CATEGORY_MESSAGE || 
+                             category == Notification.CATEGORY_CALL ||
+                             category == Notification.CATEGORY_EMAIL ||
+                             category == Notification.CATEGORY_EVENT ||
+                             category == Notification.CATEGORY_REMINDER
+        
+        // Known important packages that might not have categories set
+        val importantPackages = listOf(
+            "com.whatsapp", 
+            "com.google.android.apps.messaging", 
+            "com.android.mms", 
+            "com.samsung.android.messaging",
+            "com.seniorenlauncher",
+            "com.google.android.dialer",
+            "com.samsung.android.dialer",
+            "com.android.dialer"
+        )
+        
+        return isCommunication || pkg in importantPackages || pkg.contains("mail") || pkg.contains("message")
+    }
+
+    /** For "Earlier notifications": who and when, never the text. */
+    private fun remember(sbn: StatusBarNotification) {
+        if (sbn.isSummary() || !isForTheSenior(sbn)) return
+        val title = sbn.notification.extras.getCharSequence(Notification.EXTRA_TITLE)?.toString().orEmpty().take(80)
+        // An app shows its notification again for each change; "when" stays the time of the message itself.
+        val time = sbn.notification.`when`.takeIf { it in 1..sbn.postTime } ?: sbn.postTime
+        val new = PastNotification(sbn.key, sbn.packageName, title, time)
+        history.launch {
+            if (com.seniorenlauncher.LauncherApp.instance.settingsRepository.settingsFlow.first().notificationHistory) NotificationHistory.add(applicationContext, new)
+        }
+    }
+
     private fun updateState() {
         try {
             val all = try { activeNotifications } catch (e: Exception) { null }?.toList().orEmpty()
@@ -156,40 +207,8 @@ class NotificationListener : NotificationListenerService() {
             val active = NotificationBundles.withoutSummaries(all, { it.groupKey }, { it.isSummary() })
 
             // Loosened filter logic: Include more by default, exclude obvious noise
-            val filtered = active.filter { sbn ->
-                if (sbn.isOngoing) return@filter false
-                
-                val pkg = sbn.packageName
-                val category = sbn.notification.category
-                
-                // Exclude some very common system noise
-                if (pkg == "android" && category != Notification.CATEGORY_MESSAGE && category != Notification.CATEGORY_CALL) {
-                    if (sbn.id == 17) return@filter false // Android System "USB debugging connected" etc
-                    if (category == Notification.CATEGORY_SYSTEM) return@filter false
-                }
-                if (pkg == "com.android.systemui") return@filter false
-                
-                val isCommunication = category == Notification.CATEGORY_MESSAGE || 
-                                     category == Notification.CATEGORY_CALL ||
-                                     category == Notification.CATEGORY_EMAIL ||
-                                     category == Notification.CATEGORY_EVENT ||
-                                     category == Notification.CATEGORY_REMINDER
-                
-                // Known important packages that might not have categories set
-                val importantPackages = listOf(
-                    "com.whatsapp", 
-                    "com.google.android.apps.messaging", 
-                    "com.android.mms", 
-                    "com.samsung.android.messaging",
-                    "com.seniorenlauncher",
-                    "com.google.android.dialer",
-                    "com.samsung.android.dialer",
-                    "com.android.dialer"
-                )
-                
-                isCommunication || pkg in importantPackages || pkg.contains("mail") || pkg.contains("message")
-            }
-            
+            val filtered = active.filter(::isForTheSenior)
+
             _activeNotifications.value = filtered
             
             // Update legacy badge counts

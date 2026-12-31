@@ -21,7 +21,7 @@ abstract class LauncherDatabase : RoomDatabase() {
     @Query("SELECT * FROM contacts ORDER BY sortOrder") suspend fun getAllSync(): List<QuickContact>
     @Query("SELECT * FROM contacts WHERE isSosContact = 1") fun getSosContacts(): Flow<List<QuickContact>>
     @Query("SELECT * FROM contacts WHERE isSosContact = 1") suspend fun getSosContactsSync(): List<QuickContact>
-    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun insert(c: QuickContact)
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun insert(c: QuickContact): Long
     @Delete suspend fun delete(c: QuickContact)
 }
 

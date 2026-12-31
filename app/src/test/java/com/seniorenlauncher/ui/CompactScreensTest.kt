@@ -46,6 +46,7 @@ import com.seniorenlauncher.data.telegram.TgCall
 import com.seniorenlauncher.data.telegram.TgCallEnd
 import com.seniorenlauncher.data.telegram.TgCallPhase
 import com.seniorenlauncher.service.FakeTelecom
+import com.seniorenlauncher.service.PastNotification
 import com.seniorenlauncher.service.SeniorInCallService
 import com.seniorenlauncher.ui.screens.*
 import com.seniorenlauncher.ui.screens.home.*
@@ -53,6 +54,7 @@ import com.seniorenlauncher.ui.telegram.CallScreen
 import com.seniorenlauncher.ui.theme.SeniorenLauncherTheme
 import com.seniorenlauncher.util.CallLogEntry
 import com.seniorenlauncher.util.ContactTile
+import com.seniorenlauncher.util.DialLookup
 import com.seniorenlauncher.util.i18n
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Assert.assertEquals
@@ -156,9 +158,12 @@ abstract class CompactCallsTest(language: String) : CompactScreensTest(language)
         val vm = ViewModelProvider(rule.activity)[SettingsViewModel::class.java]
         check("phone", fixed = true) { PhoneScreen({}, {}, vm) }
     }
-    @Test fun keypad() = check("keypad", fixed = true) { DialerContent("", null, emptyList(), emptyList(), {}, {}, {}) }
+    @Test fun keypad() = check("keypad", fixed = true) { DialerContent("", null, {}, {}, {}) }
     @Test fun keypadWithAName() = check("keypad-name", fixed = true) {
-        DialerContent("2025550143", QuickContact(name = name, phoneNumber = "2025550143"), emptyList(), emptyList(), {}, {}, {})
+        DialerContent("2025550143", DialLookup.Match(name, "2025550143", whole = true), {}, {}, {})
+    }
+    @Test fun keypadSuggestsAName() = check("keypad-suggestion", fixed = true) {
+        DialerContent("202555", DialLookup.Match(name, "+12025550143", whole = false), {}, {}, {})
     }
     @Test fun phoneNotAllowed() {
         noServices()
@@ -297,6 +302,19 @@ abstract class CompactDailyTest(language: String) : CompactScreensTest(language)
         val s = AppSettings(pinIsSet = true, fallDetectionEnabled = true, settingsLocked = false, homeLocked = true)
         SettingsScreenContent(s, {}, {}, { com.seniorenlauncher.data.repository.SettingsRepository.PinCheck.Ok }, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {})
     }
+    @Test fun settingsFileWhat() = check("file-what") { SettingsFileDialog(FileDialog.What, {}, {}, {}) }
+    @Test fun settingsFileReplace() {
+        val text = """{"app":"senioren-launcher","version":1,"saved":1798560000000,"settings":{},"contacts":[{"name":"A","number":"1234","sos":true}],"blocked":["123"],
+            "medicines":[{"name":"m","times":"08:00"}],"alarms":[{"hour":6,"minute":5}],"medical":{"name":"A"}}"""
+        check("file-replace") { SettingsFileDialog(FileDialog.Replace(com.seniorenlauncher.util.SettingsFile.read(text) as com.seniorenlauncher.util.SettingsFile.Read.Content), {}, {}, {}) }
+    }
+    @Test fun settingsFileLoaded() = check("file-loaded") {
+        SettingsFileDialog(FileDialog.Told(i18n(R.string.file_loaded), listOf(i18n(R.string.file_no_app, "WhatsApp, YouTube"), i18n(R.string.file_do_yourself))), {}, {}, {})
+    }
+    @Test fun earlier() = check("history") {
+        NotificationHistoryContent(listOf(PastNotification("1", "com.whatsapp", name, now), PastNotification("2", "com.google.android.gm", "Einkaufsliste", now - 26 * 3_600_000L)), {}, {}, {})
+    }
+    @Test fun nothingEarlier() = check("history-empty", fixed = true) { NotificationHistoryContent(emptyList(), {}, {}, {}) }
 }
 
 class NoRingtones : android.content.ContentProvider() {

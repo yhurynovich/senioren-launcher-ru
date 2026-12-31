@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="file_save">💾 Einstellungen in einer Datei speichern</string>
+    <string name="file_load">📂 Einstellungen aus einer Datei laden</string>
+    <string name="file_hint">Für ein neues Telefon oder als Reserve. Die PIN, die eigene Nummer und die Telegram-Anmeldung sind nie in der Datei.</string>
+    <string name="file_what">Was möchten Sie speichern?</string>
+    <string name="file_what_text">Kontakte, Medikamente, Wecker, blockierte Nummern und medizinische Angaben sind privat: Jeder mit der Datei kann sie lesen.</string>
+    <string name="file_all">Alles</string>
+    <string name="file_only_settings">Nur die Einstellungen</string>
+    <string name="file_saved">✅ Gespeichert</string>
+    <string name="file_not_saved">Die Datei konnte nicht gespeichert werden.</string>
+    <string name="file_not_ours">Das ist keine Einstellungsdatei dieses Launchers.</string>
+    <string name="file_too_new">Diese Datei stammt aus einer neueren Version. Aktualisieren Sie zuerst den Launcher.</string>
+    <string name="file_load_ask">Einstellungen ersetzen?</string>
+    <string name="file_load_text">Die Einstellungen dieses Telefons werden durch die vom %1$s ersetzt.</string>
+    <string name="file_load_people">Diese kommen dazu, wenn sie noch fehlen; nichts wird gelöscht:</string>
+    <string name="file_count_contacts">👤 Kontakte: %1$d (🆘 %2$d)</string>
+    <string name="file_count_meds">💊 Medikamente: %1$d</string>
+    <string name="file_count_alarms">⏰ Wecker: %1$d</string>
+    <string name="file_count_blocked">🚫 Blockierte Nummern: %1$d</string>
+    <string name="file_count_medical">🏥 Medizinische Angaben</string>
+    <string name="file_replace">Ersetzen</string>
+    <string name="file_loaded">✅ Einstellungen geladen</string>
+    <string name="file_failed">Das Laden ist fehlgeschlagen. Bitte prüfen Sie die Einstellungen.</string>
+    <string name="file_no_app">📱 Nicht auf diesem Telefon, deshalb ohne Kachel: %1$s</string>
+    <string name="file_needs_permission">⚠️ Braucht auf diesem Telefon noch eine Berechtigung: %1$s</string>
+    <string name="file_do_yourself">Bitte noch selbst einstellen: PIN, eigene Nummer, Telegram, Fotos der Kontakte und Weckertöne.</string>
+</resources>

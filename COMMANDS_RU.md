@@ -67,6 +67,15 @@ SMS могут прочитать по пути, а отправителя — �
 | `#LETTER` | `#TEXT_SIZE` | `#TAILLE` |
 | `#THEMA` | `#THEME` | `#THÈME` |
 | `#VERWIJDER_CONTACT` | `#DELETE_CONTACT` | `#SUPPRIMER_CONTACT` |
+| `#CONTACTEN` | `#CONTACTS` | `#LISTE_CONTACTS` |
+| `#CONTACT_WIJZIG` | `#CHANGE_CONTACT` | `#MODIFIER_CONTACT` |
+| `#CONTACT_WEG` | `#REMOVE_CONTACT` | `#RETIRER_CONTACT` |
+| `#CONTACT_PLAATS` | `#MOVE_CONTACT` | `#DÉPLACER_CONTACT` |
+| `#CONTACT_SOS` | `#SOS_CONTACT` | `#CONTACT_SOS` |
+| `#CONTACT_FOTO` | `#CONTACT_PHOTO` | `#CONTACT_PHOTO` |
+| `#WEKKER_WEG` | `#REMOVE_ALARM` | `#SUPPRIMER_RÉVEIL` |
+| `#GEBLOKKEERD` | `#BLOCKED` | `#BLOQUÉS` |
+| `#DEBLOKKEER` | `#UNBLOCK` | `#DÉBLOQUER` |
 | `#NOTIFICATIES_WEG` | `#CLEAR_NOTIFICATIONS` | `#EFFACER_NOTIFICATIONS` |
 | `#VEILIG` | `#SAFE`, `#ANTISCAM` | `#ANTIFRAUDE` |
 | `#BLOKKEER` | `#BLOCK` | `#BLOQUER` |
@@ -179,6 +188,17 @@ SMS могут прочитать по пути, а отправителя — �
 | **`#BERICHT [text]`** | Показывает на экране крупное всплывающее сообщение. | *Пример: `#BERICHT Буду через 10 минут!`* |
 | **`#CONTACT [name] [nr]`**| Добавляет новый контакт в список быстрого набора. | *Пример: `#CONTACT Иван 0611223344`* |
 | **`#VERWIJDER_CONTACT [name]`**| Удаляет контакт из списка. | *Пример: `#VERWIJDER_CONTACT Иван`* |
+| **`#CONTACTEN`** | Все контакты, у каждого свой номер (ID); 🆘 — получает SOS, 📷 — есть фото. Длинный список приходит несколькими сообщениями. | У двух контактов может быть одно имя, поэтому команды ниже используют ID. |
+| **`#CONTACT_WIJZIG [ID] [name] [nr]`** | Меняет имя и номер. | *Пример: `#CONTACT_WIJZIG 12 Иван 0611223344`* |
+| **`#CONTACT_WEG [ID]`** | Удаляет контакт. | *Пример: `#CONTACT_WEG 12`* |
+| **`#CONTACT_PLAATS [ID] [1, 2, 3…]`** | Ставит контакт на это место в списке. | *Пример: `#CONTACT_PLAATS 12 1`* |
+| **`#CONTACT_SOS [ID] [ON/OFF]`** | Выбирает, кто получает SOS. Только зашифрованно (приложение Nanny) или через Telegram. | *Пример: `#CONTACT_SOS 12 ON`* |
+| **`#CONTACT_FOTO [ID]`** | Подпись к фото, отправленному через Telegram: фото контакта. С `OFF` в конце, в том числе по SMS, — убирает фото. | *Пример: `#1234 #CONTACT_FOTO 12`* |
+| **`#WEKKER_WEG [ID]`** | Удаляет будильник; `#WEKKERS_LIJST` показывает ID после каждого. | *Пример: `#WEKKER_WEG 7`* |
+| **`#GEBLOKKEERD`** | Заблокированные номера. | Чтобы узнать, кто не может дозвониться. |
+| **`#DEBLOKKEER [nr]`** | Снова разрешает номеру звонить. | *Пример: `#DEBLOKKEER 0612345678`* |
+
+Все эти команды требуют PIN; удобнее пользоваться вкладкой **«Контакты»** в приложении Nanny. **SOS-контакты защищены:** кто получает SOS, тот может и отправлять команды, поэтому назначить SOS-контакт или изменить его номер обычным SMS нельзя (SMS можно прочитать, а отправителя — подделать). Последний SOS-контакт удалить нельзя.
 
 ---
 

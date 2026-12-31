@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_hint">Zoek een instelling</string>
+    <string name="find_clear">Zoekveld leegmaken</string>
+    <string name="find_nothing">Geen instelling gevonden voor ‘%1$s’.</string>
+    <string name="find_show_all">Alle instellingen tonen</string>
+    <string name="find_theme">kleur kleuren donker zwart wit contrast uiterlijk</string>
+    <string name="find_layout">tegels pictogrammen grootte raster groter kleiner</string>
+    <string name="find_text">letters lettertype lettergrootte groter kleiner lezen</string>
+    <string name="find_night">donker avond slapen ogen</string>
+    <string name="find_clock">tijd stem spreken voorlezen gemiste oproepen weer</string>
+    <string name="find_language">taal vertalen language</string>
+    <string name="find_home_lock">tegels verplaatsen blokkeren per ongeluk pictogrammen</string>
+    <string name="find_arrange">tegels verplaatsen toevoegen verwijderen volgorde contact persoon</string>
+    <string name="find_apps">verbergen tonen tegels pictogrammen</string>
+    <string name="find_medical">dokter huisarts ziekte allergie bloedgroep medicijnen pacemaker adres</string>
+    <string name="find_sos">noodcontact familie alarm hulp wie krijgt</string>
+    <string name="find_sos_bar">rode knop noodknop alarm onderaan</string>
+    <string name="find_scam">spam oplichting fraude onbekende nummers bellers blokkeren reclame</string>
+    <string name="find_fall">vallen gevallen ongeluk seconden alarm</string>
+    <string name="find_battery">accu leeg bijna leeg opladen waarschuwing</string>
+    <string name="find_charging">oplader accu avond stekker</string>
+    <string name="find_xiaomi">autostart xiaomi redmi poco vergrendelscherm</string>
+    <string name="find_tg_all">bellen internet gratis videobellen</string>
+    <string name="find_tg_abroad">bellen buitenland internet gratis</string>
+    <string name="find_auto_answer">opnemen vanzelf automatisch luidspreker ster</string>
+    <string name="find_volume">beltoon geluid hard zacht stil volume</string>
+    <string name="find_photos">afbeeldingen plaatjes video data</string>
+    <string name="find_tidy">apps sluiten geheugen traag schoon</string>
+    <string name="find_remote">hulp scherm delen meekijken overnemen</string>
+    <string name="find_advanced">toestemmingen rechten helderheid android systeem standaard</string>
+    <string name="find_pin">wachtwoord code pincode beveiliging</string>
+    <string name="find_nanny">versleuteld veilig mantelzorger helper opdrachten</string>
+    <string name="find_setup">opnieuw wizard nieuwe eigenaar instellen resetten</string>
+    <string name="find_file">reservekopie back-up nieuwe telefoon overzetten herstellen exporteren importeren</string>
+    <string name="find_history">berichten meldingen eerder gemist wissen</string>
+    <string name="find_lock">slot pincode sluiten beveiligen</string>
+    <string name="find_update">nieuwe versie software bijwerken</string>
+    <string name="find_privacy">gegevens avg veiligheid</string>
+    <string name="find_support">doneren geld geven paypal bedanken</string>
+</resources>

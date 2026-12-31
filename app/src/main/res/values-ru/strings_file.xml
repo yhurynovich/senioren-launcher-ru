@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="file_save">💾 Сохранить настройки в файл</string>
+    <string name="file_load">📂 Загрузить настройки из файла</string>
+    <string name="file_hint">Для нового телефона или про запас. PIN-код, свой номер и вход в Telegram в файл никогда не попадают.</string>
+    <string name="file_what">Что сохранить?</string>
+    <string name="file_what_text">Контакты, лекарства, будильники, заблокированные номера и медицинские данные — личные: их прочтёт любой, у кого есть файл.</string>
+    <string name="file_all">Всё</string>
+    <string name="file_only_settings">Только настройки</string>
+    <string name="file_saved">✅ Сохранено</string>
+    <string name="file_not_saved">Не удалось сохранить файл.</string>
+    <string name="file_not_ours">Это не файл настроек этого лаунчера.</string>
+    <string name="file_too_new">Этот файл создан более новой версией. Сначала обновите лаунчер.</string>
+    <string name="file_load_ask">Заменить настройки?</string>
+    <string name="file_load_text">Настройки этого телефона будут заменены настройками от %1$s.</string>
+    <string name="file_load_people">Это добавится, если ещё нет; ничего не удаляется:</string>
+    <string name="file_count_contacts">👤 Контакты: %1$d (🆘 %2$d)</string>
+    <string name="file_count_meds">💊 Лекарства: %1$d</string>
+    <string name="file_count_alarms">⏰ Будильники: %1$d</string>
+    <string name="file_count_blocked">🚫 Заблокированные номера: %1$d</string>
+    <string name="file_count_medical">🏥 Медицинские данные</string>
+    <string name="file_replace">Заменить</string>
+    <string name="file_loaded">✅ Настройки загружены</string>
+    <string name="file_failed">Не удалось загрузить. Проверьте настройки.</string>
+    <string name="file_no_app">📱 Нет на этом телефоне, поэтому без плитки: %1$s</string>
+    <string name="file_needs_permission">⚠️ На этом телефоне ещё нужно разрешение: %1$s</string>
+    <string name="file_do_yourself">Настройте сами: PIN-код, свой номер, Telegram, фото контактов и звуки будильников.</string>
+</resources>

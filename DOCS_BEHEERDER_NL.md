@@ -135,6 +135,17 @@ Beide staan in *Instellingen* → Veiligheid & noodhulp en zijn standaard aan:
 - Daarvoor is **"Sluiten van andere apps toestaan"** nodig: kies in de Toegankelijkheid-instellingen van Android **"Senior Launcher: opruimen"** (op Xiaomi onder *Gedownloade apps*) en zet het aan. Schakelaar grijs? App-info van de launcher → ⋮ → **"Beperkte instellingen toestaan"**, en probeer opnieuw.
 - Op telefoons met **Gemini Nano** beslist Nano op de telefoon zelf (er gaat niets naar internet); anders beslissen eenvoudige regels.
 
+### 🔎 Instellingen: zoeken, opslaan en laden
+- **Zoeken:** typ in het veld bovenaan *Instellingen*, bijvoorbeeld "lettertype", "beltoon" of "spam". Een instelling wordt gevonden op haar naam en op de woorden die mensen ervoor gebruiken, in de taal van de telefoon.
+- **Opslaan in een bestand:** *Instellingen* → Systeem & beheer → **💾 Instellingen in een bestand bewaren**. Handig voor een nieuwe telefoon, of voor een tweede senior die dezelfde launcher moet krijgen. U kiest of contacten, medicijnen, wekkers, geblokkeerde nummers en medische gegevens meegaan. De PIN, Telegram en foto's gaan nooit mee. **Het bestand is niet versleuteld:** bewaar het veilig als de contacten en medicijnen erin staan, en verwijder het als u klaar bent.
+- **Laden uit een bestand:** op dezelfde plek, **📂 Instellingen uit een bestand laden**. De instellingen worden vervangen; contacten, medicijnen en wekkers worden alleen toegevoegd, er wordt niets van de senior verwijderd. Daarna toont de launcher wat u nog zelf moet doen, zoals apps die niet op deze telefoon staan en toestemmingen.
+
+### 🕒 Eerdere meldingen
+- Een melding per ongeluk gewist: *Meldingen* → **🕒 Eerdere meldingen**. U ziet van wie of wat die was en wanneer, van de laatste 3 dagen, met een knop die de app opent. De tekst van berichten wordt nooit bewaard, en de lijst blijft op de telefoon. Uit te zetten: *Instellingen* → **Eerdere meldingen onthouden**.
+
+### 🔢 Cijfertoetsen
+- Hoort het getypte nummer bij één contact, dan verschijnt na 4 cijfers de naam. Een tik daarop vult het nummer aan; bellen gebeurt pas met de groene knop.
+
 ### 🔄 Telefoon overdragen aan een nieuwe eigenaar
 - *Instellingen* → Systeem → **"Installatie opnieuw starten na herstart"**. Meteen na de volgende herstart (zodra de launcher start) begint de installatiewizard opnieuw, en de instelling zet zichzelf uit, dus het gebeurt maar één keer. Het opgeslagen eigen nummer wordt gewist; contacten, medicijnen en wekkers blijven. Ontkoppel Telegram zo nodig zelf in Berichten.
 
@@ -172,6 +183,7 @@ Stuur een SMS naar de senior met een van de volgende codes. De app reageert dire
 | | `#UPGRADE` | Installeer nu de nieuwste versie (PIN nodig); u krijgt antwoord als het klaar is. `#UPDATE_CHECK` doet hetzelfde. Commando's werken ook als Telegram-bericht, zie [COMMANDS_NL.md](COMMANDS_NL.md). |
 | | `#RESTART` | Herstart de launcher app. |
 | | `#THEMA [1, 2 of 3]` | Wijzig thema (1=Klassiek, 2=Hoog Contrast, 3=Licht). |
+| **Lijsten** | `#CONTACTEN`, `#CONTACT_WIJZIG`, `#CONTACT_WEG`, `#CONTACT_SOS`, `#WEKKER_WEG`, `#DEBLOKKEER`… | Contacten, wekkers en geblokkeerde nummers bekijken en wijzigen, en kiezen wie de SOS krijgt: het makkelijkst in het tabblad **Contacten** van de Nanny-app. Alles staat in [COMMANDS_NL.md](COMMANDS_NL.md). |
 
 ---
 

@@ -60,6 +60,7 @@ class SettingsRepository(private val context: Context) {
         val FALL_SECONDS = intPreferencesKey("fall_seconds")
         val HOME_LOCKED = booleanPreferencesKey("home_locked")
         val TALKING_CLOCK = booleanPreferencesKey("talking_clock")
+        val NOTIFICATION_HISTORY = booleanPreferencesKey("notification_history")
     }
 
     val settingsFlow: Flow<AppSettings> = context.dataStore.data.map { prefs ->
@@ -103,7 +104,8 @@ class SettingsRepository(private val context: Context) {
             sosBarVisible = prefs[SOS_BAR_VISIBLE] ?: true,
             fallSeconds = prefs[FALL_SECONDS] ?: AppSettings().fallSeconds,
             homeLocked = prefs[HOME_LOCKED] ?: false,
-            talkingClock = prefs[TALKING_CLOCK] ?: true
+            talkingClock = prefs[TALKING_CLOCK] ?: true,
+            notificationHistory = prefs[NOTIFICATION_HISTORY] ?: true
         )
     }
 
@@ -136,6 +138,7 @@ class SettingsRepository(private val context: Context) {
             prefs[FALL_SECONDS] = updated.fallSeconds
             prefs[HOME_LOCKED] = updated.homeLocked
             prefs[TALKING_CLOCK] = updated.talkingClock
+            prefs[NOTIFICATION_HISTORY] = updated.notificationHistory
         }
     }
 
@@ -157,6 +160,10 @@ class SettingsRepository(private val context: Context) {
 
     suspend fun setKeepOpenApps(apps: Set<String>) {
         context.dataStore.edit { it[KEEP_OPEN_APPS] = apps.joinToString(",") }
+    }
+
+    suspend fun setNotificationHistory(enabled: Boolean) {
+        context.dataStore.edit { it[NOTIFICATION_HISTORY] = enabled }
     }
 
     suspend fun setAutoAnswerStarred(enabled: Boolean) {

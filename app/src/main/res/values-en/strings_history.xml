@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="history_title">Earlier notifications</string>
+    <string name="history_setting">Remember earlier notifications</string>
+    <string name="history_hint">From whom and when, up to 3 days back and only on this phone. The text of messages is not kept. Switching it off clears the list.</string>
+    <string name="history_empty">There are no earlier notifications.</string>
+    <string name="history_open">Open</string>
+    <string name="history_clear">Clear the list</string>
+    <string name="history_clear_ask">Clear the list of earlier notifications? The messages themselves stay.</string>
+</resources>

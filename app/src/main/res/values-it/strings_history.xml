@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="history_title">Notifiche precedenti</string>
+    <string name="history_setting">Ricorda le notifiche precedenti</string>
+    <string name="history_hint">Da chi e quando, fino a 3 giorni fa e solo su questo telefono. Il testo dei messaggi non viene conservato. Spegnendo si cancella l\'elenco.</string>
+    <string name="history_empty">Non ci sono notifiche precedenti.</string>
+    <string name="history_open">Apri</string>
+    <string name="history_clear">Cancella l\'elenco</string>
+    <string name="history_clear_ask">Cancellare l\'elenco delle notifiche precedenti? I messaggi restano.</string>
+</resources>

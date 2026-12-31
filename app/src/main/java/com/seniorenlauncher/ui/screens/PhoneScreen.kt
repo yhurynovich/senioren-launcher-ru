@@ -73,7 +73,9 @@ import coil.compose.AsyncImage
 import com.seniorenlauncher.LauncherApp
 import com.seniorenlauncher.data.model.QuickContact
 import com.seniorenlauncher.ui.components.ScreenHeader
+import com.seniorenlauncher.util.DialLookup
 import com.seniorenlauncher.util.PhoneMatch
+import androidx.compose.ui.semantics.Role
 import androidx.compose.runtime.saveable.rememberSaveable
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -145,7 +147,12 @@ fun PhoneScreen(onNavigate: (String) -> Unit, onBack: () -> Unit, settingsVm: Se
     // "Most used" is the first tab and the default
     var activeTab by rememberSaveable { mutableStateOf(PhoneTab.MostUsed) }
     
-    val matchedContact = favorieten.find { isNumberMatch(it.phoneNumber, phoneNumber) }
+    // Whose number is being typed; made in the background, because reading some hundred numbers takes a moment.
+    val lookup by produceState<DialLookup?>(null, favorieten, allContacts) {
+        value = withContext(Dispatchers.Default) {
+            DialLookup(favorieten.map { it.name to it.phoneNumber } + allContacts.map { it.name to it.number }, PhoneMatch.countryIso(localContext))
+        }
+    }
 
     // Recents: a tap on a person opens them; Back then goes to the list, not Home.
     var openedPerson by rememberSaveable { mutableStateOf<String?>(null) }
@@ -255,9 +262,7 @@ fun PhoneScreen(onNavigate: (String) -> Unit, onBack: () -> Unit, settingsVm: Se
                         when (tab) {
                             PhoneTab.Dialer -> DialerContent(
                                 phoneNumber = phoneNumber,
-                                matchedContact = matchedContact,
-                                favorieten = favorieten,
-                                allContacts = allContacts,
+                                match = remember(lookup, phoneNumber) { lookup?.find(phoneNumber) },
                                 onNumberChange = { phoneNumber = it },
                                 onCall = { makeDirectCall(localContext, phoneNumber) },
                                 onSendMessage = { 
@@ -349,9 +354,8 @@ fun PhoneTabButton(icon: ImageVector, label: String, isSelected: Boolean, modifi
 @Composable
 fun DialerContent(
     phoneNumber: String,
-    matchedContact: QuickContact?,
-    favorieten: List<QuickContact>,
-    allContacts: List<DeviceContact>,
+    /** Whose number it is, or will be: that name can be tapped. */
+    match: DialLookup.Match?,
     onNumberChange: (String) -> Unit,
     onCall: () -> Unit,
     onSendMessage: () -> Unit
@@ -401,8 +405,17 @@ fun DialerContent(
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = if (low) 4.dp else 12.dp)) {
                 // Same width as the delete button on the right, so the number stays centred.
-                if (!low) Spacer(Modifier.width(56.dp))
-                BoxWithConstraints(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                val suggestion = match?.takeIf { !it.whole }
+                if (!low && suggestion == null) Spacer(Modifier.width(56.dp))
+                if (suggestion != null) Column(
+                    Modifier.weight(1f).fillMaxHeight().padding(vertical = 4.dp).clip(RoundedCornerShape(24.dp)).background(Color(0xFF15803D))
+                        .clickable(role = Role.Button) { vibrate(context); onNumberChange(suggestion.number) }.padding(horizontal = 8.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center
+                ) {
+                    WholeWordsText(remember(phoneNumber, country) { formatPhoneNumberDisplay(phoneNumber, country) } + "…",
+                        if (low) 14f else 20f, Color.White, weight = FontWeight.Bold, textAlign = TextAlign.Center, maxLines = 1)
+                    WholeWordsText(suggestion.name, if (low) 18f else 26f, Color.White, weight = FontWeight.Black, textAlign = TextAlign.Center, maxLines = 1)
+                } else BoxWithConstraints(Modifier.weight(1f), contentAlignment = Alignment.Center) {
                     val shown = remember(phoneNumber, country) { formatPhoneNumberDisplay(phoneNumber, country) }
                     // Bold digits are about 0.62 em wide: pick the largest size that fits on one line.
                     val density = androidx.compose.ui.platform.LocalDensity.current
@@ -432,7 +445,11 @@ fun DialerContent(
         Box(Modifier.fillMaxWidth().height(nameH), contentAlignment = Alignment.TopCenter) {
             // Fits its height too: with large text the letters grow more than the space
             WholeWordsText(
-                matchedContact?.name ?: if (phoneNumber.isEmpty()) i18n(R.string.toets_een_nummer) else i18n(R.string.onbekend_2),
+                when {
+                    match != null -> if (match.whole) match.name else i18n(R.string.dial_fill_in)
+                    phoneNumber.isEmpty() -> i18n(R.string.toets_een_nummer)
+                    else -> i18n(R.string.onbekend_2)
+                },
                 if (low) 16f else 20f, MaterialTheme.colorScheme.primary, weight = FontWeight.Black, textAlign = TextAlign.Center, maxLines = 1
             )
         }

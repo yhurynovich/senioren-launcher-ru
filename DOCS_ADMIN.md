@@ -139,6 +139,17 @@ Both are in *Settings* → Safety & emergency help, and on by default:
 - It needs **"Allow closing other apps"**: in Android's Accessibility settings choose **"Senior Launcher: tidy up"** (on Xiaomi under *Downloaded apps*) and turn it on. If the switch is greyed out: App info of the launcher → ⋮ → **"Allow restricted settings"**, then try again.
 - On phones with **Gemini Nano** the choice is made by Nano on the phone (nothing goes to the internet); elsewhere simple rules decide.
 
+### 🔎 Settings: search, save and load
+- **Search:** type in the field on top of *Settings*, for example "font", "ringtone" or "spam". It finds a setting by its name and by the words people use for it, in the language of the phone.
+- **Save to a file:** *Settings* → System & management → **💾 Save the settings to a file**. Handy for a new phone, or for a second senior who should get the same launcher. You choose whether contacts, medicines, alarms, blocked numbers and medical details go along. The PIN, Telegram and photos never do. **The file isn't encrypted:** with the contacts and medicines in it, keep it somewhere safe and delete it when you are done.
+- **Load from a file:** in the same place, **📂 Load the settings from a file**. The settings are replaced; contacts, medicines and alarms are only added, nothing of the senior is removed. Afterwards the launcher lists what you still have to do yourself, such as apps that aren't installed on this phone and permissions.
+
+### 🕒 Earlier notifications
+- A notification that was cleared by accident: *Notifications* → **🕒 Earlier notifications**. It shows who or what it was from and when, for the last 3 days, with a button that opens the app. The text of the messages is never stored, and the list stays on the phone. It can be switched off: *Settings* → **Remember earlier notifications**.
+
+### 🔢 Number pad
+- When a number is typed that belongs to one contact, the name appears after 4 digits. A tap on it fills in the rest of the number; the call only starts with the green button.
+
 ### 🔄 Handing the phone to a new owner
 - *Settings* → System → **"Restart setup after reboot"**. Right after the next reboot (as soon as the launcher starts) the setup wizard starts again, and the setting switches itself off, so it happens only once. The saved own phone number is cleared; contacts, medication and alarms stay. Disconnect Telegram yourself in Messages if needed.
 
@@ -176,6 +187,7 @@ Send an SMS to the senior with one of the following codes. The app reacts immedi
 | | `#UPGRADE` | Install the newest version now (PIN needed); you get a reply when it is done. `#UPDATE_CHECK` does the same. Commands also work as a Telegram message; see [COMMANDS.md](COMMANDS.md). |
 | | `#RESTART` | Restart the launcher app. |
 | | `#THEMA [1, 2 or 3]` | Change the theme (1=Classic, 2=High Contrast, 3=Light). |
+| **Lists** | `#CONTACTEN`, `#CONTACT_WIJZIG`, `#CONTACT_WEG`, `#CONTACT_SOS`, `#WEKKER_WEG`, `#DEBLOKKEER`… | See and change the contacts, alarms and blocked numbers, and choose who gets the SOS: easiest in the **Contacts** tab of the Nanny app. All of them are in [COMMANDS.md](COMMANDS.md). |
 
 ---
 

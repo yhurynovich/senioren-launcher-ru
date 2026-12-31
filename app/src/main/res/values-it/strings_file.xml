@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="file_save">💾 Salva le impostazioni in un file</string>
+    <string name="file_load">📂 Carica le impostazioni da un file</string>
+    <string name="file_hint">Per un telefono nuovo o di riserva. Il PIN, il numero del telefono e l\'accesso a Telegram non sono mai nel file.</string>
+    <string name="file_what">Che cosa vuole salvare?</string>
+    <string name="file_what_text">Contatti, medicine, sveglie, numeri bloccati e dati medici sono privati: chiunque abbia il file può leggerli.</string>
+    <string name="file_all">Tutto</string>
+    <string name="file_only_settings">Solo le impostazioni</string>
+    <string name="file_saved">✅ Salvato</string>
+    <string name="file_not_saved">Impossibile salvare il file.</string>
+    <string name="file_not_ours">Questo non è un file di impostazioni di questo launcher.</string>
+    <string name="file_too_new">Questo file viene da una versione più recente. Aggiorni prima il launcher.</string>
+    <string name="file_load_ask">Sostituire le impostazioni?</string>
+    <string name="file_load_text">Le impostazioni di questo telefono vengono sostituite con quelle del %1$s.</string>
+    <string name="file_load_people">Questi vengono aggiunti se mancano; non si cancella nulla:</string>
+    <string name="file_count_contacts">👤 Contatti: %1$d (🆘 %2$d)</string>
+    <string name="file_count_meds">💊 Medicine: %1$d</string>
+    <string name="file_count_alarms">⏰ Sveglie: %1$d</string>
+    <string name="file_count_blocked">🚫 Numeri bloccati: %1$d</string>
+    <string name="file_count_medical">🏥 Dati medici</string>
+    <string name="file_replace">Sostituisci</string>
+    <string name="file_loaded">✅ Impostazioni caricate</string>
+    <string name="file_failed">Caricamento non riuscito. Controlli le impostazioni.</string>
+    <string name="file_no_app">📱 Non è su questo telefono, quindi senza riquadro: %1$s</string>
+    <string name="file_needs_permission">⚠️ Serve ancora un permesso su questo telefono: %1$s</string>
+    <string name="file_do_yourself">Da impostare a mano: il PIN, il numero del telefono, Telegram, le foto dei contatti e i suoni delle sveglie.</string>
+</resources>

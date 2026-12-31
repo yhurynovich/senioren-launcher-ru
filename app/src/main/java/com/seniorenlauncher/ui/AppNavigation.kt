@@ -149,6 +149,9 @@ fun AppNavigation(
                 onNavigate = { route -> navController.navigate(route) }
             ) 
         }
+        screen(navController, "notification_history") { back ->
+            NotificationHistoryScreen(onBack = back, onNavigate = { route -> navController.navigate(route) })
+        }
         composable("incoming_call") { 
             IncomingCallScreen(onEnd = { navController.popBackStack() }) 
         }

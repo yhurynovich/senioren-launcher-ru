@@ -97,7 +97,7 @@ object RemoteCommands {
         "#SPEAKER", "#WIFI", "#BT", "#BLUETOOTH", "#STIL", "#UPDATE_CHECK", "#LETTER", "#THEMA",
         "#VERWIJDER_CONTACT", "#NOTIFICATIES_WEG", "#VEILIG", "#BLOKKEER", "#SCHERM_TIJD", "#SOS_NU", "#SOS_BALK",
         "#VAL", "#ACCU", "#HOME_SLOT", "#RESTART", "#UPGRADE", "#VOLUME_MEDIA", "#RADIO_STOP", "#OPEN", "#WEKKER", "#MEDICIJN", "#VOORRAAD",
-        "#AGENDA", "#BERICHT", "#CONTACT", "#HELDER", "#VOLUME_VAST", "#VOLUME", "#SLOT", "#PIN"
+        "#AGENDA", "#BERICHT", "#CONTACT", "#GEBLOKKEERD", "#DEBLOKKEER", "#HELDER", "#VOLUME_VAST", "#VOLUME", "#SLOT", "#PIN"
     )
 
     // #LAMP_AUTO starts with #LAMP but switches the light on for minutes: checked first.
@@ -195,11 +195,15 @@ object RemoteCommands {
             val cmdUpper = cmd.uppercase()
             if (needsPin(cmdUpper)) {
                 if (!pinOk) continue
-                changed.add((asTyped[cmd] ?: cmd).substringBefore(' ').uppercase())
+                if (!ListCommands.onlyReads(cmdUpper)) changed.add((asTyped[cmd] ?: cmd).substringBefore(' ').uppercase())
             }
             // One failing command (a permission Android refuses, an odd argument) must not crash the launcher
             // or swallow the replies to the other commands in the same message.
-            try { when {
+            try {
+                val list = ListCommands.run(context, cmd, source)
+                // A long list takes several messages: the last one goes with the other answers.
+                if (list != null) { list.dropLast(1).forEach { reply(context, source, "$REPLY_START\n$it") }; results.add(list.last()) }
+                else when {
                 cmdUpper.startsWith("#GELUID") || cmdUpper.startsWith("#ZOEK") -> results.add(processSystemCommand(context, cmdUpper))
                 cmdUpper.startsWith("#WAAR") -> results.add(processLocation(context))
                 cmdUpper.startsWith("#SPEAKER") -> {
@@ -244,7 +248,6 @@ object RemoteCommands {
                 cmdUpper.startsWith("#BERICHT") -> results.add(processPopupMessage(context, cmd))
                 cmdUpper.startsWith("#PING") -> results.add(processPing(context))
                 cmdUpper.startsWith("#FLASH") || cmdUpper.startsWith("#FLASHLIGHT") -> results.add(processFlashlight(context, cmdUpper))
-                cmdUpper.startsWith("#CONTACT") -> results.add(processAddContact(context, cmd))
                 cmdUpper.startsWith("#HELDER") -> results.add(processBrightness(context, cmd))
                 cmdUpper.startsWith("#VOLUME") -> results.add(processVolume(context, cmd))
                 cmdUpper.startsWith("#SLOT") -> results.add(processLockSettings(cmd))
@@ -532,7 +535,7 @@ object RemoteCommands {
         val number = body.substringAfter("#BLOKKEER").trim().replace(" ", "")
         if (number.isEmpty()) return i18n(R.string.rc_block_usage)
         LauncherApp.instance.database.blockedDao().insert(BlockedNumber(phoneNumber = number))
-        return i18n(R.string.rc_blocked, number)
+        return i18n(R.string.rc_blocked, number) + "\n⛔ $number"
     }
 
     /** "#SCHERM_TIJD 2" -> two minutes in milliseconds; at most 30 minutes, which is also "MAX". No number: one minute. */
@@ -626,9 +629,9 @@ object RemoteCommands {
 
     private suspend fun processAlarmsList(): String {
         val alarms = LauncherApp.instance.database.alarmDao().getAllSync()
-        val list = alarms.filter { it.enabled }.map { "${it.hour}:${String.format("%02d", it.minute)} (${it.label})" }
+        val list = alarms.filter { it.enabled }.sortedWith(compareBy({ it.hour }, { it.minute })).map(ListCommands::line)
         return if (list.isEmpty()) "⏰ ${i18n(R.string.rc_alarms_empty)}"
-            else "⏰ ${i18n(R.string.rc_alarms)}:\n" + list.joinToString("\n").take(140)
+            else "⏰ ${i18n(R.string.rc_alarms)}:\n" + list.joinToString("\n")
     }
 
     private fun processMediaVolume(context: Context, body: String): String {
@@ -667,6 +670,7 @@ object RemoteCommands {
         val all = dao.getAllSync()
         val contact = all.find { it.name.contains(name, ignoreCase = true) }
         return if (contact != null) {
+            if (ListCommands.isLastSos(contact)) return i18n(R.string.rl_last_sos)
             dao.delete(contact)
             i18n(R.string.rc_contact_deleted, contact.name)
         } else i18n(R.string.rc_contact_not_found)
@@ -859,13 +863,6 @@ object RemoteCommands {
         return i18n(R.string.rc_pin_changed)
     }
 
-    private suspend fun processAddContact(context: Context, body: String): String {
-        val parts = body.split(" ").filter { it.isNotBlank() }
-        if (parts.size < 3) return i18n(R.string.rc_contact_usage)
-        LauncherApp.instance.database.contactDao().insert(QuickContact(name = parts[1], phoneNumber = parts[2], isSosContact = false))
-        return i18n(R.string.rc_contact_added)
-    }
-
     private suspend fun processStock(body: String): String {
         val parts = body.split(" ").filter { it.isNotBlank() }
         if (parts.size < 3) return i18n(R.string.rc_stock_usage)
@@ -883,7 +880,7 @@ object RemoteCommands {
             val alarm = AlarmEntry(hour = h, minute = min, label = l, daysOfWeek = "1,2,3,4,5,6,7")
             val id = LauncherApp.instance.database.alarmDao().insert(alarm)
             AlarmScheduler.scheduleAlarm(context, alarm.copy(id = id))
-            return i18n(R.string.rc_alarm_set, "$h:${String.format("%02d", min)}")
+            return i18n(R.string.rc_alarm_set, ListCommands.line(alarm.copy(id = id)))
         }
         return i18n(R.string.rc_time_error)
     }
@@ -934,7 +931,7 @@ object RemoteCommands {
     }
 
     private fun sendHelpMessages(context: Context, source: CommandSource) {
-        listOf(R.string.rc_help_0, R.string.rc_help_1, R.string.rc_help_2, R.string.rc_help_3, R.string.rc_help_4)
+        listOf(R.string.rc_help_0, R.string.rc_help_1, R.string.rc_help_2, R.string.rc_help_3, R.string.rc_help_4, R.string.rl_help)
             .forEach { reply(context, source, i18n(it)) }
     }
 

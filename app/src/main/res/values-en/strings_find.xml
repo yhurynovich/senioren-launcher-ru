@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_hint">Find a setting</string>
+    <string name="find_clear">Clear the search</string>
+    <string name="find_nothing">No setting found for ‘%1$s’.</string>
+    <string name="find_show_all">Show all settings</string>
+    <string name="find_theme">color colors colour dark light black white contrast appearance</string>
+    <string name="find_layout">tiles icons size grid bigger smaller</string>
+    <string name="find_text">font letters bigger larger smaller read</string>
+    <string name="find_night">dark evening sleep eyes</string>
+    <string name="find_clock">time voice speak read aloud missed calls weather</string>
+    <string name="find_language">language translate</string>
+    <string name="find_home_lock">tiles move block by accident icons</string>
+    <string name="find_arrange">tiles move add remove order contact person</string>
+    <string name="find_apps">hide show tiles icons</string>
+    <string name="find_medical">doctor illness allergy blood type medicines pacemaker address</string>
+    <string name="find_sos">emergency contact family alarm help who gets</string>
+    <string name="find_sos_bar">red button emergency button alarm bottom</string>
+    <string name="find_scam">spam fraud unknown numbers callers block advertising</string>
+    <string name="find_fall">fall fallen accident seconds alarm</string>
+    <string name="find_battery">battery low empty charge warning</string>
+    <string name="find_charging">charger battery evening plug</string>
+    <string name="find_xiaomi">autostart xiaomi redmi poco lock screen</string>
+    <string name="find_tg_all">call internet free video call</string>
+    <string name="find_tg_abroad">call abroad foreign internet free</string>
+    <string name="find_auto_answer">pick up by itself automatic speaker star favourite favorite</string>
+    <string name="find_volume">ringtone sound loud quiet silent mute volume</string>
+    <string name="find_photos">pictures images videos data</string>
+    <string name="find_tidy">close apps memory slow clean</string>
+    <string name="find_remote">help share screen watch take over</string>
+    <string name="find_advanced">permissions brightness android system default</string>
+    <string name="find_pin">password code security</string>
+    <string name="find_nanny">encrypted secure caregiver helper commands</string>
+    <string name="find_setup">again wizard new owner set up reset</string>
+    <string name="find_file">backup copy new phone transfer restore export import</string>
+    <string name="find_history">messages notifications earlier missed clear</string>
+    <string name="find_lock">lock pin close protect</string>
+    <string name="find_update">new version software upgrade</string>
+    <string name="find_privacy">data gdpr safety</string>
+    <string name="find_support">donate money give paypal thank</string>
+</resources>

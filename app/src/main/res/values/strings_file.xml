@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="file_save">💾 Instellingen in een bestand bewaren</string>
+    <string name="file_load">📂 Instellingen uit een bestand laden</string>
+    <string name="file_hint">Voor een nieuwe telefoon, of als reserve. De pincode, het eigen nummer en de aanmelding bij Telegram gaan nooit mee.</string>
+    <string name="file_what">Wat wilt u bewaren?</string>
+    <string name="file_what_text">Contacten, medicijnen, wekkers, geblokkeerde nummers en medische informatie zijn privé: iedereen met het bestand kan ze lezen.</string>
+    <string name="file_all">Alles</string>
+    <string name="file_only_settings">Alleen de instellingen</string>
+    <string name="file_saved">✅ Bewaard</string>
+    <string name="file_not_saved">Het bestand kon niet worden bewaard.</string>
+    <string name="file_not_ours">Dit is geen instellingenbestand van deze launcher.</string>
+    <string name="file_too_new">Dit bestand komt van een nieuwere versie. Werk eerst de launcher bij.</string>
+    <string name="file_load_ask">Instellingen vervangen?</string>
+    <string name="file_load_text">De instellingen van deze telefoon worden vervangen door die van %1$s.</string>
+    <string name="file_load_people">Deze komen erbij als ze er nog niet zijn; er wordt niets verwijderd:</string>
+    <string name="file_count_contacts">👤 Contacten: %1$d (🆘 %2$d)</string>
+    <string name="file_count_meds">💊 Medicijnen: %1$d</string>
+    <string name="file_count_alarms">⏰ Wekkers: %1$d</string>
+    <string name="file_count_blocked">🚫 Geblokkeerde nummers: %1$d</string>
+    <string name="file_count_medical">🏥 Medische informatie</string>
+    <string name="file_replace">Vervangen</string>
+    <string name="file_loaded">✅ Instellingen geladen</string>
+    <string name="file_failed">Het laden is mislukt. Kijk de instellingen na.</string>
+    <string name="file_no_app">📱 Niet op deze telefoon, dus zonder tegel: %1$s</string>
+    <string name="file_needs_permission">⚠️ Heeft op deze telefoon nog toestemming nodig: %1$s</string>
+    <string name="file_do_yourself">Stel zelf nog in: de pincode, het eigen nummer, Telegram, foto\'s van contacten en alarmgeluiden.</string>
+</resources>

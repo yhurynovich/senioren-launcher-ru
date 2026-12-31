@@ -139,6 +139,17 @@ Las dos opciones están en *Ajustes* → Seguridad y emergencias, y están activ
 - Necesita **«Permitir cerrar otras apps»**: en los ajustes de Accesibilidad de Android, elija **«Senior Launcher: ordenar»** (en Xiaomi, en *Apps descargadas*) y actívelo. Si el interruptor está en gris: Información de la app del launcher → ⋮ → **«Permitir ajustes restringidos»**, e inténtelo de nuevo.
 - En los teléfonos con **Gemini Nano** decide Nano en el propio teléfono (no se envía nada a Internet); en los demás deciden unas reglas sencillas.
 
+### 🔎 Ajustes: buscar, guardar y cargar
+- **Buscar:** escriba en el campo de arriba en *Ajustes*, por ejemplo «letra», «timbre» o «spam». Encuentra un ajuste por su nombre y por las palabras que usa la gente, en el idioma del teléfono.
+- **Guardar en un archivo:** *Ajustes* → Sistema y gestión → **💾 Guardar los ajustes en un archivo**. Práctico para un teléfono nuevo o para otra persona mayor que deba tener el mismo launcher. Usted elige si van también los contactos, medicamentos, alarmas, números bloqueados y datos médicos. El PIN, Telegram y las fotos no van nunca. **El archivo no está cifrado:** si lleva contactos y medicamentos, guárdelo en un lugar seguro y bórrelo cuando termine.
+- **Cargar desde un archivo:** en el mismo lugar, **📂 Cargar los ajustes de un archivo**. Los ajustes se sustituyen; los contactos, medicamentos y alarmas solo se añaden, no se quita nada de la persona mayor. Al final el launcher indica lo que aún debe hacer usted, como apps que no están en este teléfono y permisos.
+
+### 🕒 Avisos anteriores
+- Si se borró una notificación por error: *Notificaciones* → **🕒 Avisos anteriores**. Muestra de quién o de qué era y cuándo, de los últimos 3 días, con un botón que abre la app. El texto de los mensajes no se guarda nunca y la lista no sale del teléfono. Se puede desactivar: *Ajustes* → **Recordar los avisos anteriores**.
+
+### 🔢 Teclado de marcar
+- Cuando se escribe un número que es de un solo contacto, su nombre aparece a partir de 4 cifras. Al tocarlo se completa el número; la llamada solo empieza con el botón verde.
+
 ### 🔄 Entregar el teléfono a otra persona
 - *Ajustes* → Sistema → **«Repetir la configuración tras reiniciar»**. Justo después del próximo reinicio (en cuanto arranca el launcher) empieza de nuevo el asistente de configuración, y la opción se desactiva sola, así que ocurre una sola vez. Se borra el número de teléfono propio guardado; los contactos, los medicamentos y las alarmas se conservan. Si hace falta, desconecte Telegram en Mensajes.
 
@@ -176,6 +187,7 @@ Envíe un SMS a la persona mayor con uno de estos códigos. La app reacciona ens
 | | `#UPGRADE` | Instalar ahora la última versión (necesita PIN); recibe una respuesta cuando termina. `#UPDATE_CHECK` hace lo mismo. |
 | | `#RESTART` | Reiniciar el launcher. |
 | | `#THEMA [1, 2 o 3]` | Cambiar el tema (1 = clásico, 2 = alto contraste, 3 = claro). |
+| **Listas** | `#CONTACTEN`, `#CONTACT_WIJZIG`, `#CONTACT_WEG`, `#CONTACT_SOS`, `#WEKKER_WEG`, `#DEBLOKKEER`… | Ver y cambiar los contactos, alarmas y números bloqueados, y elegir quién recibe el SOS: lo más fácil es la pestaña **Contactos** de la app Nanny. Todos están en [COMMANDS_ES.md](COMMANDS_ES.md). |
 
 ---
 

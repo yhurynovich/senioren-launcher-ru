@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rl_contacts">Контакты</string>
+    <string name="rl_blocked">Заблокированные номера</string>
+    <string name="rl_known">❌ Этот номер уже есть в контактах:</string>
+    <string name="rl_changed">Контакт изменён</string>
+    <string name="rl_no_contact">❌ Нет контакта с номером %1$d. Запросите список ещё раз: #CONTACTS</string>
+    <string name="rl_last_sos">🔒 Это последний SOS-контакт. Сначала выберите кого-то другого.</string>
+    <string name="rl_needs_safe_way">🔒 Кто получает SOS, можно изменить только зашифрованной командой (из приложения Nanny) или через Telegram, но не обычным СМС.</string>
+    <string name="rl_photo_how">❌ Отправьте через Telegram фото с такой подписью: #PIN #CONTACT_PHOTO %1$d</string>
+    <string name="rl_no_alarm">❌ Нет будильника с таким номером. Запросите список ещё раз: #ALARMS</string>
+    <string name="rl_not_blocked">❌ Этот номер не заблокирован</string>
+    <string name="rl_help">Команды 5:\n#CONTACTEN, #CONTACT_WIJZIG [ID] [имя] [номер], #CONTACT_WEG [ID], #CONTACT_PLAATS [ID] [1, 2, 3], #CONTACT_SOS [ID] [ON/OFF], #CONTACT_FOTO [ID] [OFF], #WEKKER_WEG [ID], #GEBLOKKEERD, #DEBLOKKEER [номер]</string>
+</resources>

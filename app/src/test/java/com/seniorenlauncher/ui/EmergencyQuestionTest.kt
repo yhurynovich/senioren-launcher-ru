@@ -26,7 +26,7 @@ class EmergencyQuestionTest : UiTest() {
             setNetworkCountryIso(country)
             setSimCountryIso(country)
         }
-        rule.setContent { SeniorenLauncherTheme { DialerContent("", null, emptyList(), emptyList(), {}, {}, {}) } }
+        rule.setContent { SeniorenLauncherTheme { DialerContent("", null, {}, {}, {}) } }
         rule.waitForIdle()
         rule.onNodeWithText(number).tap()
         rule.waitForIdle()

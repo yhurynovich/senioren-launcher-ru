@@ -62,6 +62,15 @@ class SettingsViewModel : ViewModel() {
         viewModelScope.launch { repository.setTalkingClock(!settings.value.talkingClock) }
     }
 
+    /** Off also forgets what was remembered. */
+    fun toggleNotificationHistory() {
+        viewModelScope.launch {
+            val on = !settings.value.notificationHistory
+            repository.setNotificationHistory(on)
+            if (!on) com.seniorenlauncher.service.NotificationHistory.clear(LauncherApp.instance)
+        }
+    }
+
     fun toggleScamProtection() {
         viewModelScope.launch {
             repository.updateSettings { it.copy(scamProtectionEnabled = !it.scamProtectionEnabled) }

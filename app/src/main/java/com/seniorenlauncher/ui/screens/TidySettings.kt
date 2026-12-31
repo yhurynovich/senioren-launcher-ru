@@ -72,6 +72,13 @@ fun TidySettingsGroup(
     settings: AppSettings,
     onToggleTidy: () -> Unit,
     onSetKeepOpenApps: (Set<String>) -> Unit
+) = SettingsGroup(title = i18n(R.string.tidy_title), icon = Icons.Default.CleaningServices) { TidySettingsContent(settings, onToggleTidy, onSetKeepOpenApps) }
+
+@Composable
+fun TidySettingsContent(
+    settings: AppSettings,
+    onToggleTidy: () -> Unit,
+    onSetKeepOpenApps: (Set<String>) -> Unit
 ) {
     val context = LocalContext.current
     val hint: @Composable (String) -> Unit = {
@@ -85,7 +92,7 @@ fun TidySettingsGroup(
     val ai by TidyAi.state.collectAsState()
     var showPicker by remember { mutableStateOf(false) }
 
-    SettingsGroup(title = i18n(R.string.tidy_title), icon = Icons.Default.CleaningServices) {
+    Column {
         SettToggle(i18n(R.string.tidy_toggle), settings.tidyOnScreenOff) { onToggleTidy() }
         hint(i18n(R.string.tidy_hint))
         if (settings.tidyOnScreenOff) {

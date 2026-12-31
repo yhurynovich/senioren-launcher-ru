@@ -193,7 +193,8 @@ fun ContactItem(
             Modifier.padding(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Box(
+            if (contact.photoUri != null) com.seniorenlauncher.ui.components.ContactPhoto(contact.name, contact.photoUri, 56.dp)
+            else Box(
                 Modifier
                     .size(56.dp)
                     .clip(CircleShape)

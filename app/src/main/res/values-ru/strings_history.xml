@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="history_title">Прошлые уведомления</string>
+    <string name="history_setting">Помнить прошлые уведомления</string>
+    <string name="history_hint">От кого и когда, за последние 3 дня и только на этом телефоне. Текст сообщений не сохраняется. При выключении список удаляется.</string>
+    <string name="history_empty">Прошлых уведомлений нет.</string>
+    <string name="history_open">Открыть</string>
+    <string name="history_clear">Очистить список</string>
+    <string name="history_clear_ask">Очистить список прошлых уведомлений? Сами сообщения останутся.</string>
+</resources>

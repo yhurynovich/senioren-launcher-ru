@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_hint">Cerca un\'impostazione</string>
+    <string name="find_clear">Cancella la ricerca</string>
+    <string name="find_nothing">Nessuna impostazione per «%1$s».</string>
+    <string name="find_show_all">Mostra tutte le impostazioni</string>
+    <string name="find_theme">colore colori scuro chiaro nero bianco contrasto aspetto</string>
+    <string name="find_layout">riquadri icone dimensione griglia più grande più piccolo</string>
+    <string name="find_text">carattere caratteri lettere più grande più piccolo leggere</string>
+    <string name="find_night">scuro sera dormire occhi</string>
+    <string name="find_clock">ora voce parlare leggere ad alta voce chiamate perse meteo</string>
+    <string name="find_language">lingua tradurre language</string>
+    <string name="find_home_lock">riquadri spostare bloccare per sbaglio icone</string>
+    <string name="find_arrange">riquadri spostare aggiungere rimuovere ordine contatto persona</string>
+    <string name="find_apps">nascondere mostrare riquadri icone</string>
+    <string name="find_medical">medico dottore malattia allergia gruppo sanguigno medicine pacemaker indirizzo</string>
+    <string name="find_sos">contatto di emergenza famiglia allarme aiuto chi riceve</string>
+    <string name="find_sos_bar">pulsante rosso pulsante di emergenza allarme basso</string>
+    <string name="find_scam">spam truffa frode numeri sconosciuti bloccare pubblicità</string>
+    <string name="find_fall">cadere caduto incidente secondi allarme</string>
+    <string name="find_battery">batteria scarica caricare avviso</string>
+    <string name="find_charging">caricabatterie batteria sera spina</string>
+    <string name="find_xiaomi">autostart avvio xiaomi redmi poco schermata di blocco</string>
+    <string name="find_tg_all">chiamare internet gratis videochiamata</string>
+    <string name="find_tg_abroad">chiamare estero internet gratis</string>
+    <string name="find_auto_answer">rispondere da solo automatico altoparlante stella preferito</string>
+    <string name="find_volume">suoneria suono forte silenzioso muto volume</string>
+    <string name="find_photos">immagini video dati</string>
+    <string name="find_tidy">chiudere app memoria lento pulire</string>
+    <string name="find_remote">aiuto condividere schermo assistenza</string>
+    <string name="find_advanced">permessi autorizzazioni luminosità android sistema predefinito</string>
+    <string name="find_pin">password codice sicurezza</string>
+    <string name="find_nanny">cifrato sicuro assistente comandi</string>
+    <string name="find_setup">di nuovo procedura nuovo proprietario configurare ripristinare</string>
+    <string name="find_file">copia di sicurezza backup nuovo telefono trasferire ripristinare esportare importare</string>
+    <string name="find_history">messaggi notifiche precedenti persi cancellare</string>
+    <string name="find_lock">blocco pin chiudere proteggere</string>
+    <string name="find_update">nuova versione software aggiornare</string>
+    <string name="find_privacy">dati gdpr sicurezza</string>
+    <string name="find_support">donare soldi dare paypal grazie</string>
+</resources>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="file_save">💾 Save the settings to a file</string>
+    <string name="file_load">📂 Load the settings from a file</string>
+    <string name="file_hint">For a new phone, or as a backup. The PIN, the phone\'s own number and the Telegram sign-in are never in the file.</string>
+    <string name="file_what">What do you want to save?</string>
+    <string name="file_what_text">Contacts, medicines, alarms, blocked numbers and medical information are private: anybody with the file can read them.</string>
+    <string name="file_all">Everything</string>
+    <string name="file_only_settings">Only the settings</string>
+    <string name="file_saved">✅ Saved</string>
+    <string name="file_not_saved">The file could not be saved.</string>
+    <string name="file_not_ours">This is not a settings file of this launcher.</string>
+    <string name="file_too_new">This file comes from a newer version. Update the launcher first.</string>
+    <string name="file_load_ask">Replace the settings?</string>
+    <string name="file_load_text">The settings of this phone are replaced by those of %1$s.</string>
+    <string name="file_load_people">These are added if they aren\'t there yet; nothing is removed:</string>
+    <string name="file_count_contacts">👤 Contacts: %1$d (🆘 %2$d)</string>
+    <string name="file_count_meds">💊 Medicines: %1$d</string>
+    <string name="file_count_alarms">⏰ Alarms: %1$d</string>
+    <string name="file_count_blocked">🚫 Blocked numbers: %1$d</string>
+    <string name="file_count_medical">🏥 Medical information</string>
+    <string name="file_replace">Replace</string>
+    <string name="file_loaded">✅ Settings loaded</string>
+    <string name="file_failed">Loading failed. Please check the settings.</string>
+    <string name="file_no_app">📱 Not on this phone, so without a tile: %1$s</string>
+    <string name="file_needs_permission">⚠️ Still needs a permission on this phone: %1$s</string>
+    <string name="file_do_yourself">Still to do by hand: the PIN, the phone\'s own number, Telegram, photos of contacts and alarm sounds.</string>
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_hint">Einstellung suchen</string>
+    <string name="find_clear">Suche leeren</string>
+    <string name="find_nothing">Keine Einstellung zu „%1$s“ gefunden.</string>
+    <string name="find_show_all">Alle Einstellungen zeigen</string>
+    <string name="find_theme">farbe farben dunkel hell schwarz weiß kontrast aussehen</string>
+    <string name="find_layout">kacheln symbole größe raster größer kleiner</string>
+    <string name="find_text">schrift schriftgröße buchstaben größer kleiner lesen</string>
+    <string name="find_night">dunkel abend schlafen augen</string>
+    <string name="find_clock">zeit uhrzeit stimme sprechen vorlesen verpasste anrufe wetter</string>
+    <string name="find_language">sprache übersetzen language</string>
+    <string name="find_home_lock">kacheln verschieben sperren aus versehen symbole</string>
+    <string name="find_arrange">kacheln verschieben hinzufügen entfernen reihenfolge kontakt person</string>
+    <string name="find_apps">ausblenden anzeigen kacheln symbole</string>
+    <string name="find_medical">arzt krankheit allergie blutgruppe medikamente herzschrittmacher adresse</string>
+    <string name="find_sos">notfallkontakt familie alarm hilfe wer bekommt</string>
+    <string name="find_sos_bar">roter knopf notruf notfallknopf alarm unten</string>
+    <string name="find_scam">spam betrug unbekannte nummern anrufer blockieren werbung</string>
+    <string name="find_fall">fallen gestürzt unfall sekunden alarm</string>
+    <string name="find_battery">akku leer laden warnung</string>
+    <string name="find_charging">ladegerät akku abend stecker</string>
+    <string name="find_xiaomi">autostart xiaomi redmi poco sperrbildschirm</string>
+    <string name="find_tg_all">anrufen internet kostenlos videoanruf</string>
+    <string name="find_tg_abroad">anrufen ausland internet kostenlos</string>
+    <string name="find_auto_answer">abheben von selbst automatisch lautsprecher stern favorit</string>
+    <string name="find_volume">klingelton ton laut leise stumm lautstärke</string>
+    <string name="find_photos">bilder videos daten</string>
+    <string name="find_tidy">apps schließen speicher langsam aufräumen</string>
+    <string name="find_remote">hilfe bildschirm teilen fernwartung</string>
+    <string name="find_advanced">berechtigungen helligkeit android system standard</string>
+    <string name="find_pin">passwort code geheimzahl sicherheit</string>
+    <string name="find_nanny">verschlüsselt sicher betreuer helfer befehle</string>
+    <string name="find_setup">neu assistent neuer besitzer einrichten zurücksetzen</string>
+    <string name="find_file">sicherung kopie backup neues telefon übertragen wiederherstellen exportieren importieren</string>
+    <string name="find_history">nachrichten benachrichtigungen früher verpasst löschen</string>
+    <string name="find_lock">sperre pin schließen schützen</string>
+    <string name="find_update">neue version software aktualisieren</string>
+    <string name="find_privacy">daten dsgvo datenschutz sicherheit</string>
+    <string name="find_support">spenden geld geben paypal danke</string>
+</resources>

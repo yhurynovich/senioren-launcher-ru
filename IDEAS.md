@@ -31,61 +31,6 @@ against the screen counts as a tap.
   need fast taps.
 - From SeniorPhone.
 
-## Settings
-
-### Save and load the settings as a file
-
-For a new phone, or to set up a second one the same way: save all settings to a
-file, and load them again.
-
-- Android's own file picker (`ACTION_CREATE_DOCUMENT` / `ACTION_OPEN_DOCUMENT`), so
-  no storage permission. JSON with a version number.
-- Ask before replacing the current settings.
-- Never put the PIN in the file. Leave out what belongs to one phone (its own
-  number, the Telegram sign-in).
-- Afterwards, list what could not be restored, such as an app on Home that isn't
-  installed here.
-- Decide whether contacts, medication and alarms go along: useful, but private.
-- From SeniorPhone.
-
-### Search in the settings
-
-Settings is one long page with nine groups and about 25 rows. A helper who looks
-for one of them has to scroll past all of it, on a phone with very large text.
-
-- A search field at the top of Settings: type a word, and only the rows that
-  match stay, still under their group's title. Clearing it shows everything again.
-- Search the row's name, its group and the explanation under it, without looking
-  at capitals or accents ("telefono" finds "teléfono").
-- Extra search words per setting, in all languages, because people use other
-  words than the label: "font" or "letters" for the text size, "spam" for the
-  anti-scam filter, "ringtone" for the ring volume.
-- Also find what is one step further: SOS contacts, medical info, Advanced
-  settings, changing the PIN.
-- The rows are written straight into `SettingsScreen.kt` now. They first have to
-  become a list with a name, search words and content per setting; then a test can
-  check that every setting can be found in every language.
-- Nothing found: say so, and offer to show all settings.
-
-## Notifications
-
-### Notification history
-
-Keep a list of the notifications that came in, so the senior (or a helper)
-can see later what they missed, also after a notification was swiped away
-by accident or cleared with `#NOTIFICATIES_WEG`.
-
-- Something to start from: `service/NotificationListener.kt` already sees
-  every notification posted and removed, but only counts them (for the
-  badges on the home tiles); nothing is kept.
-- Show it as a simple screen: newest first, app name, sender, time, and a
-  big "Open" button that does what the notification would have done.
-- Keep it short (a few days, or the last 50) and on the phone only. Message
-  texts are private: decide whether to keep the text, or only "a message
-  from X".
-- Android has its own notification history (Settings > Notifications), but
-  it is hard to find and off by default.
-
 ## Speech
 
 ### Voice commands
@@ -114,16 +59,6 @@ Notes from the Darkaxt fork, which did this in Spanish:
 
 ## Calls
 
-### The number pad suggests the contact
-
-While a number is typed, show whose it is as soon as only one contact fits (from 4
-digits on). A tap fills in the rest.
-
-- Today the pad names only favourites, and only for a complete number
-  (`matchedContact` in `PhoneScreen.kt`).
-- Compare the number with and without the country code (`util/PhoneMatch.kt`).
-- From SeniorPhone.
-
 ### WhatsApp video call button
 
 For families who use WhatsApp rather than Telegram: a "Video call" button on a
@@ -136,42 +71,3 @@ contact that starts a WhatsApp video call.
   so a tap never does nothing.
 - Works like `util/TelegramCalls.kt`, which uses Telegram's contact rows.
 - From the Darkaxt fork (`util/WhatsAppActions.kt` on `cover-and-voice`).
-
-## Nanny (caregiver app)
-
-### Several seniors' phones (profiles)
-
-The Nanny app looks after one phone: `SeniorState` has one `phoneNumber`, one
-`pin`, one `channel` (SMS or Telegram) and the last status (battery, volume,
-location...). A helper who looks after both parents, or two grandparents, has
-to change the number and PIN every time.
-
-- A profile for each senior's phone: a name (and photo), its own number, PIN,
-  channel and last status.
-- A switcher at the top of every screen ("Mum" / "Dad"), with the current one
-  always shown, so a command never goes to the wrong phone.
-- Replies: find the profile by the sender's number (SMS) or Telegram chat and
-  update that one, also when another one is on screen. Notifications (🆘, PIN
-  changed) name the senior.
-- On update, the current settings become the first profile.
-- Maybe an overview of all phones: battery and when each last answered.
-
-### Contacts tab: manage the senior's lists from a distance
-
-A tab in Nanny with what is on the senior's phone, to change without visiting:
-
-- Contacts: see, add, change, remove and reorder them, choose who gets the SOS,
-  and set a photo.
-- Alarms: see and remove them (today they can only be added and listed).
-- Blocked numbers: see them and unblock (today a number can only be blocked).
-
-Needs new launcher commands. Today there are `#CONTACT` (add) and
-`#VERWIJDER_CONTACT` (remove), `#BLOKKEER`, `#WEKKER` and `#WEKKERS_LIJST`.
-
-- Lists need a reply that Nanny can read in any language, with an id for each
-  entry: two contacts can share a name or a number.
-- A long list takes several SMS, and the launcher runs at most 20 commands an
-  hour. Photos can't go by SMS at all, so they need Telegram.
-- Removing something, or changing who gets the SOS, should ask first.
-- From the Darkaxt fork of Nanny (branch `cover-and-voice`), which does this
-  through its own server.
