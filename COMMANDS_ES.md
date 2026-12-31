@@ -190,7 +190,7 @@ Para gestionar los contactos a distancia.
 | **`#CONTACTEN`** | Todos los contactos, cada uno con su propio número (ID), 🆘 si recibe el SOS y 📷 si tiene foto. Las listas largas llegan en varios mensajes. | Dos contactos pueden llamarse igual: los comandos siguientes usan el ID. |
 | **`#CONTACT_WIJZIG [ID] [nombre] [número]`** | Cambia el nombre y el número. | *`#CONTACT_WIJZIG 12 Juan 612345678`* |
 | **`#CONTACT_WEG [ID]`** | Quita el contacto. | *`#CONTACT_WEG 12`* |
-| **`#CONTACT_PLAATS [ID] [1, 2, 3…]`** | Mueve el contacto a ese puesto de la lista. | *`#CONTACT_PLAATS 12 1`* |
+| **`#CONTACT_PLAATS [ID] [1, 2, 3…]`** | Mueve el contacto a ese puesto de la lista. En la pantalla Teléfono, las personas a las que más se llama siguen yendo primero. | *`#CONTACT_PLAATS 12 1`* |
 | **`#CONTACT_SOS [ID] [ON/OFF]`** | Elige quién recibe el SOS. Solo cifrado (app Nanny) o por Telegram. | *`#CONTACT_SOS 12 ON`* |
 | **`#CONTACT_FOTO [ID]`** | Como texto de una foto enviada por Telegram: la foto del contacto. Con `OFF` detrás, también por SMS: quita la foto. | *`#1234 #CONTACT_FOTO 12`* |
 | **`#WEKKER_WEG [ID]`** | Quita una alarma; `#WEKKERS_LIJST` muestra el ID detrás de cada una. | *`#WEKKER_WEG 7`* |

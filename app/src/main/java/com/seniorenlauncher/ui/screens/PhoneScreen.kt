@@ -83,7 +83,19 @@ import kotlinx.coroutines.withContext
 import com.seniorenlauncher.ui.components.tapGuard
 import java.util.*
 
-data class DeviceContact(val name: String, val number: String, val photoUri: String? = null, val isMe: Boolean = false)
+/** [onlyHere]: not in the phone's address book, only in the launcher's own contacts. */
+data class DeviceContact(val name: String, val number: String, val photoUri: String? = null, val isMe: Boolean = false, val onlyHere: Boolean = false)
+
+/**
+ * The phone's address book and the launcher's [own] contacts (also those a caregiver added from a distance), each number
+ * once. The own name and photo win: that is what the caregiver chose for this phone.
+ */
+fun withOwnContacts(device: List<DeviceContact>, own: List<QuickContact>): List<DeviceContact> {
+    val byKey = own.filter { callKey(it.phoneNumber).isNotEmpty() }.associateBy { callKey(it.phoneNumber) }
+    val known = device.map { callKey(it.number) }.toSet()
+    return device.map { d -> byKey[callKey(d.number)]?.takeIf { !d.isMe }?.let { d.copy(name = it.name, photoUri = it.photoUri ?: d.photoUri) } ?: d } +
+        byKey.filterKeys { it !in known }.values.map { DeviceContact(it.name, it.phoneNumber, it.photoUri, onlyHere = true) }
+}
 
 @Composable
 fun PhoneScreen(onNavigate: (String) -> Unit, onBack: () -> Unit, settingsVm: SettingsViewModel = viewModel()) {
@@ -153,6 +165,8 @@ fun PhoneScreen(onNavigate: (String) -> Unit, onBack: () -> Unit, settingsVm: Se
             DialLookup(favorieten.map { it.name to it.phoneNumber } + allContacts.map { it.name to it.number }, PhoneMatch.countryIso(localContext))
         }
     }
+
+    val people = remember(allContacts, favorieten) { withOwnContacts(allContacts, favorieten) }
 
     // Recents: a tap on a person opens them; Back then goes to the list, not Home.
     var openedPerson by rememberSaveable { mutableStateOf<String?>(null) }
@@ -275,14 +289,14 @@ fun PhoneScreen(onNavigate: (String) -> Unit, onBack: () -> Unit, settingsVm: Se
                                 }
                             )
                             PhoneTab.Recents -> RecentsList(
-                                contacts = allContacts,
+                                contacts = people,
                                 opened = openedPerson,
                                 onOpen = { openedPerson = it },
                                 onCall = { number -> makeDirectCall(localContext, number) }
                             )
                             PhoneTab.MostUsed, PhoneTab.Contacts -> AllContactsList(
                                 favorieten = favorieten,
-                                initialContacts = allContacts,
+                                initialContacts = people,
                                 myNumber = settings.userPhoneNumber,
                                 callCounts = callCounts,
                                 sort = if (tab == PhoneTab.MostUsed) ContactSort.MostUsed else ContactSort.Alphabetical,
@@ -639,6 +653,8 @@ fun AllContactsList(
 ) {
     var searchQuery by remember { mutableStateOf("") }
     val context = LocalContext.current
+    // Nobody called yet: the launcher's own contacts first, in the order the caregiver gave them.
+    val places = remember(favorieten) { favorieten.withIndex().associate { (i, c) -> callKey(c.phoneNumber) to i } }
 
     val filteredContacts = initialContacts.filter { 
         it.name.contains(searchQuery, ignoreCase = true) || isNumberMatch(it.number, searchQuery)
@@ -649,6 +665,7 @@ fun AllContactsList(
             ContactSort.MostUsed -> list.sortedWith(
                 compareByDescending<DeviceContact> { it.isMe }
                     .thenByDescending { callCounts[callKey(it.number)] ?: 0 }
+                    .thenBy { places[callKey(it.number)] ?: Int.MAX_VALUE }
                     .thenBy { it.name.lowercase() }
             )
         }
@@ -692,11 +709,14 @@ fun AllContactsList(
 
         LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(bottom = 24.dp)) {
             items(filteredContacts) { contact ->
-                val isFav = favorieten.any { isNumberMatch(it.phoneNumber, contact.number) }
+                val own = favorieten.firstOrNull { isNumberMatch(it.phoneNumber, contact.number) }
+                // Taking the star away removes the launcher's contact. One tap must not remove somebody who gets the SOS,
+                // or who is only in the launcher: that is done under Settings or from a distance.
+                val fixed = own?.isSosContact == true || contact.onlyHere
                 ContactListItem(
                     contact = contact,
-                    isFavorite = isFav,
-                    onToggleFavorite = { onToggleFavorite(contact) },
+                    isFavorite = own != null,
+                    onToggleFavorite = if (fixed) null else { { onToggleFavorite(contact) } },
                     onClick = { onContactSelected(contact.number) }
                 )
             }
@@ -705,7 +725,7 @@ fun AllContactsList(
 }
 
 @Composable
-fun ContactListItem(contact: DeviceContact, isFavorite: Boolean, onToggleFavorite: () -> Unit, onClick: () -> Unit) {
+fun ContactListItem(contact: DeviceContact, isFavorite: Boolean, onToggleFavorite: (() -> Unit)?, onClick: () -> Unit) {
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
     val scale by animateFloatAsState(
@@ -745,7 +765,7 @@ fun ContactListItem(contact: DeviceContact, isFavorite: Boolean, onToggleFavorit
                 WholeWordsText(contact.name, if (tight) 20f else 22f, MaterialTheme.colorScheme.onSurface, weight = FontWeight.Black)
                 FittedWord(contact.number, 16f, MaterialTheme.colorScheme.onSurfaceVariant, weight = FontWeight.Normal)
             }
-            IconButton(onClick = onToggleFavorite, modifier = Modifier.size(width = if (tight) 44.dp else 56.dp, height = 56.dp)) {
+            IconButton(onClick = { onToggleFavorite?.invoke() }, enabled = onToggleFavorite != null, modifier = Modifier.size(width = if (tight) 44.dp else 56.dp, height = 56.dp)) {
                 Icon(
                     imageVector = if (isFavorite) Icons.Default.Star else Icons.Default.StarBorder,
                     contentDescription = null,

@@ -34,7 +34,7 @@ Para gestionar el teléfono a distancia, su número debe estar reconocido como c
 ### Paso a paso:
 1.  **Abra los contactos:** en la pantalla de la persona mayor, toque el botón **«Contactos»**.
 2.  **Añada un contacto:** añádase a usted (o edite su contacto si ya existe).
-3.  **Marque la estrella:** compruebe que está marcado como **favorito / contacto SOS** (normalmente, tocando la estrella junto al nombre).
+3.  **Marque la estrella:** compruebe que está marcado como **favorito / contacto SOS** (normalmente, tocando la estrella junto al nombre). La estrella de un contacto SOS no se puede quitar por accidente con un toque: cámbielo en Ajustes o a distancia.
 4.  **Reconocimiento del número:** escriba su número. Se reconocen las formas local e internacional del mismo número, pero debe coincidir el número **completo** (no solo las últimas cifras):
     *   Local: `612345678` (un número del país de la tarjeta SIM de la persona mayor)
     *   Internacional: `+34612345678` o `0034612345678` (use siempre esta forma para un número de otro país)

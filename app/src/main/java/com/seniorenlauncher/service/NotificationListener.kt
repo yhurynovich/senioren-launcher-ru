@@ -56,7 +56,7 @@ class NotificationListener : NotificationListenerService() {
         val notifications: StateFlow<Map<String, Int>> = _notifications
 
         /** Official Telegram clients that ring for the same account as the launcher's built-in Telegram. */
-        private val TELEGRAM_APPS = setOf(
+        val TELEGRAM_APPS = setOf(
             "org.telegram.messenger", "org.telegram.messenger.web", "org.telegram.messenger.beta", "org.thunderdog.challegram"
         )
 

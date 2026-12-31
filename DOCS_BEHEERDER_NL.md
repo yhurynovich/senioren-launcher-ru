@@ -32,7 +32,7 @@ Om de telefoon op afstand te kunnen beheren, moet uw nummer herkend worden als e
 ### Stappenplan voor installatie:
 1.  **Open Contacten:** Tik op het scherm van de senior op de knop **"Contacten"**.
 2.  **Contact toevoegen:** Voeg uzelf toe (of bewerk uw bestaande contact).
-3.  **Ster-markering:** Zorg dat u bent gemarkeerd als een **Favoriet/SOS contact** (meestal door op het sterretje bij de naam te tikken). 
+3.  **Ster-markering:** Zorg dat u bent gemarkeerd als een **Favoriet/SOS contact** (meestal door op het sterretje bij de naam te tikken). De ster van een SOS-contact kan niet per ongeluk worden weggetikt: dat wijzigt u bij Instellingen of op afstand.
 4.  **Nummerherkenning:** Voer uw nummer in. Lokale en internationale schrijfwijzen van hetzelfde nummer worden herkend, maar het **hele** nummer moet kloppen (niet alleen de laatste cijfers):
     *   Lokaal: `0487123456` (een nummer uit het land van de simkaart van de senior)
     *   Internationaal: `+32487123456` of `0032487123456` (gebruik dit altijd voor een nummer uit een ander land)

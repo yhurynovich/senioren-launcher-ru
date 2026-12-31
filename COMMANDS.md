@@ -189,7 +189,7 @@ Manage the contact list remotely.
 | **`#CONTACTEN`** | All contacts, each with a number of its own (ID), 🆘 for those who get the SOS and 📷 for those with a photo. Long lists come in several messages. | Two contacts can have the same name: the commands below use the ID. |
 | **`#CONTACT_WIJZIG [ID] [name] [nr]`** | Changes the name and the number. | *Example: `#CONTACT_WIJZIG 12 John 0611223344`* |
 | **`#CONTACT_WEG [ID]`** | Removes the contact. | *Example: `#CONTACT_WEG 12`* |
-| **`#CONTACT_PLAATS [ID] [1, 2, 3…]`** | Moves the contact to this place in the list. | *Example: `#CONTACT_PLAATS 12 1`* |
+| **`#CONTACT_PLAATS [ID] [1, 2, 3…]`** | Moves the contact to this place in the list. On the Phone screen, people who are called often still come first. | *Example: `#CONTACT_PLAATS 12 1`* |
 | **`#CONTACT_SOS [ID] [ON/OFF]`** | Chooses who gets the SOS. Only encrypted (Nanny app) or over Telegram. | *Example: `#CONTACT_SOS 12 ON`* |
 | **`#CONTACT_FOTO [ID]`** | As the caption of a photo sent over Telegram: the picture of the contact. With `OFF` behind it, also by SMS: takes the photo away. | *Example: `#1234 #CONTACT_FOTO 12`* |
 | **`#WEKKER_WEG [ID]`** | Removes an alarm; `#WEKKERS_LIJST` shows the ID behind each one. | *Example: `#WEKKER_WEG 7`* |

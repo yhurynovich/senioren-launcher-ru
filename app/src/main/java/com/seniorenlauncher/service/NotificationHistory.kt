@@ -2,11 +2,13 @@ package com.seniorenlauncher.service
 
 import android.content.Context
 import android.util.Log
+import com.seniorenlauncher.BuildConfig
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
+import kotlin.math.abs
 
 /** One notification that came in: which app, from whom ([title]) and when. Never what it said. */
 data class PastNotification(val key: String, val packageName: String, val title: String, val time: Long)
@@ -31,8 +33,15 @@ object NotificationHistory {
     /** The list after [new] came in. */
     internal fun with(list: List<PastNotification>, new: PastNotification, now: Long): List<PastNotification> {
         val again = list.any { it.key == new.key && it.title == new.title && new.time - it.time < SAME_MS }
-        return fresh(if (again || new.title.isBlank()) list else (list + new).sortedByDescending { it.time }, now)
+        if (again || new.title.isBlank()) return fresh(list, now)
+        // The official Telegram app tells about the launcher's own Telegram messages too: only the launcher's is listed.
+        val twin = list.firstOrNull { it.title == new.title && abs(new.time - it.time) < SAME_MS && (isTwin(it, new) || isTwin(new, it)) }
+        if (twin != null && isTwin(new, twin)) return fresh(list, now)
+        return fresh((list - setOfNotNull(twin) + new).sortedByDescending { it.time }, now)
     }
+
+    /** [a] can be the Telegram app's notification of the message in the launcher's [b]. */
+    private fun isTwin(a: PastNotification, b: PastNotification) = a.packageName in NotificationListener.TELEGRAM_APPS && b.packageName == BuildConfig.APPLICATION_ID
 
     private fun fresh(list: List<PastNotification>, now: Long) = list.filter { now - it.time < KEEP_MS }.take(MAX)
 

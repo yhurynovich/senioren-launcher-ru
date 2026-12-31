@@ -22,6 +22,14 @@ internal object TgMedia {
     private val IMAGE_MIMES = setOf("image/jpeg", "image/jpg", "image/png", "image/webp", "image/gif", "image/bmp", "image/heic", "image/heif")
     private val STILL_FORMATS = setOf("thumbnailFormatJpeg", "thumbnailFormatPng", "thumbnailFormatWebp", "thumbnailFormatGif")
 
+    /** A photo to send, from a local file. TDLib wants the file inside an inputPhoto, or it refuses the message. */
+    fun photoMessage(path: String): JSONObject {
+        fun obj(type: String) = JSONObject().put("@type", type)
+        return obj("inputMessagePhoto")
+            .put("photo", obj("inputPhoto").put("photo", obj("inputFileLocal").put("path", path)).put("width", 0).put("height", 0))
+            .put("caption", obj("formattedText").put("text", ""))
+    }
+
     /** The picture to show for a message's content, or null when it has none. */
     fun pictureOf(content: JSONObject?): Picture? {
         if (content == null) return null

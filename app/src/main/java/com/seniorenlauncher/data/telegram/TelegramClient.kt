@@ -560,10 +560,7 @@ object TelegramClient {
     /** Sends a photo (a local file) to a chat. */
     fun sendPhoto(chatId: Long, path: String) {
         send(obj("sendMessage").put("chat_id", chatId).put(
-            "input_message_content", obj("inputMessagePhoto")
-                .put("photo", obj("inputFileLocal").put("path", path))
-                .put("width", 0).put("height", 0)
-                .put("caption", obj("formattedText").put("text", ""))
+            "input_message_content", TgMedia.photoMessage(path)
         ), errorHandler())
     }
 

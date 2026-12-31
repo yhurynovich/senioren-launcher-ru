@@ -211,7 +211,7 @@ Beheer de contactenlijst op afstand.
 | **`#CONTACTEN`** | Alle contacten, elk met een eigen nummer (ID), 🆘 bij wie de SOS krijgt en 📷 bij wie een foto heeft. Een lange lijst komt in meerdere berichten. |
 | **`#CONTACT_WIJZIG [ID] [naam] [nr]`** | Wijzigt de naam en het nummer. *Voorbeeld: `#CONTACT_WIJZIG 12 Jan 0611223344`* |
 | **`#CONTACT_WEG [ID]`** | Verwijdert het contact. *Voorbeeld: `#CONTACT_WEG 12`* |
-| **`#CONTACT_PLAATS [ID] [1, 2, 3…]`** | Zet het contact op deze plaats in de lijst. *Voorbeeld: `#CONTACT_PLAATS 12 1`* |
+| **`#CONTACT_PLAATS [ID] [1, 2, 3…]`** | Zet het contact op deze plaats in de lijst. In het scherm Telefoon staan mensen die vaak gebeld worden nog steeds bovenaan. *Voorbeeld: `#CONTACT_PLAATS 12 1`* |
 | **`#CONTACT_SOS [ID] [AAN/UIT]`** | Kiest wie de SOS krijgt. Alleen versleuteld (Nanny-app) of via Telegram. *Voorbeeld: `#CONTACT_SOS 12 AAN`* |
 | **`#CONTACT_FOTO [ID]`** | Als bijschrift bij een foto via Telegram: de foto van het contact. Met `UIT` erachter, ook per sms: haalt de foto weg. *Voorbeeld: `#1234 #CONTACT_FOTO 12`* |
 | **`#WEKKER_WEG [ID]`** | Verwijdert een wekker; `#WEKKERS_LIJST` toont het ID achter elke wekker. |

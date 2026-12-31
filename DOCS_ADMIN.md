@@ -34,7 +34,7 @@ To manage the phone remotely, your number must be recognised as an authorised SO
 ### Step-by-step:
 1.  **Open Contacts:** on the senior's screen, tap the **"Contacts"** button.
 2.  **Add a contact:** add yourself (or edit your existing contact).
-3.  **Star marking:** make sure you are marked as a **Favourite / SOS contact** (usually by tapping the star next to the name).
+3.  **Star marking:** make sure you are marked as a **Favourite / SOS contact** (usually by tapping the star next to the name). The star of an SOS contact can't be tapped away by accident: change it under Settings or from a distance.
 4.  **Number recognition:** enter your number. Local and international ways of writing the same number are recognised, but the **whole** number must match (not just the last digits):
     *   Local: `0487123456` (a number from the country of the senior's SIM card)
     *   International: `+32487123456` or `0032487123456` (always use this for a number from another country)

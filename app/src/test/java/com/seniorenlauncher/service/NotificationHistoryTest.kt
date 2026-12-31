@@ -42,6 +42,17 @@ class NotificationHistoryTest : ReceiverTest() {
         assertEquals("without a name", 2, NotificationHistory.with(list, from(" "), now).size)
     }
 
+    @Test fun aTelegramMessageIsListedOnce() {
+        val own = PastNotification("a", app.packageName, "Anna", now)
+        val official = PastNotification("b", "org.telegram.messenger", "Anna", now + 2000)
+        assertEquals("the official app second", listOf(own), NotificationHistory.with(listOf(own), official, now))
+        assertEquals("the official app first", listOf(own), NotificationHistory.with(listOf(official), own, now))
+        assertEquals("only the official app", listOf(official), NotificationHistory.with(emptyList(), official, now))
+        assertEquals("another sender", 2, NotificationHistory.with(listOf(own), official.copy(title = "Bram"), now).size)
+        assertEquals("another app", 2, NotificationHistory.with(listOf(own), official.copy(packageName = "com.whatsapp"), now).size)
+        assertEquals("two minutes later", 2, NotificationHistory.with(listOf(own), official.copy(time = now + 120_000), now + 120_000).size)
+    }
+
     @Test fun threeDaysAndFiftyAtMost() {
         NotificationHistory.add(app, from("Old", now), now)
         NotificationHistory.load(app, now + NotificationHistory.KEEP_MS + 1)
