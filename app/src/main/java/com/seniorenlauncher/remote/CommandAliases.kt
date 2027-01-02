@@ -46,6 +46,7 @@ object CommandAliases {
         "#BLOKKEER" to listOf("#BLOCK", "#BLOQUER", "#BLOQUEAR"),
         "#SCHERM_TIJD" to listOf("#SCREEN_TIMEOUT", "#DELAI_ECRAN", "#TIEMPO_PANTALLA"),
         "#SOS_NU" to listOf("#SOS_NOW", "#SOS_MAINTENANT", "#SOS_AHORA"),
+        "#SOS_STOP" to listOf("#STOP_SOS", "#ARRETER_SOS", "#PARAR_SOS"),
         "#SOS_BALK" to listOf("#SOS_BAR", "#BARRE_SOS", "#BARRA_SOS"),
         "#VAL" to listOf("#FALL", "#CHUTE", "#CAIDA"),
         "#ACCU" to listOf("#BATTERY_SMS", "#SMS_BATTERIE", "#SMS_BATERIA"),

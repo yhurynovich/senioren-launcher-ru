@@ -95,7 +95,7 @@ object RemoteCommands {
     /** Every command that changes something on the phone: needs the PIN. */
     private val WITH_PIN = listOf(
         "#SPEAKER", "#WIFI", "#BT", "#BLUETOOTH", "#STIL", "#UPDATE_CHECK", "#LETTER", "#THEMA",
-        "#VERWIJDER_CONTACT", "#NOTIFICATIES_WEG", "#VEILIG", "#BLOKKEER", "#SCHERM_TIJD", "#SOS_NU", "#SOS_BALK",
+        "#VERWIJDER_CONTACT", "#NOTIFICATIES_WEG", "#VEILIG", "#BLOKKEER", "#SCHERM_TIJD", "#SOS_NU", "#SOS_STOP", "#SOS_BALK",
         "#VAL", "#ACCU", "#HOME_SLOT", "#RESTART", "#UPGRADE", "#VOLUME_MEDIA", "#RADIO_STOP", "#OPEN", "#WEKKER", "#MEDICIJN", "#VOORRAAD",
         "#AGENDA", "#BERICHT", "#CONTACT", "#GEBLOKKEERD", "#DEBLOKKEER", "#HELDER", "#VOLUME_VAST", "#VOLUME", "#SLOT", "#PIN"
     )
@@ -227,6 +227,7 @@ object RemoteCommands {
                 cmdUpper.startsWith("#SCHERM_TIJD") -> results.add(processScreenTimeout(context, cmd))
                 cmdUpper.startsWith("#LAATSTE_OPROEP") -> results.add(processLastCall(context))
                 cmdUpper.startsWith("#SOS_NU") -> results.add(processForceSos(context))
+                cmdUpper.startsWith("#SOS_STOP") -> results.add(processStopSos(context, contact))
                 cmdUpper.startsWith("#SOS_BALK") -> results.add(processSosBar(cmdUpper))
                 cmdUpper.startsWith("#VAL") -> results.add(processFallDetection(context, cmdUpper))
                 cmdUpper.startsWith("#ACCU") -> results.add(processBatterySms(cmdUpper))
@@ -602,6 +603,10 @@ object RemoteCommands {
         context.startService(Intent(context, SOSService::class.java))
         return i18n(R.string.rc_sos_started)
     }
+
+    /** "#SOS_STOP": everyone who got the alarm, and the senior, are told who stopped it. */
+    private fun processStopSos(context: Context, contact: QuickContact): String =
+        i18n(if (SOSService.stopRemotely(context, contact.name.ifBlank { contact.phoneNumber })) R.string.rc_sos_stopped else R.string.rc_sos_none)
 
     private fun processRestart(context: Context): String {
         val intent = com.seniorenlauncher.util.NavIntents.main(context).apply {

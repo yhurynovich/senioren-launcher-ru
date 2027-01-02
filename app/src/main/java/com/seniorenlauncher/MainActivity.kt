@@ -175,6 +175,7 @@ class MainActivity : ComponentActivity() {
                 val sosFailed = sosStatus as? com.seniorenlauncher.service.SosStatus.Failed
                 val caregiverAlert by com.seniorenlauncher.util.CaregiverAlarm.alert.collectAsState()
                 val cgAlert = caregiverAlert
+                val sosStopped = sosStatus as? com.seniorenlauncher.service.SosStatus.Stopped
                 val askStop = sosStatus as? com.seniorenlauncher.service.SosStatus.AskStop
                 // These screens come up by themselves, right under a finger that was tapping something else. The
                 // launcher's own screens and the setup wizard guard themselves.
@@ -182,6 +183,7 @@ class MainActivity : ComponentActivity() {
                     askStop != null -> "ask_stop"
                     cgAlert != null -> "caregiver"
                     sosFailed != null -> "sos_failed"
+                    sosStopped != null -> "sos_stopped"
                     triggerLabel != null -> "alarm $alarmId $triggerLabel"
                     else -> null
                 }
@@ -208,6 +210,8 @@ class MainActivity : ComponentActivity() {
                             reason = sosFailed.reason,
                             onClose = { com.seniorenlauncher.service.SOSService.clearStatus() }
                         )
+                    } else if (sosStopped != null && !isFallDetected && triggerLabel == null && currentCall == null) {
+                        com.seniorenlauncher.ui.screens.SosStoppedScreen(sosStopped.by) { com.seniorenlauncher.service.SOSService.clearStatus() }
                     } else if (isFallDetected) {
                         FallDetectionDialog(
                             seconds = settings.fallSeconds,

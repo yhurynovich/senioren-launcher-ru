@@ -78,6 +78,7 @@ Cada comando funciona también con un nombre en español (a partir de la versió
 | `#BLOKKEER` | `#BLOQUEAR` |
 | `#SCHERM_TIJD` | `#TIEMPO_PANTALLA` |
 | `#SOS_NU` | `#SOS_AHORA` |
+| `#SOS_STOP` | `#PARAR_SOS` |
 | `#SOS_BALK` | `#BARRA_SOS` |
 | `#RESTART` | `#REINICIAR` |
 | `#RADIO_STOP` | `#PARAR_RADIO` |
@@ -106,6 +107,7 @@ Lo más importante para la seguridad de la persona mayor y la ayuda inmediata.
 |:---|:---|:---|
 | **`#WAAR`** | Devuelve un enlace de Google Maps con la ubicación GPS actual. | Si la persona se ha perdido o no aparece el teléfono. |
 | **`#SOS_NU`** | Inicia directamente todo el procedimiento de emergencia (SMS + llamadas a todos los contactos SOS). | Emergencia grave en la que la persona no puede pulsar el botón. |
+| **`#SOS_STOP`** | Detiene un SOS en curso: no hay más mensajes ni llamadas. Una llamada que todavía suena se corta; una conversación continúa. Todos los que recibieron la alarma saben quién la detuvo, y la persona mayor lo ve en la pantalla. | La ayuda ya ha llegado, o fue un error y la persona no puede tocar «Estoy bien». |
 | **`#SOS_BALK [ON/OFF]`** | Muestra u oculta la barra SOS roja de la parte inferior de la pantalla de inicio. Mientras está oculta, el botón 🆘 sigue en la pantalla de inicio. | Si siempre hay alguien cerca y la barra se pulsa por error. |
 | **`#VAL [ON/OFF] [10-120]`** | Activa o desactiva la detección de caídas y fija cuántos segundos tiene la persona para responder tras una caída antes de que salte la alarma. *Ejemplos: `#VAL ON`, `#VAL 45`, `#VAL ON 45`* La respuesta también avisa si está activada pero no puede funcionar, por ejemplo porque falta el permiso. | La persona se cae más a menudo o necesita más tiempo para responder. |
 | **`#ACCU ON/OFF`** | El SMS a los contactos SOS cuando la batería baja del 15 %. | Quiere saber (o ya no) que hay que cargar el teléfono. |

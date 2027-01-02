@@ -79,6 +79,7 @@ From version 1.5, every command also works under an English or a French name; th
 | `#BLOKKEER` | `#BLOCK` | `#BLOQUER` |
 | `#SCHERM_TIJD` | `#SCREEN_TIMEOUT` | `#DÉLAI_ÉCRAN` |
 | `#SOS_NU` | `#SOS_NOW` | `#SOS_MAINTENANT` |
+| `#SOS_STOP` | `#STOP_SOS` | `#ARRETER_SOS` |
 | `#SOS_BALK` | `#SOS_BAR` | `#BARRE_SOS` |
 | `#RESTART` | `#RESTART` | `#REDÉMARRER` |
 | `#RADIO_STOP` | `#RADIO_STOP` | `#ARRÊT_RADIO` |
@@ -105,6 +106,7 @@ Crucial for the senior's safety and immediate assistance.
 |:---|:---|:---|
 | **`#WAAR`** | Sends back a Google Maps link with the current GPS location. | Use this if the senior is lost or the phone is missing. |
 | **`#SOS_NU`** | Directly starts the full emergency procedure (SMS + calling all SOS contacts). | Acute emergency where the senior cannot press the button. |
+| **`#SOS_STOP`** | Stops an SOS that is under way: no more messages or calls. A call that is still ringing ends; a conversation goes on. Everyone who got the alarm is told who stopped it, and the senior sees it on the screen. | Help is already there, or it was a mistake and the senior can't tap "I'm safe". |
 | **`#SOS_BALK [ON/OFF]`** | Shows or hides the red SOS bar at the bottom of the home screen. While it is hidden, the 🆘 tile stays on the home screen. | Someone is always nearby and the bar gets pressed by accident. |
 | **`#VAL [ON/OFF] [10-120]`** | Switches fall detection on or off, and sets how many seconds the senior has to answer after a fall before the alarm starts. *Examples: `#VAL ON`, `#VAL 45`, `#VAL ON 45`* The reply also says when it is on but can't work, for example because the phone's permission is missing. | Someone falls more often, or needs more time to answer. |
 | **`#ACCU ON/OFF`** | The SMS to the SOS contacts when the battery drops below 15%. | You want to know, or no longer want to know, that the phone needs charging. |

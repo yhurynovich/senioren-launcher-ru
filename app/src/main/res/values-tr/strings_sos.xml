@@ -30,4 +30,7 @@
     <string name="sos_perm_location">konum</string>
     <string name="sos_perm_sms">SMS</string>
     <string name="sos_perm_call">arama</string>
+    <string name="sos_stopped_title">%1$s SOS\'u durdurdu</string>
+    <string name="sos_stopped_text">Artık kimse aranmıyor. Hâlâ yardıma ihtiyacınız var mı? SOS\'a yeniden basın.</string>
+    <string name="sos_stopped_msg">SOS, %1$s tarafından durduruldu. Telefon artık aramıyor.</string>
 </resources>

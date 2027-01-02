@@ -110,6 +110,22 @@ class SettingsFileTest : ReceiverTest() {
         }
     }
 
+    /** A file without people must not clear the people from Home, and one with them must not take their photos. */
+    @Test fun peopleStayOnHome() {
+        fill()
+        val anna = ContactTile("Anna", "+31612345678", "content://photo/1").encode()
+        runBlocking { app.settingsRepository.updateSettings { it.copy(visibleApps = it.visibleApps + "contact_5") } }
+        for (people in listOf(false, true)) {
+            load(file(people))
+            assertEquals("people $people", mapOf("contact_5" to anna), settings.appMappings)
+            assertTrue("people $people", "contact_5" in settings.visibleApps && "contact_5" in settings.appOrder)
+        }
+        // The same person under another id, as in a file from another phone: one tile.
+        load(file(true).replace("contact_5", "contact_9"))
+        assertEquals(mapOf("contact_9" to anna), settings.appMappings)
+        assertEquals(setOf("contact_9"), settings.visibleApps.filter(ContactTile::isId).toSet())
+    }
+
     @Test fun whatNeedsAPermissionIsTold() {
         val text = JSONObject(file(false)).apply { getJSONObject("settings").put("fallDetectionEnabled", true).put("tidyOnScreenOff", true) }.toString()
         val todo = load(text)

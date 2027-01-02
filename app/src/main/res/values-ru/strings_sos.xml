@@ -30,4 +30,7 @@
     <string name="sos_perm_location">геолокация</string>
     <string name="sos_perm_sms">SMS</string>
     <string name="sos_perm_call">звонки</string>
+    <string name="sos_stopped_title">%1$s: SOS остановлен</string>
+    <string name="sos_stopped_text">Телефон больше никому не звонит. Всё ещё нужна помощь? Нажмите SOS ещё раз.</string>
+    <string name="sos_stopped_msg">SOS остановлен, это сделал(а) %1$s. Телефон больше не звонит.</string>
 </resources>

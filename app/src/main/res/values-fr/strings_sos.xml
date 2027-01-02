@@ -30,4 +30,7 @@
     <string name="sos_perm_location">position</string>
     <string name="sos_perm_sms">SMS</string>
     <string name="sos_perm_call">appels</string>
+    <string name="sos_stopped_title">%1$s a arrêté le SOS</string>
+    <string name="sos_stopped_text">Plus personne n\'est appelé. Vous avez encore besoin d\'aide ? Appuyez de nouveau sur SOS.</string>
+    <string name="sos_stopped_msg">SOS arrêté par %1$s. Le téléphone n\'appelle plus.</string>
 </resources>

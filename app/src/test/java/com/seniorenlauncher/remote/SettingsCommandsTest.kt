@@ -64,6 +64,20 @@ class SettingsCommandsTest : ReceiverTest() {
         assertFalse(settings.homeLocked)
     }
 
+    @Test fun stoppingAnSos() {
+        assertTrue(i18n(R.string.rc_sos_none) in reply("#4826 #SOS_STOP"))
+        com.seniorenlauncher.service.SOSService.start(app)
+        try {
+            assertTrue("PIN" in reply("#SOS_STOP"))
+            assertTrue("without the PIN it goes on", com.seniorenlauncher.service.SOSService.isActive())
+            for (name in listOf("#SOS_STOP", "#stop_sos", "#arrêter_sos", "#parar_sos")) {
+                com.seniorenlauncher.service.SOSService.start(app)
+                assertTrue(name, i18n(R.string.rc_sos_stopped) in reply("#4826 $name"))
+                assertTrue(com.seniorenlauncher.service.SOSService.status.value is com.seniorenlauncher.service.SosStatus.Stopped)
+            }
+        } finally { com.seniorenlauncher.service.SOSService.clearStatus() }
+    }
+
     @Test fun nothingChangesWithoutThePin() {
         for (command in listOf("#VAL ON", "#ACCU OFF", "#HOME_SLOT ON", "#1111 #HOME_SLOT ON")) assertTrue(command, reply(command).contains(Regex("🔒|PIN")))
         assertFalse(settings.fallDetectionEnabled || settings.homeLocked)

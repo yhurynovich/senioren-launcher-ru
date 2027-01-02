@@ -115,7 +115,7 @@
     <string name="rc_help_1">Commandes 1 :\n#WAAR, #STATUS, #STAPPEN, #PING, #ZOEK, #GELUID, #BEL_TERUG, #LAMP [ON/OFF], #KNIPPER, #OPEN [appli], #BERICHT [texte], #VEILIG [ON/OFF]</string>
     <string name="rc_help_2">Commandes 2 :\n#WIFI [ON/OFF], #BT [ON/OFF], #STIL [ON/OFF], #LETTER [1-5], #THEMA [1-3], #APP_LIJST, #INFO_PLUS</string>
     <string name="rc_help_3">Commandes 3 :\n#SLOT [ON/OFF], #PIN [code], #VOORRAAD [nom] [quantité], #CONTACT [nom] [numéro], #VOLUME [0-10], #VOLUME_VAST [ON/OFF], #HELDER [1-10]</string>
-    <string name="rc_help_4">Commandes 4 :\n#BLOKKEER [numéro], #SCHERM_TIJD [1/2/5/MAX], #LAATSTE_OPROEP, #SOS_NU, #SOS_BALK [ON/OFF], #RESTART, #UPGRADE, #AGENDA_VANDAAG, #WEKKERS_LIJST, #VOLUME_MEDIA [0-10], #NETWERK, #RADIO_STOP, #VAL [ON/OFF/10-120 s], #ACCU [ON/OFF], #HOME_SLOT [ON/OFF]</string>
+    <string name="rc_help_4">Commandes 4 :\n#BLOKKEER [numéro], #SCHERM_TIJD [1/2/5/MAX], #LAATSTE_OPROEP, #SOS_NU, #SOS_STOP, #SOS_BALK [ON/OFF], #RESTART, #UPGRADE, #AGENDA_VANDAAG, #WEKKERS_LIJST, #VOLUME_MEDIA [0-10], #NETWERK, #RADIO_STOP, #VAL [ON/OFF/10-120 s], #ACCU [ON/OFF], #HOME_SLOT [ON/OFF]</string>
     <string name="rc_sos_bar">Barre SOS</string>
     <string name="rc_volume_guard">Garder le volume de la sonnerie</string>
     <string name="rc_pin_changed_on_phone">🔐 Le PIN de l\'aidant de ce téléphone a été modifié dans les paramètres. Vous utilisez l\'appli Nanny ? Saisissez-y le nouveau PIN, sous PIN de l\'aidant.</string>
@@ -128,4 +128,6 @@
     <string name="rc_fall_not_running">mais elle ne démarrera qu\'à l\'ouverture du launcher sur le téléphone</string>
     <string name="rc_battery_sms">SMS batterie</string>
     <string name="rc_home_lock">Accueil verrouillé</string>
+    <string name="rc_sos_stopped">🛑 SOS arrêté. Toutes les personnes alertées sont prévenues.</string>
+    <string name="rc_sos_none">🛑 Aucun SOS en cours.</string>
 </resources>

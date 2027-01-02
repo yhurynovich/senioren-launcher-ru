@@ -30,4 +30,7 @@
     <string name="sos_perm_location">الموقع</string>
     <string name="sos_perm_sms">الرسائل القصيرة</string>
     <string name="sos_perm_call">المكالمات</string>
+    <string name="sos_stopped_title">أوقف %1$s نداء SOS</string>
+    <string name="sos_stopped_text">لم يعد الهاتف يتصل بأحد. هل ما زلت بحاجة إلى مساعدة؟ اضغط SOS مرة أخرى.</string>
+    <string name="sos_stopped_msg">تم إيقاف SOS بواسطة %1$s. لن يتصل الهاتف بعد الآن.</string>
 </resources>

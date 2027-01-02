@@ -154,7 +154,7 @@ object SettingsFile {
     // ---- loading -------------------------------------------------------------------------
 
     /**
-     * Replaces the settings. People, medicines, alarms and blocked numbers are only added: a file from last year must
+     * Replaces the settings. People and their tiles on Home, medicines, alarms and blocked numbers are only added: a file from last year must
      * not take away the SOS contact of today. Returns what the helper still has to do, in the language of the file.
      */
     suspend fun load(ctx: Context, content: Read.Content): List<String> {
@@ -166,7 +166,18 @@ object SettingsFile {
         val tiles = stored.keys().asSequence().filter { ',' !in it }.associateWith { stored.getString(it) }
             .filter { (id, value) -> if (ContactTile.isId(id)) ContactTile.decode(value).number.any { it.isDigit() } else id.startsWith("mapped_") }
         val (here, missing) = tiles.entries.partition { (id, value) -> ContactTile.isId(id) || ctx.packageManager.getLaunchIntentForPackage(value) != null }
-        val known = here.map { it.key }.toSet() + ALL_APPS.map { it.id }
+        // Somebody's tile on Home is never taken away either: most files have no people in them.
+        val iso = PhoneMatch.countryIso(ctx)
+        fun person(value: String) = PhoneMatch.normalize(ContactTile.decode(value).number, iso)
+        val now = repository.settingsFlow.first()
+        val people = now.appMappings.filterKeys(ContactTile::isId)
+        val inFile = here.filter { ContactTile.isId(it.key) }.map { person(it.value) }.toSet()
+        val staying = people.filter { (id, value) -> id in now.visibleApps && person(value) !in inFile }
+        val photos = people.values.associate { person(it) to ContactTile.decode(it).photo }
+        val mappings = staying + here.associate { (id, value) ->
+            id to if (ContactTile.isId(id)) ContactTile.decode(value).copy(photo = photos[person(value)]).encode() else value
+        }
+        val known = mappings.keys + ALL_APPS.map { it.id }
 
         val language = o.optString("language").takeIf { it in LocaleHelper.SUPPORTED }
         repository.updateSettings { old ->
@@ -177,7 +188,7 @@ object SettingsFile {
                 fontSize = o.optInt("fontSize", old.fontSize).coerceIn(16, 36),
                 language = language ?: old.language,
                 nightModeAuto = on("nightModeAuto", old.nightModeAuto),
-                visibleApps = if (o.has("visibleApps")) strings(o.optJSONArray("visibleApps")).filter { it in known }.toSet() else old.visibleApps,
+                visibleApps = if (o.has("visibleApps")) strings(o.optJSONArray("visibleApps")).filter { it in known }.toSet() + staying.keys else old.visibleApps,
                 fallSeconds = o.optInt("fallSeconds", old.fallSeconds).coerceIn(FallDetection.SECONDS),
                 batteryAlertEnabled = on("batteryAlertEnabled", old.batteryAlertEnabled),
                 chargingReminderEnabled = on("chargingReminderEnabled", old.chargingReminderEnabled),
@@ -194,8 +205,8 @@ object SettingsFile {
                 notificationHistory = on("notificationHistory", old.notificationHistory)
             )
         }
-        if (o.has("appMappings")) repository.setAppMappings(here.associate { it.key to it.value })
-        if (o.has("appOrder")) repository.setAppOrder(strings(o.optJSONArray("appOrder")).filter { it in known })
+        if (o.has("appMappings")) repository.setAppMappings(mappings)
+        if (o.has("appOrder")) repository.setAppOrder((strings(o.optJSONArray("appOrder")).filter { it in known } + now.appOrder.filter { it in staying }).distinct())
         if (language != null) { LocaleHelper.save(ctx, language); Str.refresh(ctx) }
         val fall = o.optBoolean("fallDetectionEnabled")
         FallDetection.set(ctx, fall)

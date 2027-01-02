@@ -43,6 +43,8 @@ sealed interface SosStatus {
     data class Failed(val reason: SosFailure) : SosStatus
     /** The senior hung up before anyone answered: "Stop calling for help?" until [deadlineMs]. */
     data class AskStop(val deadlineMs: Long) : SosStatus
+    /** Stopped from a distance (#SOS_STOP) by [by]; shown to the senior until they close it. */
+    data class Stopped(val by: String) : SosStatus
 }
 
 enum class SosFailure { NoContacts, NoSimNoTelegram, SendFailed }
@@ -65,7 +67,7 @@ class SOSService : Service() {
         /** Starts the SOS chain; the status is "Sending" right away, so the SOS screen shows progress at once. */
         fun start(context: Context) {
             _status.value = SosStatus.Sending
-            ContextCompat.startForegroundService(context, Intent(context, SOSService::class.java))
+            ContextCompat.startForegroundService(context, Intent(context, SOSService::class.java).putExtra(STARTED, asked.incrementAndGet()))
         }
 
         /** An SOS is under way or has been sent and the senior has not said "I'm safe" yet. */
@@ -83,11 +85,22 @@ class SOSService : Service() {
         /** Without a fresh fix in time, a last known location up to this old is still sent. */
         private const val LAST_LOCATION_MAX_AGE_MS = 15 * 60_000L
 
+        private const val STARTED = "started"
+
+        /** Guards what a stop and the running alarm both change. */
+        private val lock = Any()
+        /** The alarms under way: a stop cancels them, also while the messages are still being sent. */
+        private val runs = mutableSetOf<Job>()
+        /** Counts the alarms asked for with [start]. Those up to [stoppedUpTo] were stopped and may not begin any more. */
+        private val asked = java.util.concurrent.atomic.AtomicLong()
+        private var stoppedUpTo = 0L
+        /** An SOS call is being placed or is under way (and not a call of the senior's own). */
+        @Volatile private var calling = false
         @Volatile private var stopCalls = false
         @Volatile private var askDecision: CompletableDeferred<Boolean>? = null
-        /** Who got the alarm, so "I'm safe" can tell them it was a false alarm. */
-        @Volatile private var alarmSmsTo: List<String> = emptyList()
-        @Volatile private var alarmTgTo: List<Long> = emptyList()
+        /** Who got the alarm, or may have got it while it was still being sent: they are told when it is over. */
+        private val alarmSmsTo = mutableSetOf<String>()
+        private val alarmTgTo = mutableSetOf<Long>()
 
         /** Stop calling the SOS contacts (no message). */
         fun stopCalling() { stopCalls = true }
@@ -100,25 +113,68 @@ class SOSService : Service() {
          * that it was a false alarm.
          */
         fun imSafe(context: Context) {
+            end(context, i18n(R.string.sos_false_alarm_msg), SosStatus.Idle)
+        }
+
+        /**
+         * "#SOS_STOP": [by] ends the alarm from a distance. Nobody is called any more, and everyone who got the alarm is told
+         * who stopped it. A call that is still ringing ends; when somebody is talking with the senior, that goes on.
+         * False when there is no alarm to stop.
+         */
+        fun stopRemotely(context: Context, by: String): Boolean {
+            if (!isActive()) return false
+            val wasCalling = calling
+            end(context, i18n(R.string.sos_stopped_msg, by), SosStatus.Stopped(by))
+            if (wasCalling) CoroutineScope(Dispatchers.Main).launch { hangUpIfRinging() }
+            return true
+        }
+
+        private suspend fun hangUpIfRinging() {
+            // Telegram gives a new call its number a moment later; without it the other phone would go on ringing.
+            withTimeoutOrNull(5_000) { while (TgCallManager.current.value.let { it != null && it.outgoing && it.id == 0 }) delay(100) }
+            val tg = TgCallManager.current.value
+            if (tg != null && tg.outgoing && (tg.phase is com.seniorenlauncher.data.telegram.TgCallPhase.Outgoing || tg.phase is com.seniorenlauncher.data.telegram.TgCallPhase.Connecting)) {
+                TgCallManager.hangUp()
+                return
+            }
+            @Suppress("DEPRECATION")
+            val state = SeniorInCallService.currentCall.value?.state ?: return
+            if (state == android.telecom.Call.STATE_CONNECTING || state == android.telecom.Call.STATE_DIALING) SeniorInCallService.endCall()
+        }
+
+        /** Ends the alarm, whatever it is doing, and sends [text] to everyone who got it. */
+        private fun end(context: Context, text: String, status: SosStatus) {
             val ctx = context.applicationContext
-            stopCalls = true
-            askDecision?.complete(true)
+            val sms: List<String>
+            val tg: List<Long>
+            synchronized(lock) {
+                stoppedUpTo = asked.get()
+                stopCalls = true
+                askDecision?.complete(true)
+                runs.forEach { it.cancel() }
+                sms = alarmSmsTo.toList(); tg = alarmTgTo.toList()
+                alarmSmsTo.clear(); alarmTgTo.clear()
+                _status.value = status
+            }
             com.seniorenlauncher.util.EmergencyAudio.restore(ctx)
-            val sms = alarmSmsTo; val tg = alarmTgTo
-            alarmSmsTo = emptyList(); alarmTgTo = emptyList()
             if (sms.isNotEmpty() || tg.isNotEmpty()) {
-                val text = i18n(R.string.sos_false_alarm_msg)
                 CoroutineScope(Dispatchers.IO).launch {
                     @Suppress("DEPRECATION")
                     val smsManager = try {
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) ctx.getSystemService(SmsManager::class.java) else SmsManager.getDefault()
                     } catch (e: Exception) { null }
-                    sms.forEach { n -> try { smsManager?.sendTextMessage(n, null, text, null, null) } catch (e: Exception) { Log.w("SOSService", "false alarm sms", e) } }
+                    sms.forEach { n -> try { smsManager?.let { send(it, n, text) } } catch (e: Exception) { Log.w("SOSService", "false alarm sms", e) } }
                     tg.forEach { id -> try { TelegramClient.sendText(id, text) } catch (e: Exception) { Log.w("SOSService", "false alarm tg", e) } }
-                    Log.i("SOSService", "false alarm sent: sms=${sms.size} telegram=${tg.size}")
+                    Log.i("SOSService", "end of the alarm sent: sms=${sms.size} telegram=${tg.size}")
                 }
             }
-            clearStatus()
+        }
+
+        /** In parts when it is long: an SMS of one piece holds only 70 letters in Russian or Arabic. */
+        private fun send(manager: SmsManager, number: String, text: String) {
+            val parts = try { manager.divideMessage(text) } catch (e: Exception) { null }
+            if (parts == null || parts.size < 2) manager.sendTextMessage(number, null, text, null, null)
+            else manager.sendMultipartTextMessage(number, null, parts, null, null)
         }
     }
 
@@ -140,14 +196,32 @@ class SOSService : Service() {
 
         startInForeground(notification)
 
-        scope.launch {
+        // Lazy: it may only start once a stop can find it.
+        val run = scope.launch(start = CoroutineStart.LAZY) {
             try {
                 processSOS()
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e(tag, "Fout bij uitvoeren SOS", e)
-            } finally {
-                // We stoppen de service niet direct, zodat de intercom-modus actief kan blijven
-                delay(10000)
+            }
+        }
+        val number = intent?.getLongExtra(STARTED, 0L) ?: 0L
+        synchronized(lock) {
+            if (number in 1..stoppedUpTo) { Log.i(tag, "stopped before it began"); run.cancel() }
+            else {
+                // Only people who got this alarm are told how it ended.
+                if (runs.isEmpty()) { alarmSmsTo.clear(); alarmTgTo.clear() }
+                runs += run
+            }
+        }
+        scope.launch {
+            run.start()
+            run.join()
+            val last = synchronized(lock) { runs -= run; runs.isEmpty() }
+            // We stoppen de service niet direct, zodat de intercom-modus actief kan blijven
+            delay(10000)
+            if (last && synchronized(lock) { runs.isEmpty() }) {
                 stopForeground(STOP_FOREGROUND_REMOVE)
                 stopSelf()
             }
@@ -195,7 +269,7 @@ class SOSService : Service() {
             coroutineScope {
                 sosContacts.map { contact ->
                     async {
-                        if (sendSmsConfirmed(contact.phoneNumber, message)) {
+                        if (reaching(alarmSmsTo, contact.phoneNumber) { sendSmsConfirmed(contact.phoneNumber, message) }) {
                             smsOk += contact.phoneNumber
                             Log.d(tag, "SOS SMS verstuurd naar ${contact.name}")
                         } else Log.w(tag, "SOS SMS mislukt naar ${contact.name}")
@@ -207,7 +281,6 @@ class SOSService : Service() {
         // 3. Telegram for every contact the SMS did not reach (all of them without SMS), and to call them there
         // when the phone itself can't.
         var tgOk = 0
-        val tgSentIds = mutableListOf<Long>()
         val tgTargets = mutableListOf<Pair<Long, String>>()
         val needTelegram = sosContacts.filter { it.phoneNumber !in smsOk }
         if (needTelegram.isNotEmpty() || !routes.phone) {
@@ -215,9 +288,8 @@ class SOSService : Service() {
                 for (contact in sosContacts) {
                     val chatId = TelegramClient.chatForPhone(contact.phoneNumber) ?: continue
                     tgTargets += chatId to contact.name
-                    if (contact in needTelegram && TelegramClient.sendTextConfirmed(chatId, message)) {
+                    if (contact in needTelegram && reaching(alarmTgTo, chatId) { TelegramClient.sendTextConfirmed(chatId, message) }) {
                         tgOk++
-                        tgSentIds += chatId
                         Log.d(tag, "SOS Telegram verstuurd naar ${contact.name}")
                     }
                 }
@@ -228,14 +300,28 @@ class SOSService : Service() {
         val canCall = routes.phone || tgTargets.isNotEmpty()
         val sent = smsOk.size + tgOk
         Log.i(tag, "SOS result: sim=$hasSim $routes sms=${smsOk.size} telegram=$tgOk canCall=$canCall")
+        currentCoroutineContext().ensureActive()
         if (sent == 0 && !canCall) {
             reportFailure(if (hasSim) SosFailure.SendFailed else SosFailure.NoSimNoTelegram)
             return
         }
-        alarmSmsTo = smsOk.toList(); alarmTgTo = tgSentIds.toList()
-        _status.value = SosStatus.Sent(sms = smsOk.size, telegram = tgOk, called = canCall)
+        val run = currentCoroutineContext()
+        synchronized(lock) {
+            run.ensureActive()
+            stopCalls = false
+            _status.value = SosStatus.Sent(sms = smsOk.size, telegram = tgOk, called = canCall)
+        }
         updateNotification(i18n(R.string.sos_alarm_actief), i18n(R.string.sos_sent_summary, smsOk.size, tgOk))
         if (canCall) callUntilAnswered(sosContacts, tgTargets, routes.phone)
+    }
+
+    /** Keeps [who] on the list of people who got the alarm, unless [send] failed. On it from the start: a stop may come in between. */
+    private suspend fun <T> reaching(list: MutableSet<T>, who: T, send: suspend () -> Boolean): Boolean {
+        val run = currentCoroutineContext()
+        val added = synchronized(lock) { run.ensureActive(); list.add(who) }
+        val ok = send()
+        if (!ok && added) synchronized(lock) { if (run.isActive) list.remove(who) }
+        return ok
     }
 
     /** How an SOS call went. */
@@ -250,12 +336,12 @@ class SOSService : Service() {
      * - no answer, busy, declined, or a very short answered call (voicemail) -> next contact.
      */
     private suspend fun callUntilAnswered(contacts: List<QuickContact>, tg: List<Pair<Long, String>>, byPhone: Boolean) {
-        stopCalls = false
         val count = if (byPhone) contacts.size else tg.size
         repeat(3) { round ->
             for (i in 0 until count) {
                 if (stopCalls) return
-                val o = if (byPhone) phoneCallAndWait(contacts[i].phoneNumber) else tgCallAndWait(tg[i])
+                calling = true
+                val o = try { if (byPhone) phoneCallAndWait(contacts[i].phoneNumber) else tgCallAndWait(tg[i]) } finally { calling = false }
                 Log.i(tag, "SOS call round ${round + 1}, contact ${i + 1}: $o")
                 if (stopCalls) return
                 when {
@@ -279,8 +365,7 @@ class SOSService : Service() {
             startActivity(com.seniorenlauncher.util.NavIntents.main(this).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
                 .putExtra("NAVIGATE_TO", com.seniorenlauncher.MainActivity.NAV_SOS_ASK_STOP))
         } catch (e: Exception) { Log.w(tag, "open ask screen", e) }
-        val stop = withTimeoutOrNull(ASK_SECONDS * 1000L) { decision.await() } ?: false
-        askDecision = null
+        val stop = try { withTimeoutOrNull(ASK_SECONDS * 1000L) { decision.await() } ?: false } finally { askDecision = null }
         Log.i(tag, "SOS ask-stop answer: ${if (stop) "I'm safe" else "keep calling"}")
         if (stop) return true
         if (_status.value is SosStatus.AskStop) _status.value = before

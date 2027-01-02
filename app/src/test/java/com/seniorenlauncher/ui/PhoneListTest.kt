@@ -6,7 +6,10 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.unit.dp
 import com.seniorenlauncher.CloseDatabase
 import com.seniorenlauncher.data.model.QuickContact
 import com.seniorenlauncher.ui.screens.AllContactsList
@@ -61,5 +64,20 @@ class PhoneListTest {
             it.config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsProperties.Text) { null }.isNullOrEmpty() &&
                 it.config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsProperties.EditableText) { null } == null
         }).assertCountEquals(2)
+    }
+
+    /** The star that can't be pressed is part of the row, but a tap on it must not start a call. */
+    @Test fun aTapOnAFixedStarDoesNotCall() {
+        val called = mutableListOf<String>()
+        rule.setContent {
+            AllContactsList(listOf(zoe), withOwnContacts(device, listOf(zoe)), null, sort = ContactSort.MostUsed, onToggleFavorite = {}, onContactSelected = { called += it }, onSetMyNumber = {})
+        }
+        val row = rule.onNode(hasClickAction() and androidx.compose.ui.test.hasText("Zoe"))
+        row.performTouchInput { click(androidx.compose.ui.geometry.Offset(width - 44.dp.toPx(), height / 2f)) }
+        rule.waitForIdle()
+        assertEquals(emptyList<String>(), called)
+        row.performTouchInput { click(androidx.compose.ui.geometry.Offset(width / 2f, height / 2f)) }
+        rule.waitForIdle()
+        assertEquals(listOf("+31698765432"), called)
     }
 }

@@ -101,6 +101,7 @@ Vanaf versie 1.5 werkt elk commando ook onder een Engelse of Franse naam; de oor
 | `#BLOKKEER` | `#BLOCK` | `#BLOQUER` |
 | `#SCHERM_TIJD` | `#SCREEN_TIMEOUT` | `#DÉLAI_ÉCRAN` |
 | `#SOS_NU` | `#SOS_NOW` | `#SOS_MAINTENANT` |
+| `#SOS_STOP` | `#STOP_SOS` | `#ARRETER_SOS` |
 | `#SOS_BALK` | `#SOS_BAR` | `#BARRE_SOS` |
 | `#RESTART` | `#RESTART` | `#REDÉMARRER` |
 | `#RADIO_STOP` | `#RADIO_STOP` | `#ARRÊT_RADIO` |
@@ -127,6 +128,7 @@ Cruciaal voor de directe veiligheid en hulpverlening.
 |:---|:---|
 | **`#WAAR`** | Vraagt de GPS-locatie op. U krijgt een Google Maps link terug. |
 | **`#SOS_NU`** | Start direct de volledige noodprocedure (alle SOS-contacten worden gebeld). |
+| **`#SOS_STOP`** | Stopt een SOS die bezig is: geen berichten en oproepen meer. Een oproep die nog overgaat, stopt; een gesprek gaat door. Iedereen die het alarm kreeg, leest wie het stopte, en de senior ziet het op het scherm. |
 | **`#SOS_BALK [ON/OFF]`** | Toont of verbergt de rode SOS-balk onderaan het startscherm. Zolang hij verborgen is, blijft de 🆘-tegel op het startscherm. |
 | **`#VAL [AAN/UIT] [10-120]`** | Zet valdetectie aan of uit, en bepaalt hoeveel seconden de senior heeft om na een val te antwoorden voordat het alarm afgaat. *Voorbeelden: `#VAL AAN`, `#VAL 45`, `#VAL AAN 45`* Het antwoord zegt ook wanneer het aan staat maar niet kan werken, bijvoorbeeld omdat de toestemming ontbreekt. |
 | **`#ACCU AAN/UIT`** | De sms aan de SOS-contacten als de batterij onder 15% zakt. |
