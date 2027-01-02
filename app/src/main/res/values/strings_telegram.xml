@@ -30,4 +30,5 @@
     <string name="tg_error">Er ging iets mis: %1$s</string>
     <string name="tg_open_chat">Telegram openen</string>
     <string name="tg_registration">Dit nummer is nieuw bij Telegram. Maak eerst een account in de Telegram-app.</string>
+    <string name="tg_deleted_account">Verwijderd account</string>
 </resources>

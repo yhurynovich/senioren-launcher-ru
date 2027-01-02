@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="history_title">Notifications précédentes</string>
+    <string name="history_setting">Garder les notifications précédentes</string>
+    <string name="history_hint">De qui et quand, jusqu\'à 3 jours en arrière et seulement sur ce téléphone. Le texte des messages n\'est pas gardé. Désactiver efface la liste.</string>
+    <string name="history_empty">Il n\'y a pas de notifications précédentes.</string>
+    <string name="history_open">Ouvrir</string>
+    <string name="history_clear">Effacer la liste</string>
+    <string name="history_clear_ask">Effacer la liste des notifications précédentes ? Les messages eux-mêmes restent.</string>
+</resources>

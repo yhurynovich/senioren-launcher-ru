@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="history_title">الإشعارات السابقة</string>
+    <string name="history_setting">تذكّر الإشعارات السابقة</string>
+    <string name="history_hint">ممن ومتى، حتى 3 أيام سابقة وعلى هذا الهاتف فقط. لا يُحفظ نص الرسائل. إيقافه يمسح القائمة.</string>
+    <string name="history_empty">لا توجد إشعارات سابقة.</string>
+    <string name="history_open">فتح</string>
+    <string name="history_clear">مسح القائمة</string>
+    <string name="history_clear_ask">هل تريد مسح قائمة الإشعارات السابقة؟ تبقى الرسائل نفسها.</string>
+</resources>

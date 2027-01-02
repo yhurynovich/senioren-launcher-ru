@@ -11,5 +11,7 @@ data class HomeApp(
     val icon: Drawable? = null,
     val vectorIcon: ImageVector? = null,
     val color: Color,
-    val weatherOverlay: String? = null
+    val weatherOverlay: String? = null,
+    /** Set for a person's tile: a tap calls them. */
+    val person: com.seniorenlauncher.util.ContactTile? = null
 )

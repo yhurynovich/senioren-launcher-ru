@@ -350,7 +350,7 @@ object TelegramClient {
                 publishChats()
             }
             "updateChatTitle" -> chats[o.getLong("chat_id")]?.let { c ->
-                chats[c.id] = c.copy(title = o.optString("title"))
+                chats[c.id] = c.copy(title = titleOf(o, c.isGroup))
                 publishChats()
             }
             "updateNewMessage" -> onNewMessage(o.getJSONObject("message"))
@@ -426,6 +426,10 @@ object TelegramClient {
         }
     }
 
+    /** Telegram gives a person who deleted their account no name at all. */
+    private fun titleOf(chat: JSONObject, isGroup: Boolean): String =
+        chat.optString("title").ifBlank { if (isGroup) "Telegram" else i18n(R.string.tg_deleted_account) }
+
     private fun upsertChat(c: JSONObject) {
         val type = c.optJSONObject("type")
         val t = type?.optString("@type")
@@ -435,7 +439,7 @@ object TelegramClient {
         val lm = c.optJSONObject("last_message")
         chats[c.getLong("id")] = TgChat(
             id = c.getLong("id"),
-            title = c.optString("title"),
+            title = titleOf(c, isGroup),
             lastText = lm?.let { textOf(it) } ?: "",
             lastDate = (lm?.optLong("date") ?: 0L) * 1000,
             unread = c.optInt("unread_count"),
@@ -556,10 +560,7 @@ object TelegramClient {
     /** Sends a photo (a local file) to a chat. */
     fun sendPhoto(chatId: Long, path: String) {
         send(obj("sendMessage").put("chat_id", chatId).put(
-            "input_message_content", obj("inputMessagePhoto")
-                .put("photo", obj("inputFileLocal").put("path", path))
-                .put("width", 0).put("height", 0)
-                .put("caption", obj("formattedText").put("text", ""))
+            "input_message_content", TgMedia.photoMessage(path)
         ), errorHandler())
     }
 
@@ -577,8 +578,11 @@ object TelegramClient {
     private fun maybeRemoteCommand(m: JSONObject): Boolean {
         if (m.optBoolean("is_outgoing")) return false
         val content = m.optJSONObject("content") ?: return false
-        if (content.optString("@type") != "messageText") return false
-        val text = content.optJSONObject("text")?.optString("text").orEmpty()
+        // A photo with a command under it: the picture of a contact (#CONTACT_FOTO).
+        val photo = if (content.optString("@type") == "messagePhoto") TgMedia.pictureOf(content)?.file else null
+        if (photo == null && content.optString("@type") != "messageText") return false
+        val written = content.optJSONObject(if (photo == null) "text" else "caption")
+        val text = written?.optString("text").orEmpty()
         if (!com.seniorenlauncher.remote.RemoteCommands.looksLikeCommand(text)) return false
         val sender = m.optJSONObject("sender_id") ?: return false
         if (sender.optString("@type") != "messageSenderUser") return false
@@ -589,7 +593,7 @@ object TelegramClient {
         if (System.currentTimeMillis() / 1000 - m.optLong("date") > 10 * 60) {
             Log.i(TAG, "old command message: not run")
             if (com.seniorenlauncher.remote.PairCrypto.isMine(text)) return true // unreadable for the senior
-            content.optJSONObject("text")?.put("text", com.seniorenlauncher.remote.RemoteCommands.redactPin(text))
+            written?.put("text", com.seniorenlauncher.remote.RemoteCommands.redactPin(text))
             return false
         }
         val messageId = m.optLong("id")
@@ -597,7 +601,7 @@ object TelegramClient {
             val handled = try {
                 val phone = kotlinx.coroutines.withTimeoutOrNull(5000) { userPhone(userId) }.orEmpty()
                 com.seniorenlauncher.remote.RemoteCommands.handle(ctx, text.trim(),
-                    com.seniorenlauncher.remote.CommandSource.Telegram(chatId, userId, phone))
+                    com.seniorenlauncher.remote.CommandSource.Telegram(chatId, userId, phone, photo = photo?.let { file -> { download(file) } }))
             } catch (e: Exception) { Log.w(TAG, "remote command", e); false }
             if (handled) {
                 send(obj("deleteMessages").put("chat_id", chatId).put("message_ids", JSONArray().put(messageId)).put("revoke", false))
@@ -606,6 +610,14 @@ object TelegramClient {
             }
         }
         return true
+    }
+
+    private suspend fun download(file: JSONObject): String? = kotlinx.coroutines.withTimeoutOrNull(60_000) {
+        kotlinx.coroutines.suspendCancellableCoroutine { cont ->
+            send(obj("downloadFile").put("file_id", file.optInt("id")).put("priority", 32).put("offset", 0).put("limit", 0).put("synchronous", true)) { f ->
+                if (cont.isActive) cont.resumeWith(Result.success(TgMedia.localPath(f)))
+            }
+        }
     }
 
     private fun showNewMessage(m: JSONObject) {

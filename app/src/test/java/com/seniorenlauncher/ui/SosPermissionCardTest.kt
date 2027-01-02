@@ -66,10 +66,12 @@ class SosPermissionCardTest : UiTest() {
         rule.onNodeWithText(i18n(R.string.sos_perm_title)).assertDoesNotExist()
     }
 
-    @Test @Config(qualifiers = "w320dp-h480dp-xhdpi") fun readableOnASmallPhoneWithLargeText() = readable(24)
-    @Test @Config(qualifiers = "w360dp-h720dp-xhdpi") fun readableWithTheLargestText() = readable(36)
+    @Test @Config(qualifiers = "w320dp-h480dp-xhdpi") fun readableOnASmallPhoneWithLargeText() = readable(24, details = false)
+    @Test @Config(qualifiers = "w360dp-h720dp-xhdpi") fun readableWithTheLargestText() = readable(36, details = false)
+    @Test @Config(qualifiers = "w411dp-h900dp-xhdpi") fun readableWithTheDetails() = readable(18, details = true)
 
-    private fun readable(size: Int) {
+    /** Without much room only the title is shown: the tiles need the rest. */
+    private fun readable(size: Int, details: Boolean) {
         allow()
         val language = mutableStateOf("en")
         lang("en")
@@ -80,7 +82,8 @@ class SosPermissionCardTest : UiTest() {
             rule.waitForIdle()
             assertWordsWhole(rule.onNodeWithText(i18n(R.string.sos_perm_title), useUnmergedTree = true).assertExists(code))
             val names = listOf(R.string.sos_perm_location, R.string.sos_perm_sms, R.string.sos_perm_call).joinToString(", ") { i18n(it) }
-            assertWordsWhole(rule.onNodeWithText(i18n(R.string.sos_perm_text, names), useUnmergedTree = true).assertExists(code))
+            val text = rule.onNodeWithText(i18n(R.string.sos_perm_text, names), useUnmergedTree = true)
+            if (details) assertWordsWhole(text.assertExists(code)) else text.assertDoesNotExist()
         }
         assertTrue(LocaleHelper.SUPPORTED.size >= 9)
     }

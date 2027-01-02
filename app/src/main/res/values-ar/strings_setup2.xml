@@ -12,4 +12,15 @@
     <string name="adv_device_owner_none_hint">لا يوجد على هذا الهاتف تطبيق مُعدّ كمالك للجهاز (مثل OwnDroid).</string>
     <string name="adv_back">رجوع</string>
     <string name="setup_same_app_note">كلا الزرين يُعدّان التطبيق نفسه على هذا الهاتف؛ تختلف الخطوات فقط. لهاتف مقدّم الرعاية نفسه يوجد تطبيق منفصل: Senioren Launcher Nanny.</string>
+    <string name="setup_extra_title">إضافات (اختيارية)</string>
+    <string name="setup_extra_desc">يعمل الهاتف بدونها أيضًا. يمكنك تخطيها والعودة إليها لاحقًا.</string>
+    <string name="setup_display_title">السطوع ومدة تشغيل الشاشة</string>
+    <string name="setup_display_desc">تتيح للمساعد أن يغيّر عن بُعد سطوع الشاشة ومدة بقائها مضاءة. سيفتح أندرويد صفحة: شغّل الخيار هناك.</string>
+    <string name="setup_allow">السماح</string>
+    <string name="setup_allowed">مسموح</string>
+    <string name="setup_tg_desc">للرسائل ومكالمات الفيديو المجانية مع العائلة. للمشغّل شاشات تيليجرام خاصة به، لكن الرقم يحتاج أولًا إلى حساب، ويُنشأ الحساب في تطبيق تيليجرام.</string>
+    <string name="setup_tg_install">تثبيت تيليجرام</string>
+    <string name="setup_tg_installed">تيليجرام مثبّت</string>
+    <string name="setup_tg_next">افتحه مرة واحدة لإنشاء الحساب. بعد الإعداد اربط المشغّل: %1$s ← %2$s.</string>
+    <string name="setup_tg_open">فتح تيليجرام</string>
 </resources>

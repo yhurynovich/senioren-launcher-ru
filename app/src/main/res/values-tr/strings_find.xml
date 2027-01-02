@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_hint">Ayar ara</string>
+    <string name="find_clear">Aramayı temizle</string>
+    <string name="find_nothing">‘%1$s’ için ayar bulunamadı.</string>
+    <string name="find_show_all">Tüm ayarları göster</string>
+    <string name="find_theme">renk renkler koyu açık siyah beyaz kontrast görünüm</string>
+    <string name="find_layout">kutular simgeler boyut ızgara daha büyük daha küçük</string>
+    <string name="find_text">yazı yazı tipi harf daha büyük daha küçük okumak</string>
+    <string name="find_night">karanlık akşam uyku göz</string>
+    <string name="find_clock">saat zaman ses konuşmak sesli okumak cevapsız aramalar hava</string>
+    <string name="find_language">dil çeviri language</string>
+    <string name="find_home_lock">kutular taşımak kilitlemek yanlışlıkla simgeler</string>
+    <string name="find_arrange">kutular taşımak eklemek kaldırmak sıra kişi</string>
+    <string name="find_apps">gizlemek göstermek kutular simgeler</string>
+    <string name="find_medical">doktor hastalık alerji kan grubu ilaç kalp pili adres</string>
+    <string name="find_sos">acil kişi aile alarm yardım kim alır</string>
+    <string name="find_sos_bar">kırmızı düğme acil düğmesi alarm alt</string>
+    <string name="find_scam">spam dolandırıcı bilinmeyen numaralar arayan engellemek reklam</string>
+    <string name="find_fall">düşmek kaza saniye alarm</string>
+    <string name="find_battery">pil batarya zayıf boş şarj uyarı</string>
+    <string name="find_charging">şarj aleti pil akşam fiş</string>
+    <string name="find_xiaomi">otomatik başlatma xiaomi redmi poco kilit ekranı</string>
+    <string name="find_tg_all">aramak internet ücretsiz görüntülü</string>
+    <string name="find_tg_abroad">aramak yurt dışı internet ücretsiz</string>
+    <string name="find_auto_answer">cevaplamak kendiliğinden otomatik hoparlör yıldız favori</string>
+    <string name="find_volume">zil sesi ses yüksek sessiz</string>
+    <string name="find_photos">resimler görüntüler videolar veri</string>
+    <string name="find_tidy">uygulamaları kapatmak bellek yavaş temizlik</string>
+    <string name="find_remote">yardım ekran paylaşmak uzaktan</string>
+    <string name="find_advanced">izinler parlaklık android sistem varsayılan</string>
+    <string name="find_pin">şifre parola kod güvenlik</string>
+    <string name="find_nanny">şifreli güvenli bakıcı yardımcı komutlar</string>
+    <string name="find_setup">yeniden sihirbaz yeni sahip kurulum sıfırlamak</string>
+    <string name="find_file">yedek kopya yeni telefon aktarmak geri yüklemek</string>
+    <string name="find_history">mesajlar bildirimler önceki kaçırılan silmek</string>
+    <string name="find_lock">kilit pin kapatmak korumak</string>
+    <string name="find_update">yeni sürüm yazılım güncellemek</string>
+    <string name="find_privacy">veriler kvkk güvenlik</string>
+    <string name="find_support">bağış para vermek paypal teşekkür</string>
+</resources>

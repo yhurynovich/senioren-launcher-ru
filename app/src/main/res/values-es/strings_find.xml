@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_hint">Buscar un ajuste</string>
+    <string name="find_clear">Borrar la búsqueda</string>
+    <string name="find_nothing">No hay ningún ajuste para «%1$s».</string>
+    <string name="find_show_all">Mostrar todos los ajustes</string>
+    <string name="find_theme">color colores oscuro claro negro blanco contraste aspecto</string>
+    <string name="find_layout">mosaicos iconos tamaño cuadrícula más grande más pequeño</string>
+    <string name="find_text">letra letras fuente más grande más pequeño leer</string>
+    <string name="find_night">oscuro tarde dormir ojos</string>
+    <string name="find_clock">hora voz hablar leer en voz alta llamadas perdidas tiempo</string>
+    <string name="find_language">idioma lengua traducir language</string>
+    <string name="find_home_lock">mosaicos mover bloquear sin querer iconos</string>
+    <string name="find_arrange">mosaicos mover añadir quitar orden contacto persona</string>
+    <string name="find_apps">ocultar mostrar mosaicos iconos</string>
+    <string name="find_medical">médico doctor enfermedad alergia grupo sanguíneo medicinas marcapasos dirección</string>
+    <string name="find_sos">contacto de emergencia familia alarma ayuda quién recibe</string>
+    <string name="find_sos_bar">botón rojo botón de emergencia alarma abajo</string>
+    <string name="find_scam">spam estafa fraude números desconocidos bloquear publicidad</string>
+    <string name="find_fall">caer caerse accidente segundos alarma</string>
+    <string name="find_battery">batería baja vacía cargar aviso</string>
+    <string name="find_charging">cargador batería noche enchufe</string>
+    <string name="find_xiaomi">autostart inicio xiaomi redmi poco pantalla de bloqueo</string>
+    <string name="find_tg_all">llamar internet gratis videollamada</string>
+    <string name="find_tg_abroad">llamar extranjero internet gratis</string>
+    <string name="find_auto_answer">contestar solo automático altavoz estrella favorito</string>
+    <string name="find_volume">tono de llamada sonido alto silencio volumen</string>
+    <string name="find_photos">imágenes vídeos datos</string>
+    <string name="find_tidy">cerrar aplicaciones memoria lento limpiar</string>
+    <string name="find_remote">ayuda compartir pantalla asistencia</string>
+    <string name="find_advanced">permisos brillo android sistema predeterminado</string>
+    <string name="find_pin">contraseña código clave seguridad</string>
+    <string name="find_nanny">cifrado seguro cuidador comandos</string>
+    <string name="find_setup">otra vez asistente nuevo dueño configurar restablecer</string>
+    <string name="find_file">copia de seguridad teléfono nuevo pasar restaurar exportar importar</string>
+    <string name="find_history">mensajes notificaciones anteriores perdidos borrar</string>
+    <string name="find_lock">bloqueo pin cerrar proteger</string>
+    <string name="find_update">versión nueva software actualizar</string>
+    <string name="find_privacy">datos rgpd seguridad</string>
+    <string name="find_support">donar dinero dar paypal gracias</string>
+</resources>

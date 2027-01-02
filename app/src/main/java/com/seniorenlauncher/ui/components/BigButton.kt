@@ -53,6 +53,8 @@ fun BigButton(
     badge: Int? = null, 
     small: Boolean = false,
     weatherText: String? = null,
+    /** A person instead of an app: their photo, or the first letter of the name, and the name on two lines at most. */
+    person: com.seniorenlauncher.util.ContactTile? = null,
     heightOverride: androidx.compose.ui.unit.Dp? = null
 ) {
     val interactionSource = remember { MutableInteractionSource() }
@@ -119,7 +121,9 @@ fun BigButton(
             modifier = Modifier.padding(horizontal = 8.dp, vertical = if (tight) 6.dp else 16.dp)
         ) {
             Box(contentAlignment = Alignment.Center) {
-                if (vectorIcon != null) {
+                if (person != null) {
+                    ContactPhoto(person.name, person.photo, minOf(if (tight) 48.dp else 80.dp, buttonHeight * 0.45f), color = Color(0xFF14532D))
+                } else if (vectorIcon != null) {
                     Icon(
                         imageVector = vectorIcon,
                         contentDescription = null,
@@ -167,8 +171,9 @@ fun BigButton(
                 }
             }
             
-            Spacer(Modifier.height(if (tight) 6.dp else 14.dp))
+            Spacer(Modifier.height(if (buttonHeight < 90.dp) 2.dp else if (tight) 6.dp else 14.dp))
             
+            if (person != null) WholeWordsText(person.name, if (tight) 15f else 20f, Color.White, weight = FontWeight.Black, textAlign = TextAlign.Center, maxLines = 2) else {
             // Verklein het lettertype tot het label past (grote tekstgrootte / langere vertalingen)
             var labelSize by remember(label) { mutableStateOf(if (tight) 15f else 19f) }
             Text(
@@ -183,6 +188,7 @@ fun BigButton(
                 overflow = TextOverflow.Clip,
                 onTextLayout = { if (it.hasVisualOverflow && labelSize > 8f) labelSize -= 0.5f }
             )
+            }
         }
         
         if (badge != null && badge > 0) {

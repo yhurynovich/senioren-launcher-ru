@@ -6,4 +6,21 @@
     <string name="tile_move_later">Позже ▶</string>
     <string name="tile_more">Заменить или убрать</string>
     <string name="tile_done">ГОТОВО</string>
+    <string name="tile_add_title">Что добавить на главный экран?</string>
+    <string name="tile_add_app">Приложение</string>
+    <string name="tile_add_person">Человек для звонка</string>
+    <string name="home_lock">Закрепить главный экран</string>
+    <string name="home_lock_hint">Плитки нельзя добавить, передвинуть или удалить. Вы сами сможете это сделать с помощью кнопки ниже.</string>
+    <string name="home_arrange">Настроить главный экран</string>
+    <string name="home_arrange_hint">Нажмите на плитку, чтобы передвинуть или удалить её</string>
+    <string name="home_locked">Ваш помощник закрепил главный экран</string>
+    <string name="clock_talks">Говорящие часы</string>
+    <string name="clock_talks_hint">Нажмите на часы на главном экране: телефон скажет время, кто звонил и какая погода.</string>
+    <string name="clock_say_time">Сейчас %1$s.</string>
+    <string name="clock_say_no_missed">Пропущенных звонков нет.</string>
+    <string name="clock_say_missed">Пропущенных звонков: %1$d. Последний: %2$s, %3$s.</string>
+    <string name="clock_say_weather">Погода: %1$s, сейчас %2$d °C, сегодня до %3$d °C.</string>
+    <string name="fall_seconds">Время, чтобы отменить тревогу при падении</string>
+    <string name="fall_seconds_value">%1$d с</string>
+    <string name="tile_remove_question">Убрать «%1$s» с главного экрана? В телефоне всё останется.</string>
 </resources>

@@ -92,6 +92,7 @@ Der Launcher hat keinen eigenen Server und schickt uns keine Daten. Nachrichten 
 - **Kamera:** Fotos von Medikamenten; Telegram-Videoanrufe.
 - **Mikrofon:** Anrufe.
 - **Körperliche Aktivität:** Schrittzähler.
+- **Systemeinstellungen ändern** (freiwillig): Ein Helfer stellt Helligkeit und Bildschirm-Zeit ein.
 
 ---
 

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rl_contacts">جهات الاتصال</string>
+    <string name="rl_blocked">الأرقام المحظورة</string>
+    <string name="rl_known">❌ هذا الرقم موجود بالفعل في جهات الاتصال:</string>
+    <string name="rl_changed">تم تغيير جهة الاتصال</string>
+    <string name="rl_no_contact">❌ لا توجد جهة اتصال بالرقم %1$d. اطلب القائمة من جديد: #CONTACTS</string>
+    <string name="rl_last_sos">🔒 هذه آخر جهة اتصال للاستغاثة. اختر شخصًا آخر أولاً.</string>
+    <string name="rl_needs_safe_way">🔒 لا يمكن تغيير من يتلقى الاستغاثة إلا برسالة مشفرة (من تطبيق Nanny) أو عبر تيليجرام، وليس برسالة SMS عادية.</string>
+    <string name="rl_photo_how">❌ أرسل عبر تيليجرام صورة مع هذا التعليق: #PIN #CONTACT_PHOTO %1$d</string>
+    <string name="rl_no_alarm">❌ لا يوجد منبه بهذا الرقم. اطلب القائمة من جديد: #ALARMS</string>
+    <string name="rl_not_blocked">❌ هذا الرقم غير محظور</string>
+    <string name="rl_help">الأوامر 5:\n#CONTACTEN, #CONTACT_WIJZIG [ID] [الاسم] [الرقم], #CONTACT_WEG [ID], #CONTACT_PLAATS [ID] [1, 2, 3], #CONTACT_SOS [ID] [ON/OFF], #CONTACT_FOTO [ID] [OFF], #WEKKER_WEG [ID], #GEBLOKKEERD, #DEBLOKKEER [الرقم]</string>
+</resources>

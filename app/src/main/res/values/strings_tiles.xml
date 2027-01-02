@@ -6,4 +6,21 @@
     <string name="tile_move_later">Later ▶</string>
     <string name="tile_more">Wijzigen of verwijderen</string>
     <string name="tile_done">KLAAR</string>
+    <string name="tile_add_title">Wat wilt u op het startscherm?</string>
+    <string name="tile_add_app">App</string>
+    <string name="tile_add_person">Persoon om te bellen</string>
+    <string name="home_lock">Startscherm vergrendelen</string>
+    <string name="home_lock_hint">Tegels kunnen niet meer worden toegevoegd, verplaatst of verwijderd. Met de knop hieronder kunt u dat zelf nog wel.</string>
+    <string name="home_arrange">Startscherm indelen</string>
+    <string name="home_arrange_hint">Tik op een tegel om die te verplaatsen of te verwijderen</string>
+    <string name="home_locked">Uw helper heeft het startscherm vergrendeld</string>
+    <string name="clock_talks">Sprekende klok</string>
+    <string name="clock_talks_hint">Tik op de klok op het startscherm: de telefoon zegt hoe laat het is, wie er belde en wat voor weer het is.</string>
+    <string name="clock_say_time">Het is %1$s.</string>
+    <string name="clock_say_no_missed">Geen gemiste oproepen.</string>
+    <string name="clock_say_missed">Gemiste oproepen: %1$d. De laatste: %2$s, %3$s.</string>
+    <string name="clock_say_weather">Het weer: %1$s, nu %2$d graden, vandaag tot %3$d.</string>
+    <string name="fall_seconds">Tijd om het valalarm te stoppen</string>
+    <string name="fall_seconds_value">%1$d s</string>
+    <string name="tile_remove_question">\'%1$s\' van het startscherm halen? Op de telefoon blijft alles bewaard.</string>
 </resources>

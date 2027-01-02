@@ -30,4 +30,5 @@
     <string name="tg_error">Un problème est survenu : %1$s</string>
     <string name="tg_open_chat">Ouvrir Telegram</string>
     <string name="tg_registration">Ce numéro est nouveau sur Telegram. Créez d\'abord un compte dans l\'application Telegram.</string>
+    <string name="tg_deleted_account">Compte supprimé</string>
 </resources>

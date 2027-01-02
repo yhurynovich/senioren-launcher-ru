@@ -92,6 +92,7 @@ Il launcher non ha un proprio server e non ci invia alcun dato. I messaggi passa
 - **Fotocamera:** foto dei farmaci; videochiamate Telegram.
 - **Microfono:** chiamate.
 - **Attività fisica:** contapassi.
+- **Modifica impostazioni di sistema** (facoltativo): chi aiuta regola la luminosità e la durata dello schermo.
 
 ---
 

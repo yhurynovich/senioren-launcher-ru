@@ -23,6 +23,10 @@ De gekozen interfacetaal wordt alleen op het toestel bewaard. De app doet uitslu
 - **App-updates** (GitHub): een controle op een nieuwe versie.
 - **Internetradio**: de audiostream van het gekozen station en, bij zoeken, de zoektekst (radio-browser.info).
 
+## Wat op de telefoon wordt bewaard
+- **Eerdere meldingen:** van wie of wat een melding was en wanneer, hoogstens 3 dagen, nooit de tekst van een bericht. Uit te zetten in Instellingen.
+- **Instellingenbestand:** wordt alleen gemaakt als u *Instellingen in een bestand bewaren* kiest, op de plek die u kiest. Het is niet versleuteld en bevat uw contacten, medicijnen en medische gegevens als u *Alles* kiest; de PIN staat er nooit in.
+
 ## GDPR Compliance
 Omdat er geen persoonlijke data wordt verwerkt buiten het apparaat, voldoet de app volledig aan de GDPR-richtlijnen voor lokale gegevensverwerking. Gebruikers hebben volledige controle en kunnen alle gegevens wissen door de app te verwijderen of de gegevens van de app te wissen in de Android-instellingen.
 

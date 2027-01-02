@@ -35,5 +35,5 @@ class WeatherIconsTest : UiTest() {
 
     @Test fun normalText() = fits(18, lines = 1)
     @Test fun largeText() = fits(24, lines = 1)
-    @Test fun largestText() = fits(36, lines = 3)
+    @Test fun largestText() = fits(36, lines = 1) // the text-size setting stops growing before the icons need more lines
 }

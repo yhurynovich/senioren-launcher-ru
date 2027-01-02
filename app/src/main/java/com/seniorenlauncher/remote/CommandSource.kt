@@ -20,7 +20,11 @@ sealed class CommandSource {
      * A private Telegram message. [phone] is the sender's number as Telegram reports it (digits, empty when
      * they hide it); [chatId] is the private chat (== [userId]).
      */
-    data class Telegram(val chatId: Long, val userId: Long, val phone: String, override val sealedBy: String? = null) : CommandSource()
+    data class Telegram(
+        val chatId: Long, val userId: Long, val phone: String, override val sealedBy: String? = null,
+        /** The command came under a photo: downloads it and gives its file (null: failed). */
+        val photo: (suspend () -> String?)? = null
+    ) : CommandSource()
 
     /** For logs, without the whole number. */
     fun describe(): String = when (this) {

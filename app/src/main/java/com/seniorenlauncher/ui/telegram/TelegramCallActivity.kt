@@ -29,11 +29,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.VolumeOff
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.CallEnd
 import androidx.compose.material.icons.filled.Cameraswitch
+import androidx.compose.material.icons.filled.Campaign
+import androidx.compose.material.icons.filled.PhoneInTalk
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.MicOff
 import androidx.compose.material.icons.filled.Videocam
@@ -47,6 +48,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -64,7 +66,11 @@ import com.seniorenlauncher.util.i18n
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import org.webrtc.RendererCommon
+import com.seniorenlauncher.ui.components.FittedTitle
+import com.seniorenlauncher.ui.components.FittedWord
+import com.seniorenlauncher.ui.components.WholeWordsText
 import com.seniorenlauncher.ui.components.tapGuard
+import com.seniorenlauncher.util.rememberCallVolume
 import org.webrtc.SurfaceViewRenderer
 
 /**
@@ -245,26 +251,29 @@ internal fun CallScreen(call: TgCall, autoAnswerIn: Int?, onAnswer: () -> Unit, 
 @Composable
 private fun VoiceCallScreen(call: TgCall, autoAnswerIn: Int?, onAnswer: () -> Unit, onToggleCamera: () -> Unit) {
     val status = statusText(call)
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+    // Three rows of buttons in at most 60% of the height, so nothing needs scrolling.
+    val gap = if (maxHeight < 560.dp) 8.dp else 16.dp
+    val short = maxHeight < 560.dp || maxWidth < 300.dp
+    val rowHeight = ((maxHeight * 0.6f - gap * 2) / 3).coerceIn(56.dp, 110.dp)
     Column(
         Modifier
             // Answer and Decline work at once; Hang up not yet, so that tapping Answer twice doesn't end the call.
             .tapGuard(enabled = call.phase != TgCallPhase.Incoming)
             .fillMaxSize()
             .background(Color(0xFF0F172A))
-            .verticalScroll(rememberScrollState())
-            .padding(24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.SpaceBetween
+            .padding(horizontal = if (short) 12.dp else 24.dp, vertical = gap),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(top = 48.dp)) {
-            Text(i18n(R.string.tgc_title), color = Color(0xFF38BDF8), fontSize = 20.sp, fontWeight = FontWeight.Bold)
-            Spacer(Modifier.height(16.dp))
-            Text(
-                call.name.ifBlank { "Telegram" }, color = Color.White, fontSize = 42.sp, fontWeight = FontWeight.Black,
-                textAlign = TextAlign.Center, lineHeight = 48.sp
-            )
-            Spacer(Modifier.height(12.dp))
-            Text(status, color = Color.White.copy(alpha = 0.75f), fontSize = 24.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+        Column(
+            Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top = if (short) 8.dp else 40.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            if (!short) Text(i18n(R.string.tgc_title), color = Color(0xFF38BDF8), fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            Spacer(Modifier.height(gap))
+            FittedTitle(call.name.ifBlank { "Telegram" }, textAlign = TextAlign.Center, maxSize = if (short) 28f else 45f)
+            Spacer(Modifier.height(gap))
+            Text(status, color = Color.White.copy(alpha = 0.75f), fontSize = if (short) 18.sp else 24.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
             if (autoAnswerIn != null) {
                 Spacer(Modifier.height(12.dp))
                 Text(i18n(R.string.tgc_auto_answer, autoAnswerIn), color = Color(0xFF34D399), fontSize = 24.sp,
@@ -272,27 +281,30 @@ private fun VoiceCallScreen(call: TgCall, autoAnswerIn: Int?, onAnswer: () -> Un
             }
         }
 
-        Spacer(Modifier.height(32.dp))
+        Spacer(Modifier.height(gap))
 
         when (call.phase) {
-            TgCallPhase.Incoming -> Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                BigCallButton(i18n(R.string.weigeren), Icons.Default.CallEnd, Color(0xFFE53E3E), Modifier.weight(1f)) { TgCallManager.hangUp() }
+            TgCallPhase.Incoming -> Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
+                BigCallButton(i18n(R.string.weigeren), Icons.Default.CallEnd, Color(0xFFE53E3E), Modifier.weight(1f), rowHeight.coerceAtLeast(72.dp)) { TgCallManager.hangUp() }
                 BigCallButton(
                     i18n(R.string.opnemen), if (call.video) Icons.Default.Videocam else Icons.Default.Call,
-                    Color(0xFF38A169), Modifier.weight(1f), onClick = onAnswer
+                    Color(0xFF38A169), Modifier.weight(1f), rowHeight.coerceAtLeast(72.dp), onClick = onAnswer
                 )
             }
             is TgCallPhase.Ended -> Unit
-            else -> Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                    SpeakerButton(call, Modifier.weight(1f))
-                    MicButton(call, Modifier.weight(1f))
+            else -> Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(gap)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
+                    LouderButton(Modifier.weight(1f), rowHeight)
+                    SpeakerButton(call, Modifier.weight(1f), rowHeight)
                 }
-                BigCallButton(i18n(R.string.tgc_start_video), Icons.Default.Videocam, Color(0xFF1E293B), Modifier.fillMaxWidth(), onClick = onToggleCamera)
-                BigCallButton(i18n(R.string.ophangen), Icons.Default.CallEnd, Color(0xFFE53E3E), Modifier.fillMaxWidth()) { TgCallManager.hangUp() }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
+                    MicButton(call, Modifier.weight(1f), rowHeight)
+                    BigCallButton(i18n(R.string.tgc_start_video), Icons.Default.Videocam, Color(0xFF1E293B), Modifier.weight(1f), rowHeight, onClick = onToggleCamera)
+                }
+                BigCallButton(i18n(R.string.ophangen), Icons.Default.CallEnd, Color(0xFFE53E3E), Modifier.fillMaxWidth(), rowHeight) { TgCallManager.hangUp() }
             }
         }
-        Spacer(Modifier.height(24.dp))
+    }
     }
 }
 
@@ -316,9 +328,9 @@ private fun VideoCallScreen(call: TgCall, onToggleCamera: () -> Unit) {
             VideoView(local = false, mirror = false, modifier = Modifier.fillMaxSize())
         } else {
             // Their camera is off: show who we're talking to.
-            Text(
-                call.name.ifBlank { "Telegram" }, color = Color.White, fontSize = 40.sp, fontWeight = FontWeight.Black,
-                textAlign = TextAlign.Center, lineHeight = 46.sp, modifier = Modifier.align(Alignment.Center).padding(24.dp)
+            WholeWordsText(
+                call.name.ifBlank { "Telegram" }, 40f, Color.White, Modifier.align(androidx.compose.ui.BiasAlignment(0f, -0.45f)).padding(24.dp),
+                FontWeight.Black, TextAlign.Center
             )
         }
 
@@ -362,17 +374,21 @@ private fun VideoCallScreen(call: TgCall, onToggleCamera: () -> Unit) {
         }
 
         if (call.phase !is TgCallPhase.Ended) {
+            // One row more than before with the camera on ("Louder"): lower buttons, so the picture keeps its room.
+            val short = maxHeight < 560.dp
+            val gap = if (short) 6.dp else 10.dp
+            val rowHeight = (maxHeight * 0.095f).coerceIn(56.dp, 76.dp)
             Column(
                 Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(Color.Black.copy(alpha = 0.45f))
                     .padding(horizontal = 16.dp, vertical = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+                verticalArrangement = Arrangement.spacedBy(gap)
             ) {
                 // Handle: fold the panel away or bring it back.
                 Surface(
                     onClick = { panelOpen = !panelOpen },
                     color = Color.White.copy(alpha = 0.15f),
                     shape = RoundedCornerShape(40.dp),
-                    modifier = Modifier.align(Alignment.CenterHorizontally).size(width = 120.dp, height = 44.dp)
+                    modifier = Modifier.align(Alignment.CenterHorizontally).size(width = 120.dp, height = 48.dp)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
@@ -382,26 +398,27 @@ private fun VideoCallScreen(call: TgCall, onToggleCamera: () -> Unit) {
                     }
                 }
                 AnimatedVisibility(visible = panelOpen) {
-                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(gap)) {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
                             BigCallButton(
                                 if (call.cameraOn) i18n(R.string.tgc_camera_on) else i18n(R.string.tgc_camera_off),
                                 if (call.cameraOn) Icons.Default.Videocam else Icons.Default.VideocamOff,
-                                if (call.cameraOn) Color(0xFF2563EB) else Color(0xFF334155), Modifier.weight(1f), small = true, onClick = onToggleCamera
+                                if (call.cameraOn) Color(0xFF2563EB) else Color(0xFF334155), Modifier.weight(1f), rowHeight, small = true, onClick = onToggleCamera
                             )
                             if (call.cameraOn) {
-                                BigCallButton(i18n(R.string.tgc_switch_camera), Icons.Default.Cameraswitch, Color(0xFF334155), Modifier.weight(1f), small = true) {
+                                BigCallButton(i18n(R.string.tgc_switch_camera), Icons.Default.Cameraswitch, Color(0xFF334155), Modifier.weight(1f), rowHeight, small = true) {
                                     TgCallManager.switchCamera()
                                 }
-                            }
+                            } else MicButton(call, Modifier.weight(1f), rowHeight, small = true)
                         }
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            SpeakerButton(call, Modifier.weight(1f), small = true)
-                            MicButton(call, Modifier.weight(1f), small = true)
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
+                            LouderButton(Modifier.weight(1f), rowHeight, small = true)
+                            SpeakerButton(call, Modifier.weight(1f), rowHeight, small = true)
                         }
+                        if (call.cameraOn) MicButton(call, Modifier.fillMaxWidth(), rowHeight, small = true)
                     }
                 }
-                BigCallButton(i18n(R.string.ophangen), Icons.Default.CallEnd, Color(0xFFE53E3E), Modifier.fillMaxWidth(), small = true) { TgCallManager.hangUp() }
+                BigCallButton(i18n(R.string.ophangen), Icons.Default.CallEnd, Color(0xFFE53E3E), Modifier.fillMaxWidth(), rowHeight, small = true) { TgCallManager.hangUp() }
             }
         }
     }
@@ -430,40 +447,50 @@ private fun VideoView(local: Boolean, mirror: Boolean, modifier: Modifier) {
     )
 }
 
+/** The other person a step louder with each tap. */
 @Composable
-private fun SpeakerButton(call: TgCall, modifier: Modifier, small: Boolean = false) = BigCallButton(
+private fun LouderButton(modifier: Modifier, height: Dp, small: Boolean = false) {
+    val (loudest, louder) = rememberCallVolume()
+    BigCallButton(
+        if (loudest) i18n(R.string.call_loudest) else i18n(R.string.call_louder), Icons.AutoMirrored.Filled.VolumeUp,
+        if (loudest) Color(0xFF334155) else Color(0xFF2563EB), modifier, height, small, louder
+    )
+}
+
+@Composable
+private fun SpeakerButton(call: TgCall, modifier: Modifier, height: Dp, small: Boolean = false) = BigCallButton(
     if (call.speaker) i18n(R.string.luidspreker_aan) else i18n(R.string.luidspreker_uit),
-    if (call.speaker) Icons.AutoMirrored.Filled.VolumeUp else Icons.AutoMirrored.Filled.VolumeOff,
-    if (call.speaker) Color(0xFF2563EB) else Color(0xFF1E293B), modifier, small
+    if (call.speaker) Icons.Default.Campaign else Icons.Default.PhoneInTalk,
+    if (call.speaker) Color(0xFF475569) else Color(0xFF1E293B), modifier, height, small
 ) { TgCallManager.toggleSpeaker() }
 
 @Composable
-private fun MicButton(call: TgCall, modifier: Modifier, small: Boolean = false) = BigCallButton(
+private fun MicButton(call: TgCall, modifier: Modifier, height: Dp, small: Boolean = false) = BigCallButton(
     if (call.muted) i18n(R.string.tgc_mic_off) else i18n(R.string.tgc_mic_on),
     if (call.muted) Icons.Default.MicOff else Icons.Default.Mic,
-    if (call.muted) Color(0xFFB45309) else Color(0xFF1E293B), modifier, small
+    if (call.muted) Color(0xFFB45309) else Color(0xFF1E293B), modifier, height, small
 ) { TgCallManager.toggleMute() }
 
 @Composable
-private fun BigCallButton(label: String, icon: ImageVector, color: Color, modifier: Modifier = Modifier, small: Boolean = false, onClick: () -> Unit) {
+private fun BigCallButton(label: String, icon: ImageVector, color: Color, modifier: Modifier, height: Dp, small: Boolean = false, onClick: () -> Unit) {
     Button(
         onClick = onClick,
-        modifier = modifier.heightIn(min = if (small) 76.dp else 110.dp),
+        modifier = modifier.height(height),
         colors = ButtonDefaults.buttonColors(containerColor = color, contentColor = Color.White),
         shape = RoundedCornerShape(40.dp),
-        contentPadding = PaddingValues(8.dp)
+        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
     ) {
         if (small) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(icon, null, modifier = Modifier.size(30.dp))
-                Spacer(Modifier.width(8.dp))
-                Text(label, fontSize = 16.sp, fontWeight = FontWeight.Black, textAlign = TextAlign.Center, maxLines = 2)
+                Icon(icon, null, modifier = Modifier.size(if (height < 64.dp) 22.dp else 30.dp))
+                Spacer(Modifier.width(6.dp))
+                WholeWordsText(label, maxSize = 16f, color = Color.White, modifier = Modifier.weight(1f, fill = false), weight = FontWeight.Black)
             }
         } else {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Icon(icon, null, modifier = Modifier.size(40.dp))
-                Spacer(Modifier.height(4.dp))
-                Text(label, fontSize = 18.sp, fontWeight = FontWeight.Black, textAlign = TextAlign.Center, maxLines = 2)
+                Icon(icon, null, modifier = Modifier.size(if (height < 80.dp) 24.dp else 40.dp))
+                if (height >= 80.dp) Spacer(Modifier.height(4.dp))
+                FittedWord(label, maxSize = 20f, color = Color.White, weight = FontWeight.Black)
             }
         }
     }

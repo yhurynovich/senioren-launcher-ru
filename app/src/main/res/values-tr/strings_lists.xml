@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rl_contacts">Kişiler</string>
+    <string name="rl_blocked">Engellenen numaralar</string>
+    <string name="rl_known">❌ Bu numara zaten kişilerde var:</string>
+    <string name="rl_changed">Kişi değiştirildi</string>
+    <string name="rl_no_contact">❌ %1$d numaralı kişi yok. Listeyi yeniden isteyin: #CONTACTS</string>
+    <string name="rl_last_sos">🔒 Bu son SOS kişisi. Önce başka birini seçin.</string>
+    <string name="rl_needs_safe_way">🔒 SOS alacak kişiler yalnızca şifreli olarak (Nanny uygulamasından) veya Telegram ile değiştirilebilir, düz SMS ile değil.</string>
+    <string name="rl_photo_how">❌ Telegram ile şu açıklamayla bir fotoğraf gönderin: #PIN #CONTACT_PHOTO %1$d</string>
+    <string name="rl_no_alarm">❌ Bu numarada alarm yok. Listeyi yeniden isteyin: #ALARMS</string>
+    <string name="rl_not_blocked">❌ Bu numara engellenmemiş</string>
+    <string name="rl_help">Komutlar 5:\n#CONTACTEN, #CONTACT_WIJZIG [ID] [isim] [numara], #CONTACT_WEG [ID], #CONTACT_PLAATS [ID] [1, 2, 3], #CONTACT_SOS [ID] [ON/OFF], #CONTACT_FOTO [ID] [OFF], #WEKKER_WEG [ID], #GEBLOKKEERD, #DEBLOKKEER [numara]</string>
+</resources>

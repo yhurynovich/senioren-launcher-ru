@@ -12,4 +12,15 @@
     <string name="adv_device_owner_none_hint">Su questo telefono non è configurata nessuna app proprietario del dispositivo (come OwnDroid).</string>
     <string name="adv_back">Indietro</string>
     <string name="setup_same_app_note">Entrambi i pulsanti configurano la stessa app su questo telefono; cambiano solo i passaggi. Per il telefono del familiare c\'è un\'app separata: Senioren Launcher Nanny.</string>
+    <string name="setup_extra_title">Extra (facoltativi)</string>
+    <string name="setup_extra_desc">Il telefono funziona anche senza. Potete saltarli e farli più tardi.</string>
+    <string name="setup_display_title">Luminosità e durata dello schermo</string>
+    <string name="setup_display_desc">Permette a chi aiuta di regolare a distanza la luminosità dello schermo e per quanto resta acceso. Android apre una pagina: attivatelo lì.</string>
+    <string name="setup_allow">Consenti</string>
+    <string name="setup_allowed">Consentito</string>
+    <string name="setup_tg_desc">Per messaggi e videochiamate gratuiti con la famiglia. Il launcher ha le proprie schermate Telegram, ma prima il numero deve avere un account, che si crea nell\'app Telegram.</string>
+    <string name="setup_tg_install">Installa Telegram</string>
+    <string name="setup_tg_installed">Telegram è installato</string>
+    <string name="setup_tg_next">Apritela una volta per creare l\'account. Dopo la configurazione collegate il launcher: %1$s → %2$s.</string>
+    <string name="setup_tg_open">Apri Telegram</string>
 </resources>

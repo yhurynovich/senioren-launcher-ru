@@ -4,7 +4,6 @@ import com.seniorenlauncher.util.i18n
 import android.app.Service
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
 import android.hardware.*
 import android.os.Build
@@ -13,7 +12,6 @@ import android.os.VibrationEffect
 import android.os.Vibrator
 import android.util.Log
 import androidx.core.app.NotificationCompat
-import androidx.core.content.ContextCompat
 import com.seniorenlauncher.LauncherApp
 import kotlinx.coroutines.*
 import kotlin.math.sqrt
@@ -21,6 +19,9 @@ import kotlin.math.sqrt
 class FallDetectionService : Service(), SensorEventListener {
     companion object {
         private const val TAG = "FallDetectionService"
+        /** Really watching for falls, not only switched on (see [com.seniorenlauncher.util.FallDetection]). */
+        @Volatile var running = false
+            private set
     }
 
     private lateinit var sensorMgr: SensorManager
@@ -29,7 +30,7 @@ class FallDetectionService : Service(), SensorEventListener {
     override fun onBind(intent: Intent?): IBinder? = null
     override fun onCreate() { super.onCreate(); sensorMgr = getSystemService(Context.SENSOR_SERVICE) as SensorManager }
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        if (!hasRequiredPermissions()) {
+        if (!com.seniorenlauncher.util.FallDetection.isPermitted(this)) {
             Log.e(TAG, "Missing permissions for FallDetectionService. Stopping service.")
             stopSelf()
             return START_NOT_STICKY
@@ -47,7 +48,7 @@ class FallDetectionService : Service(), SensorEventListener {
             startForeground(1002, notification)
         }
             
-        sensorMgr.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)?.let { sensorMgr.registerListener(this, it, SensorManager.SENSOR_DELAY_UI) }
+        sensorMgr.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)?.let { running = sensorMgr.registerListener(this, it, SensorManager.SENSOR_DELAY_UI) }
         return START_STICKY
     }
     override fun onSensorChanged(event: SensorEvent?) {
@@ -67,19 +68,5 @@ class FallDetectionService : Service(), SensorEventListener {
         }
         startActivity(intent)
     }
-    override fun onDestroy() { sensorMgr.unregisterListener(this); scope.cancel(); super.onDestroy() }
-
-    private fun hasRequiredPermissions(): Boolean {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.ACTIVITY_RECOGNITION) != PackageManager.PERMISSION_GRANTED) {
-                return false
-            }
-        }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.FOREGROUND_SERVICE_HEALTH) != PackageManager.PERMISSION_GRANTED) {
-                return false
-            }
-        }
-        return true
-    }
+    override fun onDestroy() { running = false; sensorMgr.unregisterListener(this); scope.cancel(); super.onDestroy() }
 }

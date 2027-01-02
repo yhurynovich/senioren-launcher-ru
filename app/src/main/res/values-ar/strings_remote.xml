@@ -31,11 +31,11 @@
     <string name="rc_only_telegram">عبر تيليجرام فقط</string>
     <string name="rc_yes_ok">OK</string>
     <string name="rc_no">لا</string>
-    <string name="rc_font_size">✅ حجم الخط: المستوى %1$d</string>
     <string name="rc_theme_changed">✅ تم تغيير المظهر</string>
     <string name="rc_block_usage">❌ مثال: #BLOKKEER +9665...</string>
     <string name="rc_blocked">✅ تم حظر الرقم %1$s</string>
-    <string name="rc_no_write_settings">❌ لا يوجد إذن لتغيير إعدادات النظام</string>
+    <string name="rc_no_write_settings">❌ غير مسموح: شغّل «السطوع ومدة تشغيل الشاشة» على الهاتف نفسه في الإعدادات ← إعدادات متقدمة</string>
+    <string name="rc_not_allowed">غير مسموح</string>
     <string name="rc_screen_timeout_set">✅ تم ضبط مهلة الشاشة</string>
     <string name="rc_screen_timeout_error">❌ تعذّر ضبط مهلة الشاشة</string>
     <string name="rc_unknown">غير معروف</string>
@@ -54,7 +54,6 @@
     <string name="rc_agenda_empty">لا توجد مواعيد اليوم</string>
     <string name="rc_alarms">المنبّهات</string>
     <string name="rc_alarms_empty">لا توجد منبّهات مفعّلة</string>
-    <string name="rc_media_volume">✅ مستوى صوت الوسائط %1$d</string>
     <string name="rc_media_volume_error">❌ تعذّر ضبط صوت الوسائط</string>
     <string name="rc_flash_minutes">✅ المصباح مشغّل لمدة %1$d دقيقة</string>
     <string name="rc_apps">التطبيقات</string>
@@ -82,7 +81,6 @@
     <string name="rc_dnd_on">تشغيل (صامت)</string>
     <string name="rc_dnd_priority">الأولوية فقط</string>
     <string name="rc_steps_today">خطوات اليوم</string>
-    <string name="rc_brightness">✅ مستوى السطوع %1$d</string>
     <string name="rc_brightness_error">❌ تعذّر ضبط السطوع</string>
     <string name="rc_volume_level">✅ مستوى الصوت %1$d</string>
     <string name="rc_volume_error">❌ تعذّر ضبط الصوت</string>
@@ -117,9 +115,19 @@
     <string name="rc_help_1">الأوامر 1:\n#WAAR, #STATUS, #STAPPEN, #PING, #ZOEK, #GELUID, #BEL_TERUG, #LAMP [ON/OFF], #KNIPPER, #OPEN [التطبيق], #BERICHT [النص], #VEILIG [ON/OFF]</string>
     <string name="rc_help_2">الأوامر 2:\n#WIFI [ON/OFF], #BT [ON/OFF], #STIL [ON/OFF], #LETTER [1-5], #THEMA [1-3], #APP_LIJST, #INFO_PLUS</string>
     <string name="rc_help_3">الأوامر 3:\n#SLOT [ON/OFF], #PIN [الرمز], #VOORRAAD [الاسم] [العدد], #CONTACT [الاسم] [الرقم], #VOLUME [0-10], #VOLUME_VAST [ON/OFF], #HELDER [1-10]</string>
-    <string name="rc_help_4">الأوامر 4:\n#BLOKKEER [الرقم], #SCHERM_TIJD [1/2/5/MAX], #LAATSTE_OPROEP, #SOS_NU, #SOS_BALK [ON/OFF], #RESTART, #UPGRADE, #AGENDA_VANDAAG, #WEKKERS_LIJST, #VOLUME_MEDIA [0-10], #NETWERK, #RADIO_STOP</string>
+    <string name="rc_help_4">الأوامر 4:\n#BLOKKEER [الرقم], #SCHERM_TIJD [1/2/5/MAX], #LAATSTE_OPROEP, #SOS_NU, #SOS_STOP, #SOS_BALK [ON/OFF], #RESTART, #UPGRADE, #AGENDA_VANDAAG, #WEKKERS_LIJST, #VOLUME_MEDIA [0-10], #NETWERK, #RADIO_STOP, #VAL [ON/OFF/10-120 s], #ACCU [ON/OFF], #HOME_SLOT [ON/OFF]</string>
     <string name="rc_sos_bar">شريط SOS</string>
     <string name="rc_volume_guard">الحفاظ على صوت الرنين</string>
     <string name="rc_pin_changed_on_phone">🔐 تم تغيير رمز PIN للمساعد على هذا الهاتف من الإعدادات. هل تستخدم تطبيق Nanny؟ أدخل رمز PIN الجديد هناك في «رمز PIN للمساعد».</string>
     <string name="rc_delete_contact_usage">❌ #VERWIJDER_CONTACT [الاسم]</string>
+    <string name="rc_media">الوسائط</string>
+    <string name="rc_bright">السطوع</string>
+    <string name="rc_text_size">حجم النص</string>
+    <string name="rc_fall">كشف السقوط</string>
+    <string name="rc_fall_no_permission">لكنه لا يعمل: الإذن غير ممنوح. أوقف كشف السقوط على الهاتف نفسه ثم شغّله من جديد</string>
+    <string name="rc_fall_not_running">لكنه لن يبدأ إلا عند فتح المشغّل على الهاتف</string>
+    <string name="rc_battery_sms">رسالة البطارية</string>
+    <string name="rc_home_lock">الشاشة الرئيسية مقفلة</string>
+    <string name="rc_sos_stopped">🛑 تم إيقاف SOS. يتم إبلاغ كل من تلقى الإنذار.</string>
+    <string name="rc_sos_none">🛑 لا يوجد SOS جارٍ.</string>
 </resources>

@@ -6,4 +6,21 @@
     <string name="tile_move_later">Später ▶</string>
     <string name="tile_more">Ändern oder entfernen</string>
     <string name="tile_done">FERTIG</string>
+    <string name="tile_add_title">Was soll auf den Startbildschirm?</string>
+    <string name="tile_add_app">App</string>
+    <string name="tile_add_person">Person zum Anrufen</string>
+    <string name="home_lock">Startbildschirm sperren</string>
+    <string name="home_lock_hint">Kacheln können nicht mehr hinzugefügt, verschoben oder entfernt werden. Mit der Taste unten können Sie das weiterhin.</string>
+    <string name="home_arrange">Startbildschirm anordnen</string>
+    <string name="home_arrange_hint">Tippen Sie auf eine Kachel, um sie zu verschieben oder zu entfernen</string>
+    <string name="home_locked">Ihr Helfer hat den Startbildschirm gesperrt</string>
+    <string name="clock_talks">Sprechende Uhr</string>
+    <string name="clock_talks_hint">Tippen Sie auf die Uhr auf dem Startbildschirm: Das Telefon sagt die Uhrzeit, wer angerufen hat und das Wetter.</string>
+    <string name="clock_say_time">Es ist %1$s.</string>
+    <string name="clock_say_no_missed">Keine verpassten Anrufe.</string>
+    <string name="clock_say_missed">Verpasste Anrufe: %1$d. Der letzte: %2$s, %3$s.</string>
+    <string name="clock_say_weather">Das Wetter: %1$s, jetzt %2$d Grad, heute bis %3$d.</string>
+    <string name="fall_seconds">Zeit, um den Sturzalarm zu stoppen</string>
+    <string name="fall_seconds_value">%1$d s</string>
+    <string name="tile_remove_question">„%1$s“ vom Startbildschirm nehmen? Auf dem Telefon bleibt alles erhalten.</string>
 </resources>

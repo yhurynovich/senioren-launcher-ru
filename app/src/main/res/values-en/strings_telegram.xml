@@ -30,4 +30,5 @@
     <string name="tg_error">Something went wrong: %1$s</string>
     <string name="tg_open_chat">Open Telegram</string>
     <string name="tg_registration">This number is new to Telegram. Create an account in the Telegram app first.</string>
+    <string name="tg_deleted_account">Deleted account</string>
 </resources>

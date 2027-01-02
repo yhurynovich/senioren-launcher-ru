@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="file_save">💾 Guardar los ajustes en un archivo</string>
+    <string name="file_load">📂 Cargar los ajustes de un archivo</string>
+    <string name="file_hint">Para un teléfono nuevo o como reserva. El PIN, el número propio y la sesión de Telegram nunca van en el archivo.</string>
+    <string name="file_what">¿Qué quiere guardar?</string>
+    <string name="file_what_text">Los contactos, medicinas, alarmas, números bloqueados y datos médicos son privados: cualquiera que tenga el archivo puede leerlos.</string>
+    <string name="file_all">Todo</string>
+    <string name="file_only_settings">Solo los ajustes</string>
+    <string name="file_saved">✅ Guardado</string>
+    <string name="file_not_saved">No se pudo guardar el archivo.</string>
+    <string name="file_not_ours">Este no es un archivo de ajustes de este launcher.</string>
+    <string name="file_too_new">Este archivo es de una versión más nueva. Actualice primero el launcher.</string>
+    <string name="file_load_ask">¿Reemplazar los ajustes?</string>
+    <string name="file_load_text">Los ajustes de este teléfono se reemplazan por los del %1$s.</string>
+    <string name="file_load_people">Se añaden si aún no están; no se borra nada:</string>
+    <string name="file_count_contacts">👤 Contactos: %1$d (🆘 %2$d)</string>
+    <string name="file_count_meds">💊 Medicinas: %1$d</string>
+    <string name="file_count_alarms">⏰ Alarmas: %1$d</string>
+    <string name="file_count_blocked">🚫 Números bloqueados: %1$d</string>
+    <string name="file_count_medical">🏥 Datos médicos</string>
+    <string name="file_replace">Reemplazar</string>
+    <string name="file_loaded">✅ Ajustes cargados</string>
+    <string name="file_failed">No se pudo cargar. Revise los ajustes.</string>
+    <string name="file_no_app">📱 No está en este teléfono, así que sin mosaico: %1$s</string>
+    <string name="file_needs_permission">⚠️ Aún necesita un permiso en este teléfono: %1$s</string>
+    <string name="file_do_yourself">Falta por hacer a mano: el PIN, el número propio, Telegram, las fotos de los contactos y los sonidos de alarma.</string>
+</resources>

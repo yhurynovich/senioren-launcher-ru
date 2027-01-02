@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="history_title">Avisos anteriores</string>
+    <string name="history_setting">Recordar los avisos anteriores</string>
+    <string name="history_hint">De quién y cuándo, hasta 3 días atrás y solo en este teléfono. No se guarda el texto de los mensajes. Al apagarlo se borra la lista.</string>
+    <string name="history_empty">No hay avisos anteriores.</string>
+    <string name="history_open">Abrir</string>
+    <string name="history_clear">Borrar la lista</string>
+    <string name="history_clear_ask">¿Borrar la lista de avisos anteriores? Los mensajes se quedan.</string>
+</resources>

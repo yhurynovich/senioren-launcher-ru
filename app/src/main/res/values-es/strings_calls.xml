@@ -7,4 +7,12 @@
     <string name="restart_setup_on_reboot">Repetir la configuración tras reiniciar</string>
     <string name="restart_setup_on_reboot_hint">Para entregar el teléfono a otra persona: el asistente de configuración empieza de nuevo tras el próximo reinicio. Ocurre una sola vez.</string>
     <string name="sort_most_used">Más usados</string>
+    <string name="call_louder">MÁS ALTO</string>
+    <string name="call_loudest">AL MÁXIMO</string>
+    <string name="calls_count">Llamadas: %1$d</string>
+    <string name="calls_none">Ninguna llamada en los últimos 30 días</string>
+    <string name="call_was_missed">Perdida</string>
+    <string name="call_was_incoming">Le llamaron</string>
+    <string name="call_was_outgoing">Usted llamó</string>
+    <string name="call_hidden_number">Número desconocido</string>
 </resources>

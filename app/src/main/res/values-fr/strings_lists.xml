@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rl_contacts">Contacts</string>
+    <string name="rl_blocked">Numéros bloqués</string>
+    <string name="rl_known">❌ Ce numéro est déjà dans les contacts :</string>
+    <string name="rl_changed">Contact modifié</string>
+    <string name="rl_no_contact">❌ Aucun contact avec le numéro %1$d. Redemandez la liste : #LISTE_CONTACTS</string>
+    <string name="rl_last_sos">🔒 C\'est le dernier contact SOS. Choisissez d\'abord quelqu\'un d\'autre.</string>
+    <string name="rl_needs_safe_way">🔒 Les destinataires du SOS ne se modifient que par message chiffré (application Nanny) ou par Telegram, pas par SMS simple.</string>
+    <string name="rl_photo_how">❌ Envoyez une photo par Telegram avec cette légende : #PIN #CONTACT_PHOTO %1$d</string>
+    <string name="rl_no_alarm">❌ Aucun réveil avec ce numéro. Redemandez la liste : #REVEILS</string>
+    <string name="rl_not_blocked">❌ Ce numéro n\'est pas bloqué</string>
+    <string name="rl_help">Commandes 5 :\n#CONTACTEN, #CONTACT_WIJZIG [ID] [nom] [numéro], #CONTACT_WEG [ID], #CONTACT_PLAATS [ID] [1, 2, 3], #CONTACT_SOS [ID] [ON/OFF], #CONTACT_FOTO [ID] [OFF], #WEKKER_WEG [ID], #GEBLOKKEERD, #DEBLOKKEER [numéro]</string>
+</resources>

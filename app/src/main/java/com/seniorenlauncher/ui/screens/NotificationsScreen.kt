@@ -75,7 +75,7 @@ fun NotificationsScreen(onBack: () -> Unit, onNavigate: (String) -> Unit) {
             val grouped = remember(notifications) { groupAndFormatNotifications(context, notifications) }
             
             if (grouped.isEmpty()) {
-                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
                     Text(
                         i18n(R.string.geen_nieuwe_berichten),
                         fontSize = 22.sp,
@@ -83,6 +83,7 @@ fun NotificationsScreen(onBack: () -> Unit, onNavigate: (String) -> Unit) {
                         textAlign = TextAlign.Center
                     )
                 }
+                EarlierButton { onNavigate("notification_history") }
             } else {
                 LazyColumn(
                     modifier = Modifier.weight(1f),
@@ -114,6 +115,8 @@ fun NotificationsScreen(onBack: () -> Unit, onNavigate: (String) -> Unit) {
                             Spacer(Modifier.width(12.dp))
                             Text(i18n(R.string.alles_wissen), fontSize = 20.sp, fontWeight = FontWeight.Black)
                         }
+                        Spacer(Modifier.height(12.dp))
+                        EarlierButton { onNavigate("notification_history") }
                     }
                 }
             }
@@ -146,6 +149,12 @@ fun NotificationsScreen(onBack: () -> Unit, onNavigate: (String) -> Unit) {
         )
     }
 }
+
+/** To what came in before, also when it was cleared or tapped away by accident. */
+@Composable
+private fun EarlierButton(onClick: () -> Unit) = Button(
+    onClick = onClick, modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).heightIn(min = 64.dp), shape = RoundedCornerShape(16.dp)
+) { com.seniorenlauncher.ui.components.WholeWordsText("🕒 " + i18n(R.string.history_title), 20f, LocalContentColor.current, weight = FontWeight.Black) }
 
 @Composable
 fun PermissionRequiredScreen() {
@@ -290,16 +299,18 @@ fun NotificationGroupCard(
     }
 }
 
+/** "WhatsApp" for com.whatsapp; when the app is gone, the last part of its package. */
+fun appLabel(context: Context, pkg: String): String = try {
+    context.packageManager.run { getApplicationLabel(getApplicationInfo(pkg, 0)).toString() }
+} catch (e: Exception) {
+    pkg.split(".").last().replaceFirstChar { it.uppercase() }
+}
+
 fun groupAndFormatNotifications(context: Context, notifications: List<StatusBarNotification>): List<GroupedNotification> {
-    val pm = context.packageManager
     return notifications
         .groupBy { it.packageName }
         .map { (pkg, sbns) ->
-            val appName = try {
-                pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString()
-            } catch (e: Exception) {
-                pkg.split(".").last().replaceFirstChar { it.uppercase() }
-            }
+            val appName = appLabel(context, pkg)
             
             val items = sbns.map { sbn ->
                 SingleNotification(

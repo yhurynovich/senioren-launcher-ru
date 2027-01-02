@@ -95,9 +95,9 @@ object RemoteCommands {
     /** Every command that changes something on the phone: needs the PIN. */
     private val WITH_PIN = listOf(
         "#SPEAKER", "#WIFI", "#BT", "#BLUETOOTH", "#STIL", "#UPDATE_CHECK", "#LETTER", "#THEMA",
-        "#VERWIJDER_CONTACT", "#NOTIFICATIES_WEG", "#VEILIG", "#BLOKKEER", "#SCHERM_TIJD", "#SOS_NU", "#SOS_BALK",
-        "#RESTART", "#UPGRADE", "#VOLUME_MEDIA", "#RADIO_STOP", "#OPEN", "#WEKKER", "#MEDICIJN", "#VOORRAAD",
-        "#AGENDA", "#BERICHT", "#CONTACT", "#HELDER", "#VOLUME_VAST", "#VOLUME", "#SLOT", "#PIN"
+        "#VERWIJDER_CONTACT", "#NOTIFICATIES_WEG", "#VEILIG", "#BLOKKEER", "#SCHERM_TIJD", "#SOS_NU", "#SOS_STOP", "#SOS_BALK",
+        "#VAL", "#ACCU", "#HOME_SLOT", "#RESTART", "#UPGRADE", "#VOLUME_MEDIA", "#RADIO_STOP", "#OPEN", "#WEKKER", "#MEDICIJN", "#VOORRAAD",
+        "#AGENDA", "#BERICHT", "#CONTACT", "#GEBLOKKEERD", "#DEBLOKKEER", "#HELDER", "#VOLUME_VAST", "#VOLUME", "#SLOT", "#PIN"
     )
 
     // #LAMP_AUTO starts with #LAMP but switches the light on for minutes: checked first.
@@ -195,11 +195,15 @@ object RemoteCommands {
             val cmdUpper = cmd.uppercase()
             if (needsPin(cmdUpper)) {
                 if (!pinOk) continue
-                changed.add((asTyped[cmd] ?: cmd).substringBefore(' ').uppercase())
+                if (!ListCommands.onlyReads(cmdUpper)) changed.add((asTyped[cmd] ?: cmd).substringBefore(' ').uppercase())
             }
             // One failing command (a permission Android refuses, an odd argument) must not crash the launcher
             // or swallow the replies to the other commands in the same message.
-            try { when {
+            try {
+                val list = ListCommands.run(context, cmd, source)
+                // A long list takes several messages: the last one goes with the other answers.
+                if (list != null) { list.dropLast(1).forEach { reply(context, source, "$REPLY_START\n$it") }; results.add(list.last()) }
+                else when {
                 cmdUpper.startsWith("#GELUID") || cmdUpper.startsWith("#ZOEK") -> results.add(processSystemCommand(context, cmdUpper))
                 cmdUpper.startsWith("#WAAR") -> results.add(processLocation(context))
                 cmdUpper.startsWith("#SPEAKER") -> {
@@ -223,7 +227,11 @@ object RemoteCommands {
                 cmdUpper.startsWith("#SCHERM_TIJD") -> results.add(processScreenTimeout(context, cmd))
                 cmdUpper.startsWith("#LAATSTE_OPROEP") -> results.add(processLastCall(context))
                 cmdUpper.startsWith("#SOS_NU") -> results.add(processForceSos(context))
+                cmdUpper.startsWith("#SOS_STOP") -> results.add(processStopSos(context, contact))
                 cmdUpper.startsWith("#SOS_BALK") -> results.add(processSosBar(cmdUpper))
+                cmdUpper.startsWith("#VAL") -> results.add(processFallDetection(context, cmdUpper))
+                cmdUpper.startsWith("#ACCU") -> results.add(processBatterySms(cmdUpper))
+                cmdUpper.startsWith("#HOME_SLOT") -> results.add(processHomeLock(cmdUpper))
                 cmdUpper.startsWith("#RESTART") -> results.add(processRestart(context))
                 cmdUpper.startsWith("#AGENDA_VANDAAG") -> results.add(processAgendaToday(context))
                 cmdUpper.startsWith("#WEKKERS_LIJST") -> results.add(processAlarmsList())
@@ -241,7 +249,6 @@ object RemoteCommands {
                 cmdUpper.startsWith("#BERICHT") -> results.add(processPopupMessage(context, cmd))
                 cmdUpper.startsWith("#PING") -> results.add(processPing(context))
                 cmdUpper.startsWith("#FLASH") || cmdUpper.startsWith("#FLASHLIGHT") -> results.add(processFlashlight(context, cmdUpper))
-                cmdUpper.startsWith("#CONTACT") -> results.add(processAddContact(context, cmd))
                 cmdUpper.startsWith("#HELDER") -> results.add(processBrightness(context, cmd))
                 cmdUpper.startsWith("#VOLUME") -> results.add(processVolume(context, cmd))
                 cmdUpper.startsWith("#SLOT") -> results.add(processLockSettings(cmd))
@@ -368,11 +375,13 @@ object RemoteCommands {
     private fun switchOn(cmdUpper: String, default: Boolean): Boolean {
         val words = cmdUpper.uppercase().split(Regex("\\s+"))
         return when {
-            words.any { it == "AAN" || it == "ON" } -> true
-            words.any { it == "UIT" || it == "OFF" } -> false
+            words.any { it in ON_WORDS } -> true
+            words.any { it in OFF_WORDS } -> false
             else -> default
         }
     }
+    private val ON_WORDS = setOf("AAN", "ON")
+    private val OFF_WORDS = setOf("UIT", "OFF")
 
     /** Calls the sender back: a phone call after an SMS, a Telegram call (on the speaker) after a Telegram message. */
     private fun processCallMeBack(context: Context, source: CommandSource, contact: QuickContact): String = when (source) {
@@ -431,11 +440,9 @@ object RemoteCommands {
 
     private suspend fun processFontSize(body: String): String {
         val size = body.filter { it.isDigit() }.toIntOrNull() ?: 3
-        val fontSize = when(size) {
-            1 -> 16; 2 -> 20; 3 -> 24; 4 -> 30; 5 -> 36; else -> 24
-        }
+        val fontSize = TEXT_SIZES.getOrElse(size - 1) { 24 }
         LauncherApp.instance.settingsRepository.setFontSize(fontSize)
-        return i18n(R.string.rc_font_size, size)
+        return "✅ " + textSizeLine(fontSize)
     }
 
     private suspend fun processTheme(body: String): String {
@@ -462,11 +469,74 @@ object RemoteCommands {
         return switched(i18n(R.string.rc_sos_bar), show)
     }
 
+    /** "#VAL ON", "#VAL OFF", and "#VAL 45" (or "#VAL ON 45") for the seconds the senior gets to say "I'm fine". */
+    private suspend fun processFallDetection(context: Context, command: String): String {
+        val repo = LauncherApp.instance.settingsRepository
+        val words = command.split(Regex("\\s+")).drop(1)
+        words.firstNotNullOfOrNull { it.toIntOrNull() }?.let {
+            repo.setFallSeconds(it.coerceIn(com.seniorenlauncher.util.FallDetection.SECONDS))
+        }
+        if (words.any { it in ON_WORDS }) com.seniorenlauncher.util.FallDetection.set(context, true)
+        else if (words.any { it in OFF_WORDS }) com.seniorenlauncher.util.FallDetection.set(context, false)
+        return fallLine(context, repo.settingsFlow.first())
+    }
+
+    /** "#ACCU OFF": the SOS contacts get no message when the battery is low (BatteryCare). */
+    private suspend fun processBatterySms(command: String): String {
+        val repo = LauncherApp.instance.settingsRepository
+        repo.setBatteryAlert(switchOn(command, true))
+        return batterySmsLine(repo.settingsFlow.first())
+    }
+
+    /** "#HOME_SLOT ON": tiles on Home can't be added, moved or removed there. */
+    private suspend fun processHomeLock(command: String): String {
+        val repo = LauncherApp.instance.settingsRepository
+        repo.setHomeLocked(switchOn(command, true))
+        return homeLockLine(repo.settingsFlow.first())
+    }
+
+    // Lines of #STATUS, also the answer to the command that changes the setting. Nanny knows them by the first emoji, and
+    // on or off by ✅, 🚫 or ⚠️ (on, but not working): the words are in the phone's language.
+
+    private fun onOff(on: Boolean) = if (on) "✅ " + i18n(R.string.rc_on) else "🚫 " + i18n(R.string.rc_off)
+
+    private suspend fun fallLine(context: Context, settings: com.seniorenlauncher.data.model.AppSettings): String {
+        val time = "${settings.fallSeconds} s"
+        val state = when (com.seniorenlauncher.util.FallDetection.settledState(context, settings.fallDetectionEnabled)) {
+            com.seniorenlauncher.util.FallDetection.State.RUNNING -> "${onOff(true)}, $time"
+            com.seniorenlauncher.util.FallDetection.State.OFF -> "${onOff(false)}, $time"
+            com.seniorenlauncher.util.FallDetection.State.NO_PERMISSION -> "⚠️ ${i18n(R.string.rc_on)}, $time, ${i18n(R.string.rc_fall_no_permission)}"
+            com.seniorenlauncher.util.FallDetection.State.NOT_RUNNING -> "⚠️ ${i18n(R.string.rc_on)}, $time, ${i18n(R.string.rc_fall_not_running)}"
+        }
+        return "🩹 ${i18n(R.string.rc_fall)}: $state"
+    }
+    private fun batterySmsLine(settings: com.seniorenlauncher.data.model.AppSettings) = "📨 ${i18n(R.string.rc_battery_sms)}: ${onOff(settings.batteryAlertEnabled)}"
+    private fun homeLockLine(settings: com.seniorenlauncher.data.model.AppSettings) = "🏠 ${i18n(R.string.rc_home_lock)}: ${onOff(settings.homeLocked)}"
+
+    private fun mediaLine(am: AudioManager) =
+        "🎵 ${i18n(R.string.rc_media)}: ${am.getStreamVolume(AudioManager.STREAM_MUSIC)}/${am.getStreamMaxVolume(AudioManager.STREAM_MUSIC)}"
+
+    /** Whether the brightness and the screen timeout can be changed at all; the Nanny says so next to them. */
+    private fun displayLine(context: Context) = "⚙️ ${i18n(R.string.setup_display_title)}: " +
+        if (com.seniorenlauncher.util.DisplaySettings.allowed(context)) "✅" else "🚫 ${i18n(R.string.rc_not_allowed)}"
+
+    /** With the brightness as it really is, so that the Nanny doesn't keep showing the one that was asked for. */
+    private fun notAllowedToChangeTheDisplay(context: Context) =
+        "${i18n(R.string.rc_no_write_settings)}\n${displayLine(context)}\n${brightnessLine(context)}"
+
+    private fun brightnessLine(context: Context) = "🔆 ${i18n(R.string.rc_bright)}: " +
+        (com.seniorenlauncher.util.Brightness.level(context)?.let { "$it/10" } ?: i18n(R.string.rc_unknown))
+
+    /** The text sizes of #LETTER 1 to 5. On the phone itself any size in between can be chosen: the nearest is reported. */
+    private val TEXT_SIZES = listOf(16, 20, 24, 30, 36)
+    private fun textSizeLine(size: Int) =
+        "🔠 ${i18n(R.string.rc_text_size)}: ${TEXT_SIZES.indexOf(TEXT_SIZES.minBy { Math.abs(it - size) }) + 1}/${TEXT_SIZES.size}"
+
     private suspend fun processBlockNumber(body: String): String {
         val number = body.substringAfter("#BLOKKEER").trim().replace(" ", "")
         if (number.isEmpty()) return i18n(R.string.rc_block_usage)
         LauncherApp.instance.database.blockedDao().insert(BlockedNumber(phoneNumber = number))
-        return i18n(R.string.rc_blocked, number)
+        return i18n(R.string.rc_blocked, number) + "\n⛔ $number"
     }
 
     /** "#SCHERM_TIJD 2" -> two minutes in milliseconds; at most 30 minutes, which is also "MAX". No number: one minute. */
@@ -478,7 +548,7 @@ object RemoteCommands {
     }
 
     private fun processScreenTimeout(context: Context, body: String): String {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !Settings.System.canWrite(context)) return i18n(R.string.rc_no_write_settings)
+        if (!com.seniorenlauncher.util.DisplaySettings.allowed(context)) return notAllowedToChangeTheDisplay(context)
         return try {
             Settings.System.putInt(context.contentResolver, Settings.System.SCREEN_OFF_TIMEOUT, screenTimeoutMs(body))
             i18n(R.string.rc_screen_timeout_set)
@@ -534,6 +604,10 @@ object RemoteCommands {
         return i18n(R.string.rc_sos_started)
     }
 
+    /** "#SOS_STOP": everyone who got the alarm, and the senior, are told who stopped it. */
+    private fun processStopSos(context: Context, contact: QuickContact): String =
+        i18n(if (SOSService.stopRemotely(context, contact.name.ifBlank { contact.phoneNumber })) R.string.rc_sos_stopped else R.string.rc_sos_none)
+
     private fun processRestart(context: Context): String {
         val intent = com.seniorenlauncher.util.NavIntents.main(context).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
@@ -548,18 +622,11 @@ object RemoteCommands {
 
     private fun processAgendaToday(context: Context): String {
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CALENDAR) != PackageManager.PERMISSION_GRANTED) return i18n(R.string.rc_no_calendar_permission)
-        val startOfDay = Calendar.getInstance().apply { set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0) }.timeInMillis
+        val startOfDay = Calendar.getInstance().apply { set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0) }.timeInMillis
         val endOfDay = Calendar.getInstance().apply { set(Calendar.HOUR_OF_DAY, 23); set(Calendar.MINUTE, 59) }.timeInMillis
-        val selection = "${CalendarContract.Events.DTSTART} >= ? AND ${CalendarContract.Events.DTSTART} <= ?"
-        val selectionArgs = arrayOf(startOfDay.toString(), endOfDay.toString())
-        val cursor = context.contentResolver.query(CalendarContract.Events.CONTENT_URI, arrayOf(CalendarContract.Events.TITLE, CalendarContract.Events.DTSTART), selection, selectionArgs, CalendarContract.Events.DTSTART + " ASC")
-        val events = mutableListOf<String>()
-        cursor?.use {
-            while (it.moveToNext()) {
-                val title = it.getString(0)
-                val date = SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date(it.getLong(1)))
-                events.add("$date: $title")
-            }
+        val events = com.seniorenlauncher.util.Agenda.between(context.contentResolver, startOfDay, endOfDay).map {
+            val time = if (it.isAllDay) i18n(R.string.hele_dag) else SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date(it.startTime))
+            "$time: ${it.title}"
         }
         return if (events.isEmpty()) "📅 ${i18n(R.string.rc_agenda_empty)}"
             else "📅 ${i18n(R.string.rc_agenda_today)}:\n" + events.joinToString("\n").take(140)
@@ -567,9 +634,9 @@ object RemoteCommands {
 
     private suspend fun processAlarmsList(): String {
         val alarms = LauncherApp.instance.database.alarmDao().getAllSync()
-        val list = alarms.filter { it.enabled }.map { "${it.hour}:${String.format("%02d", it.minute)} (${it.label})" }
+        val list = alarms.filter { it.enabled }.sortedWith(compareBy({ it.hour }, { it.minute })).map(ListCommands::line)
         return if (list.isEmpty()) "⏰ ${i18n(R.string.rc_alarms_empty)}"
-            else "⏰ ${i18n(R.string.rc_alarms)}:\n" + list.joinToString("\n").take(140)
+            else "⏰ ${i18n(R.string.rc_alarms)}:\n" + list.joinToString("\n")
     }
 
     private fun processMediaVolume(context: Context, body: String): String {
@@ -578,7 +645,7 @@ object RemoteCommands {
             val input = body.split(" ").getOrNull(1)?.toInt()?.coerceIn(0, 10) ?: 10
             val max = am.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
             am.setStreamVolume(AudioManager.STREAM_MUSIC, (input * max / 10), 0)
-            return i18n(R.string.rc_media_volume, input)
+            return "✅ " + mediaLine(am)
         } catch (e: Exception) { return i18n(R.string.rc_media_volume_error) }
     }
 
@@ -608,6 +675,7 @@ object RemoteCommands {
         val all = dao.getAllSync()
         val contact = all.find { it.name.contains(name, ignoreCase = true) }
         return if (contact != null) {
+            if (ListCommands.isLastSos(contact)) return i18n(R.string.rl_last_sos)
             dao.delete(contact)
             i18n(R.string.rc_contact_deleted, contact.name)
         } else i18n(R.string.rc_contact_not_found)
@@ -698,7 +766,7 @@ object RemoteCommands {
         }
     }
 
-    private fun processStatus(context: Context): String {
+    private suspend fun processStatus(context: Context): String {
         val bm = context.getSystemService(Context.BATTERY_SERVICE) as BatteryManager
         val am = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
@@ -712,11 +780,16 @@ object RemoteCommands {
             }
         } else "-"
 
+        val settings = LauncherApp.instance.settingsRepository.settingsFlow.first()
         val silentEmoji = if(am.ringerMode != AudioManager.RINGER_MODE_NORMAL) "🔕" else "🔊"
 
         val ring = "${am.getStreamVolume(AudioManager.STREAM_RING)}/${am.getStreamMaxVolume(AudioManager.STREAM_RING)}"
         val kept = com.seniorenlauncher.util.VolumeGuard.keptLevel(context)?.let { "\n📌 ${i18n(R.string.rc_volume_guard)}: ${i18n(R.string.rc_on)} ($it)" } ?: ""
-        return "📊 ${i18n(R.string.rc_status)}:\n🔋 ${bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)}%\n$silentEmoji ${i18n(R.string.rc_volume)}: $ring\n🌙 ${i18n(R.string.rc_dnd)}: $dnd$kept"
+        return "📊 ${i18n(R.string.rc_status)}:\n🔋 ${bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)}%\n$silentEmoji ${i18n(R.string.rc_volume)}: $ring\n🌙 ${i18n(R.string.rc_dnd)}: $dnd$kept\n" +
+            listOf(
+                mediaLine(am), brightnessLine(context), displayLine(context), textSizeLine(settings.fontSize),
+                fallLine(context, settings), batterySmsLine(settings), homeLockLine(settings)
+            ).joinToString("\n")
     }
 
     /**
@@ -741,11 +814,11 @@ object RemoteCommands {
     }
 
     private fun processBrightness(context: Context, body: String): String {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !Settings.System.canWrite(context)) return i18n(R.string.rc_no_write_settings)
+        if (!com.seniorenlauncher.util.DisplaySettings.allowed(context)) return notAllowedToChangeTheDisplay(context)
         try {
             val input = body.split(" ").getOrNull(1)?.toInt()?.coerceIn(1, 10) ?: 10
-            Settings.System.putInt(context.contentResolver, Settings.System.SCREEN_BRIGHTNESS, (input * 25.5).toInt())
-            return i18n(R.string.rc_brightness, input)
+            com.seniorenlauncher.util.Brightness.set(context, input)
+            return "✅ " + brightnessLine(context)
         } catch (e: Exception) { return i18n(R.string.rc_brightness_error) }
     }
 
@@ -795,13 +868,6 @@ object RemoteCommands {
         return i18n(R.string.rc_pin_changed)
     }
 
-    private suspend fun processAddContact(context: Context, body: String): String {
-        val parts = body.split(" ").filter { it.isNotBlank() }
-        if (parts.size < 3) return i18n(R.string.rc_contact_usage)
-        LauncherApp.instance.database.contactDao().insert(QuickContact(name = parts[1], phoneNumber = parts[2], isSosContact = false))
-        return i18n(R.string.rc_contact_added)
-    }
-
     private suspend fun processStock(body: String): String {
         val parts = body.split(" ").filter { it.isNotBlank() }
         if (parts.size < 3) return i18n(R.string.rc_stock_usage)
@@ -819,7 +885,7 @@ object RemoteCommands {
             val alarm = AlarmEntry(hour = h, minute = min, label = l, daysOfWeek = "1,2,3,4,5,6,7")
             val id = LauncherApp.instance.database.alarmDao().insert(alarm)
             AlarmScheduler.scheduleAlarm(context, alarm.copy(id = id))
-            return i18n(R.string.rc_alarm_set, "$h:${String.format("%02d", min)}")
+            return i18n(R.string.rc_alarm_set, ListCommands.line(alarm.copy(id = id)))
         }
         return i18n(R.string.rc_time_error)
     }
@@ -870,7 +936,7 @@ object RemoteCommands {
     }
 
     private fun sendHelpMessages(context: Context, source: CommandSource) {
-        listOf(R.string.rc_help_0, R.string.rc_help_1, R.string.rc_help_2, R.string.rc_help_3, R.string.rc_help_4)
+        listOf(R.string.rc_help_0, R.string.rc_help_1, R.string.rc_help_2, R.string.rc_help_3, R.string.rc_help_4, R.string.rl_help)
             .forEach { reply(context, source, i18n(it)) }
     }
 

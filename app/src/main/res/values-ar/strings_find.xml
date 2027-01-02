@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_hint">ابحث عن إعداد</string>
+    <string name="find_clear">مسح البحث</string>
+    <string name="find_nothing">لم يتم العثور على إعداد لـ «%1$s».</string>
+    <string name="find_show_all">عرض كل الإعدادات</string>
+    <string name="find_theme">لون ألوان داكن فاتح أسود أبيض تباين مظهر</string>
+    <string name="find_layout">مربعات أيقونات حجم شبكة أكبر أصغر</string>
+    <string name="find_text">خط حروف أكبر أصغر قراءة</string>
+    <string name="find_night">داكن مساء نوم عيون</string>
+    <string name="find_clock">وقت صوت تكلم قراءة مكالمات فائتة طقس</string>
+    <string name="find_language">لغة ترجمة language</string>
+    <string name="find_home_lock">مربعات نقل منع بالخطأ أيقونات</string>
+    <string name="find_arrange">مربعات نقل إضافة إزالة ترتيب جهة اتصال شخص</string>
+    <string name="find_apps">إخفاء إظهار مربعات أيقونات</string>
+    <string name="find_medical">طبيب مرض حساسية فصيلة الدم أدوية منظم القلب عنوان</string>
+    <string name="find_sos">جهة اتصال الطوارئ عائلة إنذار مساعدة من يتلقى</string>
+    <string name="find_sos_bar">زر أحمر زر الطوارئ إنذار أسفل</string>
+    <string name="find_scam">رسائل مزعجة احتيال أرقام مجهولة حظر إعلانات</string>
+    <string name="find_fall">سقوط حادث ثوان إنذار</string>
+    <string name="find_battery">بطارية ضعيفة فارغة شحن تحذير</string>
+    <string name="find_charging">شاحن بطارية مساء قابس</string>
+    <string name="find_xiaomi">تشغيل تلقائي xiaomi redmi poco شاشة القفل</string>
+    <string name="find_tg_all">اتصال إنترنت مجاني مكالمة فيديو</string>
+    <string name="find_tg_abroad">اتصال خارج البلاد إنترنت مجاني</string>
+    <string name="find_auto_answer">رد تلقائي مكبر الصوت نجمة مفضلة</string>
+    <string name="find_volume">نغمة الرنين صوت عال صامت</string>
+    <string name="find_photos">صور فيديو بيانات</string>
+    <string name="find_tidy">إغلاق التطبيقات ذاكرة بطيء تنظيف</string>
+    <string name="find_remote">مساعدة مشاركة الشاشة عن بعد</string>
+    <string name="find_advanced">أذونات سطوع android نظام افتراضي</string>
+    <string name="find_pin">كلمة المرور رمز أمان</string>
+    <string name="find_nanny">مشفر آمن مقدم الرعاية مساعد أوامر</string>
+    <string name="find_setup">من جديد معالج مالك جديد إعداد إعادة ضبط</string>
+    <string name="find_file">نسخة احتياطية هاتف جديد نقل استعادة تصدير استيراد</string>
+    <string name="find_history">رسائل إشعارات سابقة فائتة مسح</string>
+    <string name="find_lock">قفل رمز إغلاق حماية</string>
+    <string name="find_update">إصدار جديد برنامج تحديث</string>
+    <string name="find_privacy">بيانات خصوصية أمان</string>
+    <string name="find_support">تبرع مال paypal شكر</string>
+</resources>

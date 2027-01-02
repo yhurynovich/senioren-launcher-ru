@@ -12,4 +12,15 @@
     <string name="adv_device_owner_none_hint">На этом телефоне не настроено приложение — владелец устройства (например, OwnDroid).</string>
     <string name="adv_back">Назад</string>
     <string name="setup_same_app_note">Обе кнопки настраивают одно и то же приложение на этом телефоне; отличаются только шаги. Для телефона самого опекуна есть отдельное приложение: Senioren Launcher Nanny.</string>
+    <string name="setup_extra_title">Дополнительно (по желанию)</string>
+    <string name="setup_extra_desc">Телефон работает и без этого. Можно пропустить и сделать позже.</string>
+    <string name="setup_display_title">Яркость и время работы экрана</string>
+    <string name="setup_display_desc">Помощник сможет на расстоянии менять яркость экрана и время до его отключения. Android откроет страницу: включите там переключатель.</string>
+    <string name="setup_allow">Разрешить</string>
+    <string name="setup_allowed">Разрешено</string>
+    <string name="setup_tg_desc">Для бесплатных сообщений и видеозвонков с семьёй. В лаунчере есть свои экраны Telegram, но сначала на этот номер нужен аккаунт, а он создаётся в приложении Telegram.</string>
+    <string name="setup_tg_install">Установить Telegram</string>
+    <string name="setup_tg_installed">Telegram установлен</string>
+    <string name="setup_tg_next">Откройте его один раз, чтобы создать аккаунт. После настройки подключите лаунчер: %1$s → %2$s.</string>
+    <string name="setup_tg_open">Открыть Telegram</string>
 </resources>

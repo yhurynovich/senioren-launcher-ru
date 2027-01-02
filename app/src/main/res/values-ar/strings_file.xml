@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="file_save">💾 حفظ الإعدادات في ملف</string>
+    <string name="file_load">📂 تحميل الإعدادات من ملف</string>
+    <string name="file_hint">لهاتف جديد أو كنسخة احتياطية. رمز PIN ورقم الهاتف وتسجيل الدخول إلى Telegram لا تُحفظ في الملف أبدًا.</string>
+    <string name="file_what">ماذا تريد أن تحفظ؟</string>
+    <string name="file_what_text">جهات الاتصال والأدوية والمنبهات والأرقام المحظورة والمعلومات الطبية خاصة: يمكن لأي شخص لديه الملف قراءتها.</string>
+    <string name="file_all">كل شيء</string>
+    <string name="file_only_settings">الإعدادات فقط</string>
+    <string name="file_saved">✅ تم الحفظ</string>
+    <string name="file_not_saved">تعذر حفظ الملف.</string>
+    <string name="file_not_ours">هذا ليس ملف إعدادات لهذا المشغل.</string>
+    <string name="file_too_new">هذا الملف من إصدار أحدث. حدّث المشغل أولاً.</string>
+    <string name="file_load_ask">استبدال الإعدادات؟</string>
+    <string name="file_load_text">ستُستبدل إعدادات هذا الهاتف بإعدادات %1$s.</string>
+    <string name="file_load_people">تُضاف هذه إن لم تكن موجودة؛ ولا يُحذف شيء:</string>
+    <string name="file_count_contacts">👤 جهات الاتصال: %1$d (🆘 %2$d)</string>
+    <string name="file_count_meds">💊 الأدوية: %1$d</string>
+    <string name="file_count_alarms">⏰ المنبهات: %1$d</string>
+    <string name="file_count_blocked">🚫 الأرقام المحظورة: %1$d</string>
+    <string name="file_count_medical">🏥 المعلومات الطبية</string>
+    <string name="file_replace">استبدال</string>
+    <string name="file_loaded">✅ تم تحميل الإعدادات</string>
+    <string name="file_failed">فشل التحميل. يرجى مراجعة الإعدادات.</string>
+    <string name="file_no_app">📱 غير موجود على هذا الهاتف، لذلك بلا مربع: %1$s</string>
+    <string name="file_needs_permission">⚠️ ما زال يحتاج إلى إذن على هذا الهاتف: %1$s</string>
+    <string name="file_do_yourself">يبقى ضبطه يدويًا: رمز PIN ورقم الهاتف وTelegram وصور جهات الاتصال وأصوات المنبهات.</string>
+</resources>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="file_save">💾 Enregistrer les réglages dans un fichier</string>
+    <string name="file_load">📂 Charger les réglages depuis un fichier</string>
+    <string name="file_hint">Pour un nouveau téléphone, ou en réserve. Le code PIN, le numéro du téléphone et la connexion à Telegram ne sont jamais dans le fichier.</string>
+    <string name="file_what">Que voulez-vous enregistrer ?</string>
+    <string name="file_what_text">Les contacts, médicaments, réveils, numéros bloqués et informations médicales sont privés : toute personne ayant le fichier peut les lire.</string>
+    <string name="file_all">Tout</string>
+    <string name="file_only_settings">Seulement les réglages</string>
+    <string name="file_saved">✅ Enregistré</string>
+    <string name="file_not_saved">Le fichier n\'a pas pu être enregistré.</string>
+    <string name="file_not_ours">Ce n\'est pas un fichier de réglages de ce lanceur.</string>
+    <string name="file_too_new">Ce fichier vient d\'une version plus récente. Mettez d\'abord le lanceur à jour.</string>
+    <string name="file_load_ask">Remplacer les réglages ?</string>
+    <string name="file_load_text">Les réglages de ce téléphone seront remplacés par ceux du %1$s.</string>
+    <string name="file_load_people">Ceux-ci sont ajoutés s\'ils n\'y sont pas encore ; rien n\'est supprimé :</string>
+    <string name="file_count_contacts">👤 Contacts : %1$d (🆘 %2$d)</string>
+    <string name="file_count_meds">💊 Médicaments : %1$d</string>
+    <string name="file_count_alarms">⏰ Réveils : %1$d</string>
+    <string name="file_count_blocked">🚫 Numéros bloqués : %1$d</string>
+    <string name="file_count_medical">🏥 Informations médicales</string>
+    <string name="file_replace">Remplacer</string>
+    <string name="file_loaded">✅ Réglages chargés</string>
+    <string name="file_failed">Le chargement a échoué. Vérifiez les réglages.</string>
+    <string name="file_no_app">📱 Absent de ce téléphone, donc sans tuile : %1$s</string>
+    <string name="file_needs_permission">⚠️ Nécessite encore une autorisation sur ce téléphone : %1$s</string>
+    <string name="file_do_yourself">À régler vous-même : le code PIN, le numéro du téléphone, Telegram, les photos des contacts et les sons de réveil.</string>
+</resources>

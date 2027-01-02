@@ -7,4 +7,12 @@
     <string name="restart_setup_on_reboot">Relancer la configuration après redémarrage</string>
     <string name="restart_setup_on_reboot_hint">Pour confier le téléphone à un nouveau propriétaire : l\'assistant de configuration redémarre après le prochain redémarrage. Une seule fois.</string>
     <string name="sort_most_used">Fréquents</string>
+    <string name="call_louder">PLUS FORT</string>
+    <string name="call_loudest">AU MAXIMUM</string>
+    <string name="calls_count">Appels : %1$d</string>
+    <string name="calls_none">Aucun appel ces 30 derniers jours</string>
+    <string name="call_was_missed">Manqué</string>
+    <string name="call_was_incoming">On vous a appelé</string>
+    <string name="call_was_outgoing">Vous avez appelé</string>
+    <string name="call_hidden_number">Numéro inconnu</string>
 </resources>

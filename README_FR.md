@@ -92,6 +92,7 @@ Le launcher n'a pas de serveur à lui et ne nous envoie aucune donnée. Les mess
 - **Caméra :** photos des médicaments ; appels vidéo Telegram.
 - **Micro :** appels.
 - **Activité physique :** podomètre.
+- **Modifier les paramètres système** (facultatif) : un aidant règle la luminosité et la mise en veille de l'écran.
 
 ---
 

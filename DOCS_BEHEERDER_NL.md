@@ -9,12 +9,16 @@ Welkom bij de Senioren Launcher. Deze handleiding is bedoeld voor familieleden, 
 ## 🛠️ 0. Eerste installatie (installatiewizard)
 De knoppen *IK BEN DE MANTELZORGER* en *IK BEN DE GEBRUIKER* richten allebei dezelfde launcher in; voor uw eigen telefoon is er de aparte app [Senioren Launcher Nanny](https://github.com/yhurynovich/senioren-launcher-nanny).
 
-Stappen voor de beheerder: rechten (ook de microfoon, voor Telegram-oproepen), systeemrechten, **Opruimen**, standaard-apps (Start, Telefoon, SMS), hoofdcontacten, valdetectie, pincode en hulp op afstand. Daarna kiest de senior de lettergrootte en de kleuren.
+Stappen voor de beheerder: rechten (ook de microfoon, voor Telegram-oproepen), systeemrechten, **Opruimen**, standaard-apps (Start, Telefoon, SMS), **extra's** (optioneel, zie hieronder), hoofdcontacten, valdetectie, pincode en hulp op afstand. Daarna kiest de senior de lettergrootte en de kleuren.
 
 **Systeemrechten (stap 2)** — maak elke regel groen; tikken op een regel opent de juiste Android-pagina:
 - toegang tot meldingen, **Meldingen toestaan**, bovenop andere apps, schermvullende meldingen, wekkers, **onbekende apps installeren** (voor updates);
 - **Op de achtergrond draaien:** kies bij Batterijbesparing **"Geen beperkingen"**, zodat oproepen, SOS en wekkers werken als het scherm uit is;
 - **alleen Xiaomi / Redmi / POCO:** **Autostart** en bij *Overige rechten* **"Pop-upvensters weergeven tijdens uitvoering op achtergrond"** en **"Weergeven op vergrendelscherm"**. Zonder Autostart stopt Xiaomi de launcher en komen Telegram-oproepen alleen in de officiële Telegram-app binnen.
+
+**Extra's (optioneel)** — de telefoon werkt ook zonder; *Volgende* slaat ze over:
+- **Helderheid en schermtijd:** nodig voor `#HELDER` en `#SCHERM_TIJD` en voor dezelfde knoppen in de Nanny-app. Tik op **Toestaan** en zet voor de launcher **"Systeeminstellingen wijzigen"** aan (de naam verschilt per telefoon). Automatische helderheid blijft zoals die is: staat die aan, dan kan de telefoon de helderheid zelf weer veranderen. Later: *Instellingen* → Systeem → **Geavanceerde Instellingen**.
+- **Telegram:** opent de Telegram-app in de winkel. Telegram zit in de launcher ingebouwd, maar het nummer heeft eerst een account nodig, en dat maakt u in de Telegram-app. Koppel daarna de launcher (zie *Telegram* hieronder).
 
 > **Tip:** elk installatiescherm scrolt en past zich aan het scherm aan; de knop *Volgende* blijft onderaan, boven de navigatieknoppen.
 >
@@ -28,7 +32,7 @@ Om de telefoon op afstand te kunnen beheren, moet uw nummer herkend worden als e
 ### Stappenplan voor installatie:
 1.  **Open Contacten:** Tik op het scherm van de senior op de knop **"Contacten"**.
 2.  **Contact toevoegen:** Voeg uzelf toe (of bewerk uw bestaande contact).
-3.  **Ster-markering:** Zorg dat u bent gemarkeerd als een **Favoriet/SOS contact** (meestal door op het sterretje bij de naam te tikken). 
+3.  **Ster-markering:** Zorg dat u bent gemarkeerd als een **Favoriet/SOS contact** (meestal door op het sterretje bij de naam te tikken). De ster van een SOS-contact kan niet per ongeluk worden weggetikt: dat wijzigt u bij Instellingen of op afstand.
 4.  **Nummerherkenning:** Voer uw nummer in. Lokale en internationale schrijfwijzen van hetzelfde nummer worden herkend, maar het **hele** nummer moet kloppen (niet alleen de laatste cijfers):
     *   Lokaal: `0487123456` (een nummer uit het land van de simkaart van de senior)
     *   Internationaal: `+32487123456` of `0032487123456` (gebruik dit altijd voor een nummer uit een ander land)
@@ -52,7 +56,7 @@ Telegram zit in de launcher ingebouwd, zodat de senior de Telegram-app niet hoef
 2. Controleer het telefoonnummer en verstuur de code. De code komt per sms en wordt **automatisch ingevuld**. Stuurt Telegram de code naar een ander apparaat waar de senior al is ingelogd, typ hem dan zelf in.
 3. Heeft het account een Telegram-wachtwoord (verificatie in twee stappen), vul het in.
 - **Makkelijker met een helper:** tik op **"Laat een helper een code scannen"**. Open op je eigen telefoon Telegram → *Instellingen* → *Apparaten* → **Desktopapparaat koppelen** en scan de code op de telefoon van de senior.
-- Het nummer moet al een Telegram-account hebben. Zo niet, maak dat eerst aan in de Telegram-app.
+- Het nummer moet al een Telegram-account hebben. Zo niet, maak dat eerst aan in de Telegram-app; de installatiewizard heeft een knop om die te installeren (stap *Extra's*).
 - Ontbreekt de knop, dan is deze versie van de app zonder Telegram gebouwd (zie [TELEGRAM.md](TELEGRAM.md)).
 
 **Bellen:**
@@ -63,6 +67,8 @@ Telegram zit in de launcher ingebouwd, zodat de senior de Telegram-app niet hoef
 - **Belvolume vasthouden:** *Instellingen* → Bellen → **"Belvolume vasthouden"** (standaard uit). Wordt het belvolume op de telefoon zelf lager gezet (per ongeluk in de zak, de verkeerde knop), of gaat de telefoon op stil of trillen, dan zet de launcher het na een seconde terug en toont een korte melding, zodat oproepen te horen zijn. Het niveau dat de telefoon heeft als u dit aanzet blijft: zet eerst het volume goed. Harder zetten mag. Zolang een oproep overgaat of loopt wacht de launcher, zodat een volumeknop die ene oproep nog stil kan zetten; komt er een oproep binnen, dan wordt het volume eerst goed gezet. Niet storen wordt niet veranderd. Op afstand: `#1234 #VOLUME_VAST AAN` / `UIT`; `#VOLUME n` verandert het niveau dat blijft, en `#STIL AAN` of `#VOLUME 0` zetten de telefoon nog steeds bewust stil.
 - **Automatisch opnemen voor favorieten:** *Instellingen* → Bellen → **"Telegram-oproepen van favorieten automatisch opnemen"** (standaard uit). Belt een favoriet (ster in de Contacten-app van de telefoon) via Telegram, dan wordt na 5 seconden opgenomen op de luidspreker; het scherm telt af. Handig als de senior niet bij de telefoon kan. De beller wordt alleen herkend aan het telefoonnummer dat Telegram doorgeeft (of door de nummers van favorieten in Telegram op te zoeken), nooit aan de naam. Een video-oproep wordt opgenomen met de **camera van de senior uit**; die kan hem zelf aanzetten.
 - **Oproepgeschiedenis:** Telegram-oproepen staan in de geschiedenis van het Telefoon-scherm naast gewone oproepen; een gemiste Telegram-oproep geeft de melding **"Gemiste Telegram-oproep"** met **TERUGBELLEN**.
+- **Recent:** één rij per persoon, met het aantal oproepen. **NIEUW** staat bij wie gebeld heeft en nog niet is bekeken of teruggebeld. Een tik opent de persoon met een grote belknop, dus een verkeerde tik belt niemand.
+- **Harder:** een knop op het belscherm zet het gespreksvolume bij elke tik een stap harder, en zegt wanneer het op zijn hardst staat. Bij gewone en bij Telegram-oproepen.
 - Voor Android zijn Telegram-oproepen echte oproepen: een bluetooth-headset of carkit kan opnemen en ophangen, en muziek pauzeert.
 - Telegram versleutelt gesprekken end-to-end.
 
@@ -74,16 +80,24 @@ Telegram zit in de launcher ingebouwd, zodat de senior de Telegram-app niet hoef
 
 **Ontkoppelen:** Berichten → Telegram → **"Telegram loskoppelen"**. Dit logt uit en wist de Telegram-gegevens op de telefoon.
 
+### 🏠 Startscherm
+- **Een persoon als tegel:** tik op **"+"** → **"Persoon om te bellen"** en kies een contact. Eén tik op de tegel belt die persoon. De tegel bewaart het nummer waarmee hij is gemaakt: verandert het nummer, verwijder dan de tegel en voeg de persoon opnieuw toe.
+- **Startscherm vergrendelen:** *Instellingen* → **"Startscherm vergrendelen"**: tegels kunnen niet meer per ongeluk worden toegevoegd, verplaatst of verwijderd, en "+" is verborgen. Zelf iets veranderen kan met **"Startscherm indelen"** op dezelfde plek: tik op een tegel om hem te verplaatsen of te verwijderen, en op **KLAAR** als u klaar bent (het stopt ook als het scherm uitgaat of na 2 minuten). Op afstand: `#1234 #HOME_SLOT AAN` / `UIT`.
+
 ### 🕐 Grote klok
 - Tik op de tijd bovenaan het startscherm om tijd en datum heel groot te zien. Tik ergens om te sluiten.
 - **12- of 24-uurs tijd:** de launcher toont tijden zoals de telefoon zelf ("2:05 PM" of "14:05"): op het startscherm, bij wekkers, herinneringen, berichten en oproepen. Aanpassen in de *Instellingen* van de telefoon zelf → Datum en tijd → **24-uursnotatie**.
+- **Sprekende klok:** bij een tik op de klok zegt de telefoon ook de tijd, de gemiste oproepen van vandaag en het weer (standaard aan; *Instellingen* → **"Sprekende klok"**).
+- **Datums** volgen de regio van de telefoon: "dinsdag 29 december", en in het Engels in Canada en de VS "Tuesday, December 29".
+- **Kleine telefoons:** als er weinig ruimte is (een klein scherm of heel grote tekst) worden titels en tussenruimten kleiner. Op een kleine telefoon stoppen de letters met groeien voordat woorden niet meer op het scherm passen; de schuif voor de tekstgrootte eindigt daar dus eerder.
 
 ### 🆘 SOS: zorgen dat hulp komt
 Als de senior op SOS drukt (of een val wordt gedetecteerd):
 0. **Aftellen:** de rode SOS-balk onderaan het startscherm en de 🆘-tegel doen hetzelfde: 5 seconden aftellen met piepjes (te annuleren), daarna het SOS-scherm met de voortgang en **"Ik ben veilig"**.
    - **SOS-balk verbergen:** *Instellingen* → Veiligheid & noodhulp → **🆘 SOS-balk op het startscherm**. Handig als er altijd iemand in de buurt is en de balk per ongeluk wordt ingedrukt. Zolang de balk verborgen is, staat de 🆘-tegel op het startscherm en kan hij niet weg. Valdetectie en `#SOS_NU` blijven werken. Op afstand: `#1234 #SOS_BALK OFF` / `ON`.
+   - **Valdetectie:** *Instellingen* → Veiligheid & noodhulp. Na een harde val vraagt de telefoon of alles goed is; zonder antwoord gaat het SOS-alarm af. U kiest hoe lang hij wacht (10 tot 120 seconden, eerst 30). Op afstand: `#1234 #VAL AAN` / `UIT`, `#1234 #VAL 45`; `#STATUS` zegt of het echt werkt.
 1. **Berichten:** elk SOS-contact krijgt een sms met de locatie. De telefoon zoekt hoogstens 10 seconden naar zijn locatie; lukt dat niet, dan stuurt hij de laatst bekende locatie als die hoogstens 15 minuten oud is, anders gaat het bericht zonder kaartlink. Contacten die de sms niet bereikt (geen simkaart, of versturen mislukt) krijgen hetzelfde bericht via **Telegram**. Op het scherm staat "Noodsignaal verstuurd: X per sms, Y via Telegram".
-2. **Bellen:** de telefoon belt de SOS-contacten om de beurt, op de luidspreker, tot iemand ongeveer 25 seconden met de senior praat (hooguit 3 rondes). Zonder simkaart zijn dat Telegram-oproepen. **"Ik ben veilig"** stopt het bellen.
+2. **Bellen:** de telefoon belt de SOS-contacten om de beurt, op de luidspreker, tot iemand ongeveer 25 seconden met de senior praat (hooguit 3 rondes). Zonder simkaart zijn dat Telegram-oproepen. **"Ik ben veilig"** stopt het bellen. Op afstand: `#1234 #SOS_STOP`, of **SOS stoppen** op het tabblad Veiligheid van de Nanny-app; iedereen die het alarm kreeg, en de senior, lezen wie het stopte.
 3. **Stille modus telt niet:** tijdens een noodgeval zet de telefoon stille modus en Niet storen uit en het volume van beltoon, gesprek en wekker op maximaal, zodat het terugbellen gehoord wordt. De oude instellingen komen terug na **"Ik ben veilig"** of na 30 minuten. Dat gebeurt ook als de senior een alarmnummer belt.
 4. **Komt er niets door** (geen simkaart, geen internet, geen SOS-contacten…), dan zegt een rood scherm **"HULP KOMT NIET"**, met de reden en een grote knop om **112/911** te bellen, wat ook zonder simkaart werkt.
 5. **Ontbrekende toestemmingen houden het alarm nooit tegen.** SOS en valdetectie gaan altijd af en gebruiken wat is toegestaan: zonder toestemming voor sms of bellen gaan het bericht en de oproepen via Telegram, zonder locatietoestemming is er geen kaartlink. Zolang er iets ontbreekt, staat op het beginscherm een gele kaart **"SOS werkt niet volledig"**; tik erop om het toe te staan.
@@ -105,7 +119,7 @@ Een scherm dat net is geopend, negeert tikken gedurende 0,7 seconde. Zo hangt ee
 
 ### 🔋 Batterij
 Beide staan in *Instellingen* → Veiligheid & noodhulp en zijn standaard aan:
-- **Batterij-SMS (<15%):** zakt de batterij onder 15%, dan krijgt elk SOS-contact één sms ("🔋 14% De batterij is bijna leeg…"), of een Telegram-bericht als de sms niet aankomt. De volgende komt pas nadat de telefoon is opgeladen. Het alarm voor beheerders gaat hier niet van af.
+- **Batterij-SMS (<15%):** zakt de batterij onder 15%, dan krijgt elk SOS-contact één sms ("🔋 14% De batterij is bijna leeg…"), of een Telegram-bericht als de sms niet aankomt. De volgende komt pas nadat de telefoon is opgeladen. Het alarm voor beheerders gaat hier niet van af. Op afstand: `#1234 #ACCU AAN` / `UIT`.
 - **Oplaadherinnering (22:00):** een melding voor de senior om 22:00 als de telefoon niet oplaadt en de batterij onder 80% is.
 
 ### 🔔 Meldingen en de terugknop
@@ -120,6 +134,17 @@ Beide staan in *Instellingen* → Veiligheid & noodhulp en zijn standaard aan:
 *Instellingen* → **Opruimen** (ook een stap in de wizard): als het scherm 10 minuten uit is, gaat de launcher terug naar het startscherm en sluit apps die de senior niet meer gebruikt. Apps die geluid afspelen, navigeren of in gesprek zijn blijven open, net als de meest gebruikte apps en de apps die u kiest bij **"Deze apps open laten"**.
 - Daarvoor is **"Sluiten van andere apps toestaan"** nodig: kies in de Toegankelijkheid-instellingen van Android **"Senior Launcher: opruimen"** (op Xiaomi onder *Gedownloade apps*) en zet het aan. Schakelaar grijs? App-info van de launcher → ⋮ → **"Beperkte instellingen toestaan"**, en probeer opnieuw.
 - Op telefoons met **Gemini Nano** beslist Nano op de telefoon zelf (er gaat niets naar internet); anders beslissen eenvoudige regels.
+
+### 🔎 Instellingen: zoeken, opslaan en laden
+- **Zoeken:** typ in het veld bovenaan *Instellingen*, bijvoorbeeld "lettertype", "beltoon" of "spam". Een instelling wordt gevonden op haar naam en op de woorden die mensen ervoor gebruiken, in de taal van de telefoon.
+- **Opslaan in een bestand:** *Instellingen* → Systeem & beheer → **💾 Instellingen in een bestand bewaren**. Handig voor een nieuwe telefoon, of voor een tweede senior die dezelfde launcher moet krijgen. U kiest of contacten, medicijnen, wekkers, geblokkeerde nummers en medische gegevens meegaan. De PIN, Telegram en foto's gaan nooit mee. **Het bestand is niet versleuteld:** bewaar het veilig als de contacten en medicijnen erin staan, en verwijder het als u klaar bent.
+- **Laden uit een bestand:** op dezelfde plek, **📂 Instellingen uit een bestand laden**. De instellingen worden vervangen; contacten, medicijnen en wekkers worden alleen toegevoegd, er wordt niets van de senior verwijderd. Daarna toont de launcher wat u nog zelf moet doen, zoals apps die niet op deze telefoon staan en toestemmingen.
+
+### 🕒 Eerdere meldingen
+- Een melding per ongeluk gewist: *Meldingen* → **🕒 Eerdere meldingen**. U ziet van wie of wat die was en wanneer, van de laatste 3 dagen, met een knop die de app opent. De tekst van berichten wordt nooit bewaard, en de lijst blijft op de telefoon. Uit te zetten: *Instellingen* → **Eerdere meldingen onthouden**.
+
+### 🔢 Cijfertoetsen
+- Hoort het getypte nummer bij één contact, dan verschijnt na 4 cijfers de naam. Een tik daarop vult het nummer aan; bellen gebeurt pas met de groene knop.
 
 ### 🔄 Telefoon overdragen aan een nieuwe eigenaar
 - *Instellingen* → Systeem → **"Installatie opnieuw starten na herstart"**. Meteen na de volgende herstart (zodra de launcher start) begint de installatiewizard opnieuw, en de instelling zet zichzelf uit, dus het gebeurt maar één keer. Het opgeslagen eigen nummer wordt gewist; contacten, medicijnen en wekkers blijven. Ontkoppel Telegram zo nodig zelf in Berichten.
@@ -148,13 +173,17 @@ Stuur een SMS naar de senior met een van de volgende codes. De app reageert dire
 | | `#ALARM [tekst]` | Activeer een luid alarm met een boodschap. |
 | **Instellingen** | `#VOLUME [0-10]` | Pas het belvolume aan (bijv. `#VOLUME 8`). |
 | | `#VOLUME_VAST AAN` / `#VOLUME_VAST UIT` | Houd het belvolume vast (zie Bellen hierboven): lager zetten op de telefoon wordt teruggedraaid. |
-| | `#HELDER [1-10]` | Pas de schermhelderheid aan. |
+| | `#HELDER [1-10]` | Pas de schermhelderheid aan. Moet één keer op de telefoon worden toegestaan (*Extra's* in de installatiewizard, of *Instellingen* → **Geavanceerde Instellingen**). |
+| | `#VAL AAN` / `#VAL UIT` / `#VAL [10-120]` | Valdetectie aan of uit, en het aantal seconden om te antwoorden. |
+| | `#ACCU AAN` / `#ACCU UIT` | De sms als de batterij bijna leeg is. |
+| | `#HOME_SLOT AAN` / `#HOME_SLOT UIT` | Vergrendel het startscherm. |
 | | `#WIFI AAN` / `#WIFI UIT` | Beheer de internetverbinding. Android 10 en nieuwer laat apps wifi niet schakelen: het antwoord zegt dat dan. |
 | | `#STIL AAN` / `#STIL UIT` | Schakel de stille modus (Niet Storen). Vraagt toegang tot Niet storen voor de launcher, anders meldt het antwoord dat die ontbreekt. |
 | **Beheer** | `#PRIVACY` | Ontvang een overzicht van de privacy-instellingen. |
 | | `#UPGRADE` | Installeer nu de nieuwste versie (PIN nodig); u krijgt antwoord als het klaar is. `#UPDATE_CHECK` doet hetzelfde. Commando's werken ook als Telegram-bericht, zie [COMMANDS_NL.md](COMMANDS_NL.md). |
 | | `#RESTART` | Herstart de launcher app. |
 | | `#THEMA [1, 2 of 3]` | Wijzig thema (1=Klassiek, 2=Hoog Contrast, 3=Licht). |
+| **Lijsten** | `#CONTACTEN`, `#CONTACT_WIJZIG`, `#CONTACT_WEG`, `#CONTACT_SOS`, `#WEKKER_WEG`, `#DEBLOKKEER`… | Contacten, wekkers en geblokkeerde nummers bekijken en wijzigen, en kiezen wie de SOS krijgt: het makkelijkst in het tabblad **Contacten** van de Nanny-app. Alles staat in [COMMANDS_NL.md](COMMANDS_NL.md). |
 
 ---
 

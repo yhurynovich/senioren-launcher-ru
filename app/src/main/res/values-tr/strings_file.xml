@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="file_save">💾 Ayarları dosyaya kaydet</string>
+    <string name="file_load">📂 Ayarları dosyadan yükle</string>
+    <string name="file_hint">Yeni bir telefon için veya yedek olarak. PIN, telefonun kendi numarası ve Telegram oturumu dosyaya asla girmez.</string>
+    <string name="file_what">Neyi kaydetmek istiyorsunuz?</string>
+    <string name="file_what_text">Kişiler, ilaçlar, alarmlar, engellenen numaralar ve sağlık bilgileri özeldir: dosyaya sahip olan herkes okuyabilir.</string>
+    <string name="file_all">Hepsi</string>
+    <string name="file_only_settings">Yalnızca ayarlar</string>
+    <string name="file_saved">✅ Kaydedildi</string>
+    <string name="file_not_saved">Dosya kaydedilemedi.</string>
+    <string name="file_not_ours">Bu, bu başlatıcının ayar dosyası değil.</string>
+    <string name="file_too_new">Bu dosya daha yeni bir sürümden. Önce başlatıcıyı güncelleyin.</string>
+    <string name="file_load_ask">Ayarlar değiştirilsin mi?</string>
+    <string name="file_load_text">Bu telefonun ayarları %1$s tarihli ayarlarla değiştirilir.</string>
+    <string name="file_load_people">Bunlar yoksa eklenir; hiçbir şey silinmez:</string>
+    <string name="file_count_contacts">👤 Kişiler: %1$d (🆘 %2$d)</string>
+    <string name="file_count_meds">💊 İlaçlar: %1$d</string>
+    <string name="file_count_alarms">⏰ Alarmlar: %1$d</string>
+    <string name="file_count_blocked">🚫 Engellenen numaralar: %1$d</string>
+    <string name="file_count_medical">🏥 Sağlık bilgileri</string>
+    <string name="file_replace">Değiştir</string>
+    <string name="file_loaded">✅ Ayarlar yüklendi</string>
+    <string name="file_failed">Yükleme başarısız. Lütfen ayarları kontrol edin.</string>
+    <string name="file_no_app">📱 Bu telefonda yok, bu yüzden kutusu da yok: %1$s</string>
+    <string name="file_needs_permission">⚠️ Bu telefonda hâlâ izin gerekiyor: %1$s</string>
+    <string name="file_do_yourself">Elle ayarlanacaklar: PIN, telefonun numarası, Telegram, kişi fotoğrafları ve alarm sesleri.</string>
+</resources>

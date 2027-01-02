@@ -6,4 +6,21 @@
     <string name="tile_move_later">Daha sonra ▶</string>
     <string name="tile_more">Değiştir veya kaldır</string>
     <string name="tile_done">TAMAM</string>
+    <string name="tile_add_title">Ana ekrana ne eklensin?</string>
+    <string name="tile_add_app">Uygulama</string>
+    <string name="tile_add_person">Aranacak kişi</string>
+    <string name="home_lock">Ana ekranı kilitle</string>
+    <string name="home_lock_hint">Kutucuklar artık eklenemez, taşınamaz veya kaldırılamaz. Aşağıdaki düğmeyle siz yine yapabilirsiniz.</string>
+    <string name="home_arrange">Ana ekranı düzenle</string>
+    <string name="home_arrange_hint">Taşımak veya kaldırmak için bir kutucuğa dokunun</string>
+    <string name="home_locked">Yardımcınız ana ekranı kilitledi</string>
+    <string name="clock_talks">Konuşan saat</string>
+    <string name="clock_talks_hint">Ana ekrandaki saate dokunun: telefon saati, kimin aradığını ve hava durumunu söyler.</string>
+    <string name="clock_say_time">Saat %1$s.</string>
+    <string name="clock_say_no_missed">Cevapsız arama yok.</string>
+    <string name="clock_say_missed">Cevapsız arama: %1$d. Sonuncusu: %2$s, %3$s.</string>
+    <string name="clock_say_weather">Hava: %1$s, şu anda %2$d derece, bugün en fazla %3$d.</string>
+    <string name="fall_seconds">Düşme alarmını durdurma süresi</string>
+    <string name="fall_seconds_value">%1$d sn</string>
+    <string name="tile_remove_question">\'%1$s\' ana ekrandan kaldırılsın mı? Telefonda her şey kalır.</string>
 </resources>

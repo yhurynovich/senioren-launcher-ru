@@ -25,6 +25,7 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.lifecycle.ViewModelProvider
 import com.seniorenlauncher.LauncherApp
 import com.seniorenlauncher.R
+import com.seniorenlauncher.mayChangeSettings
 import com.seniorenlauncher.data.model.AppTheme
 import com.seniorenlauncher.data.model.EmergencyInfo
 import com.seniorenlauncher.ui.screens.SettingsViewModel
@@ -86,8 +87,10 @@ class WizardTest : UiTest() {
     }
 
     private fun wizard(code: String = "en", accepted: Boolean = true, restore: StateRestorationTester? = null) {
+        noServices()
         lang(code)
         freshSettings()
+        mayChangeSettings(app, false) // Robolectric starts with it on, a phone with it off
         settings = ViewModelProvider(rule.activity)[SettingsViewModel::class.java]
         if (accepted) settings.acceptPrivacy()
         val content: @androidx.compose.runtime.Composable () -> Unit = {
@@ -142,6 +145,7 @@ class WizardTest : UiTest() {
         waitFor(R.string.wekker_sos_rechten); press(R.string.volgende_2)
         waitFor(R.string.tidy_toggle); press(R.string.volgende_2)
         waitFor(R.string.standaard_apps); press(R.string.volgende_2)
+        waitFor(R.string.setup_extra_title); press(R.string.volgende_2)
         waitFor(R.string.hoofdcontacten_instellen)
         field(0).performTextInput("Anna"); field(1).performTextInput("0612345678")
         addContact()
@@ -171,6 +175,7 @@ class WizardTest : UiTest() {
         permissionSteps(R.string.volgende_stap)
         lastPermissionButton()
         waitFor(R.string.de_telefoon_veilig_maken); press(R.string.het_is_gelukt_ga_verder)
+        waitFor(R.string.setup_extra_title); press(R.string.volgende_2)
         waitFor(R.string.welkom_hoe_groot_wilt_u); press(R.string.dit_is_reusachtig); press(R.string.volgende_2)
         waitFor(R.string.welkom_welke_kleuren_vindt_u); press(R.string.volgende_2)
         waitFor(R.string.wie_wilt_u_bellen_in)
@@ -210,7 +215,63 @@ class WizardTest : UiTest() {
         waitFor(R.string.wekker_sos_rechten); press(R.string.nu_even_niet)
         waitFor(R.string.tidy_toggle); press(R.string.volgende_2)
         waitFor(R.string.standaard_apps); press(R.string.nu_even_niet)
+        waitFor(R.string.setup_extra_title); press(R.string.volgende_2)
         waitFor(R.string.hoofdcontacten_instellen)
+    }
+
+    // ---- the extras
+
+    private fun awayAndBack() {
+        rule.activityRule.scenario.moveToState(androidx.lifecycle.Lifecycle.State.STARTED)
+        rule.activityRule.scenario.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED)
+        rule.waitForIdle()
+    }
+
+    private fun telegramInstalled() {
+        val telegram = android.content.ComponentName("org.telegram.messenger", "org.telegram.ui.LaunchActivity")
+        shadowOf(app.packageManager).addActivityIfNotPresent(telegram)
+        shadowOf(app.packageManager).addIntentFilterForActivity(telegram, android.content.IntentFilter(android.content.Intent.ACTION_MAIN).apply { addCategory(android.content.Intent.CATEGORY_LAUNCHER) })
+        awayAndBack()
+        waitFor(R.string.setup_tg_open)
+    }
+
+    private fun toExtras() {
+        allAllowed()
+        wizard()
+        press(R.string.ik_ben_de_mantelzorger)
+        permissionSteps(R.string.volgende_stap)
+        press(R.string.volgende_stap)
+        waitFor(R.string.wekker_sos_rechten); press(R.string.volgende_2)
+        waitFor(R.string.tidy_toggle); press(R.string.volgende_2)
+        waitFor(R.string.standaard_apps); press(R.string.volgende_2)
+        waitFor(R.string.setup_extra_title)
+    }
+
+    private fun opened(): android.content.Intent? = shadowOf(rule.activity).nextStartedActivity ?: shadowOf(app).nextStartedActivity
+
+    @Test fun theBrightnessIsAllowedOnAndroidsOwnPage() {
+        toExtras()
+        while (opened() != null) { }
+        press(R.string.setup_allow)
+        val page = opened()!!
+        assertEquals(Settings.ACTION_MANAGE_WRITE_SETTINGS to "package:${app.packageName}", page.action to page.dataString)
+        mayChangeSettings(app, true)
+        awayAndBack()
+        waitFor(R.string.setup_allowed)
+        assertFalse("nothing left to allow", shows(R.string.setup_allow))
+        mayChangeSettings(app, false)
+    }
+
+    @Test fun telegramComesFromTheStoreAndOpensOnceItIsThere() {
+        toExtras()
+        while (opened() != null) { }
+        press(R.string.setup_tg_install)
+        assertEquals("market://details?id=org.telegram.messenger", opened()!!.dataString)
+        telegramInstalled()
+        assertFalse(shows(R.string.setup_tg_install))
+        while (opened() != null) { }
+        press(R.string.setup_tg_open)
+        assertEquals("org.telegram.messenger", opened()!!.component?.packageName)
     }
 
     // ---- Back
@@ -240,6 +301,7 @@ class WizardTest : UiTest() {
         waitFor(R.string.wekker_sos_rechten); press(R.string.volgende_2)
         waitFor(R.string.tidy_toggle); press(R.string.volgende_2)
         waitFor(R.string.standaard_apps); press(R.string.volgende_2)
+        waitFor(R.string.setup_extra_title); press(R.string.volgende_2)
         waitFor(R.string.hoofdcontacten_instellen)
     }
 
@@ -430,6 +492,7 @@ class WizardTest : UiTest() {
         waitFor(R.string.wekker_sos_rechten); at("system"); press(R.string.volgende_2)
         waitFor(R.string.tidy_toggle); at("tidy"); press(R.string.volgende_2)
         waitFor(R.string.standaard_apps); at("apps"); press(R.string.volgende_2)
+        waitFor(R.string.setup_extra_title); at("extras"); telegramInstalled(); at("extras-telegram"); press(R.string.volgende_2)
         waitFor(R.string.hoofdcontacten_instellen); at("contacts")
         field(0).performTextInput("Anna"); field(1).performTextInput("0612345678"); addContact(); at("contact-added"); press(R.string.volgende_2)
         waitFor(R.string.valdetectie_2); at("fall"); press(R.string.volgende_2)
@@ -467,6 +530,8 @@ class WizardTest : UiTest() {
         press(R.string.beginnen); permissionSteps(R.string.volgende_stap); press(R.string.volgende_stap)
         waitFor(R.string.de_telefoon_veilig_maken); assertStandsOut(R.string.de_telefoon_veilig_maken); assertStandsOut(R.string.zodat_u_altijd_de_grote); shot("wizard-$theme-apps")
         press(R.string.het_is_gelukt_ga_verder)
+        waitFor(R.string.setup_extra_title); assertStandsOut(R.string.setup_extra_title); assertStandsOut(R.string.setup_display_title); assertStandsOut(R.string.setup_display_desc); shot("wizard-$theme-extras")
+        press(R.string.volgende_2)
         waitFor(R.string.welkom_hoe_groot_wilt_u); assertStandsOut(R.string.welkom_hoe_groot_wilt_u); assertStandsOut(R.string.dit_is_grote_tekst); shot("wizard-$theme-reading")
         press(R.string.volgende_2)
         waitFor(R.string.welkom_welke_kleuren_vindt_u); assertStandsOut(R.string.welkom_welke_kleuren_vindt_u); shot("wizard-$theme-colours")

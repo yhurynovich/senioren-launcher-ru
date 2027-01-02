@@ -30,4 +30,7 @@
     <string name="sos_perm_location">locatie</string>
     <string name="sos_perm_sms">sms</string>
     <string name="sos_perm_call">bellen</string>
+    <string name="sos_stopped_title">%1$s heeft de SOS gestopt</string>
+    <string name="sos_stopped_text">Er wordt niemand meer gebeld. Hebt u nog hulp nodig? Druk dan opnieuw op SOS.</string>
+    <string name="sos_stopped_msg">SOS gestopt door %1$s. De telefoon belt niet meer.</string>
 </resources>

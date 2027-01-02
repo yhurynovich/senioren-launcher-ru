@@ -19,6 +19,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import com.seniorenlauncher.ui.AppNavigation
 import com.seniorenlauncher.ui.components.RadioMiniPlayer
@@ -74,6 +75,21 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         // Gemini Nano only runs for the app in front: let it decide now what may be closed later.
         com.seniorenlauncher.util.TidyAi.maybeRun(this)
+        // Switched on from a distance, or after an update: Android may only let it start while the launcher is on screen.
+        lifecycleScope.launch {
+            if (LauncherApp.instance.settingsRepository.settingsFlow.first().fallDetectionEnabled) com.seniorenlauncher.util.FallDetection.ensureRunning(this@MainActivity)
+        }
+    }
+
+    /** Any touch on the launcher's own screens (dialogs have a window of their own). */
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        com.seniorenlauncher.util.HomeEdit.touched()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        com.seniorenlauncher.util.HomeEdit.stop() // screen off, or another app
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
@@ -159,6 +175,7 @@ class MainActivity : ComponentActivity() {
                 val sosFailed = sosStatus as? com.seniorenlauncher.service.SosStatus.Failed
                 val caregiverAlert by com.seniorenlauncher.util.CaregiverAlarm.alert.collectAsState()
                 val cgAlert = caregiverAlert
+                val sosStopped = sosStatus as? com.seniorenlauncher.service.SosStatus.Stopped
                 val askStop = sosStatus as? com.seniorenlauncher.service.SosStatus.AskStop
                 // These screens come up by themselves, right under a finger that was tapping something else. The
                 // launcher's own screens and the setup wizard guard themselves.
@@ -166,6 +183,7 @@ class MainActivity : ComponentActivity() {
                     askStop != null -> "ask_stop"
                     cgAlert != null -> "caregiver"
                     sosFailed != null -> "sos_failed"
+                    sosStopped != null -> "sos_stopped"
                     triggerLabel != null -> "alarm $alarmId $triggerLabel"
                     else -> null
                 }
@@ -192,8 +210,11 @@ class MainActivity : ComponentActivity() {
                             reason = sosFailed.reason,
                             onClose = { com.seniorenlauncher.service.SOSService.clearStatus() }
                         )
+                    } else if (sosStopped != null && !isFallDetected && triggerLabel == null && currentCall == null) {
+                        com.seniorenlauncher.ui.screens.SosStoppedScreen(sosStopped.by) { com.seniorenlauncher.service.SOSService.clearStatus() }
                     } else if (isFallDetected) {
                         FallDetectionDialog(
+                            seconds = settings.fallSeconds,
                             onConfirm = {
                                 fallDetectedTriggered.value = false
                                 val intent = Intent(this@MainActivity, com.seniorenlauncher.service.SOSService::class.java)

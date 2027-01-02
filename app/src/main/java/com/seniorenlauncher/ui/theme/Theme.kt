@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.sp
@@ -88,6 +89,28 @@ val LightColors = lightColorScheme(
     onErrorContainer = Color.White
 )
 
+/**
+ * What the text size in the settings (16 to 36, normal is 18) does on a screen of this size. The buttons grow by it and
+ * the letters by its square, but only as far as there is room: at least 240x480 dp is left for the layout, and a long
+ * word still fits on a line. Without that limit a small phone at the largest size showed words in pieces and buttons
+ * below the edge.
+ */
+internal class TextSizeScale(fontSize: Int, screenWidthDp: Int, screenHeightDp: Int, phoneFontScale: Float = 1f) {
+    private val wanted = fontSize / 18f
+    val layout = minOf(wanted, maxOf(1f, minOf(screenWidthDp / 240f, screenHeightDp / 480f)))
+    val text = minOf(phoneFontScale * wanted * wanted, maxOf(layout, screenWidthDp / 160f))
+
+    companion object {
+        /** The size from which nothing grows any more on this screen: the end of the slider. */
+        fun largest(screenWidthDp: Int, screenHeightDp: Int): Int =
+            (24..36).firstOrNull { size ->
+                val now = TextSizeScale(size, screenWidthDp, screenHeightDp)
+                val end = TextSizeScale(36, screenWidthDp, screenHeightDp)
+                now.layout >= end.layout && now.text >= end.text
+            } ?: 36
+    }
+}
+
 @Composable
 fun SeniorenLauncherTheme(
     appTheme: AppTheme = AppTheme.CLASSIC, 
@@ -107,12 +130,13 @@ fun SeniorenLauncherTheme(
         else -> ClassicColors
     }
 
-    val scaleFactor = fontSize / 18f
+    val screen = LocalConfiguration.current
     
     val currentDensity = LocalDensity.current
+    val scale = TextSizeScale(fontSize, screen.screenWidthDp, screen.screenHeightDp, currentDensity.fontScale)
     val customDensity = Density(
-        density = currentDensity.density * scaleFactor,
-        fontScale = currentDensity.fontScale * scaleFactor
+        density = currentDensity.density * scale.layout,
+        fontScale = scale.text / scale.layout
     )
 
     CompositionLocalProvider(LocalDensity provides customDensity) {

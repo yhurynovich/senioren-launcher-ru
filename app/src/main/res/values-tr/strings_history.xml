@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="history_title">Önceki bildirimler</string>
+    <string name="history_setting">Önceki bildirimleri hatırla</string>
+    <string name="history_hint">Kimden ve ne zaman, en fazla 3 gün geriye ve yalnızca bu telefonda. Mesaj metni saklanmaz. Kapatınca liste silinir.</string>
+    <string name="history_empty">Önceki bildirim yok.</string>
+    <string name="history_open">Aç</string>
+    <string name="history_clear">Listeyi sil</string>
+    <string name="history_clear_ask">Önceki bildirim listesi silinsin mi? Mesajların kendisi kalır.</string>
+</resources>

@@ -7,4 +7,12 @@
     <string name="restart_setup_on_reboot">Einrichtung nach Neustart wiederholen</string>
     <string name="restart_setup_on_reboot_hint">Zur Übergabe an einen neuen Besitzer: Nach dem nächsten Neustart startet der Einrichtungsassistent erneut. Dies geschieht einmal.</string>
     <string name="sort_most_used">Häufigste</string>
+    <string name="call_louder">LAUTER</string>
+    <string name="call_loudest">AM LAUTESTEN</string>
+    <string name="calls_count">Anrufe: %1$d</string>
+    <string name="calls_none">Keine Anrufe in den letzten 30 Tagen</string>
+    <string name="call_was_missed">Verpasst</string>
+    <string name="call_was_incoming">Sie wurden angerufen</string>
+    <string name="call_was_outgoing">Sie haben angerufen</string>
+    <string name="call_hidden_number">Unbekannte Nummer</string>
 </resources>

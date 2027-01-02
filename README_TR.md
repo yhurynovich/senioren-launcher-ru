@@ -92,6 +92,7 @@ Başlatıcının kendi sunucusu yoktur ve bize hiçbir veri göndermez. Mesajlar
 - **Kamera:** ilaç fotoğrafları; Telegram görüntülü aramaları.
 - **Mikrofon:** aramalar.
 - **Fiziksel etkinlik:** adım sayar.
+- **Sistem ayarlarını değiştirme** (isteğe bağlı): bir yardımcı ekran parlaklığını ve süresini ayarlar.
 
 ---
 

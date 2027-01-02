@@ -16,6 +16,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -28,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -129,16 +131,16 @@ private fun HeaderButton(icon: ImageVector, label: String, onClick: () -> Unit) 
  * text on a small phone) makes it smaller still.
  */
 @Composable
-fun FittedTitle(title: String, modifier: Modifier = Modifier, textAlign: TextAlign = TextAlign.Start) {
+fun FittedTitle(title: String, modifier: Modifier = Modifier, textAlign: TextAlign = TextAlign.Start, maxSize: Float = 26f) {
     BoxWithConstraints(modifier) {
         val measurer = rememberTextMeasurer()
         val base = LocalTextStyle.current.merge(TextStyle(fontWeight = FontWeight.Black))
         val width = constraints.maxWidth
         val density = LocalDensity.current
-        val size = remember(title, width, density, base) {
+        val size = remember(title, width, density, base, maxSize) {
             fun style(sp: Float) = base.copy(fontSize = sp.sp, lineHeight = (sp * LINE_HEIGHT).sp)
             val whole = TITLE_SIZES.filter { sp ->
-                title.split(' ').all { measurer.measure(it, style(sp)).size.width <= width }
+                sp <= maxSize && title.split(' ').all { measurer.measure(it, style(sp)).size.width <= width }
             }
             whole.firstOrNull { sp ->
                 sp >= MIN_TITLE &&
@@ -159,37 +161,58 @@ fun FittedTitle(title: String, modifier: Modifier = Modifier, textAlign: TextAli
     }
 }
 
+/** The smallest text worth showing, [MIN_READABLE] sp on the screen itself, in the sp of the enlarged layout. */
+@Composable
+private fun smallestText(maxSize: Float): Float {
+    val grown = with(LocalDensity.current) { 1.sp.toPx() } / LocalResources.current.displayMetrics.density
+    return minOf(MIN_READABLE / grown, maxSize)
+}
+
 /** One word on one line: smaller when it doesn't fit, never broken in the middle ("Классичес-кая"). */
 @Composable
 fun FittedWord(word: String, maxSize: Float, color: Color, modifier: Modifier = Modifier, weight: FontWeight = FontWeight.SemiBold) {
     BoxWithConstraints(modifier) {
         val measurer = rememberTextMeasurer()
+        val smallest = smallestText(maxSize)
         val base = LocalTextStyle.current.merge(TextStyle(fontWeight = weight))
         val width = constraints.maxWidth
         val size = remember(word, width, LocalDensity.current, base) {
-            generateSequence(maxSize) { it - 0.5f }.takeWhile { it > 7f }
-                .firstOrNull { measurer.measure(word, base.copy(fontSize = it.sp), softWrap = false).size.width <= width } ?: 7f
+            generateSequence(maxSize) { it - 0.5f }.takeWhile { it > smallest }
+                .firstOrNull { measurer.measure(word, base.copy(fontSize = it.sp), softWrap = false).size.width <= width } ?: smallest
         }
         Text(word, fontSize = size.sp, fontWeight = weight, color = color, maxLines = 1, softWrap = false)
     }
 }
 
-/** Text over several lines, a little smaller when its longest word would otherwise be broken. */
+/**
+ * Text over several lines, smaller when its longest word would otherwise be broken or when it is too high for its place.
+ * With [maxLines], text that is too long even then ends in "…" (names).
+ */
 @Composable
-fun WholeWordsText(text: String, maxSize: Float, color: Color, modifier: Modifier = Modifier, weight: FontWeight = FontWeight.Normal) {
+fun WholeWordsText(
+    text: String, maxSize: Float, color: Color = LocalContentColor.current, modifier: Modifier = Modifier,
+    weight: FontWeight = FontWeight.Normal, textAlign: TextAlign = TextAlign.Start, maxLines: Int = Int.MAX_VALUE
+) {
     BoxWithConstraints(modifier) {
         val measurer = rememberTextMeasurer()
+        val smallest = smallestText(maxSize)
         val base = LocalTextStyle.current.merge(TextStyle(fontWeight = weight))
         val width = constraints.maxWidth
-        val size = remember(text, width, LocalDensity.current, base) {
+        val height = constraints.maxHeight // "infinite" on a page that scrolls
+        val size = remember(text, width, height, maxLines, LocalDensity.current, base) {
             val words = text.split(' ')
-            generateSequence(maxSize) { it - 0.5f }.takeWhile { it > 7f }
-                .firstOrNull { s -> words.all { measurer.measure(it, base.copy(fontSize = s.sp), softWrap = false).size.width <= width } } ?: 7f
+            generateSequence(maxSize) { it - 0.5f }.takeWhile { it > smallest }
+                .firstOrNull { s ->
+                    val style = base.copy(fontSize = s.sp, lineHeight = (s * LINE_HEIGHT).sp)
+                    words.all { measurer.measure(it, style, softWrap = false).size.width <= width } &&
+                        measurer.measure(text, style, constraints = Constraints(maxWidth = width)).let { it.size.height <= height && it.lineCount <= maxLines }
+                } ?: smallest
         }
-        Text(text, fontSize = size.sp, lineHeight = (size * LINE_HEIGHT).sp, fontWeight = weight, color = color)
+        Text(text, fontSize = size.sp, lineHeight = (size * LINE_HEIGHT).sp, fontWeight = weight, color = color, textAlign = textAlign, maxLines = maxLines, overflow = TextOverflow.Ellipsis)
     }
 }
 
-private val TITLE_SIZES = listOf(26f, 24f, 22f, 20f, 18f, 16f, 14f, 12f, 10f, 8f)
+private val TITLE_SIZES = listOf(45f, 40f, 36f, 32f, 28f, 26f, 24f, 22f, 20f, 18f, 16f, 14f, 12f, 10f, 8f)
 private const val MIN_TITLE = 18f
+private const val MIN_READABLE = 9f
 private const val LINE_HEIGHT = 1.23f

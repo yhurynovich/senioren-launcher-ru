@@ -81,6 +81,64 @@ class SosServiceTest {
         assertTrue(sentText().orEmpty().startsWith(SOSService.SOS_MARKER))
     }
 
+    private fun sms() = shadowOf(app.getSystemService(SmsManager::class.java))
+    private fun waitFor(what: String, test: () -> Boolean) {
+        repeat(200) { shadowOf(Looper.getMainLooper()).idle(); if (test()) return; Thread.sleep(25) }
+        throw AssertionError(what)
+    }
+
+    @Test fun stoppedFromADistance() {
+        sim(true)
+        shadowOf(app).grantPermissions(Manifest.permission.SEND_SMS)
+        assertTrue("nothing to stop yet", !SOSService.stopRemotely(app, "Anna"))
+        alarm()
+        val alarmText = sentText()
+        assertTrue(SOSService.stopRemotely(app, "Anna"))
+        assertEquals(SosStatus.Stopped("Anna"), SOSService.status.value)
+        waitFor("nobody is told") { sentText() != alarmText }
+        assertEquals(com.seniorenlauncher.util.i18n(com.seniorenlauncher.R.string.sos_stopped_msg, "Anna"), sentText())
+        assertEquals("+15550100", sms().lastSentTextMessageParams.destinationAddress)
+        assertTrue("it is no alarm", !sentText()!!.contains(SOSService.SOS_MARKER.trim()))
+        assertTrue("stopped once", !SOSService.stopRemotely(app, "Anna"))
+    }
+
+    /** While the radio hasn't confirmed the message yet: it may have arrived, so that person is told too, and nobody is called. */
+    @Test fun stoppedWhileStillSending() {
+        for (stop in listOf<() -> Unit>({ SOSService.imSafe(app) }, { assertTrue(SOSService.stopRemotely(app, "Anna")) })) {
+            sim(true)
+            shadowOf(app).grantPermissions(Manifest.permission.SEND_SMS, Manifest.permission.CALL_PHONE)
+            val before = sentText()
+            Robolectric.buildService(SOSService::class.java).create().startCommand(0, 1)
+            waitFor("no alarm sent") { sentText() != before && sentText().orEmpty().startsWith(SOSService.SOS_MARKER) }
+            val confirm = sms().lastSentTextMessageParams?.sentIntent ?: sms().lastSentMultipartTextMessageParams.sentIntents.last()
+            assertEquals(SosStatus.Sending, SOSService.status.value)
+            stop()
+            val after = SOSService.status.value
+            waitFor("nobody is told") { !sentText().orEmpty().startsWith(SOSService.SOS_MARKER) }
+            try { confirm.send(app, Activity.RESULT_OK, null) } catch (_: android.app.PendingIntent.CanceledException) {}
+            repeat(20) { shadowOf(Looper.getMainLooper()).idle(); Thread.sleep(25) }
+            assertEquals("the alarm goes on", after, SOSService.status.value)
+            assertTrue("a call was made", generateSequence { shadowOf(app).nextStartedActivity }.none { it.action == android.content.Intent.ACTION_CALL })
+            SOSService.clearStatus()
+        }
+    }
+
+    /** "I'm safe" right after the countdown, before Android has started the service. */
+    @Test fun stoppedBeforeItBegan() {
+        sim(true)
+        shadowOf(app).grantPermissions(Manifest.permission.SEND_SMS)
+        SOSService.start(app)
+        SOSService.imSafe(app)
+        Robolectric.buildService(SOSService::class.java, shadowOf(app).nextStartedService).create().startCommand(0, 1)
+        repeat(20) { shadowOf(Looper.getMainLooper()).idle(); Thread.sleep(25) }
+        assertEquals(null, sentText())
+        assertEquals(SosStatus.Idle, SOSService.status.value)
+        // The next one works again.
+        SOSService.start(app)
+        Robolectric.buildService(SOSService::class.java, shadowOf(app).nextStartedService).create().startCommand(0, 2)
+        waitFor("no alarm sent") { sentText().orEmpty().startsWith(SOSService.SOS_MARKER) }
+    }
+
     @Test fun nothingAllowedAndNoTelegramSaysThatHelpIsNotComing() {
         sim(true)
         assertEquals(SosStatus.Failed(SosFailure.SendFailed), alarm())

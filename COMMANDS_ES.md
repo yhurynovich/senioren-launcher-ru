@@ -64,11 +64,21 @@ Cada comando funciona también con un nombre en español (a partir de la versió
 | `#LETTER` | `#TAMAÑO` |
 | `#THEMA` | `#TEMA` |
 | `#VERWIJDER_CONTACT` | `#BORRAR_CONTACTO` |
+| `#CONTACTEN` | `#CONTACTOS` |
+| `#CONTACT_WIJZIG` | `#CAMBIAR_CONTACTO` |
+| `#CONTACT_WEG` | `#QUITAR_CONTACTO` |
+| `#CONTACT_PLAATS` | `#MOVER_CONTACTO` |
+| `#CONTACT_SOS` | `#CONTACTO_SOS` |
+| `#CONTACT_FOTO` | `#CONTACTO_FOTO` |
+| `#WEKKER_WEG` | `#QUITAR_ALARMA` |
+| `#GEBLOKKEERD` | `#BLOQUEADOS` |
+| `#DEBLOKKEER` | `#DESBLOQUEAR` |
 | `#NOTIFICATIES_WEG` | `#BORRAR_NOTIFICACIONES` |
 | `#VEILIG` | `#SEGURO`, `#ANTIESTAFAS` |
 | `#BLOKKEER` | `#BLOQUEAR` |
 | `#SCHERM_TIJD` | `#TIEMPO_PANTALLA` |
 | `#SOS_NU` | `#SOS_AHORA` |
+| `#SOS_STOP` | `#PARAR_SOS` |
 | `#SOS_BALK` | `#BARRA_SOS` |
 | `#RESTART` | `#REINICIAR` |
 | `#RADIO_STOP` | `#PARAR_RADIO` |
@@ -81,6 +91,9 @@ Cada comando funciona también con un nombre en español (a partir de la versió
 | `#HELDER` | `#BRILLO` |
 | `#VOLUME_VAST` | `#MANTENER_VOLUMEN` |
 | `#SLOT` | `#BLOQUEO` |
+| `#VAL` | `#CAÍDA` |
+| `#ACCU` | `#SMS_BATERÍA` |
+| `#HOME_SLOT` | `#BLOQUEO_INICIO` |
 | `#CONTACT` | `#CONTACTO` |
 | `#VOLUME` | `#VOLUMEN` |
 | `#VOLUME_MEDIA` | `#VOLUMEN_MULTIMEDIA` |
@@ -94,7 +107,10 @@ Lo más importante para la seguridad de la persona mayor y la ayuda inmediata.
 |:---|:---|:---|
 | **`#WAAR`** | Devuelve un enlace de Google Maps con la ubicación GPS actual. | Si la persona se ha perdido o no aparece el teléfono. |
 | **`#SOS_NU`** | Inicia directamente todo el procedimiento de emergencia (SMS + llamadas a todos los contactos SOS). | Emergencia grave en la que la persona no puede pulsar el botón. |
+| **`#SOS_STOP`** | Detiene un SOS en curso: no hay más mensajes ni llamadas. Una llamada que todavía suena se corta; una conversación continúa. Todos los que recibieron la alarma saben quién la detuvo, y la persona mayor lo ve en la pantalla. | La ayuda ya ha llegado, o fue un error y la persona no puede tocar «Estoy bien». |
 | **`#SOS_BALK [ON/OFF]`** | Muestra u oculta la barra SOS roja de la parte inferior de la pantalla de inicio. Mientras está oculta, el botón 🆘 sigue en la pantalla de inicio. | Si siempre hay alguien cerca y la barra se pulsa por error. |
+| **`#VAL [ON/OFF] [10-120]`** | Activa o desactiva la detección de caídas y fija cuántos segundos tiene la persona para responder tras una caída antes de que salte la alarma. *Ejemplos: `#VAL ON`, `#VAL 45`, `#VAL ON 45`* La respuesta también avisa si está activada pero no puede funcionar, por ejemplo porque falta el permiso. | La persona se cae más a menudo o necesita más tiempo para responder. |
+| **`#ACCU ON/OFF`** | El SMS a los contactos SOS cuando la batería baja del 15 %. | Quiere saber (o ya no) que hay que cargar el teléfono. |
 | **`#PING`** | Muestra un botón grande «¿TODO BIEN?» en la pantalla. | Para comprobar rápidamente cómo está, sin molestar con una llamada. |
 | **`#BEL_TERUG`** | Hace que el teléfono de la persona mayor llame enseguida a su número. | Si la persona no sabe llamar o está muy nerviosa. |
 | **`#SPEAKER`** | Activa el altavoz para la próxima llamada entrante. | Si le cuesta oír o sostener el teléfono. |
@@ -114,8 +130,8 @@ Para restablecer ajustes que la persona mayor haya cambiado por error.
 | **`#VOLUME [0-10]`** | Ajusta el volumen del timbre (de 0 a 10). *Ejemplo: `#VOLUME 10`* | Si se pierden llamadas a menudo. |
 | **`#VOLUME_VAST ON/OFF`** | Mantiene el volumen del timbre: si se baja en el teléfono, o si se pone en silencio o en vibración, se restablece al cabo de un segundo. Mantiene el nivel que tiene ahora el teléfono (el máximo si el timbre está apagado); `#VOLUME n` lo cambia. `#STIL ON` y `#VOLUME 0` siguen silenciando el teléfono a propósito. Es lo mismo que *Ajustes* → Llamadas → «Mantener el volumen del timbre». | Si la persona baja el volumen por error. |
 | **`#VOLUME_MEDIA [0-10]`** | Ajusta el volumen de la música y la radio. *Ejemplo: `#VOLUME_MEDIA 5`* | Para cambiar el volumen a distancia. |
-| **`#HELDER [1-10]`** | Ajusta el brillo de la pantalla (de 1 a 10). *Ejemplo: `#HELDER 10`* | Si la pantalla está demasiado oscura. |
-| **`#SCHERM_TIJD [min]`** | Ajusta cuándo se apaga la pantalla (1, 2, 5 o MAX). *Ejemplo: `#SCHERM_TIJD 5`* | Para tener más tiempo para leer. |
+| **`#HELDER [1-10]`** | Ajusta el brillo de la pantalla (de 1 a 10). Hay que permitirlo una vez en el teléfono: *Ajustes* → **Ajustes avanzados** → **Brillo y tiempo de pantalla**. El brillo automático no se toca. *Ejemplo: `#HELDER 10`* | Si la pantalla está demasiado oscura. |
+| **`#SCHERM_TIJD [min]`** | Ajusta cuándo se apaga la pantalla (1, 2, 5 o MAX). Necesita el mismo permiso que `#HELDER`. *Ejemplo: `#SCHERM_TIJD 5`* | Para tener más tiempo para leer. |
 | **`#RESTART`** | Reinicia la app Senior Launcher. | Para resolver pequeños fallos a distancia. |
 | **`#UPGRADE`** | Instala la última versión del launcher desde GitHub (necesita PIN). Responde enseguida, y otra vez cuando está instalada, cuando la persona tiene que tocar «Actualizar» o si ha fallado. Espera si hay una llamada o un SOS en curso. `#UPDATE_CHECK` hace lo mismo. | Para mantener el teléfono al día sin ir de visita. |
 
@@ -129,6 +145,7 @@ Para adaptar la pantalla a la persona mayor.
 | **`#LETTER [1-5]`** | Ajusta el tamaño del texto (1 es normal, 5 es enorme). *Ejemplo: `#LETTER 4`* | Para leer mejor si falla la vista. |
 | **`#THEMA [1-3]`** | 1: clásico, 2: alto contraste, 3: claro. *Ejemplo: `#THEMA 2`* | Para ver mejor. |
 | **`#SLOT ON/OFF`** | Bloquea o desbloquea el botón de ajustes. | Evita cambios por error. |
+| **`#HOME_SLOT ON/OFF`** | Bloquea o desbloquea la pantalla de inicio: mientras está bloqueada, no se pueden añadir, mover ni quitar botones. | Los botones desaparecen o se mueven por error. |
 | **`#PIN [código]`** | Cambia el PIN de 4 cifras. *Ejemplo: `#1234 #PIN 5678` (primero el PIN antiguo)* | Para cambiar el acceso de los cuidadores. |
 | **`#OPEN [nombre]`** | Abre una app en la pantalla. *Ejemplo: `#OPEN Fotos`* | Para ayudar a encontrar una función. |
 | **`#NOTIFICATIES_WEG`** | Borra todas las notificaciones. | Para quitar iconos y avisos que confunden. |
@@ -153,7 +170,7 @@ Para saber cómo está el teléfono.
 
 | Comando | Qué responde |
 |:---|:---|
-| **`#STATUS`** | Batería en %, volumen actual y modo silencioso. |
+| **`#STATUS`** | Batería en %, volumen del timbre y modo silencioso, volumen multimedia, brillo (y si se puede cambiar a distancia), tamaño del texto, y si están activados la detección de caídas (y si funciona de verdad), el SMS de batería y el bloqueo de Inicio. |
 | **`#INFO_PLUS`** | Batería, espacio libre, versión de Android (p. ej. Android 16) y versión instalada del launcher (p. ej. Senioren Launcher 1.6.0). |
 | **`#PRIVACY`** | Qué funciona en el teléfono: ubicación, SMS, Telegram y llamadas. Avisa si falta un permiso o no hay tarjeta SIM. |
 | **`#LAATSTE_OPROEP`** | Detalles de la última llamada entrante o perdida. |
@@ -172,6 +189,17 @@ Para gestionar los contactos a distancia.
 | **`#BERICHT [texto]`** | Muestra un mensaje grande en la pantalla de la persona mayor. | *`#BERICHT ¡Llego en 10 minutos!`* |
 | **`#CONTACT [nombre] [número]`** | Añade un contacto a la lista de marcación rápida. | *`#CONTACT Juan 612345678`* |
 | **`#VERWIJDER_CONTACT [nombre]`** | Quita un contacto de la lista. | *`#VERWIJDER_CONTACT Juan`* |
+| **`#CONTACTEN`** | Todos los contactos, cada uno con su propio número (ID), 🆘 si recibe el SOS y 📷 si tiene foto. Las listas largas llegan en varios mensajes. | Dos contactos pueden llamarse igual: los comandos siguientes usan el ID. |
+| **`#CONTACT_WIJZIG [ID] [nombre] [número]`** | Cambia el nombre y el número. | *`#CONTACT_WIJZIG 12 Juan 612345678`* |
+| **`#CONTACT_WEG [ID]`** | Quita el contacto. | *`#CONTACT_WEG 12`* |
+| **`#CONTACT_PLAATS [ID] [1, 2, 3…]`** | Mueve el contacto a ese puesto de la lista. En la pantalla Teléfono, las personas a las que más se llama siguen yendo primero. | *`#CONTACT_PLAATS 12 1`* |
+| **`#CONTACT_SOS [ID] [ON/OFF]`** | Elige quién recibe el SOS. Solo cifrado (app Nanny) o por Telegram. | *`#CONTACT_SOS 12 ON`* |
+| **`#CONTACT_FOTO [ID]`** | Como texto de una foto enviada por Telegram: la foto del contacto. Con `OFF` detrás, también por SMS: quita la foto. | *`#1234 #CONTACT_FOTO 12`* |
+| **`#WEKKER_WEG [ID]`** | Quita una alarma; `#WEKKERS_LIJST` muestra el ID detrás de cada una. | *`#WEKKER_WEG 7`* |
+| **`#GEBLOKKEERD`** | Los números bloqueados. | Para ver quién no puede llamar. |
+| **`#DEBLOKKEER [número]`** | Permite que un número bloqueado vuelva a llamar. | *`#DEBLOKKEER 612345678`* |
+
+Todos necesitan el PIN, y son más fáciles en la app Nanny: pestaña **Contactos**. **Los contactos SOS están protegidos:** quien recibe el SOS también puede enviar comandos, así que hacer a alguien contacto SOS, o cambiar el número de uno, se rechaza por SMS normal (un SMS se puede leer y su remitente falsificar). El último contacto SOS no se puede quitar.
 
 ---
 

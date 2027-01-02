@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="history_title">Frühere Mitteilungen</string>
+    <string name="history_setting">Frühere Mitteilungen merken</string>
+    <string name="history_hint">Von wem und wann, bis zu 3 Tage zurück und nur auf diesem Telefon. Der Text der Nachrichten wird nicht gespeichert. Ausschalten löscht die Liste.</string>
+    <string name="history_empty">Es gibt keine früheren Mitteilungen.</string>
+    <string name="history_open">Öffnen</string>
+    <string name="history_clear">Liste löschen</string>
+    <string name="history_clear_ask">Die Liste der früheren Mitteilungen löschen? Die Nachrichten selbst bleiben.</string>
+</resources>

@@ -12,4 +12,15 @@
     <string name="adv_device_owner_none_hint">No device-owner app (such as OwnDroid) is set up on this phone.</string>
     <string name="adv_back">Back</string>
     <string name="setup_same_app_note">Both buttons set up the same app on this phone; only the steps differ. For the caregiver\'s own phone there is a separate app: Senioren Launcher Nanny.</string>
+    <string name="setup_extra_title">Extras (optional)</string>
+    <string name="setup_extra_desc">The phone works without these. You can skip them and do them later.</string>
+    <string name="setup_display_title">Brightness and screen timeout</string>
+    <string name="setup_display_desc">Lets a helper change from a distance how bright the screen is and how long it stays on. Android opens a page: switch it on there.</string>
+    <string name="setup_allow">Allow</string>
+    <string name="setup_allowed">Allowed</string>
+    <string name="setup_tg_desc">For free messages and video calls with family. The launcher has its own Telegram screens, but the phone number first needs an account, and that is made in the Telegram app.</string>
+    <string name="setup_tg_install">Install Telegram</string>
+    <string name="setup_tg_installed">Telegram is installed</string>
+    <string name="setup_tg_next">Open it once to create the account. After the setup, connect the launcher: %1$s → %2$s.</string>
+    <string name="setup_tg_open">Open Telegram</string>
 </resources>

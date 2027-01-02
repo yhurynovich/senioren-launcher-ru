@@ -43,7 +43,15 @@ data class AppSettings(
     /** Apps the helper pinned: tidying never closes them. */
     val keepOpenApps: Set<String> = emptySet(),
     /** The red SOS bar at the bottom of Home. While it is hidden the SOS tile stays on Home ([visibleAppsWithSos]). */
-    val sosBarVisible: Boolean = true
+    val sosBarVisible: Boolean = true,
+    /** After a fall: this long to say "I'm fine" before the SOS alarm goes out ([com.seniorenlauncher.util.FallDetection.SECONDS]). */
+    val fallSeconds: Int = 30,
+    /** Tiles can't be added, moved or removed on Home, except after "Arrange Home" in Settings. */
+    val homeLocked: Boolean = false,
+    /** Tapping the clock on Home also says the time, the missed calls and the weather. */
+    val talkingClock: Boolean = true,
+    /** Remember who sent something and when, for "Earlier notifications" ([com.seniorenlauncher.service.NotificationHistory]). */
+    val notificationHistory: Boolean = true
 )
 
 /** The id of the 🆘 tile on Home. */

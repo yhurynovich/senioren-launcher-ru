@@ -31,11 +31,11 @@
     <string name="rc_only_telegram">solo por Telegram</string>
     <string name="rc_yes_ok">OK</string>
     <string name="rc_no">NO</string>
-    <string name="rc_font_size">✅ Tamaño del texto: nivel %1$d</string>
     <string name="rc_theme_changed">✅ Tema cambiado</string>
     <string name="rc_block_usage">❌ Uso: #BLOKKEER +34...</string>
     <string name="rc_blocked">✅ Número %1$s bloqueado</string>
-    <string name="rc_no_write_settings">❌ Sin permiso para cambiar los ajustes del sistema</string>
+    <string name="rc_no_write_settings">❌ No permitido: active «Brillo y tiempo de pantalla» en el propio teléfono, en Ajustes → Ajustes avanzados</string>
+    <string name="rc_not_allowed">no permitido</string>
     <string name="rc_screen_timeout_set">✅ Apagado de la pantalla configurado</string>
     <string name="rc_screen_timeout_error">❌ No se pudo configurar el apagado de la pantalla</string>
     <string name="rc_unknown">desconocido</string>
@@ -54,7 +54,6 @@
     <string name="rc_agenda_empty">No hay citas hoy</string>
     <string name="rc_alarms">Alarmas</string>
     <string name="rc_alarms_empty">No hay alarmas activas</string>
-    <string name="rc_media_volume">✅ Volumen multimedia: nivel %1$d</string>
     <string name="rc_media_volume_error">❌ No se pudo ajustar el volumen multimedia</string>
     <string name="rc_flash_minutes">✅ Linterna ENCENDIDA durante %1$d min</string>
     <string name="rc_apps">Apps</string>
@@ -82,7 +81,6 @@
     <string name="rc_dnd_on">ACTIVADO (silencio)</string>
     <string name="rc_dnd_priority">solo prioridad</string>
     <string name="rc_steps_today">Pasos hoy</string>
-    <string name="rc_brightness">✅ Brillo: nivel %1$d</string>
     <string name="rc_brightness_error">❌ No se pudo ajustar el brillo</string>
     <string name="rc_volume_level">✅ Volumen: nivel %1$d</string>
     <string name="rc_volume_error">❌ No se pudo ajustar el volumen</string>
@@ -117,9 +115,19 @@
     <string name="rc_help_1">Códigos 1:\n#WAAR, #STATUS, #STAPPEN, #PING, #ZOEK, #GELUID, #BEL_TERUG, #LAMP [ON/OFF], #KNIPPER, #OPEN [app], #BERICHT [texto], #VEILIG [ON/OFF]</string>
     <string name="rc_help_2">Códigos 2:\n#WIFI [ON/OFF], #BT [ON/OFF], #STIL [ON/OFF], #LETTER [1-5], #THEMA [1-3], #APP_LIJST, #INFO_PLUS</string>
     <string name="rc_help_3">Códigos 3:\n#SLOT [ON/OFF], #PIN [código], #VOORRAAD [nombre] [cantidad], #CONTACT [nombre] [número], #VOLUME [0-10], #VOLUME_VAST [ON/OFF], #HELDER [1-10]</string>
-    <string name="rc_help_4">Códigos 4:\n#BLOKKEER [número], #SCHERM_TIJD [1/2/5/MAX], #LAATSTE_OPROEP, #SOS_NU, #SOS_BALK [ON/OFF], #RESTART, #UPGRADE, #AGENDA_VANDAAG, #WEKKERS_LIJST, #VOLUME_MEDIA [0-10], #NETWERK, #RADIO_STOP</string>
+    <string name="rc_help_4">Códigos 4:\n#BLOKKEER [número], #SCHERM_TIJD [1/2/5/MAX], #LAATSTE_OPROEP, #SOS_NU, #SOS_STOP, #SOS_BALK [ON/OFF], #RESTART, #UPGRADE, #AGENDA_VANDAAG, #WEKKERS_LIJST, #VOLUME_MEDIA [0-10], #NETWERK, #RADIO_STOP, #VAL [ON/OFF/10-120 s], #ACCU [ON/OFF], #HOME_SLOT [ON/OFF]</string>
     <string name="rc_sos_bar">Barra SOS</string>
     <string name="rc_volume_guard">Mantener el volumen del timbre</string>
     <string name="rc_pin_changed_on_phone">🔐 El PIN del ayudante de este teléfono se cambió en Ajustes. ¿Usa la app Nanny? Escriba allí el nuevo PIN, en PIN del ayudante.</string>
     <string name="rc_delete_contact_usage">❌ #BORRAR_CONTACTO [nombre]</string>
+    <string name="rc_media">Multimedia</string>
+    <string name="rc_bright">Brillo</string>
+    <string name="rc_text_size">Tamaño del texto</string>
+    <string name="rc_fall">Detección de caídas</string>
+    <string name="rc_fall_no_permission">pero no funciona: falta el permiso. Desactive y vuelva a activar la detección de caídas en el propio teléfono</string>
+    <string name="rc_fall_not_running">pero solo empezará cuando se abra el launcher en el teléfono</string>
+    <string name="rc_battery_sms">SMS de batería</string>
+    <string name="rc_home_lock">Inicio bloqueado</string>
+    <string name="rc_sos_stopped">🛑 SOS detenido. Se avisa a todos los que recibieron la alarma.</string>
+    <string name="rc_sos_none">🛑 No hay ningún SOS en curso.</string>
 </resources>

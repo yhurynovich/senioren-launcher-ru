@@ -57,6 +57,10 @@ class SettingsRepository(private val context: Context) {
         val TIDY_SCREEN_OFF = booleanPreferencesKey("tidy_screen_off")
         val KEEP_OPEN_APPS = stringPreferencesKey("keep_open_apps")
         val SOS_BAR_VISIBLE = booleanPreferencesKey("sos_bar_visible")
+        val FALL_SECONDS = intPreferencesKey("fall_seconds")
+        val HOME_LOCKED = booleanPreferencesKey("home_locked")
+        val TALKING_CLOCK = booleanPreferencesKey("talking_clock")
+        val NOTIFICATION_HISTORY = booleanPreferencesKey("notification_history")
     }
 
     val settingsFlow: Flow<AppSettings> = context.dataStore.data.map { prefs ->
@@ -97,7 +101,11 @@ class SettingsRepository(private val context: Context) {
             autoAnswerStarred = prefs[AUTO_ANSWER_STARRED] ?: false,
             tidyOnScreenOff = prefs[TIDY_SCREEN_OFF] ?: true,
             keepOpenApps = prefs[KEEP_OPEN_APPS]?.split(",")?.filter { it.isNotEmpty() }?.toSet() ?: emptySet(),
-            sosBarVisible = prefs[SOS_BAR_VISIBLE] ?: true
+            sosBarVisible = prefs[SOS_BAR_VISIBLE] ?: true,
+            fallSeconds = prefs[FALL_SECONDS] ?: AppSettings().fallSeconds,
+            homeLocked = prefs[HOME_LOCKED] ?: false,
+            talkingClock = prefs[TALKING_CLOCK] ?: true,
+            notificationHistory = prefs[NOTIFICATION_HISTORY] ?: true
         )
     }
 
@@ -127,6 +135,10 @@ class SettingsRepository(private val context: Context) {
             prefs[TIDY_SCREEN_OFF] = updated.tidyOnScreenOff
             prefs[KEEP_OPEN_APPS] = updated.keepOpenApps.joinToString(",")
             prefs[SOS_BAR_VISIBLE] = updated.sosBarVisible
+            prefs[FALL_SECONDS] = updated.fallSeconds
+            prefs[HOME_LOCKED] = updated.homeLocked
+            prefs[TALKING_CLOCK] = updated.talkingClock
+            prefs[NOTIFICATION_HISTORY] = updated.notificationHistory
         }
     }
 
@@ -148,6 +160,10 @@ class SettingsRepository(private val context: Context) {
 
     suspend fun setKeepOpenApps(apps: Set<String>) {
         context.dataStore.edit { it[KEEP_OPEN_APPS] = apps.joinToString(",") }
+    }
+
+    suspend fun setNotificationHistory(enabled: Boolean) {
+        context.dataStore.edit { it[NOTIFICATION_HISTORY] = enabled }
     }
 
     suspend fun setAutoAnswerStarred(enabled: Boolean) {
@@ -233,6 +249,18 @@ class SettingsRepository(private val context: Context) {
 
     suspend fun setFallDetection(enabled: Boolean) {
         context.dataStore.edit { it[FALL_DETECTION] = enabled }
+    }
+
+    suspend fun setFallSeconds(seconds: Int) {
+        context.dataStore.edit { it[FALL_SECONDS] = seconds }
+    }
+
+    suspend fun setHomeLocked(locked: Boolean) {
+        context.dataStore.edit { it[HOME_LOCKED] = locked }
+    }
+
+    suspend fun setTalkingClock(enabled: Boolean) {
+        context.dataStore.edit { it[TALKING_CLOCK] = enabled }
     }
 
     suspend fun setBatteryAlert(enabled: Boolean) {

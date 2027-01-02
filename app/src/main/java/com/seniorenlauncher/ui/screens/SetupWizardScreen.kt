@@ -81,17 +81,17 @@ private fun WizardFrame(content: @Composable () -> Unit) {
 }
 
 /** The caregiver steps end with handing the phone over to the senior. */
-private const val CAREGIVER_LAST_STEP = 8
+private const val CAREGIVER_LAST_STEP = 9
 
 /**
  * The senior step before [step], or null when Back leaves the senior steps (to the handover, or to the role
- * choice when the senior started without a caregiver: [seniorDirect]). Steps 2 and 3 are only in the direct flow.
+ * choice when the senior started without a caregiver: [seniorDirect]). Steps 2 to 4 are only in the direct flow.
  */
 internal fun seniorStepBefore(step: Int, seniorDirect: Boolean): Int? = when (step) {
     1 -> null
     2 -> 1
     3 -> 2
-    5 -> if (seniorDirect) 3 else 1
+    5 -> if (seniorDirect) 4 else 1
     else -> step - 1
 }
 
@@ -160,9 +160,10 @@ private fun SetupWizardContent(
                     2 -> SystemPermissionsSetupScreen(onNext = { caregiverStep = 3 }, isSenior = false)
                     3 -> TidySetupScreen(onNext = { caregiverStep = 4 }, settingsVm = settingsVm)
                     4 -> DefaultAppsSetupScreen(onNext = { caregiverStep = 5 }, isSenior = false)
-                    5 -> SosSetupScreen(onNext = { caregiverStep = 6 }, settingsVm = settingsVm)
-                    6 -> FallDetectionSetupScreen(onNext = { caregiverStep = 7 }, settingsVm = settingsVm)
-                    7 -> SecuritySetupScreen(onNext = { caregiverStep = 8 }, settingsVm = settingsVm)
+                    5 -> OptionalSetupScreen(onNext = { caregiverStep = 6 })
+                    6 -> SosSetupScreen(onNext = { caregiverStep = 7 }, settingsVm = settingsVm)
+                    7 -> FallDetectionSetupScreen(onNext = { caregiverStep = 8 }, settingsVm = settingsVm)
+                    8 -> SecuritySetupScreen(onNext = { caregiverStep = CAREGIVER_LAST_STEP }, settingsVm = settingsVm)
                     CAREGIVER_LAST_STEP -> HandoverScreen(onNext = {
                         flow = WizardSetupFlow.SENIOR
                         seniorStep = 1
@@ -177,7 +178,8 @@ private fun SetupWizardContent(
                 when (seniorStep) {
                     1 -> SeniorWelcomeStep(onNext = { seniorStep = if (seniorDirect) 2 else 5 })
                     2 -> PermissionsSetupScreen(onNext = { seniorStep = 3 }, isSenior = true)
-                    3 -> DefaultAppsSetupScreen(onNext = { seniorStep = 5 }, isSenior = true)
+                    3 -> DefaultAppsSetupScreen(onNext = { seniorStep = 4 }, isSenior = true)
+                    4 -> OptionalSetupScreen(onNext = { seniorStep = 5 })
                     5 -> SeniorReadingStep(onNext = { seniorStep = 6 }, settingsVm = settingsVm)
                     6 -> SeniorColorsStep(onNext = { seniorStep = 7 }, settingsVm = settingsVm)
                     7 -> {

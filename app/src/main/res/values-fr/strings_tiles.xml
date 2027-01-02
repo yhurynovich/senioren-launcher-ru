@@ -6,4 +6,21 @@
     <string name="tile_move_later">Plus tard ▶</string>
     <string name="tile_more">Modifier ou supprimer</string>
     <string name="tile_done">TERMINÉ</string>
+    <string name="tile_add_title">Que voulez-vous sur l\'accueil ?</string>
+    <string name="tile_add_app">Application</string>
+    <string name="tile_add_person">Personne à appeler</string>
+    <string name="home_lock">Verrouiller l\'accueil</string>
+    <string name="home_lock_hint">Les tuiles ne peuvent plus être ajoutées, déplacées ou retirées. Vous le pouvez toujours avec le bouton ci-dessous.</string>
+    <string name="home_arrange">Organiser l\'accueil</string>
+    <string name="home_arrange_hint">Touchez une tuile pour la déplacer ou la retirer</string>
+    <string name="home_locked">Votre aidant a verrouillé l\'accueil</string>
+    <string name="clock_talks">Horloge parlante</string>
+    <string name="clock_talks_hint">Touchez l\'horloge de l\'accueil : le téléphone dit l\'heure, qui a appelé et la météo.</string>
+    <string name="clock_say_time">Il est %1$s.</string>
+    <string name="clock_say_no_missed">Aucun appel manqué.</string>
+    <string name="clock_say_missed">Appels manqués : %1$d. Le dernier : %2$s, %3$s.</string>
+    <string name="clock_say_weather">La météo : %1$s, %2$d degrés maintenant, jusqu\'à %3$d aujourd\'hui.</string>
+    <string name="fall_seconds">Temps pour arrêter l\'alarme de chute</string>
+    <string name="fall_seconds_value">%1$d s</string>
+    <string name="tile_remove_question">Retirer « %1$s » de l\'accueil ? Tout reste sur le téléphone.</string>
 </resources>

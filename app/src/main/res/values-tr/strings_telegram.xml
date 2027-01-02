@@ -30,4 +30,5 @@
     <string name="tg_error">Bir sorun oluştu: %1$s</string>
     <string name="tg_open_chat">Telegram\'ı aç</string>
     <string name="tg_registration">Bu numara Telegram\'da yeni. Önce Telegram uygulamasında bir hesap oluşturun.</string>
+    <string name="tg_deleted_account">Silinmiş hesap</string>
 </resources>

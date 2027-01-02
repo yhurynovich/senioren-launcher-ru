@@ -23,6 +23,10 @@ The chosen interface language is stored only on the device. The app makes only t
 - **App updates** (GitHub): a check for a new release.
 - **Internet radio**: the audio stream of the station you play and, if you search, the search text (radio-browser.info).
 
+## Kept on the Phone
+- **Earlier notifications:** who or what a notification was from and when, for 3 days at most, never the text of a message. It can be switched off in Settings.
+- **Settings file:** only made when you choose *Save the settings to a file*, and stored where you choose. It isn't encrypted and holds your contacts, medicines and medical information if you choose *Everything*; the PIN is never in it.
+
 ## GDPR Compliance
 Because no personal data is processed outside the device, the app fully complies with the GDPR guidelines for local data processing. Users have full control and can erase all data by uninstalling the app or by clearing the app's data in the Android settings.
 

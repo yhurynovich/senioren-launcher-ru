@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_hint">Chercher un réglage</string>
+    <string name="find_clear">Effacer la recherche</string>
+    <string name="find_nothing">Aucun réglage trouvé pour « %1$s ».</string>
+    <string name="find_show_all">Voir tous les réglages</string>
+    <string name="find_theme">couleur couleurs sombre clair noir blanc contraste apparence</string>
+    <string name="find_layout">tuiles icônes taille grille plus grand plus petit</string>
+    <string name="find_text">police lettres caractères plus grand plus petit lire</string>
+    <string name="find_night">sombre soir sommeil yeux</string>
+    <string name="find_clock">heure voix parler lire à voix haute appels manqués météo</string>
+    <string name="find_language">langue traduire language</string>
+    <string name="find_home_lock">tuiles déplacer bloquer par erreur icônes</string>
+    <string name="find_arrange">tuiles déplacer ajouter supprimer ordre contact personne</string>
+    <string name="find_apps">masquer afficher tuiles icônes</string>
+    <string name="find_medical">médecin docteur maladie allergie groupe sanguin médicaments pacemaker adresse</string>
+    <string name="find_sos">contact d\'urgence famille alarme aide qui reçoit</string>
+    <string name="find_sos_bar">bouton rouge bouton d\'urgence alarme bas</string>
+    <string name="find_scam">spam arnaque fraude numéros inconnus bloquer publicité</string>
+    <string name="find_fall">tomber chute accident secondes alarme</string>
+    <string name="find_battery">batterie faible vide charger avertissement</string>
+    <string name="find_charging">chargeur batterie soir prise</string>
+    <string name="find_xiaomi">autostart démarrage xiaomi redmi poco écran verrouillé</string>
+    <string name="find_tg_all">appeler internet gratuit appel vidéo</string>
+    <string name="find_tg_abroad">appeler étranger internet gratuit</string>
+    <string name="find_auto_answer">décrocher répondre tout seul automatique haut-parleur étoile favori</string>
+    <string name="find_volume">sonnerie son fort silencieux muet volume</string>
+    <string name="find_photos">images vidéos données</string>
+    <string name="find_tidy">fermer applis mémoire lent nettoyer</string>
+    <string name="find_remote">aide partager écran assistance</string>
+    <string name="find_advanced">autorisations permissions luminosité android système par défaut</string>
+    <string name="find_pin">mot de passe code sécurité</string>
+    <string name="find_nanny">chiffré sécurisé aidant commandes</string>
+    <string name="find_setup">recommencer assistant nouveau propriétaire configurer réinitialiser</string>
+    <string name="find_file">sauvegarde copie nouveau téléphone transférer restaurer exporter importer</string>
+    <string name="find_history">messages notifications précédents manqués effacer</string>
+    <string name="find_lock">verrou code pin fermer protéger</string>
+    <string name="find_update">nouvelle version logiciel mise à jour</string>
+    <string name="find_privacy">données rgpd sécurité</string>
+    <string name="find_support">donner don argent paypal merci</string>
+</resources>

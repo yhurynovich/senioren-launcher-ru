@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="history_title">Eerdere meldingen</string>
+    <string name="history_setting">Eerdere meldingen onthouden</string>
+    <string name="history_hint">Van wie en wanneer, tot 3 dagen terug en alleen op deze telefoon. De tekst van berichten wordt niet bewaard. Uitzetten wist de lijst.</string>
+    <string name="history_empty">Er zijn geen eerdere meldingen.</string>
+    <string name="history_open">Openen</string>
+    <string name="history_clear">Lijst wissen</string>
+    <string name="history_clear_ask">De lijst met eerdere meldingen wissen? De berichten zelf blijven bestaan.</string>
+</resources>

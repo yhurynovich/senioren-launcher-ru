@@ -84,4 +84,12 @@ class TgMediaTest {
         assertNull(TgMedia.localPath(f("", true)))
         assertNull(TgMedia.localPath(JSONObject("""{"@type":"error","message":"x"}""")))
     }
+
+    /** inputMessagePhoto photo:inputPhoto; inputPhoto photo:InputFile. Anything else: "InputFile is not specified". */
+    @Test fun aPhotoIsSentAsTdlibWantsIt() {
+        val photo = TgMedia.photoMessage("/a.jpg").getJSONObject("photo")
+        assertEquals("inputPhoto", photo.getString("@type"))
+        assertEquals("inputFileLocal", photo.getJSONObject("photo").getString("@type"))
+        assertEquals("/a.jpg", photo.getJSONObject("photo").getString("path"))
+    }
 }

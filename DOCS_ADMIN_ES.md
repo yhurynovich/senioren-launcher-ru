@@ -10,13 +10,17 @@ Le damos la bienvenida a Senioren Launcher. Esta guía es para familiares, cuida
 1.  **Elija el idioma:** la primera pantalla pregunta el idioma (Español, English, ...). Se puede cambiar después en *Ajustes*.
 2.  **Acepte la declaración de privacidad.**
 3.  **Elija quién es:** *Soy el cuidador* (configuración técnica) o *Soy el usuario* (las preferencias de la persona mayor). Los dos botones configuran este mismo launcher; para su propio teléfono hace falta la app aparte [Senioren Launcher Nanny](https://github.com/yhurynovich/senioren-launcher-nanny).
-4.  **Pasos del cuidador:** permisos (incluido el micrófono, para las llamadas de Telegram), permisos del sistema, **Ordenar**, apps predeterminadas (Inicio, Teléfono, SMS), contactos principales (hasta 4, que pasan a ser favoritos y contactos SOS), detección de caídas, PIN y ayuda a distancia.
+4.  **Pasos del cuidador:** permisos (incluido el micrófono, para las llamadas de Telegram), permisos del sistema, **Ordenar**, apps predeterminadas (Inicio, Teléfono, SMS), **extras** (opcional, véase abajo), contactos principales (hasta 4, que pasan a ser favoritos y contactos SOS), detección de caídas, PIN y ayuda a distancia.
 5.  **Entregue el teléfono a la persona mayor,** que elige el tamaño del texto y los colores.
 
 **Permisos del sistema (paso 2)** — ponga todas las filas en verde; al tocar una fila se abre la página correspondiente de Android:
 - acceso a las notificaciones, **Permitir notificaciones**, aparecer encima, notificaciones a pantalla completa, alarmas, **instalar apps desconocidas** (para las actualizaciones);
 - **Funcionar en segundo plano:** en Ahorro de batería, elija **«Sin restricciones»**, para que las llamadas, el SOS y las alarmas funcionen con la pantalla apagada;
 - **Solo Xiaomi / Redmi / POCO:** **Inicio automático** y, en *Otros permisos*, **«Mostrar ventanas emergentes mientras se ejecuta en segundo plano»** y **«Mostrar en la pantalla de bloqueo»**. Sin Inicio automático, Xiaomi detiene el launcher y las llamadas de Telegram solo suenan en la app oficial de Telegram.
+
+**Extras (opcional)** — el teléfono funciona también sin esto; *Siguiente* los omite:
+- **Brillo y tiempo de pantalla:** hace falta para `#HELDER` y `#SCHERM_TIJD` y para los mismos controles de la app Nanny. Toque **Permitir** y active **«Modificar ajustes del sistema»** (el nombre varía según el teléfono) para el launcher. El brillo automático no se toca: si está activado, el teléfono puede volver a cambiar el brillo por sí solo. Más tarde: *Ajustes* → Sistema → **Ajustes avanzados**.
+- **Telegram:** abre la app Telegram en la tienda. El launcher lleva Telegram incorporado, pero el número necesita antes una cuenta, que se crea en la app Telegram. Después, conecte el launcher (véase *Telegram* más abajo).
 
 > **Consejo:** todas las pantallas de configuración se desplazan y se adaptan a la pantalla, y el botón *Siguiente* se queda siempre abajo, encima de los botones de navegación, también con el texto más grande.
 >
@@ -30,7 +34,7 @@ Para gestionar el teléfono a distancia, su número debe estar reconocido como c
 ### Paso a paso:
 1.  **Abra los contactos:** en la pantalla de la persona mayor, toque el botón **«Contactos»**.
 2.  **Añada un contacto:** añádase a usted (o edite su contacto si ya existe).
-3.  **Marque la estrella:** compruebe que está marcado como **favorito / contacto SOS** (normalmente, tocando la estrella junto al nombre).
+3.  **Marque la estrella:** compruebe que está marcado como **favorito / contacto SOS** (normalmente, tocando la estrella junto al nombre). La estrella de un contacto SOS no se puede quitar por accidente con un toque: cámbielo en Ajustes o a distancia.
 4.  **Reconocimiento del número:** escriba su número. Se reconocen las formas local e internacional del mismo número, pero debe coincidir el número **completo** (no solo las últimas cifras):
     *   Local: `612345678` (un número del país de la tarjeta SIM de la persona mayor)
     *   Internacional: `+34612345678` o `0034612345678` (use siempre esta forma para un número de otro país)
@@ -42,9 +46,14 @@ Para gestionar el teléfono a distancia, su número debe estar reconocido como c
 - **Disposición y tamaño del texto:** *Ajustes* (protegidos con PIN) → elija 1x1, 2x3 o 3x4 y el tamaño del texto. El número de filas se adapta a la pantalla, así que no se corta nada. Los botones que no caben pasan a otras páginas que se deslizan (los puntos bajo la cuadrícula).
 - **Cambiar el orden de los botones:** mantenga pulsado un botón, use **«◀ Antes»** o **«Después ▶»** tantas veces como quiera y toque **LISTO**. El cuadro muestra la posición, por ejemplo «Llamadas: posición 2 de 8».
 - **Cambiar o quitar una app:** en el mismo cuadro, toque **«Cambiar o quitar»** (no disponible para Ajustes). Para recuperar un botón de Wi-Fi o Bluetooth que se quitó, actívelo en *Ajustes* → Apps visibles.
+- **Una persona como botón:** toque **«+»** → **«Persona a quien llamar»** y elija un contacto. Después, un solo toque en el botón llama a esa persona. El botón guarda el número con el que se creó: si el número cambia, quite el botón y añada a la persona de nuevo.
+- **Bloquear Inicio:** *Ajustes* → **«Bloquear Inicio»**: ya no se pueden añadir, mover ni quitar botones por error, y «+» se oculta. Para cambiar algo usted mismo, use **«Organizar Inicio»** en el mismo lugar: toque un botón para moverlo o quitarlo y **LISTO** al terminar (también termina al apagarse la pantalla o a los 2 minutos). A distancia: `#1234 #HOME_SLOT ON` / `OFF`.
 - **Idioma:** *Ajustes* → Idioma. La app se reinicia y muestra el nuevo idioma.
 - **Reloj grande:** toque la hora en la parte superior de la pantalla de inicio para ver la hora y la fecha muy grandes. Toque en cualquier parte para cerrarlo.
+- **Reloj que habla:** al tocar el reloj, el teléfono también dice la hora, las llamadas perdidas del día y el tiempo (activado de forma predeterminada; *Ajustes* → **«Reloj que habla»**).
 - **Formato de 12 o 24 horas:** el launcher muestra las horas igual que el teléfono («2:05 p. m.» o «14:05»): en la pantalla de inicio, las alarmas, los recordatorios, los mensajes y las llamadas. Se cambia en los *Ajustes* del propio teléfono → Fecha y hora → **Formato de 24 horas**.
+- **Las fechas** siguen la región del teléfono: «martes, 29 de diciembre»; en inglés, «Tuesday, December 29» en Canadá y EE. UU.
+- **Teléfonos pequeños:** cuando hay poco espacio (pantalla pequeña o texto muy grande), los títulos y los márgenes son menores. En un teléfono pequeño las letras dejan de crecer antes de que las palabras no quepan en la pantalla, así que allí el control del tamaño del texto termina antes.
 
 ### 🔑 PIN de los ajustes
 - **El asistente de configuración pide un PIN de 4 cifras** (pasos del cuidador); no se puede omitir. En los teléfonos configurados con una versión anterior, `1234` funciona hasta que se elija un PIN, y hasta entonces se rechazan los comandos por SMS que cambian algo.
@@ -62,7 +71,7 @@ El launcher lleva Telegram integrado, así que la persona mayor no tiene que apr
 2. Compruebe el número de teléfono y toque **«Enviar código»**. El código llega por SMS y **se rellena solo**. Si Telegram lo envía a otro dispositivo donde la persona ya tiene la sesión iniciada, escríbalo.
 3. Si la cuenta tiene una contraseña de Telegram (verificación en dos pasos), escríbala.
 - **Más fácil con un ayudante:** toque **«Que un ayudante escanee un código»**. En su propio teléfono, abra Telegram → *Ajustes* → *Dispositivos* → **Vincular dispositivo de escritorio** y escanee el código del teléfono de la persona mayor.
-- El número de teléfono ya debe tener una cuenta de Telegram. Si no, créela primero en la app Telegram.
+- El número de teléfono ya debe tener una cuenta de Telegram. Si no, créela primero en la app Telegram; el asistente de configuración tiene un botón para instalarla (paso *Extras*).
 - Si no aparece el botón, esta versión de la app se compiló sin Telegram (consulte [TELEGRAM.md](TELEGRAM.md)).
 
 **Llamar:**
@@ -73,6 +82,8 @@ El launcher lleva Telegram integrado, así que la persona mayor no tiene que apr
 - **Mantener el volumen del timbre:** *Ajustes* → Llamadas → **«Mantener el volumen del timbre»** (desactivado de forma predeterminada). Si el volumen se baja en el teléfono (en el bolsillo o con el botón equivocado), o si el teléfono se pone en silencio o en vibración, el launcher lo restablece al cabo de un segundo y muestra un mensaje breve, para que se oigan las llamadas. Mantiene el nivel que tiene el teléfono al activarlo: ajuste primero el volumen. Subirlo no es problema. Mientras suena o está en curso una llamada, espera, así que un botón de volumen todavía puede silenciar esa llamada; cuando entra una llamada, primero se corrige el volumen. No molestar no cambia. A distancia: `#1234 #VOLUME_VAST ON` / `OFF`; `#VOLUME n` cambia el nivel que se mantiene, y `#STIL ON` o `#VOLUME 0` siguen silenciando el teléfono a propósito.
 - **Respuesta automática para contactos con estrella:** *Ajustes* → Llamadas → **«Contestar automáticamente las llamadas de Telegram de contactos con estrella»** (desactivado de forma predeterminada). Cuando llama por Telegram un contacto con estrella (la estrella de la app Contactos del teléfono), se contesta a los 5 segundos por el altavoz; la pantalla muestra la cuenta atrás. Es útil cuando la persona no puede alcanzar el teléfono. A quien llama se le reconoce solo por el número de teléfono que indica Telegram (o buscando en Telegram los números con estrella), nunca por el nombre. Las videollamadas se contestan con la **cámara apagada** de la persona mayor, que puede encenderla.
 - **Historial de llamadas:** las llamadas de Telegram aparecen en el historial de la pantalla Teléfono junto a las normales; una llamada perdida muestra el aviso **«Llamada perdida de Telegram»** con **DEVOLVER LA LLAMADA**.
+- **Recientes:** una fila por persona con el número de llamadas. **NUEVO** marca a quien llamó y aún no se ha mirado ni se le ha devuelto la llamada. Un toque abre a la persona con un botón grande para llamar, así que un toque equivocado no llama a nadie.
+- **Más alto:** un botón de la pantalla de llamada sube el volumen un paso con cada toque y avisa cuando ya está al máximo. Está en las llamadas normales y en las de Telegram.
 - Para Android, las llamadas de Telegram son llamadas de verdad: unos auriculares Bluetooth o el manos libres del coche pueden contestar y colgar, y la música se detiene.
 - Telegram cifra las llamadas de extremo a extremo.
 
@@ -88,8 +99,9 @@ El launcher lleva Telegram integrado, así que la persona mayor no tiene que apr
 Cuando la persona mayor pulsa SOS (o se detecta una caída):
 0. **Cuenta atrás:** la barra SOS roja de la parte inferior de la pantalla de inicio y el botón 🆘 hacen lo mismo: una cuenta atrás de 5 segundos con pitidos que se puede cancelar y luego la pantalla SOS con el progreso y **«Estoy bien»**.
    - **Ocultar la barra SOS:** *Ajustes* → Seguridad y emergencias → **🆘 Barra SOS en la pantalla de inicio**. Es útil si siempre hay alguien cerca y la barra se pulsa por error. Mientras está oculta, el botón 🆘 se pone en la pantalla de inicio y no se puede quitar. La detección de caídas y `#SOS_NU` siguen funcionando. A distancia: `#1234 #SOS_BALK OFF` / `ON`.
+   - **Detección de caídas:** *Ajustes* → Seguridad y emergencias. Tras una caída fuerte, el teléfono pregunta si todo va bien; si no hay respuesta, activa la alarma SOS. Usted elige cuánto espera (de 10 a 120 segundos, 30 al principio). A distancia: `#1234 #VAL ON` / `OFF`, `#1234 #VAL 45`; `#STATUS` dice si funciona de verdad.
 1. **Mensajes:** cada contacto SOS recibe un SMS con la ubicación. El teléfono busca su ubicación durante 10 segundos como máximo; si no la encuentra, envía la última conocida si tiene 15 minutos como máximo; si no, el mensaje sale sin enlace al mapa. Los contactos a los que no llega el SMS (sin tarjeta SIM o con un SMS fallido) reciben el mismo mensaje por **Telegram**. La pantalla muestra «Alarma enviada: X por SMS, Y por Telegram».
-2. **Llamadas:** el teléfono llama a los contactos SOS uno tras otro, por el altavoz, hasta que alguien habla con la persona mayor unos 25 segundos (3 rondas como máximo). Sin tarjeta SIM son llamadas de Telegram. Se detienen al tocar **«Estoy bien»**.
+2. **Llamadas:** el teléfono llama a los contactos SOS uno tras otro, por el altavoz, hasta que alguien habla con la persona mayor unos 25 segundos (3 rondas como máximo). Sin tarjeta SIM son llamadas de Telegram. Se detienen al tocar **«Estoy bien»**. A distancia: `#1234 #SOS_STOP`, o **Detener el SOS** en la pestaña Seguridad de la app Nanny; todos los que recibieron la alarma, y la persona mayor, saben quién la detuvo.
 3. **Se ignora el modo silencioso:** durante una emergencia, el teléfono desactiva el modo silencioso y No molestar y pone al máximo el volumen del timbre, de las llamadas y de las alarmas, para que se oiga la llamada de vuelta. Los ajustes anteriores vuelven tras **«Estoy bien»** o a los 30 minutos. Lo mismo ocurre cuando la persona mayor marca un número de emergencia.
 4. **Si no se pudo avisar a nadie** (sin SIM, sin Internet, sin contactos SOS…), una pantalla roja dice **«LA AYUDA NO ESTÁ EN CAMINO»** con el motivo y un botón grande para llamar al número de emergencia: **112** en España, **911** en México, Argentina, Costa Rica, Ecuador, El Salvador, Honduras, Panamá, Paraguay, Puerto Rico, República Dominicana, Uruguay, Venezuela, Estados Unidos y Canadá, **123** en Colombia y **133** en Chile. En los demás países el botón llama al **112**: compruebe si es correcto en el suyo (por ejemplo, en Bolivia, Cuba, Guatemala, Nicaragua y Perú) y, por si acaso, guarde también los números locales en los contactos.
 5. **La falta de permisos nunca retrasa la alarma.** El SOS y la detección de caídas siempre se activan y usan lo que está permitido: sin permiso para SMS o llamadas, el mensaje y las llamadas van por Telegram; sin permiso de ubicación no hay enlace al mapa. Mientras falte algo, la pantalla de inicio muestra una tarjeta ámbar **«SOS no funciona del todo»**; tóquela para permitirlo.
@@ -111,7 +123,7 @@ Una pantalla recién abierta ignora los toques durante 0,7 segundos, para que un
 
 ### 🔋 Batería
 Las dos opciones están en *Ajustes* → Seguridad y emergencias, y están activadas de forma predeterminada:
-- **SMS de batería (<15%):** cuando la batería baja del 15 %, cada contacto SOS recibe un SMS («🔋 14% La batería está casi agotada…»), o un mensaje de Telegram si el SMS no llega. El siguiente solo se envía después de cargar el teléfono. No hace sonar la alarma para quien cuida.
+- **SMS de batería (<15%):** cuando la batería baja del 15 %, cada contacto SOS recibe un SMS («🔋 14% La batería está casi agotada…»), o un mensaje de Telegram si el SMS no llega. El siguiente solo se envía después de cargar el teléfono. No hace sonar la alarma para quien cuida. A distancia: `#1234 #ACCU ON` / `OFF`.
 - **Recordatorio de carga (22:00):** un aviso para la persona mayor a las 22:00 si el teléfono no se está cargando y la batería está por debajo del 80 %.
 
 ### 🔔 Notificaciones y botón Atrás
@@ -126,6 +138,17 @@ Las dos opciones están en *Ajustes* → Seguridad y emergencias, y están activ
 *Ajustes* → **Ordenar** (también es un paso de la configuración): cuando la pantalla lleva 10 minutos apagada, el launcher vuelve a la pantalla de inicio y cierra las apps que ya no se usan. Las apps que reproducen sonido, navegan o están en una llamada siguen abiertas, igual que las más usadas y las que elija en **«Apps que siguen abiertas»**.
 - Necesita **«Permitir cerrar otras apps»**: en los ajustes de Accesibilidad de Android, elija **«Senior Launcher: ordenar»** (en Xiaomi, en *Apps descargadas*) y actívelo. Si el interruptor está en gris: Información de la app del launcher → ⋮ → **«Permitir ajustes restringidos»**, e inténtelo de nuevo.
 - En los teléfonos con **Gemini Nano** decide Nano en el propio teléfono (no se envía nada a Internet); en los demás deciden unas reglas sencillas.
+
+### 🔎 Ajustes: buscar, guardar y cargar
+- **Buscar:** escriba en el campo de arriba en *Ajustes*, por ejemplo «letra», «timbre» o «spam». Encuentra un ajuste por su nombre y por las palabras que usa la gente, en el idioma del teléfono.
+- **Guardar en un archivo:** *Ajustes* → Sistema y gestión → **💾 Guardar los ajustes en un archivo**. Práctico para un teléfono nuevo o para otra persona mayor que deba tener el mismo launcher. Usted elige si van también los contactos, medicamentos, alarmas, números bloqueados y datos médicos. El PIN, Telegram y las fotos no van nunca. **El archivo no está cifrado:** si lleva contactos y medicamentos, guárdelo en un lugar seguro y bórrelo cuando termine.
+- **Cargar desde un archivo:** en el mismo lugar, **📂 Cargar los ajustes de un archivo**. Los ajustes se sustituyen; los contactos, medicamentos y alarmas solo se añaden, no se quita nada de la persona mayor. Al final el launcher indica lo que aún debe hacer usted, como apps que no están en este teléfono y permisos.
+
+### 🕒 Avisos anteriores
+- Si se borró una notificación por error: *Notificaciones* → **🕒 Avisos anteriores**. Muestra de quién o de qué era y cuándo, de los últimos 3 días, con un botón que abre la app. El texto de los mensajes no se guarda nunca y la lista no sale del teléfono. Se puede desactivar: *Ajustes* → **Recordar los avisos anteriores**.
+
+### 🔢 Teclado de marcar
+- Cuando se escribe un número que es de un solo contacto, su nombre aparece a partir de 4 cifras. Al tocarlo se completa el número; la llamada solo empieza con el botón verde.
 
 ### 🔄 Entregar el teléfono a otra persona
 - *Ajustes* → Sistema → **«Repetir la configuración tras reiniciar»**. Justo después del próximo reinicio (en cuanto arranca el launcher) empieza de nuevo el asistente de configuración, y la opción se desactiva sola, así que ocurre una sola vez. Se borra el número de teléfono propio guardado; los contactos, los medicamentos y las alarmas se conservan. Si hace falta, desconecte Telegram en Mensajes.
@@ -154,13 +177,17 @@ Envíe un SMS a la persona mayor con uno de estos códigos. La app reacciona ens
 | | `#BERICHT [texto]` | Mostrar un mensaje grande en la pantalla. |
 | **Ajustes** | `#VOLUME [0-10]` | Ajustar el volumen del timbre (p. ej. `#VOLUME 8`). |
 | | `#VOLUME_VAST ON` / `OFF` | Mantener el volumen del timbre (ver Llamadas, más arriba). |
-| | `#HELDER [1-10]` | Ajustar el brillo de la pantalla. |
+| | `#HELDER [1-10]` | Ajustar el brillo de la pantalla. Hay que permitirlo una vez en el teléfono (*Extras* en el asistente, o *Ajustes* → **Ajustes avanzados**). |
+| | `#VAL ON` / `OFF` / `#VAL [10-120]` | Detección de caídas, y los segundos para responder. |
+| | `#ACCU ON` / `OFF` | El SMS cuando la batería está baja. |
+| | `#HOME_SLOT ON` / `OFF` | Bloquear la pantalla de inicio (ver Inicio, más arriba). |
 | | `#WIFI ON` / `OFF` | Activar o desactivar la Wi-Fi. Android 10 y posteriores no lo permiten a las apps: la respuesta lo indica. |
 | | `#STIL ON` / `OFF` | Activar o desactivar el modo silencioso (No molestar). El launcher necesita acceso a No molestar; si falta, la respuesta lo indica. |
 | **Gestión** | `#PRIVACY` | Recibir un resumen de los permisos. |
 | | `#UPGRADE` | Instalar ahora la última versión (necesita PIN); recibe una respuesta cuando termina. `#UPDATE_CHECK` hace lo mismo. |
 | | `#RESTART` | Reiniciar el launcher. |
 | | `#THEMA [1, 2 o 3]` | Cambiar el tema (1 = clásico, 2 = alto contraste, 3 = claro). |
+| **Listas** | `#CONTACTEN`, `#CONTACT_WIJZIG`, `#CONTACT_WEG`, `#CONTACT_SOS`, `#WEKKER_WEG`, `#DEBLOKKEER`… | Ver y cambiar los contactos, alarmas y números bloqueados, y elegir quién recibe el SOS: lo más fácil es la pestaña **Contactos** de la app Nanny. Todos están en [COMMANDS_ES.md](COMMANDS_ES.md). |
 
 ---
 

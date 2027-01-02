@@ -7,4 +7,12 @@
     <string name="restart_setup_on_reboot">إعادة الإعداد بعد إعادة التشغيل</string>
     <string name="restart_setup_on_reboot_hint">لتسليم الهاتف إلى مالك جديد: يبدأ معالج الإعداد من جديد بعد إعادة التشغيل التالية. يحدث ذلك مرة واحدة.</string>
     <string name="sort_most_used">الأكثر استخداماً</string>
+    <string name="call_louder">أعلى</string>
+    <string name="call_loudest">أعلى صوت</string>
+    <string name="calls_count">المكالمات: %1$d</string>
+    <string name="calls_none">لا مكالمات في آخر 30 يومًا</string>
+    <string name="call_was_missed">فائتة</string>
+    <string name="call_was_incoming">اتصلوا بك</string>
+    <string name="call_was_outgoing">اتصلت أنت</string>
+    <string name="call_hidden_number">رقم مجهول</string>
 </resources>

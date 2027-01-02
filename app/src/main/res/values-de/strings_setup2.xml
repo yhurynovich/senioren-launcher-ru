@@ -12,4 +12,15 @@
     <string name="adv_device_owner_none_hint">Auf diesem Telefon ist keine Geräteeigentümer-App (wie OwnDroid) eingerichtet.</string>
     <string name="adv_back">Zurück</string>
     <string name="setup_same_app_note">Beide Tasten richten dieselbe App auf diesem Telefon ein; nur die Schritte sind anders. Für das eigene Telefon der Betreuungsperson gibt es eine eigene App: Senioren Launcher Nanny.</string>
+    <string name="setup_extra_title">Extras (freiwillig)</string>
+    <string name="setup_extra_desc">Das Telefon funktioniert auch ohne. Sie können das überspringen und später nachholen.</string>
+    <string name="setup_display_title">Helligkeit und Bildschirm-Zeit</string>
+    <string name="setup_display_desc">So kann ein Helfer aus der Ferne einstellen, wie hell der Bildschirm ist und wie lange er an bleibt. Android öffnet eine Seite: dort einschalten.</string>
+    <string name="setup_allow">Erlauben</string>
+    <string name="setup_allowed">Erlaubt</string>
+    <string name="setup_tg_desc">Für kostenlose Nachrichten und Videoanrufe mit der Familie. Der Launcher hat eigene Telegram-Bildschirme, aber die Nummer braucht zuerst ein Konto, und das wird in der Telegram-App angelegt.</string>
+    <string name="setup_tg_install">Telegram installieren</string>
+    <string name="setup_tg_installed">Telegram ist installiert</string>
+    <string name="setup_tg_next">Öffnen Sie die App einmal, um das Konto anzulegen. Verbinden Sie nach der Einrichtung den Launcher: %1$s → %2$s.</string>
+    <string name="setup_tg_open">Telegram öffnen</string>
 </resources>
